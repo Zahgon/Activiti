@@ -28,7 +28,6 @@ import org.activiti.bpmn.model.TextAnnotation;
 import org.apache.commons.lang3.StringUtils;
 
 /**
-
  */
 public class TextAnnotationXMLConverter extends BaseBpmnXMLConverter {
 
@@ -40,38 +39,26 @@ public class TextAnnotationXMLConverter extends BaseBpmnXMLConverter {
     }
 
     public Class<? extends BaseElement> getBpmnElementType() {
-        return TextAnnotation.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected String getXMLElementName() {
-        return ELEMENT_TEXT_ANNOTATION;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected BaseElement convertXMLToElement(XMLStreamReader xtr, BpmnModel model) throws Exception {
-        TextAnnotation textAnnotation = new TextAnnotation();
-        BpmnXMLUtil.addXMLLocation(textAnnotation, xtr);
-        textAnnotation.setTextFormat(xtr.getAttributeValue(null, ATTRIBUTE_TEXTFORMAT));
-        parseChildElements(getXMLElementName(), textAnnotation, childParserMap, model, xtr);
-        return textAnnotation;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    protected void writeAdditionalAttributes(BaseElement element, BpmnModel model, XMLStreamWriter xtw)
-        throws Exception {
-        TextAnnotation textAnnotation = (TextAnnotation) element;
-        writeDefaultAttribute(ATTRIBUTE_TEXTFORMAT, textAnnotation.getTextFormat(), xtw);
+    protected void writeAdditionalAttributes(BaseElement element, BpmnModel model, XMLStreamWriter xtw) throws Exception {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    protected void writeAdditionalChildElements(BaseElement element, BpmnModel model, XMLStreamWriter xtw)
-        throws Exception {
-        TextAnnotation textAnnotation = (TextAnnotation) element;
-        if (StringUtils.isNotEmpty(textAnnotation.getText())) {
-            xtw.writeStartElement(BPMN2_PREFIX, ELEMENT_TEXT_ANNOTATION_TEXT, BPMN2_NAMESPACE);
-            xtw.writeCharacters(textAnnotation.getText());
-            xtw.writeEndElement();
-        }
+    protected void writeAdditionalChildElements(BaseElement element, BpmnModel model, XMLStreamWriter xtw) throws Exception {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

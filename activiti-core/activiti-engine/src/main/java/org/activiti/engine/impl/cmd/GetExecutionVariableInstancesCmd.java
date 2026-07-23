@@ -30,8 +30,11 @@ import org.activiti.engine.runtime.Execution;
 public class GetExecutionVariableInstancesCmd implements Command<Map<String, VariableInstance>>, Serializable {
 
     private static final long serialVersionUID = 1L;
+
     protected String executionId;
+
     protected Collection<String> variableNames;
+
     protected boolean isLocal;
 
     public GetExecutionVariableInstancesCmd(String executionId, Collection<String> variableNames, boolean isLocal) {
@@ -42,48 +45,10 @@ public class GetExecutionVariableInstancesCmd implements Command<Map<String, Var
 
     @Override
     public Map<String, VariableInstance> execute(CommandContext commandContext) {
-        // Verify existance of execution
-        if (executionId == null) {
-            throw new ActivitiIllegalArgumentException("executionId is null");
-        }
-
-        ExecutionEntity execution = commandContext.getExecutionEntityManager().findById(executionId);
-
-        if (execution == null) {
-            throw new ActivitiObjectNotFoundException("execution " + executionId + " doesn't exist", Execution.class);
-        }
-
-        Map<String, VariableInstance> variables = getVariable(execution, commandContext);
-
-        if (variables != null) {
-            for (Entry<String, VariableInstance> entry : variables.entrySet()) {
-                if (entry.getValue() != null) {
-                    entry.getValue().getValue();
-                }
-            }
-        }
-
-        return variables;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected Map<String, VariableInstance> getVariable(ExecutionEntity execution, CommandContext commandContext) {
-        Map<String, VariableInstance> variables = null;
-
-        if (variableNames == null || variableNames.isEmpty()) {
-            // Fetch all
-            if (isLocal) {
-                variables = execution.getVariableInstancesLocal();
-            } else {
-                variables = execution.getVariableInstances();
-            }
-        } else {
-            // Fetch specific collection of variables
-            if (isLocal) {
-                variables = execution.getVariableInstancesLocal(variableNames, false);
-            } else {
-                variables = execution.getVariableInstances(variableNames, false);
-            }
-        }
-        return variables;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

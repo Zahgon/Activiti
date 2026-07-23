@@ -34,6 +34,7 @@ public class IntermediateCatchSignalEventActivityBehavior extends IntermediateCa
     private static final long serialVersionUID = 1L;
 
     protected SignalEventDefinition signalEventDefinition;
+
     protected Signal signal;
 
     public IntermediateCatchSignalEventActivityBehavior(SignalEventDefinition signalEventDefinition, Signal signal) {
@@ -42,58 +43,20 @@ public class IntermediateCatchSignalEventActivityBehavior extends IntermediateCa
     }
 
     public void execute(DelegateExecution execution) {
-        CommandContext commandContext = Context.getCommandContext();
-        ExecutionEntity executionEntity = (ExecutionEntity) execution;
-
-        String signalName = null;
-        if (StringUtils.isNotEmpty(signalEventDefinition.getSignalRef())) {
-            signalName = signalEventDefinition.getSignalRef();
-        } else {
-            Expression signalExpression = commandContext
-                .getProcessEngineConfiguration()
-                .getExpressionManager()
-                .createExpression(signalEventDefinition.getSignalExpression());
-            signalName = signalExpression.getValue(execution).toString();
-        }
-
-        commandContext.getEventSubscriptionEntityManager().insertSignalEvent(signalName, signal, executionEntity);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void trigger(DelegateExecution execution, String triggerName, Object triggerData) {
-        ExecutionEntity executionEntity = deleteSignalEventSubscription(execution);
-        leaveIntermediateCatchEvent(executionEntity);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void eventCancelledByEventGateway(DelegateExecution execution) {
-        deleteSignalEventSubscription(execution);
-        Context.getCommandContext()
-            .getExecutionEntityManager()
-            .deleteExecutionAndRelatedData((ExecutionEntity) execution, DeleteReason.EVENT_BASED_GATEWAY_CANCEL);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected ExecutionEntity deleteSignalEventSubscription(DelegateExecution execution) {
-        ExecutionEntity executionEntity = (ExecutionEntity) execution;
-
-        String eventName = null;
-        if (signal != null) {
-            eventName = signal.getName();
-        } else {
-            eventName = signalEventDefinition.getSignalRef();
-        }
-
-        EventSubscriptionEntityManager eventSubscriptionEntityManager =
-            Context.getCommandContext().getEventSubscriptionEntityManager();
-        List<EventSubscriptionEntity> eventSubscriptions = executionEntity.getEventSubscriptions();
-        for (EventSubscriptionEntity eventSubscription : eventSubscriptions) {
-            if (
-                eventSubscription instanceof SignalEventSubscriptionEntity &&
-                eventSubscription.getEventName().equals(eventName)
-            ) {
-                eventSubscriptionEntityManager.delete(eventSubscription);
-            }
-        }
-        return executionEntity;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -30,11 +30,6 @@ public class DurationBusinessCalendar extends BusinessCalendarImpl {
     }
 
     public Date resolveDuedate(String duedate, int maxIterations) {
-        try {
-            DurationHelper dh = new DurationHelper(duedate, clockReader);
-            return dh.getDateAfter();
-        } catch (Exception e) {
-            throw new ActivitiException("couldn't resolve duedate: " + e.getMessage(), e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

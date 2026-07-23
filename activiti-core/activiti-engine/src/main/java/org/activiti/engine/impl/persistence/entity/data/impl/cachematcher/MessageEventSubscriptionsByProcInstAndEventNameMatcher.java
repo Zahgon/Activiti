@@ -21,24 +21,11 @@ import org.activiti.engine.impl.persistence.entity.EventSubscriptionEntity;
 import org.activiti.engine.impl.persistence.entity.MessageEventSubscriptionEntity;
 
 /**
-
  */
-public class MessageEventSubscriptionsByProcInstAndEventNameMatcher
-    extends CachedEntityMatcherAdapter<EventSubscriptionEntity> {
+public class MessageEventSubscriptionsByProcInstAndEventNameMatcher extends CachedEntityMatcherAdapter<EventSubscriptionEntity> {
 
     @Override
     public boolean isRetained(EventSubscriptionEntity eventSubscriptionEntity, Object param) {
-        Map<String, String> paramMap = (Map<String, String>) param;
-        String processInstanceId = paramMap.get("processInstanceId");
-        String eventName = paramMap.get("eventName");
-
-        return (
-            eventSubscriptionEntity.getEventType() != null &&
-            eventSubscriptionEntity.getEventType().equals(MessageEventSubscriptionEntity.EVENT_TYPE) &&
-            eventSubscriptionEntity.getEventName() != null &&
-            eventSubscriptionEntity.getEventName().equals(eventName) &&
-            eventSubscriptionEntity.getProcessInstanceId() != null &&
-            eventSubscriptionEntity.getProcessInstanceId().equals(processInstanceId)
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

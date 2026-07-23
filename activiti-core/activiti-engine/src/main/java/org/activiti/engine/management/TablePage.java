@@ -20,9 +20,6 @@ import java.util.Map;
 
 /**
  * Data structure used for retrieving database table content.
- *
-
-
  */
 public class TablePage {
 
@@ -45,53 +42,42 @@ public class TablePage {
      */
     protected List<Map<String, Object>> rowData;
 
-    public TablePage() {}
+    public TablePage() {
+    }
 
     public String getTableName() {
-        return tableName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setTableName(String tableName) {
-        this.tableName = tableName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return the start index of this page (ie the index of the first element in the page)
-     */
     public long getFirstResult() {
-        return firstResult;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setFirstResult(long firstResult) {
-        this.firstResult = firstResult;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setRows(List<Map<String, Object>> rowData) {
-        this.rowData = rowData;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return the actual table content.
-     */
     public List<Map<String, Object>> getRows() {
-        return rowData;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setTotal(long total) {
-        this.total = total;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return the total rowcount of the table from which this page is only a subset.
-     */
     public long getTotal() {
-        return total;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return the actual number of rows in this page.
-     */
     public long getSize() {
-        return rowData.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

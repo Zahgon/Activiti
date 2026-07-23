@@ -23,30 +23,43 @@ import org.activiti.engine.impl.interceptor.CommandContext;
 import org.activiti.engine.impl.interceptor.CommandExecutor;
 
 /**
-
  */
-public class HistoricActivityInstanceQueryImpl
-    extends AbstractQuery<HistoricActivityInstanceQuery, HistoricActivityInstance>
-    implements HistoricActivityInstanceQuery {
+public class HistoricActivityInstanceQueryImpl extends AbstractQuery<HistoricActivityInstanceQuery, HistoricActivityInstance> implements HistoricActivityInstanceQuery {
 
     private static final long serialVersionUID = 1L;
+
     protected String activityInstanceId;
+
     protected String processInstanceId;
+
     protected String executionId;
+
     protected String processDefinitionId;
+
     protected String activityId;
+
     protected String activityName;
+
     protected String activityType;
+
     protected String assignee;
+
     protected String tenantId;
+
     protected String tenantIdLike;
+
     protected boolean withoutTenantId;
+
     protected boolean finished;
+
     protected boolean unfinished;
+
     protected String deleteReason;
+
     protected String deleteReasonLike;
 
-    public HistoricActivityInstanceQueryImpl() {}
+    public HistoricActivityInstanceQueryImpl() {
+    }
 
     public HistoricActivityInstanceQueryImpl(CommandContext commandContext) {
         super(commandContext);
@@ -58,221 +71,179 @@ public class HistoricActivityInstanceQueryImpl
 
     @Override
     public long executeCount(CommandContext commandContext) {
-        checkQueryOk();
-        return commandContext
-            .getHistoricActivityInstanceEntityManager()
-            .findHistoricActivityInstanceCountByQueryCriteria(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<HistoricActivityInstance> executeList(CommandContext commandContext, Page page) {
-        checkQueryOk();
-        return commandContext
-            .getHistoricActivityInstanceEntityManager()
-            .findHistoricActivityInstancesByQueryCriteria(this, page);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public HistoricActivityInstanceQueryImpl processInstanceId(String processInstanceId) {
-        this.processInstanceId = processInstanceId;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public HistoricActivityInstanceQueryImpl executionId(String executionId) {
-        this.executionId = executionId;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public HistoricActivityInstanceQueryImpl processDefinitionId(String processDefinitionId) {
-        this.processDefinitionId = processDefinitionId;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public HistoricActivityInstanceQueryImpl activityId(String activityId) {
-        this.activityId = activityId;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public HistoricActivityInstanceQueryImpl activityName(String activityName) {
-        this.activityName = activityName;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public HistoricActivityInstanceQueryImpl activityType(String activityType) {
-        this.activityType = activityType;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public HistoricActivityInstanceQueryImpl taskAssignee(String assignee) {
-        this.assignee = assignee;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public HistoricActivityInstanceQueryImpl finished() {
-        this.finished = true;
-        this.unfinished = false;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public HistoricActivityInstanceQueryImpl unfinished() {
-        this.unfinished = true;
-        this.finished = false;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public HistoricActivityInstanceQuery deleteReason(String deleteReason) {
-        this.deleteReason = deleteReason;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public HistoricActivityInstanceQuery deleteReasonLike(String deleteReasonLike) {
-        this.deleteReasonLike = deleteReasonLike;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public HistoricActivityInstanceQueryImpl activityTenantId(String tenantId) {
-        if (tenantId == null) {
-            throw new ActivitiIllegalArgumentException("activity tenant id is null");
-        }
-        this.tenantId = tenantId;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getTenantId() {
-        return tenantId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public HistoricActivityInstanceQueryImpl activityTenantIdLike(String tenantIdLike) {
-        if (tenantIdLike == null) {
-            throw new ActivitiIllegalArgumentException("activity tenant id is null");
-        }
-        this.tenantIdLike = tenantIdLike;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getTenantIdLike() {
-        return tenantIdLike;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public HistoricActivityInstanceQueryImpl activityWithoutTenantId() {
-        this.withoutTenantId = true;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isWithoutTenantId() {
-        return withoutTenantId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // ordering
     // /////////////////////////////////////////////////////////////////
-
     public HistoricActivityInstanceQueryImpl orderByHistoricActivityInstanceDuration() {
-        orderBy(HistoricActivityInstanceQueryProperty.DURATION);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public HistoricActivityInstanceQueryImpl orderByHistoricActivityInstanceEndTime() {
-        orderBy(HistoricActivityInstanceQueryProperty.END);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public HistoricActivityInstanceQueryImpl orderByExecutionId() {
-        orderBy(HistoricActivityInstanceQueryProperty.EXECUTION_ID);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public HistoricActivityInstanceQueryImpl orderByHistoricActivityInstanceId() {
-        orderBy(HistoricActivityInstanceQueryProperty.HISTORIC_ACTIVITY_INSTANCE_ID);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public HistoricActivityInstanceQueryImpl orderByProcessDefinitionId() {
-        orderBy(HistoricActivityInstanceQueryProperty.PROCESS_DEFINITION_ID);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public HistoricActivityInstanceQueryImpl orderByProcessInstanceId() {
-        orderBy(HistoricActivityInstanceQueryProperty.PROCESS_INSTANCE_ID);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public HistoricActivityInstanceQueryImpl orderByHistoricActivityInstanceStartTime() {
-        orderBy(HistoricActivityInstanceQueryProperty.START);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public HistoricActivityInstanceQuery orderByActivityId() {
-        orderBy(HistoricActivityInstanceQueryProperty.ACTIVITY_ID);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public HistoricActivityInstanceQueryImpl orderByActivityName() {
-        orderBy(HistoricActivityInstanceQueryProperty.ACTIVITY_NAME);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public HistoricActivityInstanceQueryImpl orderByActivityType() {
-        orderBy(HistoricActivityInstanceQueryProperty.ACTIVITY_TYPE);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public HistoricActivityInstanceQueryImpl orderByTenantId() {
-        orderBy(HistoricActivityInstanceQueryProperty.TENANT_ID);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public HistoricActivityInstanceQueryImpl activityInstanceId(String activityInstanceId) {
-        this.activityInstanceId = activityInstanceId;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // getters and setters
     // //////////////////////////////////////////////////////
-
     public String getProcessInstanceId() {
-        return processInstanceId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getExecutionId() {
-        return executionId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getProcessDefinitionId() {
-        return processDefinitionId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getActivityId() {
-        return activityId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getActivityName() {
-        return activityName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getActivityType() {
-        return activityType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getAssignee() {
-        return assignee;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isFinished() {
-        return finished;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isUnfinished() {
-        return unfinished;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getActivityInstanceId() {
-        return activityInstanceId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getDeleteReason() {
-        return deleteReason;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getDeleteReasonLike() {
-        return deleteReasonLike;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

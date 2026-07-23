@@ -20,74 +20,74 @@ import org.activiti.api.process.model.ProcessInstance;
 public class TaskPayloadBuilder {
 
     public static GetTasksPayloadBuilder tasks() {
-        return new GetTasksPayloadBuilder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static GetTasksPayloadBuilder tasksForProcess(ProcessInstance processInstance) {
-        return new GetTasksPayloadBuilder().withProcessInstanceId(processInstance.getId());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static CompleteTaskPayloadBuilder complete() {
-        return new CompleteTaskPayloadBuilder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static SaveTaskPayloadBuilder save() {
-        return new SaveTaskPayloadBuilder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static ClaimTaskPayloadBuilder claim() {
-        return new ClaimTaskPayloadBuilder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static ReleaseTaskPayloadBuilder release() {
-        return new ReleaseTaskPayloadBuilder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static CreateTaskVariablePayloadBuilder createVariable() {
-        return new CreateTaskVariablePayloadBuilder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static UpdateTaskVariablePayloadBuilder updateVariable() {
-        return new UpdateTaskVariablePayloadBuilder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static GetTaskVariablesPayloadBuilder variables() {
-        return new GetTaskVariablesPayloadBuilder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static UpdateTaskPayloadBuilder update() {
-        return new UpdateTaskPayloadBuilder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static DeleteTaskPayloadBuilder delete() {
-        return new DeleteTaskPayloadBuilder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static CreateTaskPayloadBuilder create() {
-        return new CreateTaskPayloadBuilder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static AssignTaskPayloadBuilder assign() {
-        return new AssignTaskPayloadBuilder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static AssignTasksPayloadBuilder assignMultiple() {
-        return new AssignTasksPayloadBuilder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static CandidateUsersPayloadBuilder addCandidateUsers() {
-        return new CandidateUsersPayloadBuilder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static CandidateUsersPayloadBuilder deleteCandidateUsers() {
-        return new CandidateUsersPayloadBuilder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static CandidateGroupsPayloadBuilder addCandidateGroups() {
-        return new CandidateGroupsPayloadBuilder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static CandidateGroupsPayloadBuilder deleteCandidateGroups() {
-        return new CandidateGroupsPayloadBuilder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

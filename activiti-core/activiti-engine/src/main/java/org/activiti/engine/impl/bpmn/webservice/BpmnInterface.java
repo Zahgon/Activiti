@@ -21,8 +21,6 @@ import java.util.Map;
 
 /**
  * An Interface defines a set of operations that are implemented by services external to the process.
- *
-
  */
 public class BpmnInterface {
 
@@ -37,7 +35,8 @@ public class BpmnInterface {
      */
     protected Map<String, Operation> operations = new HashMap<String, Operation>();
 
-    public BpmnInterface() {}
+    public BpmnInterface() {
+    }
 
     public BpmnInterface(String id, String name) {
         setId(id);
@@ -45,38 +44,38 @@ public class BpmnInterface {
     }
 
     public String getId() {
-        return id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setId(String id) {
-        this.id = id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setName(String name) {
-        this.name = name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addOperation(Operation operation) {
-        operations.put(operation.getId(), operation);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Operation getOperation(String operationId) {
-        return operations.get(operationId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Collection<Operation> getOperations() {
-        return operations.values();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public BpmnInterfaceImplementation getImplementation() {
-        return implementation;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setImplementation(BpmnInterfaceImplementation implementation) {
-        this.implementation = implementation;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

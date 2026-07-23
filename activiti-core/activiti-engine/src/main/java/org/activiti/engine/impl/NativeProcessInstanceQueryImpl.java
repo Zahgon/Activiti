@@ -22,9 +22,7 @@ import org.activiti.engine.impl.interceptor.CommandExecutor;
 import org.activiti.engine.runtime.NativeProcessInstanceQuery;
 import org.activiti.engine.runtime.ProcessInstance;
 
-public class NativeProcessInstanceQueryImpl
-    extends AbstractNativeQuery<NativeProcessInstanceQuery, ProcessInstance>
-    implements NativeProcessInstanceQuery {
+public class NativeProcessInstanceQueryImpl extends AbstractNativeQuery<NativeProcessInstanceQuery, ProcessInstance> implements NativeProcessInstanceQuery {
 
     private static final long serialVersionUID = 1L;
 
@@ -37,22 +35,11 @@ public class NativeProcessInstanceQueryImpl
     }
 
     // results ////////////////////////////////////////////////////////////////
-
-    public List<ProcessInstance> executeList(
-        CommandContext commandContext,
-        Map<String, Object> parameterMap,
-        int firstResult,
-        int maxResults
-    ) {
-        return commandContext
-            .getExecutionEntityManager()
-            .findProcessInstanceByNativeQuery(parameterMap, firstResult, maxResults);
+    public List<ProcessInstance> executeList(CommandContext commandContext, Map<String, Object> parameterMap, int firstResult, int maxResults) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public long executeCount(CommandContext commandContext, Map<String, Object> parameterMap) {
-        return commandContext
-            .getExecutionEntityManager()
-            // can use execution count, since the result type doesn't matter
-            .findExecutionCountByNativeQuery(parameterMap);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -31,16 +31,17 @@ import org.activiti.engine.impl.util.ProcessDefinitionUtil;
  *
  * An operations is a {@link Runnable} instance that is put on the {@link Agenda} during
  * the execution of a {@link Command}.
- *
-
  */
 public abstract class AbstractOperation implements Runnable {
 
     protected CommandContext commandContext;
+
     protected Agenda agenda;
+
     protected ExecutionEntity execution;
 
-    public AbstractOperation() {}
+    public AbstractOperation() {
+    }
 
     public AbstractOperation(CommandContext commandContext, ExecutionEntity execution) {
         this.commandContext = commandContext;
@@ -48,83 +49,43 @@ public abstract class AbstractOperation implements Runnable {
         this.agenda = commandContext.getAgenda();
     }
 
-    /**
-     * Helper method to match the activityId of an execution with a FlowElement of the process definition referenced by the execution.
-     */
     protected FlowElement getCurrentFlowElement(final ExecutionEntity execution) {
-        if (execution.getCurrentFlowElement() != null) {
-            return execution.getCurrentFlowElement();
-        } else if (execution.getCurrentActivityId() != null) {
-            String processDefinitionId = execution.getProcessDefinitionId();
-            org.activiti.bpmn.model.Process process = ProcessDefinitionUtil.getProcess(processDefinitionId);
-            String activityId = execution.getCurrentActivityId();
-            FlowElement currentFlowElement = process.getFlowElement(activityId, true);
-            return currentFlowElement;
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Executes the execution listeners defined on the given element, with the given event type.
-     * Uses the {@link #execution} of this operation instance as argument for the execution listener.
-     */
     protected void executeExecutionListeners(HasExecutionListeners elementWithExecutionListeners, String eventType) {
-        executeExecutionListeners(elementWithExecutionListeners, execution, eventType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Executes the execution listeners defined on the given element, with the given event type,
-     * and passing the provided execution to the {@link ExecutionListener} instances.
-     */
-    protected void executeExecutionListeners(
-        HasExecutionListeners elementWithExecutionListeners,
-        ExecutionEntity executionEntity,
-        String eventType
-    ) {
-        commandContext
-            .getProcessEngineConfiguration()
-            .getListenerNotificationHelper()
-            .executeExecutionListeners(elementWithExecutionListeners, executionEntity, eventType);
+    protected void executeExecutionListeners(HasExecutionListeners elementWithExecutionListeners, ExecutionEntity executionEntity, String eventType) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the first parent execution of the provided execution that is a scope.
-     */
     protected ExecutionEntity findFirstParentScopeExecution(ExecutionEntity executionEntity) {
-        ExecutionEntityManager executionEntityManager = commandContext.getExecutionEntityManager();
-        ExecutionEntity parentScopeExecution = null;
-        ExecutionEntity currentlyExaminedExecution = executionEntityManager.findById(executionEntity.getParentId());
-        while (currentlyExaminedExecution != null && parentScopeExecution == null) {
-            if (currentlyExaminedExecution.isScope()) {
-                parentScopeExecution = currentlyExaminedExecution;
-            } else {
-                currentlyExaminedExecution = executionEntityManager.findById(currentlyExaminedExecution.getParentId());
-            }
-        }
-        return parentScopeExecution;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CommandContext getCommandContext() {
-        return commandContext;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setCommandContext(CommandContext commandContext) {
-        this.commandContext = commandContext;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Agenda getAgenda() {
-        return agenda;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setAgenda(DefaultActivitiEngineAgenda agenda) {
-        this.agenda = agenda;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ExecutionEntity getExecution() {
-        return execution;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setExecution(ExecutionEntity execution) {
-        this.execution = execution;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

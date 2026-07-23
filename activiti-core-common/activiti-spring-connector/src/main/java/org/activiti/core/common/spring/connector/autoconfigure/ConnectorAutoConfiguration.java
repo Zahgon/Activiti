@@ -16,7 +16,6 @@
 package org.activiti.core.common.spring.connector.autoconfigure;
 
 import static java.util.Collections.emptyList;
-
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.io.IOException;
 import java.util.List;
@@ -36,24 +35,18 @@ public class ConnectorAutoConfiguration {
     @ConditionalOnMissingBean
     @ConditionalOnMissingClass(value = "org.springframework.http.converter.json.Jackson2ObjectMapperBuilder")
     public ObjectMapper objectMapper() {
-        return new ObjectMapper();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Bean
     @ConditionalOnMissingBean
-    public ConnectorDefinitionService connectorDefinitionService(
-        @Value("${activiti.connectors.dir:classpath:/connectors/}") String connectorRoot,
-        ObjectMapper objectMapper,
-        ResourcePatternResolver resourceLoader
-    ) {
-        return new ConnectorDefinitionService(connectorRoot, objectMapper, resourceLoader);
+    public ConnectorDefinitionService connectorDefinitionService(@Value("${activiti.connectors.dir:classpath:/connectors/}") String connectorRoot, ObjectMapper objectMapper, ResourcePatternResolver resourceLoader) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Bean
     @ConditionalOnMissingBean
-    public List<ConnectorDefinition> connectorDefinitions(ConnectorDefinitionService connectorDefinitionService)
-        throws IOException {
-        List<ConnectorDefinition> connectorDefinitions = connectorDefinitionService.get();
-        return connectorDefinitions == null ? emptyList() : connectorDefinitions;
+    public List<ConnectorDefinition> connectorDefinitions(ConnectorDefinitionService connectorDefinitionService) throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

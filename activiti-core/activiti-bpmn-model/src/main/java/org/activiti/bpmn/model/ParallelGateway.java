@@ -18,12 +18,10 @@ package org.activiti.bpmn.model;
 public class ParallelGateway extends Gateway {
 
     public ParallelGateway clone() {
-        ParallelGateway clone = new ParallelGateway();
-        clone.setValues(this);
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setValues(ParallelGateway otherElement) {
-        super.setValues(otherElement);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

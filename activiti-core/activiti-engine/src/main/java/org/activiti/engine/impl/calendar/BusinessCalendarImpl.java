@@ -35,22 +35,18 @@ public abstract class BusinessCalendarImpl implements BusinessCalendar {
 
     @Override
     public Date resolveDuedate(String duedateDescription) {
-        return resolveDuedate(duedateDescription, -1);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public abstract Date resolveDuedate(String duedateDescription, int maxIterations);
 
     @Override
     public Boolean validateDuedate(String duedateDescription, int maxIterations, Date endDate, Date newTimer) {
-        return endDate == null || endDate.after(newTimer) || endDate.equals(newTimer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Date resolveEndDate(String endDateString) {
-        return ISODateTimeFormat.dateTimeParser()
-            .withZone(DateTimeZone.forTimeZone(clockReader.getCurrentTimeZone()))
-            .parseDateTime(endDateString)
-            .toCalendar(null)
-            .getTime();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

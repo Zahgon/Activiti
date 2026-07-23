@@ -71,18 +71,31 @@ public class CommandContext {
     private static Logger log = LoggerFactory.getLogger(CommandContext.class);
 
     protected Command<?> command;
+
     protected Map<Class<?>, SessionFactory> sessionFactories;
+
     protected Map<Class<?>, Session> sessions = new HashMap<>();
+
     protected Throwable exception;
+
     protected ProcessEngineConfigurationImpl processEngineConfiguration;
+
     protected FailedJobCommandFactory failedJobCommandFactory;
+
     protected List<CommandContextCloseListener> closeListeners;
-    protected Map<String, Object> attributes; // General-purpose storing of anything during the lifetime of a command context
+
+    // General-purpose storing of anything during the lifetime of a command context
+    protected Map<String, Object> attributes;
+
     protected boolean reused;
 
     protected ActivitiEngineAgenda agenda;
-    protected Map<String, ExecutionEntity> involvedExecutions = new HashMap<>(1); // The executions involved with the command
-    protected LinkedList<Object> resultStack = new LinkedList<>(); // needs to be a stack, as JavaDelegates can do api calls again
+
+    // The executions involved with the command
+    protected Map<String, ExecutionEntity> involvedExecutions = new HashMap<>(1);
+
+    // needs to be a stack, as JavaDelegates can do api calls again
+    protected LinkedList<Object> resultStack = new LinkedList<>();
 
     public CommandContext(Command<?> command, ProcessEngineConfigurationImpl processEngineConfiguration) {
         this.command = command;
@@ -93,403 +106,255 @@ public class CommandContext {
     }
 
     public void close() {
-        // The intention of this method is that all resources are closed properly, even if exceptions occur
-        // in close or flush methods of the sessions or the transaction context.
-
-        try {
-            try {
-                try {
-                    executeCloseListenersClosing();
-                    if (exception == null) {
-                        flushSessions();
-                    }
-                } catch (Throwable exception) {
-                    exception(exception);
-                } finally {
-                    try {
-                        if (exception == null) {
-                            executeCloseListenersAfterSessionFlushed();
-                        }
-                    } catch (Throwable exception) {
-                        exception(exception);
-                    }
-
-                    if (exception != null) {
-                        logException();
-                        executeCloseListenersCloseFailure();
-                    } else {
-                        executeCloseListenersClosed();
-                    }
-                }
-            } catch (Throwable exception) {
-                // Catch exceptions during rollback
-                exception(exception);
-            } finally {
-                // Sessions need to be closed, regardless of exceptions/commit/rollback
-                closeSessions();
-            }
-        } catch (Throwable exception) {
-            // Catch exceptions during session closing
-            exception(exception);
-        }
-
-        if (exception != null) {
-            rethrowExceptionIfNeeded();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void logException() {
-        if (exception instanceof JobNotFoundException || exception instanceof ActivitiTaskAlreadyClaimedException) {
-            // reduce log level, because this may have been caused because of job deletion due to cancelActiviti="true"
-            log.info("Error while closing command context", exception);
-        } else if (exception instanceof ActivitiOptimisticLockingException) {
-            // reduce log level, as normally we're not interested in logging this exception
-            log.debug("Optimistic locking exception : " + exception);
-        } else if (ApplicationStatusHolder.isShutdownInProgress()) {
-            //reduce log level, because this may have been caused by the application termination
-            log.warn("Error while closing command context", exception);
-        } else if (exception instanceof BpmnError || exception instanceof ActivitiException) {
-            log.warn("Error while closing command context", exception);
-        } else {
-            log.error("Error while closing command context", exception);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void rethrowExceptionIfNeeded() throws Error {
-        if (exception instanceof Error) {
-            throw (Error) exception;
-        } else if (exception instanceof RuntimeException) {
-            throw (RuntimeException) exception;
-        } else {
-            throw new ActivitiException("exception while executing command " + command, exception);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addCloseListener(CommandContextCloseListener commandContextCloseListener) {
-        if (closeListeners == null) {
-            closeListeners = new ArrayList<>(1);
-        }
-        closeListeners.add(commandContextCloseListener);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<CommandContextCloseListener> getCloseListeners() {
-        return closeListeners;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean hasCloseListener(Class<?> type) {
-        if (closeListeners != null && closeListeners.size() != 0) {
-            for (CommandContextCloseListener listener : closeListeners) {
-                if (type.isInstance(listener)) {
-                    return true;
-                }
-            }
-        }
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void executeCloseListenersClosing() {
-        if (closeListeners != null) {
-            try {
-                for (CommandContextCloseListener listener : closeListeners) {
-                    listener.closing(this);
-                }
-            } catch (Throwable exception) {
-                exception(exception);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void executeCloseListenersAfterSessionFlushed() {
-        if (closeListeners != null) {
-            try {
-                for (CommandContextCloseListener listener : closeListeners) {
-                    listener.afterSessionsFlush(this);
-                }
-            } catch (Throwable exception) {
-                exception(exception);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void executeCloseListenersClosed() {
-        if (closeListeners != null) {
-            try {
-                for (CommandContextCloseListener listener : closeListeners) {
-                    listener.closed(this);
-                }
-            } catch (Throwable exception) {
-                exception(exception);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void executeCloseListenersCloseFailure() {
-        if (closeListeners != null) {
-            try {
-                for (CommandContextCloseListener listener : closeListeners) {
-                    listener.closeFailure(this);
-                }
-            } catch (Throwable exception) {
-                exception(exception);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void flushSessions() {
-        for (Session session : sessions.values()) {
-            session.flush();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void closeSessions() {
-        for (Session session : sessions.values()) {
-            try {
-                session.close();
-            } catch (Throwable exception) {
-                exception(exception);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Stores the provided exception on this {@link CommandContext} instance.
-     * That exception will be rethrown at the end of closing the {@link CommandContext} instance.
-     * <p>
-     * If there is already an exception being stored, a 'masked exception' message will be logged.
-     */
     public void exception(Throwable exception) {
-        if (this.exception == null) {
-            this.exception = exception;
-        } else {
-            log.error(
-                "masked exception in command context. for root cause, see below as it will be rethrown later.",
-                exception
-            );
-            LogMDC.clear();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addAttribute(String key, Object value) {
-        if (attributes == null) {
-            attributes = new HashMap<>(1);
-        }
-        attributes.put(key, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Object getAttribute(String key) {
-        if (attributes != null) {
-            return attributes.get(key);
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
     public <T> T getGenericAttribute(String key) {
-        if (attributes != null) {
-            return (T) getAttribute(key);
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings({ "unchecked" })
     public <T> T getSession(Class<T> sessionClass) {
-        Session session = sessions.get(sessionClass);
-        if (session == null) {
-            SessionFactory sessionFactory = sessionFactories.get(sessionClass);
-            if (sessionFactory == null) {
-                throw new ActivitiException("no session factory configured for " + sessionClass.getName());
-            }
-            session = sessionFactory.openSession(this);
-            sessions.put(sessionClass, session);
-        }
-
-        return (T) session;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Map<Class<?>, SessionFactory> getSessionFactories() {
-        return sessionFactories;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public DbSqlSession getDbSqlSession() {
-        return getSession(DbSqlSession.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public EntityCache getEntityCache() {
-        return getSession(EntityCache.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public DeploymentEntityManager getDeploymentEntityManager() {
-        return processEngineConfiguration.getDeploymentEntityManager();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ResourceEntityManager getResourceEntityManager() {
-        return processEngineConfiguration.getResourceEntityManager();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ByteArrayEntityManager getByteArrayEntityManager() {
-        return processEngineConfiguration.getByteArrayEntityManager();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessDefinitionEntityManager getProcessDefinitionEntityManager() {
-        return processEngineConfiguration.getProcessDefinitionEntityManager();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ModelEntityManager getModelEntityManager() {
-        return processEngineConfiguration.getModelEntityManager();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessDefinitionInfoEntityManager getProcessDefinitionInfoEntityManager() {
-        return processEngineConfiguration.getProcessDefinitionInfoEntityManager();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ExecutionEntityManager getExecutionEntityManager() {
-        return processEngineConfiguration.getExecutionEntityManager();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public TaskEntityManager getTaskEntityManager() {
-        return processEngineConfiguration.getTaskEntityManager();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public IdentityLinkEntityManager getIdentityLinkEntityManager() {
-        return processEngineConfiguration.getIdentityLinkEntityManager();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public VariableInstanceEntityManager getVariableInstanceEntityManager() {
-        return processEngineConfiguration.getVariableInstanceEntityManager();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public HistoricProcessInstanceEntityManager getHistoricProcessInstanceEntityManager() {
-        return processEngineConfiguration.getHistoricProcessInstanceEntityManager();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public HistoricDetailEntityManager getHistoricDetailEntityManager() {
-        return processEngineConfiguration.getHistoricDetailEntityManager();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public HistoricVariableInstanceEntityManager getHistoricVariableInstanceEntityManager() {
-        return processEngineConfiguration.getHistoricVariableInstanceEntityManager();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public HistoricActivityInstanceEntityManager getHistoricActivityInstanceEntityManager() {
-        return processEngineConfiguration.getHistoricActivityInstanceEntityManager();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public HistoricTaskInstanceEntityManager getHistoricTaskInstanceEntityManager() {
-        return processEngineConfiguration.getHistoricTaskInstanceEntityManager();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public HistoricIdentityLinkEntityManager getHistoricIdentityLinkEntityManager() {
-        return processEngineConfiguration.getHistoricIdentityLinkEntityManager();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public EventLogEntryEntityManager getEventLogEntryEntityManager() {
-        return processEngineConfiguration.getEventLogEntryEntityManager();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public JobEntityManager getJobEntityManager() {
-        return processEngineConfiguration.getJobEntityManager();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public TimerJobEntityManager getTimerJobEntityManager() {
-        return processEngineConfiguration.getTimerJobEntityManager();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public SuspendedJobEntityManager getSuspendedJobEntityManager() {
-        return processEngineConfiguration.getSuspendedJobEntityManager();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public DeadLetterJobEntityManager getDeadLetterJobEntityManager() {
-        return processEngineConfiguration.getDeadLetterJobEntityManager();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public AttachmentEntityManager getAttachmentEntityManager() {
-        return processEngineConfiguration.getAttachmentEntityManager();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public TableDataManager getTableDataManager() {
-        return processEngineConfiguration.getTableDataManager();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CommentEntityManager getCommentEntityManager() {
-        return processEngineConfiguration.getCommentEntityManager();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public PropertyEntityManager getPropertyEntityManager() {
-        return processEngineConfiguration.getPropertyEntityManager();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public EventSubscriptionEntityManager getEventSubscriptionEntityManager() {
-        return processEngineConfiguration.getEventSubscriptionEntityManager();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public HistoryManager getHistoryManager() {
-        return processEngineConfiguration.getHistoryManager();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public JobManager getJobManager() {
-        return processEngineConfiguration.getJobManager();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // Involved executions ////////////////////////////////////////////////////////
-
     public void addInvolvedExecution(ExecutionEntity executionEntity) {
-        if (executionEntity.getId() != null) {
-            involvedExecutions.put(executionEntity.getId(), executionEntity);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean hasInvolvedExecutions() {
-        return involvedExecutions.size() > 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Collection<ExecutionEntity> getInvolvedExecutions() {
-        return involvedExecutions.values();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // getters and setters
     // //////////////////////////////////////////////////////
-
     public Command<?> getCommand() {
-        return command;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Map<Class<?>, Session> getSessions() {
-        return sessions;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Throwable getException() {
-        return exception;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public FailedJobCommandFactory getFailedJobCommandFactory() {
-        return failedJobCommandFactory;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfigurationImpl getProcessEngineConfiguration() {
-        return processEngineConfiguration;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ActivitiEventDispatcher getEventDispatcher() {
-        return processEngineConfiguration.getEventDispatcher();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ActivitiEngineAgenda getAgenda() {
-        return agenda;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Object getResult() {
-        return resultStack.pollLast();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setResult(Object result) {
-        resultStack.add(result);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isReused() {
-        return reused;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setReused(boolean reused) {
-        this.reused = reused;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

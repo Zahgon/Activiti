@@ -62,119 +62,55 @@ import org.slf4j.LoggerFactory;
 @Deprecated
 public class MultiSchemaMultiTenantProcessEngineConfiguration extends ProcessEngineConfigurationImpl {
 
-    private static final Logger logger = LoggerFactory.getLogger(
-        MultiSchemaMultiTenantProcessEngineConfiguration.class
-    );
+    private static final Logger logger = LoggerFactory.getLogger(MultiSchemaMultiTenantProcessEngineConfiguration.class);
 
     protected TenantInfoHolder tenantInfoHolder;
+
     protected boolean booted;
 
     public MultiSchemaMultiTenantProcessEngineConfiguration(TenantInfoHolder tenantInfoHolder) {
         this.tenantInfoHolder = tenantInfoHolder;
-
         // Using the UUID generator, as otherwise the ids are pulled from a global pool of ids, backed by
         // a database table. Which is impossible with a mult-database-schema setup.
-
         // Also: it avoids the need for having a process definition cache for each tenant
-
         this.idGenerator = new StrongUuidGenerator();
-
         this.dataSource = new TenantAwareDataSource(tenantInfoHolder);
     }
 
-    /**
-     * Add a new {@link DataSource} for a tenant, identified by the provided tenantId, to the engine.
-     * This can be done after the engine has booted up.
-     *
-     * Note that the tenant identifier must have been added to the {@link TenantInfoHolder} *prior*
-     * to calling this method.
-     */
     public void registerTenant(String tenantId, DataSource dataSource) {
-        ((TenantAwareDataSource) super.getDataSource()).addDataSource(tenantId, dataSource);
-
-        if (booted) {
-            createTenantSchema(tenantId);
-
-            createTenantAsyncJobExecutor(tenantId);
-
-            tenantInfoHolder.setCurrentTenantId(tenantId);
-            super.postProcessEngineInitialisation();
-            tenantInfoHolder.clearCurrentTenantId();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void initAsyncExecutor() {
-        if (asyncExecutor == null) {
-            asyncExecutor = new ExecutorPerTenantAsyncExecutor(tenantInfoHolder);
-        }
-
-        super.initAsyncExecutor();
-
-        if (asyncExecutor instanceof TenantAwareAsyncExecutor) {
-            for (String tenantId : tenantInfoHolder.getAllTenants()) {
-                ((TenantAwareAsyncExecutor) asyncExecutor).addTenantAsyncExecutor(tenantId, false); // false -> will be started later with all the other executors
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ProcessEngine buildProcessEngine() {
-        // Disable schema creation/validation by setting it to null.
-        // We'll do it manually, see buildProcessEngine() method (hence why it's copied first)
-        String originalDatabaseSchemaUpdate = this.databaseSchemaUpdate;
-        this.databaseSchemaUpdate = null;
-
-        // Also, we shouldn't start the async executor until *after* the schema's have been created
-        boolean originalIsAutoActivateAsyncExecutor = this.asyncExecutorActivate;
-        this.asyncExecutorActivate = false;
-
-        ProcessEngine processEngine = super.buildProcessEngine();
-
-        // Reset to original values
-        this.databaseSchemaUpdate = originalDatabaseSchemaUpdate;
-        this.asyncExecutorActivate = originalIsAutoActivateAsyncExecutor;
-
-        // Create tenant schema
-        for (String tenantId : tenantInfoHolder.getAllTenants()) {
-            createTenantSchema(tenantId);
-        }
-
-        // Start async executor
-        if (asyncExecutor != null && originalIsAutoActivateAsyncExecutor) {
-            asyncExecutor.start();
-        }
-
-        booted = true;
-        return processEngine;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void createTenantSchema(String tenantId) {
-        logger.info("creating/validating database schema for tenant " + tenantId);
-        tenantInfoHolder.setCurrentTenantId(tenantId);
-        getCommandExecutor().execute(getSchemaCommandConfig(), new ExecuteSchemaOperationCommand(databaseSchemaUpdate));
-        tenantInfoHolder.clearCurrentTenantId();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void createTenantAsyncJobExecutor(String tenantId) {
-        ((TenantAwareAsyncExecutor) asyncExecutor).addTenantAsyncExecutor(
-            tenantId,
-            isAsyncExecutorActivate() && booted
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public CommandInterceptor createTransactionInterceptor() {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void postProcessEngineInitialisation() {
-        // empty here. will be done in registerTenant
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public UserGroupManager getUserGroupManager() {
-        return null; //no external identity provider supplied
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

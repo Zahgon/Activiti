@@ -36,12 +36,6 @@ public class VariableParsingService {
     private Map<String, VariableType> variableTypeMap;
 
     public Object parse(VariableDefinition variableDefinition) throws ActivitiException {
-        if (variableDefinition.getType() != null) {
-            VariableType type = variableTypeMap.get(variableDefinition.getType());
-
-            return type.parseFromValue(variableDefinition.getValue());
-        }
-
-        return variableDefinition.getValue();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

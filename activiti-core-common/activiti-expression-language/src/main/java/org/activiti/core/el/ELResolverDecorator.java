@@ -33,36 +33,36 @@ public abstract class ELResolverDecorator extends ELResolver {
 
     @Override
     public Object getValue(ELContext context, Object base, Object property) {
-        return decoratedResolver.getValue(context, base, property);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Class<?> getType(ELContext context, Object base, Object property) {
-        return decoratedResolver.getType(context, base, property);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setValue(ELContext context, Object base, Object property, Object value) {
-        decoratedResolver.setValue(context, base, property, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Object invoke(ELContext context, Object base, Object method, Class<?>[] paramTypes, Object[] params) {
-        return decoratedResolver.invoke(context, base, method, paramTypes, params);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isReadOnly(ELContext context, Object base, Object property) {
-        return decoratedResolver.isReadOnly(context, base, property);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Iterator<FeatureDescriptor> getFeatureDescriptors(ELContext context, Object base) {
-        return decoratedResolver.getFeatureDescriptors(context, base);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Class<?> getCommonPropertyType(ELContext context, Object base) {
-        return decoratedResolver.getCommonPropertyType(context, base);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

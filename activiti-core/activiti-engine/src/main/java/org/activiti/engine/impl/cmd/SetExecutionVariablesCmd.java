@@ -20,14 +20,13 @@ import org.activiti.engine.impl.interceptor.CommandContext;
 import org.activiti.engine.impl.persistence.entity.ExecutionEntity;
 
 /**
-
-
  */
 public class SetExecutionVariablesCmd extends NeedsActiveExecutionCmd<Object> {
 
     private static final long serialVersionUID = 1L;
 
     protected Map<String, ? extends Object> variables;
+
     protected boolean isLocal;
 
     public SetExecutionVariablesCmd(String executionId, Map<String, ? extends Object> variables, boolean isLocal) {
@@ -37,30 +36,11 @@ public class SetExecutionVariablesCmd extends NeedsActiveExecutionCmd<Object> {
     }
 
     protected Object execute(CommandContext commandContext, ExecutionEntity execution) {
-        if (isLocal) {
-            if (variables != null) {
-                for (String variableName : variables.keySet()) {
-                    execution.setVariableLocal(variableName, variables.get(variableName), false);
-                }
-            }
-        } else {
-            if (variables != null) {
-                for (String variableName : variables.keySet()) {
-                    execution.setVariable(variableName, variables.get(variableName), false);
-                }
-            }
-        }
-
-        // ACT-1887: Force an update of the execution's revision to prevent
-        // simultaneous inserts of the same
-        // variable. If not, duplicate variables may occur since optimistic
-        // locking doesn't work on inserts
-        execution.forceUpdate();
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected String getSuspendedExceptionMessage() {
-        return "Cannot set variables because execution '" + executionId + "' is suspended";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

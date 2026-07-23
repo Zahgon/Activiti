@@ -16,7 +16,6 @@
 package org.activiti.runtime.api.event.impl;
 
 import static org.activiti.runtime.api.event.impl.ActivitiEntityEventHelper.isProcessInstanceEntity;
-
 import java.util.Optional;
 import org.activiti.api.process.runtime.events.ProcessCreatedEvent;
 import org.activiti.engine.delegate.event.ActivitiEntityEvent;
@@ -33,14 +32,6 @@ public class ToAPIProcessCreatedEventConverter implements EventConverter<Process
 
     @Override
     public Optional<ProcessCreatedEvent> from(ActivitiEntityEvent internalEvent) {
-        Object entity = internalEvent.getEntity();
-
-        ProcessCreatedEventImpl event = null;
-        if (isProcessInstanceEntity(entity)) {
-            event = new ProcessCreatedEventImpl(
-                processInstanceConverter.from(((ExecutionEntity) entity).getProcessInstance())
-            );
-        }
-        return Optional.ofNullable(event);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

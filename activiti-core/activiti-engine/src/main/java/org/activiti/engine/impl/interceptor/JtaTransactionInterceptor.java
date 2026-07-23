@@ -30,7 +30,6 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
-
  */
 public class JtaTransactionInterceptor extends AbstractCommandInterceptor {
 
@@ -43,43 +42,7 @@ public class JtaTransactionInterceptor extends AbstractCommandInterceptor {
     }
 
     public <T> T execute(CommandConfig config, Command<T> command) {
-        LOGGER.debug("Running command with propagation {}", config.getTransactionPropagation());
-
-        if (config.getTransactionPropagation() == TransactionPropagation.NOT_SUPPORTED) {
-            return next.execute(config, command);
-        }
-
-        boolean requiresNew = config.getTransactionPropagation() == TransactionPropagation.REQUIRES_NEW;
-        Transaction oldTx = null;
-        try {
-            boolean existing = isExisting();
-            boolean isNew = !existing || requiresNew;
-            if (existing && requiresNew) {
-                oldTx = doSuspend();
-            }
-            if (isNew) {
-                doBegin();
-            }
-            T result;
-            try {
-                result = next.execute(config, command);
-            } catch (RuntimeException ex) {
-                doRollback(isNew, ex);
-                throw ex;
-            } catch (Error err) {
-                doRollback(isNew, err);
-                throw err;
-            } catch (Exception ex) {
-                doRollback(isNew, ex);
-                throw new UndeclaredThrowableException(ex, "TransactionCallback threw undeclared checked exception");
-            }
-            if (isNew) {
-                doCommit();
-            }
-            return result;
-        } finally {
-            doResume(oldTx);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void doBegin() {
@@ -167,7 +130,8 @@ public class JtaTransactionInterceptor extends AbstractCommandInterceptor {
 
         private static final long serialVersionUID = 1L;
 
-        private TransactionException() {}
+        private TransactionException() {
+        }
 
         private TransactionException(String s) {
             super(s);

@@ -23,7 +23,6 @@ import org.activiti.engine.delegate.TransactionDependentExecutionListener;
 import org.activiti.engine.impl.el.NoExecutionVariableScope;
 
 /**
-
  */
 public class DelegateExpressionTransactionDependentExecutionListener implements TransactionDependentExecutionListener {
 
@@ -34,39 +33,11 @@ public class DelegateExpressionTransactionDependentExecutionListener implements 
     }
 
     @Override
-    public void notify(
-        String processInstanceId,
-        String executionId,
-        FlowElement flowElement,
-        Map<String, Object> executionVariables,
-        Map<String, Object> customPropertiesMap
-    ) {
-        NoExecutionVariableScope scope = new NoExecutionVariableScope();
-
-        Object delegate = expression.getValue(scope);
-
-        if (delegate instanceof TransactionDependentExecutionListener) {
-            ((TransactionDependentExecutionListener) delegate).notify(
-                processInstanceId,
-                executionId,
-                flowElement,
-                executionVariables,
-                customPropertiesMap
-            );
-        } else {
-            throw new ActivitiIllegalArgumentException(
-                "Delegate expression " +
-                expression +
-                " did not resolve to an implementation of " +
-                TransactionDependentExecutionListener.class
-            );
-        }
+    public void notify(String processInstanceId, String executionId, FlowElement flowElement, Map<String, Object> executionVariables, Map<String, Object> customPropertiesMap) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * returns the expression text for this execution listener. Comes in handy if you want to check which listeners you already have.
-     */
     public String getExpressionText() {
-        return expression.getExpressionText();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

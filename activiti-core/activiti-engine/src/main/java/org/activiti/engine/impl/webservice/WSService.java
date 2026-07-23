@@ -24,8 +24,6 @@ import org.activiti.engine.impl.util.ReflectUtil;
 
 /**
  * Represents a WS implementation of a {@link BpmnInterface}
- *
-
  */
 @Deprecated
 public class WSService implements BpmnInterfaceImplementation {
@@ -55,28 +53,18 @@ public class WSService implements BpmnInterfaceImplementation {
     }
 
     public void addOperation(WSOperation operation) {
-        this.operations.put(operation.getName(), operation);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     SyncWebServiceClient getClient() {
-        if (this.client == null) {
-            // TODO refactor to use configuration
-            SyncWebServiceClientFactory factory = (SyncWebServiceClientFactory) ReflectUtil.instantiate(
-                ProcessEngineConfigurationImpl.DEFAULT_WS_SYNC_FACTORY
-            );
-            this.client = factory.create(this.wsdlLocation);
-        }
-        return this.client;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public String getName() {
-        return this.name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getLocation() {
-        return this.location;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

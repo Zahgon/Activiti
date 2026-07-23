@@ -21,8 +21,6 @@ import javax.xml.namespace.QName;
 
 /**
  * An Operation is part of an {@link BpmnInterface} and it defines Messages that are consumed and (optionally) produced when the Operation is called.
- *
-
  */
 public class Operation {
 
@@ -41,7 +39,8 @@ public class Operation {
      */
     protected BpmnInterface bpmnInterface;
 
-    public Operation() {}
+    public Operation() {
+    }
 
     public Operation(String id, String name, BpmnInterface bpmnInterface, MessageDefinition inMessage) {
         setId(id);
@@ -50,56 +49,55 @@ public class Operation {
         setInMessage(inMessage);
     }
 
-    public MessageInstance sendMessage(MessageInstance message, ConcurrentMap<QName, URL> overridenEndpointAddresses)
-        throws Exception {
-        return this.implementation.sendFor(message, this, overridenEndpointAddresses);
+    public MessageInstance sendMessage(MessageInstance message, ConcurrentMap<QName, URL> overridenEndpointAddresses) throws Exception {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getId() {
-        return id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setId(String id) {
-        this.id = id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setName(String name) {
-        this.name = name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public BpmnInterface getInterface() {
-        return bpmnInterface;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setInterface(BpmnInterface bpmnInterface) {
-        this.bpmnInterface = bpmnInterface;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public MessageDefinition getInMessage() {
-        return inMessage;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setInMessage(MessageDefinition inMessage) {
-        this.inMessage = inMessage;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public MessageDefinition getOutMessage() {
-        return outMessage;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setOutMessage(MessageDefinition outMessage) {
-        this.outMessage = outMessage;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public OperationImplementation getImplementation() {
-        return implementation;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setImplementation(OperationImplementation implementation) {
-        this.implementation = implementation;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

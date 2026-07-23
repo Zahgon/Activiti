@@ -25,24 +25,20 @@ import org.springframework.transaction.support.TransactionSynchronization;
 import org.springframework.transaction.support.TransactionSynchronizationManager;
 
 /**
-
-
  */
 public class SpringTransactionContext implements TransactionContext {
 
     protected PlatformTransactionManager transactionManager;
+
     protected CommandContext commandContext;
+
     protected Integer transactionSynchronizationAdapterOrder;
 
     public SpringTransactionContext(PlatformTransactionManager transactionManager, CommandContext commandContext) {
         this(transactionManager, commandContext, null);
     }
 
-    public SpringTransactionContext(
-        PlatformTransactionManager transactionManager,
-        CommandContext commandContext,
-        Integer transactionSynchronizationAdapterOrder
-    ) {
+    public SpringTransactionContext(PlatformTransactionManager transactionManager, CommandContext commandContext, Integer transactionSynchronizationAdapterOrder) {
         this.transactionManager = transactionManager;
         this.commandContext = commandContext;
         if (transactionSynchronizationAdapterOrder != null) {
@@ -57,79 +53,50 @@ public class SpringTransactionContext implements TransactionContext {
     }
 
     public void commit() {
-        // Do nothing, transaction is managed by spring
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void rollback() {
-        // Just in case the rollback isn't triggered by an
-        // exception, we mark the current transaction rollBackOnly.
-        transactionManager.getTransaction(null).setRollbackOnly();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public void addTransactionListener(
-        final TransactionState transactionState,
-        final TransactionListener transactionListener
-    ) {
-        if (transactionState.equals(TransactionState.COMMITTING)) {
-            TransactionSynchronizationManager.registerSynchronization(
-                new TransactionSynchronizationAdapter() {
-                    @Override
-                    public void beforeCommit(boolean readOnly) {
-                        transactionListener.execute(commandContext);
-                    }
-                }
-            );
-        } else if (transactionState.equals(TransactionState.COMMITTED)) {
-            TransactionSynchronizationManager.registerSynchronization(
-                new TransactionSynchronizationAdapter() {
-                    @Override
-                    public void afterCommit() {
-                        transactionListener.execute(commandContext);
-                    }
-                }
-            );
-        } else if (transactionState.equals(TransactionState.ROLLINGBACK)) {
-            TransactionSynchronizationManager.registerSynchronization(
-                new TransactionSynchronizationAdapter() {
-                    @Override
-                    public void beforeCompletion() {
-                        transactionListener.execute(commandContext);
-                    }
-                }
-            );
-        } else if (transactionState.equals(TransactionState.ROLLED_BACK)) {
-            TransactionSynchronizationManager.registerSynchronization(
-                new TransactionSynchronizationAdapter() {
-                    @Override
-                    public void afterCompletion(int status) {
-                        if (TransactionSynchronization.STATUS_ROLLED_BACK == status) {
-                            transactionListener.execute(commandContext);
-                        }
-                    }
-                }
-            );
-        }
+    public void addTransactionListener(final TransactionState transactionState, final TransactionListener transactionListener) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected abstract class TransactionSynchronizationAdapter implements TransactionSynchronization, Ordered {
 
-        public void suspend() {}
+        public void suspend() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-        public void resume() {}
+        public void resume() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-        public void flush() {}
+        public void flush() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-        public void beforeCommit(boolean readOnly) {}
+        public void beforeCommit(boolean readOnly) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-        public void beforeCompletion() {}
+        public void beforeCompletion() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-        public void afterCommit() {}
+        public void afterCommit() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-        public void afterCompletion(int status) {}
+        public void afterCompletion(int status) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
         @Override
         public int getOrder() {
-            return transactionSynchronizationAdapterOrder;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

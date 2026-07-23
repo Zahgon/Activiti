@@ -39,398 +39,131 @@ import org.activiti.engine.repository.Model;
 import org.activiti.engine.repository.ProcessDefinition;
 
 /**
-
-
  */
-public class DeploymentEntityManagerImpl
-    extends AbstractEntityManager<DeploymentEntity>
-    implements DeploymentEntityManager {
+public class DeploymentEntityManagerImpl extends AbstractEntityManager<DeploymentEntity> implements DeploymentEntityManager {
 
     protected DeploymentDataManager deploymentDataManager;
 
-    public DeploymentEntityManagerImpl(
-        ProcessEngineConfigurationImpl processEngineConfiguration,
-        DeploymentDataManager deploymentDataManager
-    ) {
+    public DeploymentEntityManagerImpl(ProcessEngineConfigurationImpl processEngineConfiguration, DeploymentDataManager deploymentDataManager) {
         super(processEngineConfiguration);
         this.deploymentDataManager = deploymentDataManager;
     }
 
     public DeploymentDataManager getDeploymentDataManager() {
-        return deploymentDataManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDeploymentDataManager(DeploymentDataManager deploymentDataManager) {
-        this.deploymentDataManager = deploymentDataManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected DataManager<DeploymentEntity> getDataManager() {
-        return deploymentDataManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void insert(DeploymentEntity deployment) {
-        insert(deployment, false);
-
-        for (ResourceEntity resource : deployment.getResources().values()) {
-            resource.setDeploymentId(deployment.getId());
-            getResourceEntityManager().insert(resource);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void deleteDeployment(String deploymentId, boolean cascade) {
-        List<ProcessDefinition> processDefinitions = new ProcessDefinitionQueryImpl().deploymentId(deploymentId).list();
-        updateRelatedModels(deploymentId);
-
-        if (cascade) {
-            deleteProcessInstancesForProcessDefinitions(processDefinitions);
-        }
-
-        for (ProcessDefinition processDefinition : processDefinitions) {
-            deleteProcessDefinitionIdentityLinks(processDefinition.getId());
-            deleteEventSubscriptions(processDefinition.getId());
-            deleteProcessDefinitionInfo(processDefinition.getId());
-
-            removeTimerStartJobs(processDefinition.getId());
-            // If previous process definition version has a timer/signal/message start event, it must be added
-            // Only if the currently deleted process definition is the latest version,
-            // we fall back to the previous timer/signal/message start event
-            restorePreviousStartEventsIfNeeded(processDefinition);
-        }
-
-        deleteProcessDefinitionForDeployment(deploymentId);
-        getResourceEntityManager().deleteResourcesByDeploymentId(deploymentId);
-        delete(findById(deploymentId), false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void updateRelatedModels(String deploymentId) {
-        // Remove the deployment link from any model.
-        // The model will still exists, as a model is a source for a deployment model and has a different lifecycle
-
-        List<Model> models = new ModelQueryImpl().deploymentId(deploymentId).list();
-
-        for (Model model : models) {
-            ModelEntity modelEntity = (ModelEntity) model;
-            modelEntity.setDeploymentId(null);
-            getModelEntityManager().updateModel(modelEntity);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void deleteProcessDefinitionIdentityLinks(String processDefinitionId) {
-        getIdentityLinkEntityManager().deleteIdentityLinksByProcDef(processDefinitionId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void deleteEventSubscriptions(String processDefinitionId) {
-        getEventSubscriptionEntityManager().deleteEventSubscriptionsForProcessDefinition(processDefinitionId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void deleteProcessDefinitionInfo(String processDefinitionId) {
-        getProcessDefinitionInfoEntityManager().deleteProcessDefinitionInfo(processDefinitionId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void deleteProcessDefinitionForDeployment(String deploymentId) {
-        getProcessDefinitionEntityManager().deleteProcessDefinitionsByDeploymentId(deploymentId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void deleteProcessInstancesForProcessDefinitions(List<ProcessDefinition> processDefinitions) {
-        for (ProcessDefinition processDefinition : processDefinitions) {
-            getExecutionEntityManager().deleteProcessInstancesByProcessDefinition(
-                processDefinition.getId(),
-                "deleted deployment",
-                true
-            );
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void removeRelatedJobs(ProcessDefinition processDefinition) {
-        List<JobEntity> timerJobs = getJobEntityManager().findJobsByProcessDefinitionId(processDefinition.getId());
-        if (timerJobs != null && timerJobs.size() > 0) {
-            for (JobEntity timerJob : timerJobs) {
-                if (getEventDispatcher().isEnabled()) {
-                    getEventDispatcher().dispatchEvent(
-                        ActivitiEventBuilder.createEntityEvent(
-                            ActivitiEventType.JOB_CANCELED,
-                            timerJob,
-                            null,
-                            null,
-                            processDefinition.getId()
-                        )
-                    );
-                }
-
-                getJobEntityManager().delete(timerJob);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void removeTimerSuspendProcesDefJobs(ProcessDefinition processDefinition) {
-        List<JobEntity> timerJobs = getJobEntityManager().findJobsByTypeAndProcessDefinitionId(
-            TimerSuspendProcessDefinitionHandler.TYPE,
-            processDefinition.getId()
-        );
-        if (timerJobs != null && timerJobs.size() > 0) {
-            for (JobEntity timerJob : timerJobs) {
-                if (getEventDispatcher().isEnabled()) {
-                    getEventDispatcher().dispatchEvent(
-                        ActivitiEventBuilder.createEntityEvent(
-                            ActivitiEventType.JOB_CANCELED,
-                            timerJob,
-                            null,
-                            null,
-                            processDefinition.getId()
-                        )
-                    );
-                }
-
-                getJobEntityManager().delete(timerJob);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void removeTimerStartJobs(String processDefinitionId) {
-        List<TimerJobEntity> timerStartJobs = getTimerJobEntityManager().findJobsByTypeAndProcessDefinitionId(
-            TimerStartEventJobHandler.TYPE,
-            processDefinitionId
-        );
-
-        if (timerStartJobs != null && timerStartJobs.size() > 0) {
-            for (TimerJobEntity timerStartJob : timerStartJobs) {
-                if (getEventDispatcher().isEnabled()) {
-                    getEventDispatcher().dispatchEvent(
-                        ActivitiEventBuilder.createEntityEvent(
-                            ActivitiEventType.JOB_CANCELED,
-                            timerStartJob,
-                            null,
-                            null,
-                            processDefinitionId
-                        )
-                    );
-                }
-                getTimerJobEntityManager().delete(timerStartJob);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void restorePreviousStartEventsIfNeeded(ProcessDefinition processDefinition) {
-        ProcessDefinitionEntity latestProcessDefinition = findLatestProcessDefinition(processDefinition);
-        if (processDefinition.getId().equals(latestProcessDefinition.getId())) {
-            // Try to find a previous version (it could be some versions are missing due to deletions)
-            ProcessDefinition previousProcessDefinition = findNewLatestProcessDefinitionAfterRemovalOf(
-                processDefinition
-            );
-            if (previousProcessDefinition != null) {
-                BpmnModel bpmnModel = ProcessDefinitionUtil.getBpmnModel(previousProcessDefinition.getId());
-                org.activiti.bpmn.model.Process previousProcess = ProcessDefinitionUtil.getProcess(
-                    previousProcessDefinition.getId()
-                );
-                if (CollectionUtil.isNotEmpty(previousProcess.getFlowElements())) {
-                    List<StartEvent> startEvents = previousProcess.findFlowElementsOfType(StartEvent.class);
-
-                    if (CollectionUtil.isNotEmpty(startEvents)) {
-                        for (StartEvent startEvent : startEvents) {
-                            if (CollectionUtil.isNotEmpty(startEvent.getEventDefinitions())) {
-                                EventDefinition eventDefinition = startEvent.getEventDefinitions().getFirst();
-                                if (eventDefinition instanceof TimerEventDefinition) {
-                                    restoreTimerStartEvent(previousProcessDefinition, startEvent, eventDefinition);
-                                } else if (eventDefinition instanceof SignalEventDefinition) {
-                                    restoreSignalStartEvent(
-                                        previousProcessDefinition,
-                                        bpmnModel,
-                                        startEvent,
-                                        eventDefinition
-                                    );
-                                } else if (eventDefinition instanceof MessageEventDefinition) {
-                                    restoreMessageStartEvent(
-                                        previousProcessDefinition,
-                                        bpmnModel,
-                                        startEvent,
-                                        eventDefinition
-                                    );
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    protected void restoreTimerStartEvent(
-        ProcessDefinition previousProcessDefinition,
-        StartEvent startEvent,
-        EventDefinition eventDefinition
-    ) {
-        TimerEventDefinition timerEventDefinition = (TimerEventDefinition) eventDefinition;
-        TimerJobEntity timer = TimerUtil.createTimerEntityForTimerEventDefinition(
-            (TimerEventDefinition) eventDefinition,
-            false,
-            null,
-            TimerStartEventJobHandler.TYPE,
-            TimerEventHandler.createConfiguration(
-                startEvent.getId(),
-                timerEventDefinition.getEndDate(),
-                timerEventDefinition.getCalendarName()
-            )
-        );
-
-        if (timer != null) {
-            TimerJobEntity timerJob = getJobManager().createTimerJob(
-                (TimerEventDefinition) eventDefinition,
-                false,
-                null,
-                TimerStartEventJobHandler.TYPE,
-                TimerEventHandler.createConfiguration(
-                    startEvent.getId(),
-                    timerEventDefinition.getEndDate(),
-                    timerEventDefinition.getCalendarName()
-                )
-            );
-
-            timerJob.setProcessDefinitionId(previousProcessDefinition.getId());
-
-            if (previousProcessDefinition.getTenantId() != null) {
-                timerJob.setTenantId(previousProcessDefinition.getTenantId());
-            }
-
-            getJobManager().scheduleTimerJob(timerJob);
-        }
+    protected void restoreTimerStartEvent(ProcessDefinition previousProcessDefinition, StartEvent startEvent, EventDefinition eventDefinition) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    protected void restoreSignalStartEvent(
-        ProcessDefinition previousProcessDefinition,
-        BpmnModel bpmnModel,
-        StartEvent startEvent,
-        EventDefinition eventDefinition
-    ) {
-        SignalEventDefinition signalEventDefinition = (SignalEventDefinition) eventDefinition;
-        SignalEventSubscriptionEntity subscriptionEntity =
-            getEventSubscriptionEntityManager().createSignalEventSubscription();
-        Signal signal = bpmnModel.getSignal(signalEventDefinition.getSignalRef());
-        if (signal != null) {
-            subscriptionEntity.setEventName(signal.getName());
-        } else {
-            subscriptionEntity.setEventName(signalEventDefinition.getSignalRef());
-        }
-        subscriptionEntity.setActivityId(startEvent.getId());
-        subscriptionEntity.setProcessDefinitionId(previousProcessDefinition.getId());
-        if (previousProcessDefinition.getTenantId() != null) {
-            subscriptionEntity.setTenantId(previousProcessDefinition.getTenantId());
-        }
-
-        getEventSubscriptionEntityManager().insert(subscriptionEntity);
+    protected void restoreSignalStartEvent(ProcessDefinition previousProcessDefinition, BpmnModel bpmnModel, StartEvent startEvent, EventDefinition eventDefinition) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    protected void restoreMessageStartEvent(
-        ProcessDefinition previousProcessDefinition,
-        BpmnModel bpmnModel,
-        StartEvent startEvent,
-        EventDefinition eventDefinition
-    ) {
-        MessageEventDefinition messageEventDefinition = (MessageEventDefinition) eventDefinition;
-        if (bpmnModel.containsMessageId(messageEventDefinition.getMessageRef())) {
-            Message message = bpmnModel.getMessage(messageEventDefinition.getMessageRef());
-            messageEventDefinition.setMessageRef(message.getName());
-        }
-
-        MessageEventSubscriptionEntity newSubscription =
-            getEventSubscriptionEntityManager().createMessageEventSubscription();
-        newSubscription.setEventName(messageEventDefinition.getMessageRef());
-        newSubscription.setActivityId(startEvent.getId());
-        newSubscription.setConfiguration(previousProcessDefinition.getId());
-        newSubscription.setProcessDefinitionId(previousProcessDefinition.getId());
-
-        if (previousProcessDefinition.getTenantId() != null) {
-            newSubscription.setTenantId(previousProcessDefinition.getTenantId());
-        }
-
-        getEventSubscriptionEntityManager().insert(newSubscription);
+    protected void restoreMessageStartEvent(ProcessDefinition previousProcessDefinition, BpmnModel bpmnModel, StartEvent startEvent, EventDefinition eventDefinition) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected ProcessDefinitionEntity findLatestProcessDefinition(ProcessDefinition processDefinition) {
-        ProcessDefinitionEntity latestProcessDefinition = null;
-        if (
-            processDefinition.getTenantId() != null &&
-            !ProcessEngineConfiguration.NO_TENANT_ID.equals(processDefinition.getTenantId())
-        ) {
-            latestProcessDefinition = getProcessDefinitionEntityManager().findLatestProcessDefinitionByKeyAndTenantId(
-                processDefinition.getKey(),
-                processDefinition.getTenantId()
-            );
-        } else {
-            latestProcessDefinition = getProcessDefinitionEntityManager().findLatestProcessDefinitionByKey(
-                processDefinition.getKey()
-            );
-        }
-        return latestProcessDefinition;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    protected ProcessDefinition findNewLatestProcessDefinitionAfterRemovalOf(
-        ProcessDefinition processDefinitionToBeRemoved
-    ) {
-        // The latest process definition is not necessarily the one with 'version -1' (some versions could have been deleted)
-        // Hence, the following logic
-
-        ProcessDefinitionQueryImpl query = new ProcessDefinitionQueryImpl();
-        query.processDefinitionKey(processDefinitionToBeRemoved.getKey());
-
-        if (
-            processDefinitionToBeRemoved.getTenantId() != null &&
-            !ProcessEngineConfiguration.NO_TENANT_ID.equals(processDefinitionToBeRemoved.getTenantId())
-        ) {
-            query.processDefinitionTenantId(processDefinitionToBeRemoved.getTenantId());
-        } else {
-            query.processDefinitionWithoutTenantId();
-        }
-
-        query.processDefinitionVersionLowerThan(processDefinitionToBeRemoved.getVersion());
-        query.orderByProcessDefinitionVersion().desc();
-
-        List<ProcessDefinition> processDefinitions =
-            getProcessDefinitionEntityManager().findProcessDefinitionsByQueryCriteria(query, new Page(0, 1));
-        if (processDefinitions != null && processDefinitions.size() > 0) {
-            return processDefinitions.getFirst();
-        }
-        return null;
+    protected ProcessDefinition findNewLatestProcessDefinitionAfterRemovalOf(ProcessDefinition processDefinitionToBeRemoved) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public DeploymentEntity findLatestDeploymentByName(String deploymentName) {
-        return deploymentDataManager.findLatestDeploymentByName(deploymentName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public DeploymentEntity findDeploymentByVersion(Integer version) {
-        return deploymentDataManager.findDeploymentByVersion(version);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long findDeploymentCountByQueryCriteria(DeploymentQueryImpl deploymentQuery) {
-        return deploymentDataManager.findDeploymentCountByQueryCriteria(deploymentQuery);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<Deployment> findDeploymentsByQueryCriteria(DeploymentQueryImpl deploymentQuery, Page page) {
-        return deploymentDataManager.findDeploymentsByQueryCriteria(deploymentQuery, page);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<String> getDeploymentResourceNames(String deploymentId) {
-        return deploymentDataManager.getDeploymentResourceNames(deploymentId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public List<Deployment> findDeploymentsByNativeQuery(
-        Map<String, Object> parameterMap,
-        int firstResult,
-        int maxResults
-    ) {
-        return deploymentDataManager.findDeploymentsByNativeQuery(parameterMap, firstResult, maxResults);
+    public List<Deployment> findDeploymentsByNativeQuery(Map<String, Object> parameterMap, int firstResult, int maxResults) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long findDeploymentCountByNativeQuery(Map<String, Object> parameterMap) {
-        return deploymentDataManager.findDeploymentCountByNativeQuery(parameterMap);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

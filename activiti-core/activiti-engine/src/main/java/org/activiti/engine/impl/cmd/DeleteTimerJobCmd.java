@@ -30,12 +30,11 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
-
  */
-
 public class DeleteTimerJobCmd implements Command<Object>, Serializable {
 
     private static final Logger log = LoggerFactory.getLogger(DeleteTimerJobCmd.class);
+
     private static final long serialVersionUID = 1L;
 
     protected String timerJobId;
@@ -45,41 +44,14 @@ public class DeleteTimerJobCmd implements Command<Object>, Serializable {
     }
 
     public Object execute(CommandContext commandContext) {
-        TimerJobEntity jobToDelete = getJobToDelete(commandContext);
-
-        sendCancelEvent(jobToDelete);
-
-        commandContext.getTimerJobEntityManager().delete(jobToDelete);
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void sendCancelEvent(TimerJobEntity jobToDelete) {
-        if (Context.getProcessEngineConfiguration().getEventDispatcher().isEnabled()) {
-            Context.getProcessEngineConfiguration()
-                .getEventDispatcher()
-                .dispatchEvent(ActivitiEventBuilder.createEntityEvent(ActivitiEventType.JOB_CANCELED, jobToDelete));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected TimerJobEntity getJobToDelete(CommandContext commandContext) {
-        if (timerJobId == null) {
-            throw new ActivitiIllegalArgumentException("jobId is null");
-        }
-        if (log.isDebugEnabled()) {
-            log.debug("Deleting job {}", timerJobId);
-        }
-
-        TimerJobEntity job = commandContext.getTimerJobEntityManager().findById(timerJobId);
-        if (job == null) {
-            throw new ActivitiObjectNotFoundException("No timer job found with id '" + timerJobId + "'", Job.class);
-        }
-
-        // We need to check if the job was locked, ie acquired by the job acquisition thread
-        // This happens if the job was already acquired, but not yet executed.
-        // In that case, we can't allow to delete the job.
-        if (job.getLockOwner() != null) {
-            throw new ActivitiException("Cannot delete timer job when the job is being executed. Try again later.");
-        }
-        return job;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

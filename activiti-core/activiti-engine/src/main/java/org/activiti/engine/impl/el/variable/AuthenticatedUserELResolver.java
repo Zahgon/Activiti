@@ -24,11 +24,11 @@ public class AuthenticatedUserELResolver implements VariableScopeItemELResolver 
 
     @Override
     public boolean canResolve(String property, VariableScope variableScope) {
-        return AUTHENTICATED_USER_KEY.equals(property);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Object resolve(String property, VariableScope variableScope) {
-        return Authentication.getAuthenticatedUserId();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

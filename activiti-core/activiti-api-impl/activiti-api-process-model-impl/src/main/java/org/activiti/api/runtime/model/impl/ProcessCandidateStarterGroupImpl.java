@@ -18,13 +18,12 @@ package org.activiti.api.runtime.model.impl;
 import java.util.Objects;
 import org.activiti.api.process.model.ProcessCandidateStarterGroup;
 
-public class ProcessCandidateStarterGroupImpl
-    extends ProcessCandidateStarterImpl
-    implements ProcessCandidateStarterGroup {
+public class ProcessCandidateStarterGroupImpl extends ProcessCandidateStarterImpl implements ProcessCandidateStarterGroup {
 
     private String groupId;
 
-    public ProcessCandidateStarterGroupImpl() {}
+    public ProcessCandidateStarterGroupImpl() {
+    }
 
     public ProcessCandidateStarterGroupImpl(String processDefinitionId, String groupId) {
         super(processDefinitionId);
@@ -33,22 +32,16 @@ public class ProcessCandidateStarterGroupImpl
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
-        ProcessCandidateStarterGroupImpl that = (ProcessCandidateStarterGroupImpl) o;
-        return (
-            Objects.equals(groupId, that.groupId) &&
-            Objects.equals(getProcessDefinitionId(), that.getProcessDefinitionId())
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(getProcessDefinitionId(), groupId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getGroupId() {
-        return this.groupId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

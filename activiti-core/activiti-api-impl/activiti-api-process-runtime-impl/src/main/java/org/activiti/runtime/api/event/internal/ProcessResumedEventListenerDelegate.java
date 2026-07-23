@@ -29,29 +29,18 @@ public class ProcessResumedEventListenerDelegate implements ActivitiEventListene
 
     private ToProcessResumedConverter processResumedConverter;
 
-    public ProcessResumedEventListenerDelegate(
-        List<ProcessRuntimeEventListener<ProcessResumedEvent>> listeners,
-        ToProcessResumedConverter processResumedConverter
-    ) {
+    public ProcessResumedEventListenerDelegate(List<ProcessRuntimeEventListener<ProcessResumedEvent>> listeners, ToProcessResumedConverter processResumedConverter) {
         this.processRuntimeEventListeners = listeners;
         this.processResumedConverter = processResumedConverter;
     }
 
     @Override
     public void onEvent(ActivitiEvent event) {
-        if (event instanceof ActivitiEntityEvent) {
-            processResumedConverter
-                .from((ActivitiEntityEvent) event)
-                .ifPresent(convertedEvent -> {
-                    for (ProcessRuntimeEventListener<ProcessResumedEvent> listener : processRuntimeEventListeners) {
-                        listener.onEvent(convertedEvent);
-                    }
-                });
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isFailOnException() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

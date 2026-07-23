@@ -25,21 +25,27 @@ import org.activiti.engine.ProcessEngineConfiguration;
 import org.activiti.engine.impl.context.Context;
 
 /**
-
-
  */
 public class DeploymentEntityImpl extends AbstractEntityNoRevision implements DeploymentEntity, Serializable {
 
     private static final long serialVersionUID = 1L;
 
     protected String name;
+
     protected String category;
+
     protected String key;
+
     protected String tenantId = ProcessEngineConfiguration.NO_TENANT_ID;
+
     protected Map<String, ResourceEntity> resources;
+
     protected Date deploymentTime;
+
     protected boolean isNew;
+
     protected Integer version;
+
     private String projectReleaseVersion;
 
     // Backwards compatibility
@@ -50,147 +56,112 @@ public class DeploymentEntityImpl extends AbstractEntityNoRevision implements De
      */
     protected Map<Class<?>, List<Object>> deployedArtifacts;
 
-    public DeploymentEntityImpl() {}
+    public DeploymentEntityImpl() {
+    }
 
     public void addResource(ResourceEntity resource) {
-        if (resources == null) {
-            resources = new HashMap<String, ResourceEntity>();
-        }
-        resources.put(resource.getName(), resource);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // lazy loading ///////////////////////////////////////////////////////////////
-
     public Map<String, ResourceEntity> getResources() {
-        if (resources == null && id != null) {
-            List<ResourceEntity> resourcesList = Context.getCommandContext()
-                .getResourceEntityManager()
-                .findResourcesByDeploymentId(id);
-            resources = new HashMap<String, ResourceEntity>();
-            for (ResourceEntity resource : resourcesList) {
-                resources.put(resource.getName(), resource);
-            }
-        }
-        return resources;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Object getPersistentState() {
-        Map<String, Object> persistentState = new HashMap<String, Object>();
-        persistentState.put("category", this.category);
-        persistentState.put("key", this.key);
-        persistentState.put("tenantId", tenantId);
-        return persistentState;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // Deployed artifacts manipulation ////////////////////////////////////////////
-
     public void addDeployedArtifact(Object deployedArtifact) {
-        if (deployedArtifacts == null) {
-            deployedArtifacts = new HashMap<Class<?>, List<Object>>();
-        }
-
-        Class<?> clazz = deployedArtifact.getClass();
-        List<Object> artifacts = deployedArtifacts.get(clazz);
-        if (artifacts == null) {
-            artifacts = new ArrayList<Object>();
-            deployedArtifacts.put(clazz, artifacts);
-        }
-
-        artifacts.add(deployedArtifact);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
     public <T> List<T> getDeployedArtifacts(Class<T> clazz) {
-        for (Class<?> deployedArtifactsClass : deployedArtifacts.keySet()) {
-            if (clazz.isAssignableFrom(deployedArtifactsClass)) {
-                return (List<T>) deployedArtifacts.get(deployedArtifactsClass);
-            }
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // getters and setters ////////////////////////////////////////////////////////
-
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setName(String name) {
-        this.name = name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getCategory() {
-        return category;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setCategory(String category) {
-        this.category = category;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getKey() {
-        return key;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setKey(String key) {
-        this.key = key;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getTenantId() {
-        return tenantId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setTenantId(String tenantId) {
-        this.tenantId = tenantId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setResources(Map<String, ResourceEntity> resources) {
-        this.resources = resources;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Date getDeploymentTime() {
-        return deploymentTime;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDeploymentTime(Date deploymentTime) {
-        this.deploymentTime = deploymentTime;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isNew() {
-        return isNew;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setNew(boolean isNew) {
-        this.isNew = isNew;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getEngineVersion() {
-        return engineVersion;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setEngineVersion(String engineVersion) {
-        this.engineVersion = engineVersion;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Integer getVersion() {
-        return version;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setVersion(Integer version) {
-        this.version = version;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getProjectReleaseVersion() {
-        return projectReleaseVersion;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setProjectReleaseVersion(String projectReleaseVersion) {
-        this.projectReleaseVersion = projectReleaseVersion;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // common methods //////////////////////////////////////////////////////////
-
     @Override
     public String toString() {
-        return "DeploymentEntity[id=" + id + ", name=" + name + "]";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -36,30 +36,11 @@ public class DefaultAutoDeploymentStrategy extends AbstractAutoDeploymentStrateg
 
     @Override
     protected String getDeploymentMode() {
-        return DEPLOYMENT_MODE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public void deployResources(
-        final String deploymentNameHint,
-        final Resource[] resources,
-        final RepositoryService repositoryService
-    ) {
-        // Create a single deployment for all resources using the name hint as
-        // the
-        // literal name
-
-        DeploymentBuilder deploymentBuilder = repositoryService
-            .createDeployment()
-            .enableDuplicateFiltering()
-            .name(deploymentNameHint);
-
-        for (final Resource resource : resources) {
-            final String resourceName = determineResourceName(resource);
-
-            deploymentBuilder.addInputStream(resourceName, resource);
-        }
-
-        loadApplicationUpgradeContext(deploymentBuilder).deploy();
+    public void deployResources(final String deploymentNameHint, final Resource[] resources, final RepositoryService repositoryService) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -29,29 +29,18 @@ public class SignalReceivedListenerDelegate implements ActivitiEventListener {
 
     private ToSignalReceivedConverter converter;
 
-    public SignalReceivedListenerDelegate(
-        List<BPMNElementEventListener<BPMNSignalReceivedEvent>> processRuntimeEventListeners,
-        ToSignalReceivedConverter converter
-    ) {
+    public SignalReceivedListenerDelegate(List<BPMNElementEventListener<BPMNSignalReceivedEvent>> processRuntimeEventListeners, ToSignalReceivedConverter converter) {
         this.processRuntimeEventListeners = processRuntimeEventListeners;
         this.converter = converter;
     }
 
     @Override
     public void onEvent(ActivitiEvent event) {
-        if (event instanceof ActivitiSignalEvent) {
-            converter
-                .from((ActivitiSignalEvent) event)
-                .ifPresent(convertedEvent -> {
-                    for (BPMNElementEventListener<BPMNSignalReceivedEvent> listener : processRuntimeEventListeners) {
-                        listener.onEvent(convertedEvent);
-                    }
-                });
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isFailOnException() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

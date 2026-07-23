@@ -38,18 +38,16 @@ import org.activiti.spring.process.variable.VariableValidationService;
 public class ProcessVariablesPayloadValidator {
 
     private final VariableValidationService variableValidationService;
+
     private final DateFormatterProvider dateFormatterProvider;
+
     private final ProcessExtensionService processExtensionService;
+
     private final VariableNameValidator variableNameValidator;
+
     private final ExpressionResolver expressionResolver;
 
-    public ProcessVariablesPayloadValidator(
-        DateFormatterProvider dateFormatterProvider,
-        ProcessExtensionService processExtensionService,
-        VariableValidationService variableValidationService,
-        VariableNameValidator variableNameValidator,
-        ExpressionResolver expressionResolver
-    ) {
+    public ProcessVariablesPayloadValidator(DateFormatterProvider dateFormatterProvider, ProcessExtensionService processExtensionService, VariableValidationService variableValidationService, VariableNameValidator variableNameValidator, ExpressionResolver expressionResolver) {
         this.dateFormatterProvider = dateFormatterProvider;
         this.processExtensionService = processExtensionService;
         this.variableValidationService = variableValidationService;
@@ -58,28 +56,17 @@ public class ProcessVariablesPayloadValidator {
     }
 
     private Optional<Map<String, VariableDefinition>> getVariableDefinitionMap(String processDefinitionId) {
-        Extension processExtensionModel = processDefinitionId != null
-            ? processExtensionService.getExtensionsForId(processDefinitionId)
-            : null;
-
+        Extension processExtensionModel = processDefinitionId != null ? processExtensionService.getExtensionsForId(processDefinitionId) : null;
         return Optional.ofNullable(processExtensionModel).map(Extension::getProperties);
     }
 
-    private boolean validateVariablesAgainstDefinitions(
-        Optional<Map<String, VariableDefinition>> variableDefinitionMap,
-        Map.Entry<String, Object> payloadVar,
-        Set<String> mismatchedVars
-    ) {
+    private boolean validateVariablesAgainstDefinitions(Optional<Map<String, VariableDefinition>> variableDefinitionMap, Map.Entry<String, Object> payloadVar, Set<String> mismatchedVars) {
         if (variableDefinitionMap.isPresent()) {
             String name = payloadVar.getKey();
             Object value = payloadVar.getValue();
-
-            for (Map.Entry<String, VariableDefinition> variableDefinitionEntry : variableDefinitionMap
-                .get()
-                .entrySet()) {
+            for (Map.Entry<String, VariableDefinition> variableDefinitionEntry : variableDefinitionMap.get().entrySet()) {
                 if (variableDefinitionEntry.getValue().getName().equals(name)) {
                     String type = variableDefinitionEntry.getValue().getType();
-
                     if (type.contains("date") && value != null) {
                         try {
                             payloadVar.setValue(dateFormatterProvider.toDate(value));
@@ -87,21 +74,14 @@ public class ProcessVariablesPayloadValidator {
                             //Do nothing here, keep value as a string
                         }
                     }
-
                     //Check type
-                    if (
-                        !variableValidationService
-                            .validateWithErrors(payloadVar.getValue(), variableDefinitionEntry.getValue())
-                            .isEmpty()
-                    ) {
+                    if (!variableValidationService.validateWithErrors(payloadVar.getValue(), variableDefinitionEntry.getValue()).isEmpty()) {
                         mismatchedVars.add(name);
                     }
-
                     return true;
                 }
             }
         }
-
         return false;
     }
 
@@ -109,34 +89,21 @@ public class ProcessVariablesPayloadValidator {
         if (variablePayloadMap == null) {
             return;
         }
-
         final String errorVariableName = "Variable has not a valid name: {0}";
         final String errorVariableType = "Variables fail type validation: {0}";
-        final String errorVariableExpressionValue =
-            "Expressions in variable values are only allowed as default value when modeling the process: {0}";
-
-        final Optional<Map<String, VariableDefinition>> variableDefinitionMap = getVariableDefinitionMap(
-            processDefinitionId
-        );
+        final String errorVariableExpressionValue = "Expressions in variable values are only allowed as default value when modeling the process: {0}";
+        final Optional<Map<String, VariableDefinition>> variableDefinitionMap = getVariableDefinitionMap(processDefinitionId);
         List<ActivitiException> activitiExceptions = new ArrayList<>();
         Set<String> mismatchedVars = new HashSet<>();
-
         for (Map.Entry<String, Object> payloadVar : variablePayloadMap.entrySet()) {
             String name = payloadVar.getKey();
             // Check variable name
             if (!variableNameValidator.validate(name)) {
-                activitiExceptions.add(
-                    new ActivitiException(MessageFormat.format(errorVariableName, (name != null ? name : "null")))
-                );
+                activitiExceptions.add(new ActivitiException(MessageFormat.format(errorVariableName, (name != null ? name : "null"))));
             } else if (expressionResolver.containsExpression(payloadVar.getValue())) {
-                activitiExceptions.add(
-                    new ActivitiException(
-                        MessageFormat.format(errorVariableExpressionValue, (name != null ? name : "null"))
-                    )
-                );
+                activitiExceptions.add(new ActivitiException(MessageFormat.format(errorVariableExpressionValue, (name != null ? name : "null"))));
             } else {
                 boolean found = validateVariablesAgainstDefinitions(variableDefinitionMap, payloadVar, mismatchedVars);
-
                 if (!found) {
                     //Try to parse a new string variable as date
                     Object value = payloadVar.getValue();
@@ -150,46 +117,31 @@ public class ProcessVariablesPayloadValidator {
                 }
             }
         }
-
         if (!mismatchedVars.isEmpty()) {
-            activitiExceptions.add(
-                new ActivitiException(MessageFormat.format(errorVariableType, String.join(", ", mismatchedVars)))
-            );
+            activitiExceptions.add(new ActivitiException(MessageFormat.format(errorVariableType, String.join(", ", mismatchedVars))));
         }
-
         if (!activitiExceptions.isEmpty()) {
-            throw new IllegalStateException(
-                activitiExceptions
-                    .stream()
-                    .map(ex -> ex.getMessage())
-                    .collect(Collectors.joining(","))
-            );
+            throw new IllegalStateException(activitiExceptions.stream().map(ex -> ex.getMessage()).collect(Collectors.joining(",")));
         }
     }
 
-    public void checkPayloadVariables(
-        SetProcessVariablesPayload setProcessVariablesPayload,
-        String processDefinitionId
-    ) {
-        checkPayloadVariables(setProcessVariablesPayload.getVariables(), processDefinitionId);
+    public void checkPayloadVariables(SetProcessVariablesPayload setProcessVariablesPayload, String processDefinitionId) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void checkStartProcessPayloadVariables(StartProcessPayload startProcessPayload, String processDefinitionId) {
-        checkPayloadVariables(startProcessPayload.getVariables(), processDefinitionId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void checkStartMessagePayloadVariables(StartMessagePayload startMessagePayload, String processDefinitionId) {
-        checkPayloadVariables(startMessagePayload.getVariables(), processDefinitionId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public void checkReceiveMessagePayloadVariables(
-        ReceiveMessagePayload receiveMessagePayload,
-        String processDefinitionId
-    ) {
-        checkPayloadVariables(receiveMessagePayload.getVariables(), processDefinitionId);
+    public void checkReceiveMessagePayloadVariables(ReceiveMessagePayload receiveMessagePayload, String processDefinitionId) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void checkSignalPayloadVariables(SignalPayload signalPayload, String processDefinitionId) {
-        checkPayloadVariables(signalPayload.getVariables(), processDefinitionId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

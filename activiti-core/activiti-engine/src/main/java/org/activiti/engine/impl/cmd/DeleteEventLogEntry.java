@@ -19,7 +19,6 @@ import org.activiti.engine.impl.interceptor.Command;
 import org.activiti.engine.impl.interceptor.CommandContext;
 
 /**
-
  */
 public class DeleteEventLogEntry implements Command<Void> {
 
@@ -31,7 +30,6 @@ public class DeleteEventLogEntry implements Command<Void> {
 
     @Override
     public Void execute(CommandContext commandContext) {
-        commandContext.getEventLogEntryEntityManager().deleteEventLogEntry(logNr);
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

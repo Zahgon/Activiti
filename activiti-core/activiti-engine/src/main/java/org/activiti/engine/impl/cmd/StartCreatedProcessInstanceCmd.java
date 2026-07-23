@@ -30,7 +30,9 @@ import org.activiti.engine.runtime.ProcessInstance;
 public class StartCreatedProcessInstanceCmd<T> implements Command<ProcessInstance>, Serializable {
 
     private static final long serialVersionUID = 1L;
+
     private ProcessInstance internalProcessInstance;
+
     private Map<String, Object> variables;
 
     public StartCreatedProcessInstanceCmd(ProcessInstance internalProcessInstance, Map<String, Object> variables) {
@@ -40,26 +42,6 @@ public class StartCreatedProcessInstanceCmd<T> implements Command<ProcessInstanc
 
     @Override
     public ProcessInstance execute(CommandContext commandContext) {
-        if (this.internalProcessInstance.getStartTime() != null) {
-            throw new ActivitiIllegalArgumentException(
-                "Process instance " + this.internalProcessInstance.getProcessInstanceId() + " has already been started"
-            );
-        }
-
-        ExecutionEntity processExecution = (ExecutionEntity) internalProcessInstance;
-        ProcessInstanceHelper processInstanceHelper = commandContext
-            .getProcessEngineConfiguration()
-            .getProcessInstanceHelper();
-        Process process = ProcessDefinitionUtil.getProcess(internalProcessInstance.getProcessDefinitionId());
-        processInstanceHelper.startProcessInstance(
-            processExecution,
-            commandContext,
-            variables,
-            process.getInitialFlowElement(),
-            Collections.emptyMap(),
-            null,
-            null
-        );
-        return processExecution;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

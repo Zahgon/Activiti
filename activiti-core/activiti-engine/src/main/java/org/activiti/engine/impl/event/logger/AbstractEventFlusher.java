@@ -21,7 +21,6 @@ import org.activiti.engine.impl.event.logger.handler.EventLoggerEventHandler;
 import org.activiti.engine.impl.interceptor.CommandContext;
 
 /**
-
  */
 public abstract class AbstractEventFlusher implements EventFlusher {
 
@@ -29,18 +28,18 @@ public abstract class AbstractEventFlusher implements EventFlusher {
 
     @Override
     public void closed(CommandContext commandContext) {
-        // Not interested in closed
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<EventLoggerEventHandler> getEventHandlers() {
-        return eventHandlers;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setEventHandlers(List<EventLoggerEventHandler> eventHandlers) {
-        this.eventHandlers = eventHandlers;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addEventHandler(EventLoggerEventHandler databaseEventLoggerEventHandler) {
-        eventHandlers.add(databaseEventLoggerEventHandler);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

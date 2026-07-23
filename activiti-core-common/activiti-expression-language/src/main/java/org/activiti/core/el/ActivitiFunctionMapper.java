@@ -31,13 +31,10 @@ public class ActivitiFunctionMapper extends FunctionMapper {
     Map<String, Method> map = Collections.emptyMap();
 
     public Method resolveFunction(String prefix, String localName) {
-        return map.get(prefix + ":" + localName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setFunction(String prefix, String localName, Method method) {
-        if (map.isEmpty()) {
-            map = new HashMap<String, Method>();
-        }
-        map.put(prefix + ":" + localName, method);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

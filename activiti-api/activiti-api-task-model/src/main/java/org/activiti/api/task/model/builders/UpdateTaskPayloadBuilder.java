@@ -21,55 +21,54 @@ import org.activiti.api.task.model.payloads.UpdateTaskPayload;
 public class UpdateTaskPayloadBuilder {
 
     private String taskId;
+
     private String name;
+
     private String description;
+
     private Date dueDate;
+
     private Integer priority;
+
     private String assignee;
+
     private String parentTaskId;
+
     private String formKey;
 
     public UpdateTaskPayloadBuilder withAssignee(String assignee) {
-        this.assignee = assignee;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public UpdateTaskPayloadBuilder withTaskId(String taskId) {
-        this.taskId = taskId;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public UpdateTaskPayloadBuilder withName(String name) {
-        this.name = name;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public UpdateTaskPayloadBuilder withDescription(String description) {
-        this.description = description;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public UpdateTaskPayloadBuilder withDueDate(Date dueDate) {
-        this.dueDate = dueDate;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public UpdateTaskPayloadBuilder withPriority(Integer priority) {
-        this.priority = priority;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public UpdateTaskPayloadBuilder parentTaskId(String parentTaskId) {
-        this.parentTaskId = parentTaskId;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public UpdateTaskPayloadBuilder withFormKey(String formKey) {
-        this.formKey = formKey;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public UpdateTaskPayload build() {
-        return new UpdateTaskPayload(taskId, name, description, dueDate, priority, assignee, parentTaskId, formKey);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

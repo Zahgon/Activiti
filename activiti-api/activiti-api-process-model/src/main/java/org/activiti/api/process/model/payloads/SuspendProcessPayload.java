@@ -21,6 +21,7 @@ import org.activiti.api.model.shared.Payload;
 public class SuspendProcessPayload implements Payload {
 
     private String id;
+
     private String processInstanceId;
 
     public SuspendProcessPayload() {
@@ -29,7 +30,7 @@ public class SuspendProcessPayload implements Payload {
 
     @Override
     public String getId() {
-        return id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public SuspendProcessPayload(String processInstanceId) {
@@ -37,10 +38,10 @@ public class SuspendProcessPayload implements Payload {
     }
 
     public String getProcessInstanceId() {
-        return processInstanceId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setProcessInstanceId(String processInstanceId) {
-        this.processInstanceId = processInstanceId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

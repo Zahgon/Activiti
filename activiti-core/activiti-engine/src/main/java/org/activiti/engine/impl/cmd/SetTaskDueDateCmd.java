@@ -20,7 +20,6 @@ import org.activiti.engine.impl.interceptor.CommandContext;
 import org.activiti.engine.impl.persistence.entity.TaskEntity;
 
 /**
-
  */
 public class SetTaskDueDateCmd extends NeedsActiveTaskCmd<Void> {
 
@@ -34,9 +33,6 @@ public class SetTaskDueDateCmd extends NeedsActiveTaskCmd<Void> {
     }
 
     protected Void execute(CommandContext commandContext, TaskEntity task) {
-        task.setDueDate(dueDate);
-        commandContext.getHistoryManager().recordTaskDueDateChange(task.getId(), task.getDueDate());
-        commandContext.getTaskEntityManager().update(task);
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

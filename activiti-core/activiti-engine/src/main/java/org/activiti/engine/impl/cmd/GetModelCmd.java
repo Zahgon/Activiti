@@ -21,11 +21,11 @@ import org.activiti.engine.impl.interceptor.CommandContext;
 import org.activiti.engine.impl.persistence.entity.ModelEntity;
 
 /**
-
  */
 public class GetModelCmd implements Command<ModelEntity>, Serializable {
 
     private static final long serialVersionUID = 1L;
+
     protected String modelId;
 
     public GetModelCmd(String modelId) {
@@ -33,6 +33,6 @@ public class GetModelCmd implements Command<ModelEntity>, Serializable {
     }
 
     public ModelEntity execute(CommandContext commandContext) {
-        return commandContext.getModelEntityManager().findById(modelId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

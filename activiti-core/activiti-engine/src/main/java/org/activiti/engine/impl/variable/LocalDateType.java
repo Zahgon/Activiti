@@ -22,35 +22,22 @@ import java.time.ZoneOffset;
 public class LocalDateType implements VariableType {
 
     public String getTypeName() {
-        return "localDate";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isCachable() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isAbleToStore(Object value) {
-        if (value == null) {
-            return true;
-        }
-        return LocalDate.class.isAssignableFrom(value.getClass());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Object getValue(ValueFields valueFields) {
-        Long longValue = valueFields.getLongValue();
-        if (longValue != null) {
-            LocalDateTime localDateTime = LocalDateTime.ofEpochSecond(longValue, 0, ZoneOffset.UTC);
-            return localDateTime.toLocalDate();
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setValue(Object value, ValueFields valueFields) {
-        if (value != null) {
-            LocalDateTime localDateTime = ((LocalDate) value).atStartOfDay();
-            valueFields.setLongValue(localDateTime.toEpochSecond(ZoneOffset.UTC));
-        } else {
-            valueFields.setLongValue(null);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

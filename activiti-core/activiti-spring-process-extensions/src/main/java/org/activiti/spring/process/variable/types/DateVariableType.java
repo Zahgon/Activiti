@@ -33,18 +33,11 @@ public class DateVariableType extends JavaObjectVariableType {
 
     @Override
     public void validate(Object var, List<ActivitiException> errors) {
-        super.validate(var, errors);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Object parseFromValue(Object value) throws ActivitiException {
-        try {
-            if (isExpression(value)) {
-                return value;
-            }
-            return dateFormatterProvider.toDate(value);
-        } catch (Exception e) {
-            throw new ActivitiException("Error parsing date value " + value, e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -16,7 +16,6 @@
 package org.activiti.engine.impl.calendar;
 
 import static java.util.Arrays.asList;
-
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
@@ -37,33 +36,39 @@ import org.joda.time.format.ISODateTimeFormat;
 public class DurationHelper {
 
     private Calendar start;
+
     private Calendar end;
+
     private Duration period;
+
     private boolean isRepeat;
+
     private int times;
+
     private int maxIterations = -1;
+
     private boolean repeatWithNoBounds;
 
     private DatatypeFactory datatypeFactory;
 
     public Calendar getStart() {
-        return start;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Calendar getEnd() {
-        return end;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Duration getPeriod() {
-        return period;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isRepeat() {
-        return isRepeat;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getTimes() {
-        return times;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected ClockReader clockReader;
@@ -73,24 +78,18 @@ public class DurationHelper {
         this.maxIterations = maxIterations;
         List<String> expression = asList(expressionS.split("/"));
         datatypeFactory = DatatypeFactory.newInstance();
-
         if (expression.size() > 3 || expression.isEmpty()) {
             throw new ActivitiIllegalArgumentException("Cannot parse duration");
         }
         if (expression.getFirst().startsWith("R")) {
             isRepeat = true;
-            times = expression.getFirst().length() == 1
-                ? Integer.MAX_VALUE - 1
-                : Integer.parseInt(expression.getFirst().substring(1));
-
+            times = expression.getFirst().length() == 1 ? Integer.MAX_VALUE - 1 : Integer.parseInt(expression.getFirst().substring(1));
             if (expression.getFirst().equals("R")) {
                 // R without params
                 repeatWithNoBounds = true;
             }
-
             expression = expression.subList(1, expression.size());
         }
-
         if (isDuration(expression.getFirst())) {
             period = parsePeriod(expression.getFirst());
             end = expression.size() == 1 ? null : parseDate(expression.get(1));
@@ -113,33 +112,23 @@ public class DurationHelper {
     }
 
     public Calendar getCalendarAfter() {
-        return getCalendarAfter(clockReader.getCurrentCalendar());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Calendar getCalendarAfter(Calendar time) {
-        if (isRepeat) {
-            return getDateAfterRepeat(time);
-        }
-        // TODO: is this correct?
-        if (end != null) {
-            return end;
-        }
-        return add(start, period);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Boolean isValidDate(Date newTimer) {
-        return end == null || end.getTime().after(newTimer) || end.getTime().equals(newTimer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Date getDateAfter() {
-        Calendar date = getCalendarAfter();
-
-        return date == null ? null : date.getTime();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Calendar getDateAfterRepeat(Calendar date) {
         Calendar current = TimeZoneUtil.convertToTimeZone(start, date.getTimeZone());
-
         if (repeatWithNoBounds) {
             while (current.before(date) || current.equals(date)) {
                 // As long as current date is not past the engine date, we keep looping
@@ -162,42 +151,18 @@ public class DurationHelper {
     }
 
     protected Calendar add(Calendar date, Duration duration) {
-        Calendar calendar = (Calendar) date.clone();
-
-        // duration.addTo does not account for daylight saving time (xerces),
-        // reversing order of addition fixes the problem
-        calendar.add(Calendar.SECOND, duration.getSeconds() * duration.getSign());
-        calendar.add(Calendar.MINUTE, duration.getMinutes() * duration.getSign());
-        calendar.add(Calendar.HOUR, duration.getHours() * duration.getSign());
-        calendar.add(Calendar.DAY_OF_MONTH, duration.getDays() * duration.getSign());
-        calendar.add(Calendar.MONTH, duration.getMonths() * duration.getSign());
-        calendar.add(Calendar.YEAR, duration.getYears() * duration.getSign());
-
-        return calendar;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected Calendar parseDate(String date) throws Exception {
-        Calendar dateCalendar = null;
-        try {
-            dateCalendar = ISODateTimeFormat.dateTimeParser()
-                .withZone(DateTimeZone.forTimeZone(clockReader.getCurrentTimeZone()))
-                .parseDateTime(date)
-                .toCalendar(null);
-        } catch (IllegalArgumentException e) {
-            // try to parse a java.util.date to string back to a java.util.date
-            dateCalendar = new GregorianCalendar();
-            DateFormat DATE_FORMAT = new SimpleDateFormat("EEE MMM dd kk:mm:ss z yyyy", Locale.ENGLISH);
-            dateCalendar.setTime(DATE_FORMAT.parse(date));
-        }
-
-        return dateCalendar;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected Duration parsePeriod(String period) throws Exception {
-        return datatypeFactory.newDuration(period);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected boolean isDuration(String time) {
-        return time.startsWith("P");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

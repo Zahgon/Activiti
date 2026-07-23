@@ -26,7 +26,6 @@ import org.activiti.engine.impl.interceptor.CommandContext;
 import org.activiti.engine.impl.persistence.entity.JobEntity;
 
 /**
-
  */
 public class AcquireJobsCmd implements Command<AcquiredJobEntities> {
 
@@ -37,24 +36,10 @@ public class AcquireJobsCmd implements Command<AcquiredJobEntities> {
     }
 
     public AcquiredJobEntities execute(CommandContext commandContext) {
-        AcquiredJobEntities acquiredJobs = new AcquiredJobEntities();
-        List<JobEntity> jobs = commandContext
-            .getJobEntityManager()
-            .findJobsToExecute(new Page(0, asyncExecutor.getMaxAsyncJobsDuePerAcquisition()));
-
-        for (JobEntity job : jobs) {
-            lockJob(commandContext, job, asyncExecutor.getAsyncJobLockTimeInMillis());
-            acquiredJobs.addJob(job);
-        }
-
-        return acquiredJobs;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void lockJob(CommandContext commandContext, JobEntity job, int lockTimeInMillis) {
-        GregorianCalendar gregorianCalendar = new GregorianCalendar();
-        gregorianCalendar.setTime(commandContext.getProcessEngineConfiguration().getClock().getCurrentTime());
-        gregorianCalendar.add(Calendar.MILLISECOND, lockTimeInMillis);
-        job.setLockOwner(asyncExecutor.getLockOwner());
-        job.setLockExpirationTime(gregorianCalendar.getTime());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -29,59 +29,40 @@ public class TemplatesDefinition {
     private TaskTemplateDefinition defaultTemplate;
 
     public Map<String, TaskTemplateDefinition> getTasks() {
-        return tasks;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setTasks(Map<String, TaskTemplateDefinition> tasks) {
-        this.tasks = tasks;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public TaskTemplateDefinition getDefaultTemplate() {
-        return defaultTemplate;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDefaultTemplate(TaskTemplateDefinition defaultTemplate) {
-        this.defaultTemplate = defaultTemplate;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Optional<TemplateDefinition> findAssigneeTemplateForTask(String taskUUID) {
-        TaskTemplateDefinition taskTemplateDefinition = tasks.get(taskUUID);
-        if (taskTemplateDefinition == null) {
-            return Optional.empty();
-        }
-        return Optional.ofNullable(taskTemplateDefinition.getAssignee());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Optional<TemplateDefinition> findCandidateTemplateForTask(String taskUUID) {
-        TaskTemplateDefinition taskTemplateDefinition = tasks.get(taskUUID);
-        if (taskTemplateDefinition == null) {
-            return Optional.empty();
-        }
-        return Optional.ofNullable(taskTemplateDefinition.getCandidate());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isEmailNotificationEnabledForTask(String taskUUID) {
-        TaskTemplateDefinition taskTemplateDefinition = tasks.get(taskUUID);
-        if (taskTemplateDefinition == null) {
-            return true;
-        }
-        return taskTemplateDefinition.isEmailNotificationEnabled();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) {
-            return true;
-        }
-        if (o == null || getClass() != o.getClass()) {
-            return false;
-        }
-        TemplatesDefinition that = (TemplatesDefinition) o;
-        return Objects.equals(tasks, that.tasks) && Objects.equals(defaultTemplate, that.defaultTemplate);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(tasks, defaultTemplate);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

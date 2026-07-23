@@ -17,18 +17,19 @@ package org.activiti.engine;
 
 /**
  * This exception is thrown when you try to claim a task that is already claimed by someone else.
- *
-
-
  */
 public class ActivitiTaskAlreadyClaimedException extends ActivitiException {
 
     private static final long serialVersionUID = 1L;
 
-    /** the id of the task that is already claimed */
+    /**
+     * the id of the task that is already claimed
+     */
     private String taskId;
 
-    /** the assignee of the task that is already claimed */
+    /**
+     * the assignee of the task that is already claimed
+     */
     private String taskAssignee;
 
     public ActivitiTaskAlreadyClaimedException(String taskId, String taskAssignee) {
@@ -38,10 +39,10 @@ public class ActivitiTaskAlreadyClaimedException extends ActivitiException {
     }
 
     public String getTaskId() {
-        return this.taskId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getTaskAssignee() {
-        return this.taskAssignee;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

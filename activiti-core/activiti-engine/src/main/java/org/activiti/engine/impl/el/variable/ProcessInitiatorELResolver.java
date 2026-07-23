@@ -24,12 +24,11 @@ public class ProcessInitiatorELResolver implements VariableScopeItemELResolver {
 
     @Override
     public boolean canResolve(String property, VariableScope variableScope) {
-        return INITIATOR_KEY.equals(property) && variableScope instanceof ExecutionEntity;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Object resolve(String property, VariableScope variableScope) {
-        ExecutionEntity processInstance = ((ExecutionEntity) variableScope).getProcessInstance();
-        return processInstance != null ? processInstance.getStartUserId() : null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

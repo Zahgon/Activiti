@@ -27,12 +27,11 @@ import org.activiti.engine.impl.persistence.entity.ExecutionEntityManager;
 import org.activiti.engine.runtime.Execution;
 
 /**
-
-
  */
 public class FindActiveActivityIdsCmd implements Command<List<String>>, Serializable {
 
     private static final long serialVersionUID = 1L;
+
     protected String executionId;
 
     public FindActiveActivityIdsCmd(String executionId) {
@@ -40,33 +39,14 @@ public class FindActiveActivityIdsCmd implements Command<List<String>>, Serializ
     }
 
     public List<String> execute(CommandContext commandContext) {
-        if (executionId == null) {
-            throw new ActivitiIllegalArgumentException("executionId is null");
-        }
-
-        ExecutionEntityManager executionEntityManager = commandContext.getExecutionEntityManager();
-        ExecutionEntity execution = executionEntityManager.findById(executionId);
-
-        if (execution == null) {
-            throw new ActivitiObjectNotFoundException("execution " + executionId + " doesn't exist", Execution.class);
-        }
-
-        return findActiveActivityIds(execution);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<String> findActiveActivityIds(ExecutionEntity executionEntity) {
-        List<String> activeActivityIds = new ArrayList<String>();
-        collectActiveActivityIds(executionEntity, activeActivityIds);
-        return activeActivityIds;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void collectActiveActivityIds(ExecutionEntity executionEntity, List<String> activeActivityIds) {
-        if (executionEntity.isActive() && executionEntity.getActivityId() != null) {
-            activeActivityIds.add(executionEntity.getActivityId());
-        }
-
-        for (ExecutionEntity childExecution : executionEntity.getExecutions()) {
-            collectActiveActivityIds(childExecution, activeActivityIds);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

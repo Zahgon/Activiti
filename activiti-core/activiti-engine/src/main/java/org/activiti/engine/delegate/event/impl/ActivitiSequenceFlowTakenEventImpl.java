@@ -19,18 +19,25 @@ import org.activiti.engine.delegate.event.ActivitiEventType;
 import org.activiti.engine.delegate.event.ActivitiSequenceFlowTakenEvent;
 
 /**
-
  */
 public class ActivitiSequenceFlowTakenEventImpl extends ActivitiEventImpl implements ActivitiSequenceFlowTakenEvent {
 
     protected String id;
+
     protected String sourceActivityId;
+
     protected String sourceActivityName;
+
     protected String sourceActivityType;
+
     protected String targetActivityId;
+
     protected String targetActivityName;
+
     protected String targetActivityType;
+
     protected String sourceActivityBehaviorClass;
+
     protected String targetActivityBehaviorClass;
 
     public ActivitiSequenceFlowTakenEventImpl(ActivitiEventType type) {
@@ -38,74 +45,74 @@ public class ActivitiSequenceFlowTakenEventImpl extends ActivitiEventImpl implem
     }
 
     public String getId() {
-        return id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setId(String id) {
-        this.id = id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getSourceActivityId() {
-        return sourceActivityId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setSourceActivityId(String sourceActivityId) {
-        this.sourceActivityId = sourceActivityId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getSourceActivityName() {
-        return sourceActivityName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setSourceActivityName(String sourceActivityName) {
-        this.sourceActivityName = sourceActivityName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getSourceActivityType() {
-        return sourceActivityType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setSourceActivityType(String sourceActivityType) {
-        this.sourceActivityType = sourceActivityType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getTargetActivityId() {
-        return targetActivityId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setTargetActivityId(String targetActivityId) {
-        this.targetActivityId = targetActivityId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getTargetActivityName() {
-        return targetActivityName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setTargetActivityName(String targetActivityName) {
-        this.targetActivityName = targetActivityName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getTargetActivityType() {
-        return targetActivityType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setTargetActivityType(String targetActivityType) {
-        this.targetActivityType = targetActivityType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getSourceActivityBehaviorClass() {
-        return sourceActivityBehaviorClass;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setSourceActivityBehaviorClass(String sourceActivityBehaviorClass) {
-        this.sourceActivityBehaviorClass = sourceActivityBehaviorClass;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getTargetActivityBehaviorClass() {
-        return targetActivityBehaviorClass;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setTargetActivityBehaviorClass(String targetActivityBehaviorClass) {
-        this.targetActivityBehaviorClass = targetActivityBehaviorClass;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

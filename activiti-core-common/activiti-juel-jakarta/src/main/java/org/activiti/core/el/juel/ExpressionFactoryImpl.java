@@ -82,6 +82,7 @@ public class ExpressionFactoryImpl extends ExpressionFactory {
      * @since 2.2
      */
     public static enum Profile {
+
         /**
          * JEE5: none
          */
@@ -99,11 +100,11 @@ public class ExpressionFactoryImpl extends ExpressionFactory {
         }
 
         Builder.Feature[] features() {
-            return features.toArray(new Builder.Feature[features.size()]);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         boolean contains(Builder.Feature feature) {
-            return features.contains(feature);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -133,6 +134,7 @@ public class ExpressionFactoryImpl extends ExpressionFactory {
     public static final String PROP_CACHE_SIZE = "jakarta.el.cacheSize";
 
     private final TreeStore store;
+
     private final TypeConverter converter;
 
     /**
@@ -283,7 +285,6 @@ public class ExpressionFactoryImpl extends ExpressionFactory {
 
     private Properties loadProperties(String path) {
         Properties properties = new Properties(loadDefaultProperties());
-
         // try to find and load properties
         InputStream input = null;
         try {
@@ -304,111 +305,23 @@ public class ExpressionFactoryImpl extends ExpressionFactory {
                 }
             }
         }
-
         return properties;
     }
 
-    private boolean getFeatureProperty(
-        Profile profile,
-        Properties properties,
-        Builder.Feature feature,
-        String property
-    ) {
+    private boolean getFeatureProperty(Profile profile, Properties properties, Builder.Feature feature, String property) {
         return Boolean.valueOf(properties.getProperty(property, String.valueOf(profile.contains(feature))));
     }
 
-    /**
-     * Create the factory's tree store. This implementation creates a new tree store using the
-     * default builder and cache implementations. The builder and cache are configured using the
-     * specified properties. The maximum cache size will be as specified unless overridden by
-     * property <code>jakarta.el.cacheSize</code>.
-     */
     protected TreeStore createTreeStore(int defaultCacheSize, Profile profile, Properties properties) {
-        // create builder
-        TreeBuilder builder = null;
-        if (properties == null) {
-            builder = createTreeBuilder(null, profile.features());
-        } else {
-            EnumSet<Builder.Feature> features = EnumSet.noneOf(Builder.Feature.class);
-            if (getFeatureProperty(profile, properties, Builder.Feature.METHOD_INVOCATIONS, PROP_METHOD_INVOCATIONS)) {
-                features.add(Builder.Feature.METHOD_INVOCATIONS);
-            }
-            if (getFeatureProperty(profile, properties, Builder.Feature.VARARGS, PROP_VAR_ARGS)) {
-                features.add(Builder.Feature.VARARGS);
-            }
-            if (getFeatureProperty(profile, properties, Builder.Feature.NULL_PROPERTIES, PROP_NULL_PROPERTIES)) {
-                features.add(Builder.Feature.NULL_PROPERTIES);
-            }
-            if (getFeatureProperty(profile, properties, Builder.Feature.IGNORE_RETURN_TYPE, PROP_IGNORE_RETURN_TYPE)) {
-                features.add(Builder.Feature.IGNORE_RETURN_TYPE);
-            }
-            builder = createTreeBuilder(properties, features.toArray(new Builder.Feature[0]));
-        }
-
-        // create cache
-        int cacheSize = defaultCacheSize;
-        if (properties != null && properties.containsKey(PROP_CACHE_SIZE)) {
-            try {
-                cacheSize = Integer.parseInt(properties.getProperty(PROP_CACHE_SIZE));
-            } catch (NumberFormatException e) {
-                throw new ELException("Cannot parse EL property " + PROP_CACHE_SIZE, e);
-            }
-        }
-        Cache cache = cacheSize > 0 ? new Cache(cacheSize) : null;
-
-        return new TreeStore(builder, cache);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Create the factory's type converter. This implementation takes the
-     * <code>misc.org.activiti.core.el.juel.TypeConverter</code> property as the name of a class implementing
-     * the <code>misc.org.activiti.core.el.juel.TypeConverter</code> interface. If the property is not set, the
-     * default converter (<code>TypeConverter.DEFAULT</code>) is used.
-     */
     protected TypeConverter createTypeConverter(Properties properties) {
-        Class<?> clazz = load(TypeConverter.class, properties);
-        if (clazz == null) {
-            return TypeConverter.DEFAULT;
-        }
-        try {
-            return TypeConverter.class.cast(clazz.newInstance());
-        } catch (Exception e) {
-            throw new ELException("TypeConverter " + clazz + " could not be instantiated", e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Create the factory's builder. This implementation takes the
-     * <code>tree.org.activiti.core.el.juel.TreeBuilder</code> property as a name of a class implementing the
-     * <code>tree.org.activiti.core.el.juel.TreeBuilder</code> interface. If the property is not set, a plain
-     * <code>impl.tree.org.activiti.core.el.juel.Builder</code> is used. If the configured class is a subclass
-     * of <code>impl.tree.org.activiti.core.el.juel.Builder</code> and which provides a constructor taking an
-     * array of <code>Builder.Feature</code>, this constructor will be invoked. Otherwise, the
-     * default constructor will be used.
-     */
     protected TreeBuilder createTreeBuilder(Properties properties, Builder.Feature... features) {
-        Class<?> clazz = load(TreeBuilder.class, properties);
-        if (clazz == null) {
-            return new Builder(features);
-        }
-        try {
-            if (Builder.class.isAssignableFrom(clazz)) {
-                Constructor<?> constructor = clazz.getConstructor(Builder.Feature[].class);
-                if (constructor == null) {
-                    if (features == null || features.length == 0) {
-                        return TreeBuilder.class.cast(clazz.newInstance());
-                    } else {
-                        throw new ELException("Builder " + clazz + " is missing constructor (can't pass features)");
-                    }
-                } else {
-                    return TreeBuilder.class.cast(constructor.newInstance((Object) features));
-                }
-            } else {
-                return TreeBuilder.class.cast(clazz.newInstance());
-            }
-        } catch (Exception e) {
-            throw new ELException("TreeBuilder " + clazz + " could not be instantiated", e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Class<?> load(Class<?> clazz, Properties properties) {
@@ -435,45 +348,21 @@ public class ExpressionFactoryImpl extends ExpressionFactory {
 
     @Override
     public final <T> T coerceToType(Object obj, Class<T> targetType) {
-        return converter.convert(obj, targetType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final ObjectValueExpression createValueExpression(Object instance, Class<?> expectedType) {
-        return new ObjectValueExpression(converter, instance, expectedType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public final TreeValueExpression createValueExpression(
-        ELContext context,
-        String expression,
-        Class<?> expectedType
-    ) {
-        return new TreeValueExpression(
-            store,
-            context.getFunctionMapper(),
-            context.getVariableMapper(),
-            converter,
-            expression,
-            expectedType
-        );
+    public final TreeValueExpression createValueExpression(ELContext context, String expression, Class<?> expectedType) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public final TreeMethodExpression createMethodExpression(
-        ELContext context,
-        String expression,
-        Class<?> expectedReturnType,
-        Class<?>[] expectedParamTypes
-    ) {
-        return new TreeMethodExpression(
-            store,
-            context.getFunctionMapper(),
-            context.getVariableMapper(),
-            converter,
-            expression,
-            expectedReturnType,
-            expectedParamTypes
-        );
+    public final TreeMethodExpression createMethodExpression(ELContext context, String expression, Class<?> expectedReturnType, Class<?>[] expectedParamTypes) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

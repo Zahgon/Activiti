@@ -30,11 +30,6 @@ public class ToMessageSentConverter implements EventConverter<BPMNMessageSentEve
 
     @Override
     public Optional<BPMNMessageSentEvent> from(ActivitiMessageEvent internalEvent) {
-        BPMNMessageSentEventImpl event = new BPMNMessageSentEventImpl(
-            bpmnMessageConverter.convertToBPMNMessage(internalEvent)
-        );
-        event.setProcessInstanceId(internalEvent.getProcessInstanceId());
-        event.setProcessDefinitionId(internalEvent.getProcessDefinitionId());
-        return Optional.of(event);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -31,8 +31,6 @@ import org.activiti.engine.impl.persistence.entity.data.impl.cachematcher.TimerJ
 import org.activiti.engine.runtime.Job;
 
 /**
-
-
  */
 public class MybatisTimerJobDataManager extends AbstractDataManager<TimerJobEntity> implements TimerJobDataManager {
 
@@ -44,92 +42,67 @@ public class MybatisTimerJobDataManager extends AbstractDataManager<TimerJobEnti
 
     @Override
     public Class<? extends TimerJobEntity> getManagedEntityClass() {
-        return TimerJobEntityImpl.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public TimerJobEntity create() {
-        return new TimerJobEntityImpl();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("unchecked")
     public List<Job> findJobsByQueryCriteria(TimerJobQueryImpl jobQuery, Page page) {
-        String query = "selectTimerJobByQueryCriteria";
-        return getDbSqlSession().selectList(query, jobQuery, page);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long findJobCountByQueryCriteria(TimerJobQueryImpl jobQuery) {
-        return (Long) getDbSqlSession().selectOne("selectTimerJobCountByQueryCriteria", jobQuery);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("unchecked")
     public List<TimerJobEntity> findTimerJobsToExecute(Page page) {
-        Date now = getClock().getCurrentTime();
-        return getDbSqlSession().selectList("selectTimerJobsToExecute", now, page);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<TimerJobEntity> findTimerStartEvents() {
-        return getDbSqlSession().selectList("selectTimerStartEvents");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("unchecked")
-    public List<TimerJobEntity> findJobsByTypeAndProcessDefinitionId(
-        String jobHandlerType,
-        String processDefinitionId
-    ) {
-        Map<String, String> params = new HashMap<String, String>(2);
-        params.put("handlerType", jobHandlerType);
-        params.put("processDefinitionId", processDefinitionId);
-        return getDbSqlSession().selectList("selectTimerJobByTypeAndProcessDefinitionId", params);
+    public List<TimerJobEntity> findJobsByTypeAndProcessDefinitionId(String jobHandlerType, String processDefinitionId) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<TimerJobEntity> findJobsByExecutionId(final String executionId) {
-        return getList("selectTimerJobsByExecutionId", executionId, timerJobsByExecutionIdMatcher, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("unchecked")
     public List<TimerJobEntity> findJobsByProcessInstanceId(final String processInstanceId) {
-        return getDbSqlSession().selectList("selectTimerJobsByProcessInstanceId", processInstanceId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("unchecked")
-    public List<TimerJobEntity> findJobsByTypeAndProcessDefinitionKeyNoTenantId(
-        String jobHandlerType,
-        String processDefinitionKey
-    ) {
-        Map<String, String> params = new HashMap<String, String>(2);
-        params.put("handlerType", jobHandlerType);
-        params.put("processDefinitionKey", processDefinitionKey);
-        return getDbSqlSession().selectList("selectTimerJobByTypeAndProcessDefinitionKeyNoTenantId", params);
+    public List<TimerJobEntity> findJobsByTypeAndProcessDefinitionKeyNoTenantId(String jobHandlerType, String processDefinitionKey) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("unchecked")
-    public List<TimerJobEntity> findJobsByTypeAndProcessDefinitionKeyAndTenantId(
-        String jobHandlerType,
-        String processDefinitionKey,
-        String tenantId
-    ) {
-        Map<String, String> params = new HashMap<String, String>(3);
-        params.put("handlerType", jobHandlerType);
-        params.put("processDefinitionKey", processDefinitionKey);
-        params.put("tenantId", tenantId);
-        return getDbSqlSession().selectList("selectTimerJobByTypeAndProcessDefinitionKeyAndTenantId", params);
+    public List<TimerJobEntity> findJobsByTypeAndProcessDefinitionKeyAndTenantId(String jobHandlerType, String processDefinitionKey, String tenantId) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void updateJobTenantIdForDeployment(String deploymentId, String newTenantId) {
-        HashMap<String, Object> params = new HashMap<String, Object>();
-        params.put("deploymentId", deploymentId);
-        params.put("tenantId", newTenantId);
-        getDbSqlSession().update("updateTimerJobTenantIdForDeployment", params);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

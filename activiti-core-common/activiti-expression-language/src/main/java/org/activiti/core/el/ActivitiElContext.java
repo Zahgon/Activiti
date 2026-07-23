@@ -23,12 +23,13 @@ import jakarta.el.VariableMapper;
 import java.lang.reflect.Method;
 
 /**
- *
  */
 public class ActivitiElContext extends ELContext {
 
     protected ELResolver elResolver;
+
     private ActivitiFunctionMapper functions;
+
     private ActivitiVariablesMapper variables;
 
     public ActivitiElContext() {
@@ -40,34 +41,22 @@ public class ActivitiElContext extends ELContext {
     }
 
     public ELResolver getELResolver() {
-        return elResolver;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public FunctionMapper getFunctionMapper() {
-        if (functions == null) {
-            functions = new ActivitiFunctionMapper();
-        }
-        return functions;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public VariableMapper getVariableMapper() {
-        if (variables == null) {
-            variables = new ActivitiVariablesMapper();
-        }
-        return variables;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setFunction(String prefix, String localName, Method method) {
-        if (functions == null) {
-            functions = new ActivitiFunctionMapper();
-        }
-        functions.setFunction(prefix, localName, method);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ValueExpression setVariable(String name, ValueExpression expression) {
-        if (variables == null) {
-            variables = new ActivitiVariablesMapper();
-        }
-        return variables.setVariable(name, expression);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

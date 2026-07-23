@@ -30,11 +30,6 @@ public class ToMessageReceivedConverter implements EventConverter<BPMNMessageRec
 
     @Override
     public Optional<BPMNMessageReceivedEvent> from(ActivitiMessageEvent internalEvent) {
-        BPMNMessageReceivedEventImpl event = new BPMNMessageReceivedEventImpl(
-            bpmnMessageConverter.convertToBPMNMessage(internalEvent)
-        );
-        event.setProcessInstanceId(internalEvent.getProcessInstanceId());
-        event.setProcessDefinitionId(internalEvent.getProcessDefinitionId());
-        return Optional.of(event);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

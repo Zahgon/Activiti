@@ -19,11 +19,10 @@ import org.activiti.api.process.model.BPMNSequenceFlow;
 import org.activiti.api.process.model.events.BPMNSequenceFlowTakenEvent;
 import org.activiti.api.process.model.events.SequenceFlowEvent;
 
-public class BPMNSequenceFlowTakenImpl
-    extends RuntimeEventImpl<BPMNSequenceFlow, SequenceFlowEvent.SequenceFlowEvents>
-    implements BPMNSequenceFlowTakenEvent {
+public class BPMNSequenceFlowTakenImpl extends RuntimeEventImpl<BPMNSequenceFlow, SequenceFlowEvent.SequenceFlowEvents> implements BPMNSequenceFlowTakenEvent {
 
-    public BPMNSequenceFlowTakenImpl() {}
+    public BPMNSequenceFlowTakenImpl() {
+    }
 
     public BPMNSequenceFlowTakenImpl(BPMNSequenceFlow entity) {
         super(entity);
@@ -31,11 +30,11 @@ public class BPMNSequenceFlowTakenImpl
 
     @Override
     public SequenceFlowEvents getEventType() {
-        return SequenceFlowEvents.SEQUENCE_FLOW_TAKEN;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "BPMNSequenceFlowEventImpl{" + super.toString() + "}";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

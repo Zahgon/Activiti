@@ -29,13 +29,15 @@ import org.activiti.engine.task.Event;
 import org.activiti.engine.task.Task;
 
 /**
-
  */
 public class AddCommentCmd implements Command<Comment> {
 
     protected String taskId;
+
     protected String processInstanceId;
+
     protected String type;
+
     protected String message;
 
     public AddCommentCmd(String taskId, String processInstanceId, String message) {
@@ -52,74 +54,18 @@ public class AddCommentCmd implements Command<Comment> {
     }
 
     public Comment execute(CommandContext commandContext) {
-        TaskEntity task = null;
-        // Validate task
-        if (taskId != null) {
-            task = commandContext.getTaskEntityManager().findById(taskId);
-
-            if (task == null) {
-                throw new ActivitiObjectNotFoundException("Cannot find task with id " + taskId, Task.class);
-            }
-
-            if (task.isSuspended()) {
-                throw new ActivitiException(getSuspendedTaskException());
-            }
-        }
-
-        ExecutionEntity execution = null;
-        if (processInstanceId != null) {
-            execution = commandContext.getExecutionEntityManager().findById(processInstanceId);
-
-            if (execution == null) {
-                throw new ActivitiObjectNotFoundException(
-                    "execution " + processInstanceId + " doesn't exist",
-                    Execution.class
-                );
-            }
-
-            if (execution.isSuspended()) {
-                throw new ActivitiException(getSuspendedExceptionMessage());
-            }
-        }
-
-        String processDefinitionId = null;
-        if (execution != null) {
-            processDefinitionId = execution.getProcessDefinitionId();
-        } else if (task != null) {
-            processDefinitionId = task.getProcessDefinitionId();
-        }
-
-        return executeInternal(commandContext, processDefinitionId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected Comment executeInternal(CommandContext commandContext, String processDefinitionId) {
-        String userId = Authentication.getAuthenticatedUserId();
-        CommentEntity comment = commandContext.getCommentEntityManager().create();
-        comment.setUserId(userId);
-        comment.setType((type == null) ? CommentEntity.TYPE_COMMENT : type);
-        comment.setTime(commandContext.getProcessEngineConfiguration().getClock().getCurrentTime());
-        comment.setTaskId(taskId);
-        comment.setProcessInstanceId(processInstanceId);
-        comment.setAction(Event.ACTION_ADD_COMMENT);
-
-        String eventMessage = message.replaceAll("\\s+", " ");
-        if (eventMessage.length() > 163) {
-            eventMessage = eventMessage.substring(0, 160) + "...";
-        }
-        comment.setMessage(eventMessage);
-
-        comment.setFullMessage(message);
-
-        commandContext.getCommentEntityManager().insert(comment);
-
-        return comment;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected String getSuspendedTaskException() {
-        return "Cannot add a comment to a suspended task";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected String getSuspendedExceptionMessage() {
-        return "Cannot add a comment to a suspended execution";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -35,6 +35,7 @@ public class Bindings implements TypeConverter {
     private static final long serialVersionUID = 1L;
 
     private static final Method[] NO_FUNCTIONS = new Method[0];
+
     private static final ValueExpression[] NO_VARIABLES = new ValueExpression[0];
 
     /**
@@ -71,7 +72,9 @@ public class Bindings implements TypeConverter {
     }
 
     private transient Method[] functions;
+
     private final ValueExpression[] variables;
+
     private final TypeConverter converter;
 
     /**
@@ -91,71 +94,34 @@ public class Bindings implements TypeConverter {
         this.converter = converter == null ? TypeConverter.DEFAULT : converter;
     }
 
-    /**
-     * Get function by index.
-     * @param index function index
-     * @return method
-     */
     public Method getFunction(int index) {
-        return functions[index];
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Test if given index is bound to a function.
-     * This method performs an index check.
-     * @param index identifier index
-     * @return <code>true</code> if the given index is bound to a function
-     */
     public boolean isFunctionBound(int index) {
-        return index >= 0 && index < functions.length;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Get variable by index.
-     * @param index identifier index
-     * @return value expression
-     */
     public ValueExpression getVariable(int index) {
-        return variables[index];
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Test if given index is bound to a variable.
-     * This method performs an index check.
-     * @param index identifier index
-     * @return <code>true</code> if the given index is bound to a variable
-     */
     public boolean isVariableBound(int index) {
-        return (index >= 0 && index < variables.length && variables[index] != null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Apply type conversion.
-     * @param value value to convert
-     * @param type target type
-     * @return converted value
-     * @throws ELException
-     */
     public <T> T convert(Object value, Class<T> type) {
-        return converter.convert(value, type);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object obj) {
-        if (obj instanceof Bindings) {
-            Bindings other = (Bindings) obj;
-            return (
-                Arrays.equals(functions, other.functions) &&
-                Arrays.equals(variables, other.variables) &&
-                converter.equals(other.converter)
-            );
-        }
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return (Arrays.hashCode(functions) ^ Arrays.hashCode(variables) ^ converter.hashCode());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void writeObject(ObjectOutputStream out) throws IOException, ClassNotFoundException {

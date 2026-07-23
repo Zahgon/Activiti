@@ -26,11 +26,11 @@ import org.activiti.engine.impl.persistence.entity.VariableInstance;
 import org.activiti.engine.impl.persistence.entity.VariableInstanceEntity;
 
 /**
-
  */
 public class GetExecutionsVariablesCmd implements Command<List<VariableInstance>>, Serializable {
 
     private static final long serialVersionUID = 1L;
+
     protected Set<String> executionIds;
 
     public GetExecutionsVariablesCmd(Set<String> executionIds) {
@@ -39,22 +39,6 @@ public class GetExecutionsVariablesCmd implements Command<List<VariableInstance>
 
     @Override
     public List<VariableInstance> execute(CommandContext commandContext) {
-        // Verify existence of executions
-        if (executionIds == null) {
-            throw new ActivitiIllegalArgumentException("executionIds is null");
-        }
-        if (executionIds.isEmpty()) {
-            throw new ActivitiIllegalArgumentException("Set of executionIds is empty");
-        }
-
-        List<VariableInstance> instances = new ArrayList<VariableInstance>();
-        List<VariableInstanceEntity> entities = commandContext
-            .getVariableInstanceEntityManager()
-            .findVariableInstancesByExecutionIds(executionIds);
-        for (VariableInstanceEntity entity : entities) {
-            entity.getValue();
-            instances.add(entity);
-        }
-        return instances;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

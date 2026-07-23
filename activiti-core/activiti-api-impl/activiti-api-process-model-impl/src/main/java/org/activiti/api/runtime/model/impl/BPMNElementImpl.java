@@ -21,54 +21,45 @@ import org.activiti.api.process.model.BPMNElement;
 public class BPMNElementImpl implements BPMNElement {
 
     private String elementId;
+
     private String processInstanceId;
+
     private String processDefinitionId;
 
     @Override
     public String getProcessInstanceId() {
-        return processInstanceId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setProcessInstanceId(String processInstanceId) {
-        this.processInstanceId = processInstanceId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getProcessDefinitionId() {
-        return processDefinitionId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setProcessDefinitionId(String processDefinitionId) {
-        this.processDefinitionId = processDefinitionId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getElementId() {
-        return elementId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setElementId(String elementId) {
-        this.elementId = elementId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) {
-            return true;
-        }
-        if (o == null || getClass() != o.getClass()) {
-            return false;
-        }
-        BPMNElementImpl that = (BPMNElementImpl) o;
-        return (
-            Objects.equals(processInstanceId, that.processInstanceId) &&
-            Objects.equals(processDefinitionId, that.processDefinitionId) &&
-            Objects.equals(elementId, that.elementId)
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(elementId, processInstanceId, processDefinitionId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -16,17 +16,16 @@
 package org.activiti.engine.impl.identity;
 
 /**
-
  */
 public abstract class Authentication {
 
     static ThreadLocal<String> authenticatedUserIdThreadLocal = new ThreadLocal<String>();
 
     public static void setAuthenticatedUserId(String authenticatedUserId) {
-        authenticatedUserIdThreadLocal.set(authenticatedUserId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static String getAuthenticatedUserId() {
-        return authenticatedUserIdThreadLocal.get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

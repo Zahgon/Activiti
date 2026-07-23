@@ -24,7 +24,6 @@ import org.activiti.validation.ProcessValidator;
 import org.activiti.validation.ValidationError;
 
 /**
-
  */
 public class ValidateBpmnModelCmd implements Command<List<ValidationError>> {
 
@@ -36,11 +35,6 @@ public class ValidateBpmnModelCmd implements Command<List<ValidationError>> {
 
     @Override
     public List<ValidationError> execute(CommandContext commandContext) {
-        ProcessValidator processValidator = commandContext.getProcessEngineConfiguration().getProcessValidator();
-        if (processValidator == null) {
-            throw new ActivitiException("No process validator defined");
-        }
-
-        return processValidator.validate(bpmnModel);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

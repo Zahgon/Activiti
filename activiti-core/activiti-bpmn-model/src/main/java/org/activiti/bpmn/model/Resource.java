@@ -19,7 +19,6 @@ package org.activiti.bpmn.model;
  * The Resource class is used to specify resources that can be referenced by
  * Activities. These Resources can be Human Resources as well as any other
  * resource assigned to Activities during Process execution time.
- *
  */
 public class Resource extends BaseElement {
 
@@ -32,15 +31,15 @@ public class Resource extends BaseElement {
     }
 
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setName(String name) {
-        this.name = name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public BaseElement clone() {
-        return new Resource(getId(), getName());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

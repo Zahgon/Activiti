@@ -23,12 +23,11 @@ import org.activiti.engine.impl.interceptor.CommandContext;
 
 /**
  * Command that adds an event-listener to the Activiti engine.
- *
-
  */
 public class AddEventListenerCommand implements Command<Void> {
 
     protected ActivitiEventListener listener;
+
     protected ActivitiEventType[] types;
 
     public AddEventListenerCommand(ActivitiEventListener listener, ActivitiEventType[] types) {
@@ -43,16 +42,6 @@ public class AddEventListenerCommand implements Command<Void> {
 
     @Override
     public Void execute(CommandContext commandContext) {
-        if (listener == null) {
-            throw new ActivitiIllegalArgumentException("listener is null.");
-        }
-
-        if (types != null) {
-            commandContext.getProcessEngineConfiguration().getEventDispatcher().addEventListener(listener, types);
-        } else {
-            commandContext.getProcessEngineConfiguration().getEventDispatcher().addEventListener(listener);
-        }
-
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

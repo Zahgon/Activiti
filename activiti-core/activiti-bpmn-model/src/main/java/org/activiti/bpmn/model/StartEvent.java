@@ -21,64 +21,55 @@ import java.util.List;
 public class StartEvent extends Event {
 
     protected String initiator;
+
     protected String formKey;
+
     protected boolean isInterrupting;
+
     protected List<FormProperty> formProperties = new ArrayList<FormProperty>();
 
     public String getInitiator() {
-        return initiator;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setInitiator(String initiator) {
-        this.initiator = initiator;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getFormKey() {
-        return formKey;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setFormKey(String formKey) {
-        this.formKey = formKey;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isInterrupting() {
-        return isInterrupting;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setInterrupting(boolean isInterrupting) {
-        this.isInterrupting = isInterrupting;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<FormProperty> getFormProperties() {
-        return formProperties;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setFormProperties(List<FormProperty> formProperties) {
-        this.formProperties = formProperties;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public StartEvent clone() {
-        StartEvent clone = new StartEvent();
-        clone.setValues(this);
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setValues(StartEvent otherEvent) {
-        super.setValues(otherEvent);
-        setInitiator(otherEvent.getInitiator());
-        setFormKey(otherEvent.getFormKey());
-        setInterrupting(otherEvent.isInterrupting);
-
-        formProperties = new ArrayList<FormProperty>();
-        if (otherEvent.getFormProperties() != null && !otherEvent.getFormProperties().isEmpty()) {
-            for (FormProperty property : otherEvent.getFormProperties()) {
-                formProperties.add(property.clone());
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void accept(ReferenceOverrider referenceOverrider) {
-        referenceOverrider.override(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

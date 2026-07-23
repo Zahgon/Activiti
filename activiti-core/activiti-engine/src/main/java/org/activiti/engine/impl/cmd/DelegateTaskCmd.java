@@ -20,12 +20,11 @@ import org.activiti.engine.impl.persistence.entity.TaskEntity;
 import org.activiti.engine.task.DelegationState;
 
 /**
-
-
  */
 public class DelegateTaskCmd extends NeedsActiveTaskCmd<Object> {
 
     private static final long serialVersionUID = 1L;
+
     protected String userId;
 
     public DelegateTaskCmd(String taskId, String userId) {
@@ -34,16 +33,11 @@ public class DelegateTaskCmd extends NeedsActiveTaskCmd<Object> {
     }
 
     protected Object execute(CommandContext commandContext, TaskEntity task) {
-        task.setDelegationState(DelegationState.PENDING);
-        if (task.getOwner() == null) {
-            task.setOwner(task.getAssignee());
-        }
-        commandContext.getTaskEntityManager().changeTaskAssignee(task, userId);
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected String getSuspendedTaskException() {
-        return "Cannot delegate a suspended task";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

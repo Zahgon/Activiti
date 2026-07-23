@@ -20,12 +20,11 @@ import jakarta.el.ValueExpression;
 
 /**
  * Class responsible for handling Expression.setValue() invocations.
- *
-
  */
 public class ExpressionSetInvocation extends ExpressionInvocation {
 
     protected final Object value;
+
     protected ELContext elContext;
 
     public ExpressionSetInvocation(ValueExpression valueExpression, ELContext elContext, Object value) {
@@ -37,6 +36,6 @@ public class ExpressionSetInvocation extends ExpressionInvocation {
 
     @Override
     protected void invoke() {
-        valueExpression.setValue(elContext, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -18,45 +18,40 @@ package org.activiti.bpmn.model;
 public class CustomProperty extends BaseElement {
 
     protected String name;
+
     protected String simpleValue;
+
     protected ComplexDataType complexValue;
 
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setName(String name) {
-        this.name = name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getSimpleValue() {
-        return simpleValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setSimpleValue(String simpleValue) {
-        this.simpleValue = simpleValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ComplexDataType getComplexValue() {
-        return complexValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setComplexValue(ComplexDataType complexValue) {
-        this.complexValue = complexValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CustomProperty clone() {
-        CustomProperty clone = new CustomProperty();
-        clone.setValues(this);
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setValues(CustomProperty otherProperty) {
-        setName(otherProperty.getName());
-        setSimpleValue(otherProperty.getSimpleValue());
-
-        if (otherProperty.getComplexValue() != null && otherProperty.getComplexValue() instanceof DataGrid) {
-            setComplexValue(((DataGrid) otherProperty.getComplexValue()).clone());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

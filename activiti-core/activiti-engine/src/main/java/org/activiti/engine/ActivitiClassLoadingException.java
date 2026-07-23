@@ -21,6 +21,7 @@ package org.activiti.engine;
 public class ActivitiClassLoadingException extends ActivitiException {
 
     private static final long serialVersionUID = 1L;
+
     protected String className;
 
     public ActivitiClassLoadingException(String className, Throwable cause) {
@@ -28,11 +29,8 @@ public class ActivitiClassLoadingException extends ActivitiException {
         this.className = className;
     }
 
-    /**
-     * Returns the name of the class this exception is related to.
-     */
     public String getClassName() {
-        return className;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static String getExceptionMessageMessage(String className, Throwable cause) {

@@ -21,12 +21,11 @@ import org.activiti.engine.ActivitiIllegalArgumentException;
 import org.activiti.engine.impl.util.ReflectUtil;
 
 /**
-
-
  */
 public class ResourceStreamSource implements StreamSource {
 
     String resource;
+
     ClassLoader classLoader;
 
     public ResourceStreamSource(String resource) {
@@ -39,19 +38,10 @@ public class ResourceStreamSource implements StreamSource {
     }
 
     public InputStream getInputStream() {
-        InputStream inputStream = null;
-        if (classLoader == null) {
-            inputStream = ReflectUtil.getResourceAsStream(resource);
-        } else {
-            inputStream = classLoader.getResourceAsStream(resource);
-        }
-        if (inputStream == null) {
-            throw new ActivitiIllegalArgumentException("resource '" + resource + "' doesn't exist");
-        }
-        return new BufferedInputStream(inputStream);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String toString() {
-        return "Resource[" + resource + "]";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -36,74 +36,74 @@ public class VariableDefinition {
     private boolean ephemeral;
 
     public String getId() {
-        return id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getDescription() {
-        return description;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getType() {
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isRequired() {
-        return required;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Boolean getDisplay() {
-        return display;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getDisplayName() {
-        return displayName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setId(String id) {
-        this.id = id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setName(String name) {
-        this.name = name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDescription(String description) {
-        this.description = description;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setType(String type) {
-        this.type = type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setRequired(boolean required) {
-        this.required = required;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDisplay(Boolean display) {
-        this.display = display;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDisplayName(String displayName) {
-        this.displayName = displayName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isAnalytics() {
-        return analytics;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setAnalytics(boolean analytics) {
-        this.analytics = analytics;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setEphemeral(boolean ephemeral) {
-        this.ephemeral = ephemeral;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isEphemeral() {
-        return ephemeral;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

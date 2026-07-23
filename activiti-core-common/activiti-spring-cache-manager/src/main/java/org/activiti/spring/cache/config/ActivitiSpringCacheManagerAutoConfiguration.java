@@ -48,85 +48,20 @@ public class ActivitiSpringCacheManagerAutoConfiguration {
 
     @Bean
     @ConditionalOnProperty(value = "activiti.spring.cache-manager.provider", havingValue = "noop")
-    public InitializingBean activitiSpringNoopCacheManagerInitializer(
-        ActivitiSpringCacheManagerProperties properties,
-        CacheManager cacheManager
-    ) {
-        return () -> {
-            properties
-                .getCaches()
-                .entrySet()
-                .stream()
-                .filter(it -> it.getValue().isEnabled())
-                .map(Map.Entry::getKey)
-                .forEach(cacheManager::getCache);
-        };
+    public InitializingBean activitiSpringNoopCacheManagerInitializer(ActivitiSpringCacheManagerProperties properties, CacheManager cacheManager) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Bean
     @ConditionalOnProperty(value = "activiti.spring.cache-manager.provider", havingValue = "simple")
-    public CacheManagerCustomizer<ConcurrentMapCacheManager> activitiSpringSimpleCacheManagerCustomizer(
-        ActivitiSpringCacheManagerProperties properties
-    ) {
-        return cacheManager -> {
-            List<String> cacheNames = new ArrayList<>();
-
-            var cacheProperties = properties.getSimple();
-
-            cacheManager.setAllowNullValues(cacheProperties.isAllowNullValues());
-
-            properties
-                .getCaches()
-                .entrySet()
-                .stream()
-                .filter(it -> it.getValue().isEnabled())
-                .map(Map.Entry::getKey)
-                .forEach(cacheNames::add);
-
-            cacheManager.setCacheNames(cacheNames);
-        };
+    public CacheManagerCustomizer<ConcurrentMapCacheManager> activitiSpringSimpleCacheManagerCustomizer(ActivitiSpringCacheManagerProperties properties) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Bean
     @ConditionalOnClass(CaffeineCacheManager.class)
     @ConditionalOnProperty(value = "activiti.spring.cache-manager.provider", havingValue = "caffeine")
-    public CacheManagerCustomizer<CaffeineCacheManager> activitiSpringCaffeineCacheManagerCustomizer(
-        ActivitiSpringCacheManagerProperties properties,
-        ObjectProvider<ActivitiSpringCaffeineCacheConfigurer> cacheConfigurers
-    ) {
-        return cacheManager -> {
-            var caffeineCacheProperties = properties.getCaffeine();
-
-            cacheManager.setCaffeineSpec(CaffeineSpec.parse(caffeineCacheProperties.getDefaultSpec()));
-            cacheManager.setAllowNullValues(caffeineCacheProperties.isAllowNullValues());
-
-            properties
-                .getCaches()
-                .entrySet()
-                .stream()
-                .filter(it -> it.getValue().isEnabled())
-                .forEach(cacheEntry -> {
-                    Optional.ofNullable(cacheEntry.getValue())
-                        .map(ActivitiSpringCacheManagerProperties.ActivitiCacheProperties::getCaffeine)
-                        .map(CacheProperties.Caffeine::getSpec)
-                        .or(() -> Optional.ofNullable(properties.getCaffeine().getDefaultSpec()))
-                        .map(CaffeineSpec::parse)
-                        .map(Caffeine::from)
-                        .ifPresent(caffeine -> {
-                            if (caffeineCacheProperties.isUseSystemScheduler()) {
-                                caffeine.scheduler(Scheduler.systemScheduler());
-                            }
-
-                            var cache = cacheConfigurers
-                                .orderedStream()
-                                .filter(configurer -> configurer.test(cacheEntry.getKey()))
-                                .findFirst()
-                                .map(configurer -> configurer.apply(caffeine))
-                                .orElseGet(caffeine::build);
-
-                            cacheManager.registerCustomCache(cacheEntry.getKey(), cache);
-                        });
-                });
-        };
+    public CacheManagerCustomizer<CaffeineCacheManager> activitiSpringCaffeineCacheManagerCustomizer(ActivitiSpringCacheManagerProperties properties, ObjectProvider<ActivitiSpringCaffeineCacheConfigurer> cacheConfigurers) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

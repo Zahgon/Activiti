@@ -25,460 +25,265 @@ import org.apache.commons.lang3.StringUtils;
 public class Process extends BaseElement implements FlowElementsContainer, HasExecutionListeners, AcceptUpdates {
 
     protected String name;
+
     protected boolean executable = true;
+
     protected String documentation;
+
     protected IOSpecification ioSpecification;
+
     protected List<ActivitiListener> executionListeners = new ArrayList<ActivitiListener>();
+
     protected List<Lane> lanes = new ArrayList<Lane>();
+
     protected List<FlowElement> flowElementList = new ArrayList<FlowElement>();
+
     protected List<ValuedDataObject> dataObjects = new ArrayList<ValuedDataObject>();
+
     protected List<Artifact> artifactList = new ArrayList<Artifact>();
+
     protected List<String> candidateStarterUsers = new ArrayList<String>();
+
     protected List<String> candidateStarterGroups = new ArrayList<String>();
+
     protected List<EventListener> eventListeners = new ArrayList<EventListener>();
+
     protected Map<String, FlowElement> flowElementMap = new LinkedHashMap<String, FlowElement>();
+
     protected boolean candidateStarterUsersDefined;
+
     protected boolean candidateStarterGroupsDefined;
 
     // Added during process definition parsing
     protected FlowElement initialFlowElement;
 
-    public Process() {}
+    public Process() {
+    }
 
     public String getDocumentation() {
-        return documentation;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDocumentation(String documentation) {
-        this.documentation = documentation;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setName(String name) {
-        this.name = name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isExecutable() {
-        return executable;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setExecutable(boolean executable) {
-        this.executable = executable;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public IOSpecification getIoSpecification() {
-        return ioSpecification;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setIoSpecification(IOSpecification ioSpecification) {
-        this.ioSpecification = ioSpecification;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<ActivitiListener> getExecutionListeners() {
-        return executionListeners;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setExecutionListeners(List<ActivitiListener> executionListeners) {
-        this.executionListeners = executionListeners;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<Lane> getLanes() {
-        return lanes;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setLanes(List<Lane> lanes) {
-        this.lanes = lanes;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Map<String, FlowElement> getFlowElementMap() {
-        return flowElementMap;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setFlowElementMap(Map<String, FlowElement> flowElementMap) {
-        this.flowElementMap = flowElementMap;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean containsFlowElementId(String id) {
-        return flowElementMap.containsKey(id);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public FlowElement getFlowElement(String flowElementId) {
-        return getFlowElement(flowElementId, false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @param searchRecurive: searches the whole process, including subprocesses
-     */
     public FlowElement getFlowElement(String flowElementId, boolean searchRecurive) {
-        if (searchRecurive) {
-            return flowElementMap.get(flowElementId);
-        } else {
-            return findFlowElementInList(flowElementId);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<Association> findAssociationsWithSourceRefRecursive(String sourceRef) {
-        return findAssociationsWithSourceRefRecursive(this, sourceRef);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    protected List<Association> findAssociationsWithSourceRefRecursive(
-        FlowElementsContainer flowElementsContainer,
-        String sourceRef
-    ) {
-        List<Association> associations = new ArrayList<Association>();
-        for (Artifact artifact : flowElementsContainer.getArtifacts()) {
-            if (artifact instanceof Association) {
-                Association association = (Association) artifact;
-                if (
-                    association.getSourceRef() != null &&
-                    association.getTargetRef() != null &&
-                    association.getSourceRef().equals(sourceRef)
-                ) {
-                    associations.add(association);
-                }
-            }
-        }
-
-        for (FlowElement flowElement : flowElementsContainer.getFlowElements()) {
-            if (flowElement instanceof FlowElementsContainer) {
-                associations.addAll(
-                    findAssociationsWithSourceRefRecursive((FlowElementsContainer) flowElement, sourceRef)
-                );
-            }
-        }
-        return associations;
+    protected List<Association> findAssociationsWithSourceRefRecursive(FlowElementsContainer flowElementsContainer, String sourceRef) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<Association> findAssociationsWithTargetRefRecursive(String targetRef) {
-        return findAssociationsWithTargetRefRecursive(this, targetRef);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    protected List<Association> findAssociationsWithTargetRefRecursive(
-        FlowElementsContainer flowElementsContainer,
-        String targetRef
-    ) {
-        List<Association> associations = new ArrayList<Association>();
-        for (Artifact artifact : flowElementsContainer.getArtifacts()) {
-            if (artifact instanceof Association) {
-                Association association = (Association) artifact;
-                if (association.getTargetRef() != null && association.getTargetRef().equals(targetRef)) {
-                    associations.add(association);
-                }
-            }
-        }
-
-        for (FlowElement flowElement : flowElementsContainer.getFlowElements()) {
-            if (flowElement instanceof FlowElementsContainer) {
-                associations.addAll(
-                    findAssociationsWithTargetRefRecursive((FlowElementsContainer) flowElement, targetRef)
-                );
-            }
-        }
-        return associations;
+    protected List<Association> findAssociationsWithTargetRefRecursive(FlowElementsContainer flowElementsContainer, String targetRef) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Searches the whole process, including subprocesses
-     */
     public FlowElementsContainer getFlowElementsContainer(String flowElementId) {
-        return getFlowElementsContainer(this, flowElementId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    protected FlowElementsContainer getFlowElementsContainer(
-        FlowElementsContainer flowElementsContainer,
-        String flowElementId
-    ) {
-        for (FlowElement flowElement : flowElementsContainer.getFlowElements()) {
-            if (flowElement.getId() != null && flowElement.getId().equals(flowElementId)) {
-                return flowElementsContainer;
-            } else if (flowElement instanceof FlowElementsContainer) {
-                FlowElementsContainer result = getFlowElementsContainer(
-                    (FlowElementsContainer) flowElement,
-                    flowElementId
-                );
-                if (result != null) {
-                    return result;
-                }
-            }
-        }
-        return null;
+    protected FlowElementsContainer getFlowElementsContainer(FlowElementsContainer flowElementsContainer, String flowElementId) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected FlowElement findFlowElementInList(String flowElementId) {
-        for (FlowElement f : flowElementList) {
-            if (f.getId() != null && f.getId().equals(flowElementId)) {
-                return f;
-            }
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Collection<FlowElement> getFlowElements() {
-        return flowElementList;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addFlowElement(FlowElement element) {
-        flowElementList.add(element);
-        element.setParentContainer(this);
-        if (StringUtils.isNotEmpty(element.getId())) {
-            flowElementMap.put(element.getId(), element);
-        }
-        if (element instanceof FlowElementsContainer) {
-            flowElementMap.putAll(((FlowElementsContainer) element).getFlowElementMap());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addFlowElementToMap(FlowElement element) {
-        if (element != null && StringUtils.isNotEmpty(element.getId())) {
-            flowElementMap.put(element.getId(), element);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void removeFlowElement(String elementId) {
-        FlowElement element = flowElementMap.get(elementId);
-        if (element != null) {
-            flowElementList.remove(element);
-            flowElementMap.remove(element.getId());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void removeFlowElementFromMap(String elementId) {
-        if (StringUtils.isNotEmpty(elementId)) {
-            flowElementMap.remove(elementId);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Artifact getArtifact(String id) {
-        Artifact foundArtifact = null;
-        for (Artifact artifact : artifactList) {
-            if (id.equals(artifact.getId())) {
-                foundArtifact = artifact;
-                break;
-            }
-        }
-        return foundArtifact;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Collection<Artifact> getArtifacts() {
-        return artifactList;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addArtifact(Artifact artifact) {
-        artifactList.add(artifact);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void removeArtifact(String artifactId) {
-        Artifact artifact = getArtifact(artifactId);
-        if (artifact != null) {
-            artifactList.remove(artifact);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<String> getCandidateStarterUsers() {
-        return candidateStarterUsers;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setCandidateStarterUsers(List<String> candidateStarterUsers) {
-        this.candidateStarterUsers = candidateStarterUsers;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<String> getCandidateStarterGroups() {
-        return candidateStarterGroups;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setCandidateStarterGroups(List<String> candidateStarterGroups) {
-        this.candidateStarterGroups = candidateStarterGroups;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isCandidateStarterUsersDefined() {
-        return candidateStarterUsersDefined;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setCandidateStarterUsersDefined(boolean candidateStarterUsersDefined) {
-        this.candidateStarterUsersDefined = candidateStarterUsersDefined;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isCandidateStarterGroupsDefined() {
-        return candidateStarterGroupsDefined;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setCandidateStarterGroupsDefined(boolean candidateStarterGroupsDefined) {
-        this.candidateStarterGroupsDefined = candidateStarterGroupsDefined;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<EventListener> getEventListeners() {
-        return eventListeners;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setEventListeners(List<EventListener> eventListeners) {
-        this.eventListeners = eventListeners;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public <FlowElementType extends FlowElement> List<FlowElementType> findFlowElementsOfType(
-        Class<FlowElementType> type
-    ) {
-        return findFlowElementsOfType(type, true);
-    }
-
-    @SuppressWarnings("unchecked")
-    public <FlowElementType extends FlowElement> List<FlowElementType> findFlowElementsOfType(
-        Class<FlowElementType> type,
-        boolean goIntoSubprocesses
-    ) {
-        List<FlowElementType> foundFlowElements = new ArrayList<FlowElementType>();
-        for (FlowElement flowElement : this.getFlowElements()) {
-            if (type.isInstance(flowElement)) {
-                foundFlowElements.add((FlowElementType) flowElement);
-            }
-            if (flowElement instanceof SubProcess) {
-                if (goIntoSubprocesses) {
-                    foundFlowElements.addAll(findFlowElementsInSubProcessOfType((SubProcess) flowElement, type));
-                }
-            }
-        }
-        return foundFlowElements;
-    }
-
-    public <FlowElementType extends FlowElement> List<FlowElementType> findFlowElementsInSubProcessOfType(
-        SubProcess subProcess,
-        Class<FlowElementType> type
-    ) {
-        return findFlowElementsInSubProcessOfType(subProcess, type, true);
+    public <FlowElementType extends FlowElement> List<FlowElementType> findFlowElementsOfType(Class<FlowElementType> type) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
-    public <FlowElementType extends FlowElement> List<FlowElementType> findFlowElementsInSubProcessOfType(
-        SubProcess subProcess,
-        Class<FlowElementType> type,
-        boolean goIntoSubprocesses
-    ) {
-        List<FlowElementType> foundFlowElements = new ArrayList<FlowElementType>();
-        for (FlowElement flowElement : subProcess.getFlowElements()) {
-            if (type.isInstance(flowElement)) {
-                foundFlowElements.add((FlowElementType) flowElement);
-            }
-            if (flowElement instanceof SubProcess) {
-                if (goIntoSubprocesses) {
-                    foundFlowElements.addAll(findFlowElementsInSubProcessOfType((SubProcess) flowElement, type));
-                }
-            }
-        }
-        return foundFlowElements;
+    public <FlowElementType extends FlowElement> List<FlowElementType> findFlowElementsOfType(Class<FlowElementType> type, boolean goIntoSubprocesses) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public <FlowElementType extends FlowElement> List<FlowElementType> findFlowElementsInSubProcessOfType(SubProcess subProcess, Class<FlowElementType> type) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @SuppressWarnings("unchecked")
+    public <FlowElementType extends FlowElement> List<FlowElementType> findFlowElementsInSubProcessOfType(SubProcess subProcess, Class<FlowElementType> type, boolean goIntoSubprocesses) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public FlowElementsContainer findParent(FlowElement childElement) {
-        return findParent(childElement, this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public FlowElementsContainer findParent(FlowElement childElement, FlowElementsContainer flowElementsContainer) {
-        for (FlowElement flowElement : flowElementsContainer.getFlowElements()) {
-            if (childElement.getId() != null && childElement.getId().equals(flowElement.getId())) {
-                return flowElementsContainer;
-            }
-            if (flowElement instanceof FlowElementsContainer) {
-                FlowElementsContainer result = findParent(childElement, (FlowElementsContainer) flowElement);
-                if (result != null) {
-                    return result;
-                }
-            }
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Process clone() {
-        Process clone = new Process();
-        clone.setValues(this);
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setValues(Process otherElement) {
-        super.setValues(otherElement);
-
-        //    setBpmnModel(bpmnModel);
-        setName(otherElement.getName());
-        setExecutable(otherElement.isExecutable());
-        setDocumentation(otherElement.getDocumentation());
-        if (otherElement.getIoSpecification() != null) {
-            setIoSpecification(otherElement.getIoSpecification().clone());
-        }
-
-        executionListeners = new ArrayList<ActivitiListener>();
-        if (otherElement.getExecutionListeners() != null && !otherElement.getExecutionListeners().isEmpty()) {
-            for (ActivitiListener listener : otherElement.getExecutionListeners()) {
-                executionListeners.add(listener.clone());
-            }
-        }
-
-        candidateStarterUsers = new ArrayList<String>();
-        if (otherElement.getCandidateStarterUsers() != null && !otherElement.getCandidateStarterUsers().isEmpty()) {
-            candidateStarterUsers.addAll(otherElement.getCandidateStarterUsers());
-        }
-
-        candidateStarterGroups = new ArrayList<String>();
-        if (otherElement.getCandidateStarterGroups() != null && !otherElement.getCandidateStarterGroups().isEmpty()) {
-            candidateStarterGroups.addAll(otherElement.getCandidateStarterGroups());
-        }
-
-        eventListeners = new ArrayList<EventListener>();
-        if (otherElement.getEventListeners() != null && !otherElement.getEventListeners().isEmpty()) {
-            for (EventListener listener : otherElement.getEventListeners()) {
-                eventListeners.add(listener.clone());
-            }
-        }
-
-        /*
-         * This is required because data objects in Designer have no DI info and are added as properties, not flow elements
-         *
-         * Determine the differences between the 2 elements' data object
-         */
-        for (ValuedDataObject thisObject : getDataObjects()) {
-            boolean exists = false;
-            for (ValuedDataObject otherObject : otherElement.getDataObjects()) {
-                if (thisObject.getId().equals(otherObject.getId())) {
-                    exists = true;
-                }
-            }
-            if (!exists) {
-                // missing object
-                removeFlowElement(thisObject.getId());
-            }
-        }
-
-        dataObjects = new ArrayList<ValuedDataObject>();
-        if (otherElement.getDataObjects() != null && !otherElement.getDataObjects().isEmpty()) {
-            for (ValuedDataObject dataObject : otherElement.getDataObjects()) {
-                ValuedDataObject clone = dataObject.clone();
-                dataObjects.add(clone);
-                // add it to the list of FlowElements
-                // if it is already there, remove it first so order is same as
-                // data object list
-                removeFlowElement(clone.getId());
-                addFlowElement(clone);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<ValuedDataObject> getDataObjects() {
-        return dataObjects;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDataObjects(List<ValuedDataObject> dataObjects) {
-        this.dataObjects = dataObjects;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public FlowElement getInitialFlowElement() {
-        return initialFlowElement;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setInitialFlowElement(FlowElement initialFlowElement) {
-        this.initialFlowElement = initialFlowElement;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void accept(ReferenceOverrider referenceOverrider) {
-        getFlowElements().forEach(flowElement -> flowElement.accept(referenceOverrider));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

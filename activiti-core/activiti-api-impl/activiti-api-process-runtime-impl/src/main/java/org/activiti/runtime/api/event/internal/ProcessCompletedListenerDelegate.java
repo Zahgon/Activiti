@@ -29,29 +29,18 @@ public class ProcessCompletedListenerDelegate implements ActivitiEventListener {
 
     private ToProcessCompletedConverter processCompletedConverter;
 
-    public ProcessCompletedListenerDelegate(
-        List<ProcessRuntimeEventListener<ProcessCompletedEvent>> processRuntimeEventListeners,
-        ToProcessCompletedConverter processCompletedConverter
-    ) {
+    public ProcessCompletedListenerDelegate(List<ProcessRuntimeEventListener<ProcessCompletedEvent>> processRuntimeEventListeners, ToProcessCompletedConverter processCompletedConverter) {
         this.processRuntimeEventListeners = processRuntimeEventListeners;
         this.processCompletedConverter = processCompletedConverter;
     }
 
     @Override
     public void onEvent(ActivitiEvent event) {
-        if (event instanceof ActivitiEntityEvent) {
-            processCompletedConverter
-                .from((ActivitiEntityEvent) event)
-                .ifPresent(convertedEvent -> {
-                    for (ProcessRuntimeEventListener<ProcessCompletedEvent> listener : processRuntimeEventListeners) {
-                        listener.onEvent(convertedEvent);
-                    }
-                });
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isFailOnException() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

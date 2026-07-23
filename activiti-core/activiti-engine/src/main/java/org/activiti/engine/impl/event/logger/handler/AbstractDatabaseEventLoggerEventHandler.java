@@ -30,108 +30,54 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
-
  */
 public abstract class AbstractDatabaseEventLoggerEventHandler implements EventLoggerEventHandler {
 
     private static final Logger logger = LoggerFactory.getLogger(AbstractDatabaseEventLoggerEventHandler.class);
 
     protected ActivitiEvent event;
+
     protected Date timeStamp;
+
     protected ObjectMapper objectMapper;
 
-    public AbstractDatabaseEventLoggerEventHandler() {}
+    public AbstractDatabaseEventLoggerEventHandler() {
+    }
 
     protected EventLogEntryEntity createEventLogEntry(Map<String, Object> data) {
-        return createEventLogEntry(null, null, null, null, data);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    protected EventLogEntryEntity createEventLogEntry(
-        String processDefinitionId,
-        String processInstanceId,
-        String executionId,
-        String taskId,
-        Map<String, Object> data
-    ) {
-        return createEventLogEntry(
-            event.getType().name(),
-            processDefinitionId,
-            processInstanceId,
-            executionId,
-            taskId,
-            data
-        );
+    protected EventLogEntryEntity createEventLogEntry(String processDefinitionId, String processInstanceId, String executionId, String taskId, Map<String, Object> data) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    protected EventLogEntryEntity createEventLogEntry(
-        String type,
-        String processDefinitionId,
-        String processInstanceId,
-        String executionId,
-        String taskId,
-        Map<String, Object> data
-    ) {
-        EventLogEntryEntity eventLogEntry = Context.getCommandContext().getEventLogEntryEntityManager().create();
-        eventLogEntry.setProcessDefinitionId(processDefinitionId);
-        eventLogEntry.setProcessInstanceId(processInstanceId);
-        eventLogEntry.setExecutionId(executionId);
-        eventLogEntry.setTaskId(taskId);
-        eventLogEntry.setType(type);
-        eventLogEntry.setTimeStamp(timeStamp);
-        putInMapIfNotNull(data, Fields.TIMESTAMP, timeStamp);
-
-        // Current user
-        String userId = Authentication.getAuthenticatedUserId();
-        if (userId != null) {
-            eventLogEntry.setUserId(userId);
-            putInMapIfNotNull(data, "userId", userId);
-        }
-
-        // Current tenant
-        if (!data.containsKey(Fields.TENANT_ID) && processDefinitionId != null) {
-            ProcessDefinition processDefinition = ProcessDefinitionUtil.getProcessDefinition(processDefinitionId);
-            if (
-                processDefinition != null &&
-                !ProcessEngineConfigurationImpl.NO_TENANT_ID.equals(processDefinition.getTenantId())
-            ) {
-                putInMapIfNotNull(data, Fields.TENANT_ID, processDefinition.getTenantId());
-            }
-        }
-
-        try {
-            eventLogEntry.setData(objectMapper.writeValueAsBytes(data));
-        } catch (Exception e) {
-            logger.warn("Could not serialize event data. Data will not be written to the database", e);
-        }
-
-        return eventLogEntry;
+    protected EventLogEntryEntity createEventLogEntry(String type, String processDefinitionId, String processInstanceId, String executionId, String taskId, Map<String, Object> data) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setEvent(ActivitiEvent event) {
-        this.event = event;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setTimeStamp(Date timeStamp) {
-        this.timeStamp = timeStamp;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setObjectMapper(ObjectMapper objectMapper) {
-        this.objectMapper = objectMapper;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // Helper methods //////////////////////////////////////////////////////
-
     @SuppressWarnings("unchecked")
     public <T> T getEntityFromEvent() {
-        return (T) ((ActivitiEntityEvent) event).getEntity();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void putInMapIfNotNull(Map<String, Object> map, String key, Object value) {
-        if (value != null) {
-            map.put(key, value);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

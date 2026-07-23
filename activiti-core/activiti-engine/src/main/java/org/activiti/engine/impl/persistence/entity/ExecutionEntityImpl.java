@@ -37,78 +37,106 @@ public class ExecutionEntityImpl extends VariableScopeImpl implements ExecutionE
     private static final long serialVersionUID = 1L;
 
     // current position /////////////////////////////////////////////////////////
-
     protected FlowElement currentFlowElement;
-    protected ActivitiListener currentActivitiListener; // Only set when executing an execution listener
+
+    // Only set when executing an execution listener
+    protected ActivitiListener currentActivitiListener;
 
     /**
      * the process instance. this is the root of the execution tree. the processInstance of a process instance is a self reference.
      */
     protected ExecutionEntityImpl processInstance;
 
-    /** the parent execution */
+    /**
+     * the parent execution
+     */
     protected ExecutionEntityImpl parent;
 
-    /** nested executions representing scopes or concurrent paths */
+    /**
+     * nested executions representing scopes or concurrent paths
+     */
     protected List<ExecutionEntityImpl> executions;
 
-    /** super execution, not-null if this execution is part of a subprocess */
+    /**
+     * super execution, not-null if this execution is part of a subprocess
+     */
     protected ExecutionEntityImpl superExecution;
 
-    /** reference to a subprocessinstance, not-null if currently subprocess is started from this execution */
+    /**
+     * reference to a subprocessinstance, not-null if currently subprocess is started from this execution
+     */
     protected ExecutionEntityImpl subProcessInstance;
 
-    /** The tenant identifier (if any) */
+    /**
+     * The tenant identifier (if any)
+     */
     protected String tenantId = ProcessEngineConfiguration.NO_TENANT_ID;
+
     protected String name;
+
     protected String description;
+
     protected String localizedName;
+
     protected String localizedDescription;
 
     protected Date lockTime;
 
     // state/type of execution //////////////////////////////////////////////////
-
     protected boolean isActive = true;
+
     protected boolean isScope = true;
+
     protected boolean isConcurrent;
+
     protected boolean isEnded;
+
     protected boolean isEventScope;
+
     protected boolean isMultiInstanceRoot;
+
     protected boolean isCountEnabled;
 
     // events ///////////////////////////////////////////////////////////////////
-
     // TODO: still needed in v6?
-
     protected String eventName;
 
     // associated entities /////////////////////////////////////////////////////
-
     // (we cache associated entities here to minimize db queries)
     protected List<EventSubscriptionEntity> eventSubscriptions;
+
     protected List<JobEntity> jobs;
+
     protected List<TimerJobEntity> timerJobs;
+
     protected List<TaskEntity> tasks;
+
     protected List<IdentityLinkEntity> identityLinks;
 
     // cascade deletion ////////////////////////////////////////////////////////
-
     protected String deleteReason;
 
     protected int suspensionState = SuspensionState.ACTIVE.getStateCode();
 
     protected String startUserId;
+
     protected Date startTime;
 
     // CountingExecutionEntity
     protected int eventSubscriptionCount;
+
     protected int taskCount;
+
     protected int jobCount;
+
     protected int timerJobCount;
+
     protected int suspendedJobCount;
+
     protected int deadLetterJobCount;
+
     protected int variableCount;
+
     protected int identityLinkCount;
 
     /**
@@ -183,834 +211,583 @@ public class ExecutionEntityImpl extends VariableScopeImpl implements ExecutionE
     protected String superExecutionId;
 
     protected String rootProcessInstanceId;
+
     protected ExecutionEntityImpl rootProcessInstance;
 
     protected boolean forcedUpdate;
 
     protected List<VariableInstanceEntity> queryVariables;
 
-    protected boolean isDeleted; // TODO: should be in entity superclass probably
+    // TODO: should be in entity superclass probably
+    protected boolean isDeleted;
 
     protected String parentProcessInstanceId;
 
     private Integer appVersion;
 
-    public ExecutionEntityImpl() {}
+    public ExecutionEntityImpl() {
+    }
 
-    /**
-     * Static factory method: to be used when a new execution is created for the very first time/
-     * Calling this will make sure no extra db fetches are needed later on, as all collections
-     * will be populated with empty collections. If they would be null, it would trigger
-     * a database fetch for those relationship entities.
-     */
     public static ExecutionEntityImpl createWithEmptyRelationshipCollections() {
-        ExecutionEntityImpl execution = new ExecutionEntityImpl();
-        execution.executions = new ArrayList<ExecutionEntityImpl>(1);
-        execution.tasks = new ArrayList<TaskEntity>(1);
-        execution.variableInstances = new HashMap<String, VariableInstanceEntity>(1);
-        execution.jobs = new ArrayList<JobEntity>(1);
-        execution.timerJobs = new ArrayList<TimerJobEntity>(1);
-        execution.eventSubscriptions = new ArrayList<EventSubscriptionEntity>(1);
-        execution.identityLinks = new ArrayList<IdentityLinkEntity>(1);
-        return execution;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     //persistent state /////////////////////////////////////////////////////////
-
     public Object getPersistentState() {
-        Map<String, Object> persistentState = new HashMap<String, Object>();
-        persistentState.put("processDefinitionId", this.processDefinitionId);
-        persistentState.put("businessKey", this.businessKey);
-        persistentState.put("activityId", this.activityId);
-        persistentState.put("isActive", this.isActive);
-        persistentState.put("isConcurrent", this.isConcurrent);
-        persistentState.put("isScope", this.isScope);
-        persistentState.put("isEventScope", this.isEventScope);
-        persistentState.put("parentId", parentId);
-        persistentState.put("name", name);
-        persistentState.put("lockTime", lockTime);
-        persistentState.put("superExecution", this.superExecutionId);
-        persistentState.put("rootProcessInstanceId", this.rootProcessInstanceId);
-        if (forcedUpdate) {
-            persistentState.put("forcedUpdate", Boolean.TRUE);
-        }
-        persistentState.put("suspensionState", this.suspensionState);
-        persistentState.put("startTime", this.startTime);
-        persistentState.put("startUserId", this.startUserId);
-        persistentState.put("eventSubscriptionCount", eventSubscriptionCount);
-        persistentState.put("taskCount", taskCount);
-        persistentState.put("jobCount", jobCount);
-        persistentState.put("timerJobCount", timerJobCount);
-        persistentState.put("suspendedJobCount", suspendedJobCount);
-        persistentState.put("deadLetterJobCount", deadLetterJobCount);
-        persistentState.put("variableCount", variableCount);
-        persistentState.put("identityLinkCount", identityLinkCount);
-        return persistentState;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // The current flow element, will be filled during operation execution
-
     public FlowElement getCurrentFlowElement() {
-        if (currentFlowElement == null) {
-            String processDefinitionId = getProcessDefinitionId();
-            if (processDefinitionId != null) {
-                org.activiti.bpmn.model.Process process = ProcessDefinitionUtil.getProcess(processDefinitionId);
-                currentFlowElement = process.getFlowElement(getCurrentActivityId(), true);
-            }
-        }
-        return currentFlowElement;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setCurrentFlowElement(FlowElement currentFlowElement) {
-        this.currentFlowElement = currentFlowElement;
-        if (currentFlowElement != null) {
-            this.activityId = currentFlowElement.getId();
-        } else {
-            this.activityId = null;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ActivitiListener getCurrentActivitiListener() {
-        return currentActivitiListener;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setCurrentActivitiListener(ActivitiListener currentActivitiListener) {
-        this.currentActivitiListener = currentActivitiListener;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // executions ///////////////////////////////////////////////////////////////
-
-    /** ensures initialization and returns the non-null executions list */
     public List<ExecutionEntityImpl> getExecutions() {
-        ensureExecutionsInitialized();
-        return executions;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void addChildExecution(ExecutionEntity executionEntity) {
-        ensureExecutionsInitialized();
-        executions.add((ExecutionEntityImpl) executionEntity);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings({ "unchecked", "rawtypes" })
     protected void ensureExecutionsInitialized() {
-        if (executions == null) {
-            this.executions = (List) Context.getCommandContext()
-                .getExecutionEntityManager()
-                .findChildExecutionsByParentExecutionId(id);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // business key ////////////////////////////////////////////////////////////
-
     public String getBusinessKey() {
-        return businessKey;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setBusinessKey(String businessKey) {
-        this.businessKey = businessKey;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getProcessInstanceBusinessKey() {
-        return getProcessInstance().getBusinessKey();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // process definition ///////////////////////////////////////////////////////
-
     public void setProcessDefinitionId(String processDefinitionId) {
-        this.processDefinitionId = processDefinitionId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getProcessDefinitionId() {
-        return processDefinitionId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getProcessDefinitionKey() {
-        return processDefinitionKey;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setProcessDefinitionKey(String processDefinitionKey) {
-        this.processDefinitionKey = processDefinitionKey;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getProcessDefinitionName() {
-        return processDefinitionName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setProcessDefinitionName(String processDefinitionName) {
-        this.processDefinitionName = processDefinitionName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Integer getProcessDefinitionVersion() {
-        return processDefinitionVersion;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setProcessDefinitionVersion(Integer processDefinitionVersion) {
-        this.processDefinitionVersion = processDefinitionVersion;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getDeploymentId() {
-        return deploymentId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDeploymentId(String deploymentId) {
-        this.deploymentId = deploymentId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // process instance /////////////////////////////////////////////////////////
-
-    /** ensures initialization and returns the process instance. */
     public ExecutionEntityImpl getProcessInstance() {
-        ensureProcessInstanceInitialized();
-        return processInstance;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void ensureProcessInstanceInitialized() {
-        if ((processInstance == null) && (processInstanceId != null)) {
-            processInstance = (ExecutionEntityImpl) Context.getCommandContext()
-                .getExecutionEntityManager()
-                .findById(processInstanceId);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setProcessInstance(ExecutionEntity processInstance) {
-        this.processInstance = (ExecutionEntityImpl) processInstance;
-        if (processInstance != null) {
-            this.processInstanceId = this.processInstance.getId();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isProcessInstanceType() {
-        return parentId == null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // parent ///////////////////////////////////////////////////////////////////
-
-    /** ensures initialization and returns the parent */
     public ExecutionEntityImpl getParent() {
-        ensureParentInitialized();
-        return parent;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void ensureParentInitialized() {
-        if (parent == null && parentId != null) {
-            parent = (ExecutionEntityImpl) Context.getCommandContext().getExecutionEntityManager().findById(parentId);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setParent(ExecutionEntity parent) {
-        this.parent = (ExecutionEntityImpl) parent;
-
-        if (parent != null) {
-            this.parentId = parent.getId();
-        } else {
-            this.parentId = null;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // parent process instance id      /////////////////////////////////////////
-
     public String getParentProcessInstanceId() {
-        return parentProcessInstanceId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setParentProcessInstanceId(String parentProcessInstanceId) {
-        this.parentProcessInstanceId = parentProcessInstanceId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // super- and subprocess executions /////////////////////////////////////////
-
     public String getSuperExecutionId() {
-        return superExecutionId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ExecutionEntityImpl getSuperExecution() {
-        ensureSuperExecutionInitialized();
-        return superExecution;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setSuperExecution(ExecutionEntity superExecution) {
-        this.superExecution = (ExecutionEntityImpl) superExecution;
-        if (superExecution != null) {
-            superExecution.setSubProcessInstance(null);
-        }
-
-        if (superExecution != null) {
-            this.superExecutionId = ((ExecutionEntityImpl) superExecution).getId();
-            this.parentProcessInstanceId = superExecution.getProcessInstanceId();
-        } else {
-            this.superExecutionId = null;
-            this.parentProcessInstanceId = null;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void ensureSuperExecutionInitialized() {
-        if (superExecution == null && superExecutionId != null) {
-            superExecution = (ExecutionEntityImpl) Context.getCommandContext()
-                .getExecutionEntityManager()
-                .findById(superExecutionId);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ExecutionEntityImpl getSubProcessInstance() {
-        ensureSubProcessInstanceInitialized();
-        return subProcessInstance;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setSubProcessInstance(ExecutionEntity subProcessInstance) {
-        this.subProcessInstance = (ExecutionEntityImpl) subProcessInstance;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void ensureSubProcessInstanceInitialized() {
-        if (subProcessInstance == null) {
-            subProcessInstance = (ExecutionEntityImpl) Context.getCommandContext()
-                .getExecutionEntityManager()
-                .findSubProcessInstanceBySuperExecutionId(id);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ExecutionEntity getRootProcessInstance() {
-        ensureRootProcessInstanceInitialized();
-        return rootProcessInstance;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void ensureRootProcessInstanceInitialized() {
-        if (rootProcessInstance == null) {
-            rootProcessInstance = (ExecutionEntityImpl) Context.getCommandContext()
-                .getExecutionEntityManager()
-                .findById(rootProcessInstanceId);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setRootProcessInstance(ExecutionEntity rootProcessInstance) {
-        this.rootProcessInstance = (ExecutionEntityImpl) rootProcessInstance;
-
-        if (rootProcessInstance != null) {
-            this.rootProcessInstanceId = rootProcessInstance.getId();
-        } else {
-            this.rootProcessInstanceId = null;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getRootProcessInstanceId() {
-        return rootProcessInstanceId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setRootProcessInstanceId(String rootProcessInstanceId) {
-        this.rootProcessInstanceId = rootProcessInstanceId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isRootExecution() {
-        return id != null && id.equals(rootProcessInstanceId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // scopes ///////////////////////////////////////////////////////////////////
-
     public boolean isScope() {
-        return isScope;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setScope(boolean isScope) {
-        this.isScope = isScope;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void forceUpdate() {
-        this.forcedUpdate = true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // VariableScopeImpl methods //////////////////////////////////////////////////////////////////
-
     // TODO: this should ideally move to another place
     @Override
     protected void initializeVariableInstanceBackPointer(VariableInstanceEntity variableInstance) {
-        if (processInstanceId != null) {
-            variableInstance.setProcessInstanceId(processInstanceId);
-        } else {
-            variableInstance.setProcessInstanceId(id);
-        }
-        variableInstance.setExecutionId(id);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected Collection<VariableInstanceEntity> loadVariableInstances() {
-        return Context.getCommandContext().getVariableInstanceEntityManager().findVariableInstancesByExecutionId(id);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected VariableScopeImpl getParentVariableScope() {
-        return getParent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * used to calculate the sourceActivityExecution for method {@link #updateActivityInstanceIdInHistoricVariableUpdate(HistoricDetailVariableInstanceUpdateEntity, ExecutionEntityImpl)}
-     */
     protected ExecutionEntityImpl getSourceActivityExecution() {
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    protected VariableInstanceEntity createVariableInstance(
-        String variableName,
-        Object value,
-        ExecutionEntity sourceActivityExecution
-    ) {
-        VariableInstanceEntity result = super.createVariableInstance(variableName, value, sourceActivityExecution);
-
-        // Dispatch event, if needed
-        if (
-            Context.getProcessEngineConfiguration() != null &&
-            Context.getProcessEngineConfiguration().getEventDispatcher().isEnabled()
-        ) {
-            Context.getProcessEngineConfiguration()
-                .getEventDispatcher()
-                .dispatchEvent(
-                    ActivitiEventBuilder.createVariableEvent(
-                        ActivitiEventType.VARIABLE_CREATED,
-                        variableName,
-                        value,
-                        result.getType(),
-                        result.getTaskId(),
-                        result.getExecutionId(),
-                        getProcessInstanceId(),
-                        getProcessDefinitionId()
-                    )
-                );
-        }
-        return result;
+    protected VariableInstanceEntity createVariableInstance(String variableName, Object value, ExecutionEntity sourceActivityExecution) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    protected void updateVariableInstance(
-        VariableInstanceEntity variableInstance,
-        Object value,
-        ExecutionEntity sourceActivityExecution
-    ) {
-        Object previousValue = variableInstance.getValue();
-        super.updateVariableInstance(variableInstance, value, sourceActivityExecution);
-
-        // Dispatch event, if needed
-        if (
-            Context.getProcessEngineConfiguration() != null &&
-            Context.getProcessEngineConfiguration().getEventDispatcher().isEnabled()
-        ) {
-            Context.getProcessEngineConfiguration()
-                .getEventDispatcher()
-                .dispatchEvent(
-                    ActivitiEventBuilder.createVariableUpdateEvent(
-                        variableInstance,
-                        previousValue,
-                        getProcessInstanceId(),
-                        getProcessDefinitionId()
-                    )
-                );
-        }
+    protected void updateVariableInstance(VariableInstanceEntity variableInstance, Object value, ExecutionEntity sourceActivityExecution) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected VariableInstanceEntity getSpecificVariable(String variableName) {
-        CommandContext commandContext = Context.getCommandContext();
-        if (commandContext == null) {
-            throw new ActivitiException("lazy loading outside command context");
-        }
-        VariableInstanceEntity variableInstance = commandContext
-            .getVariableInstanceEntityManager()
-            .findVariableInstanceByExecutionAndName(id, variableName);
-
-        return variableInstance;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected List<VariableInstanceEntity> getSpecificVariables(Collection<String> variableNames) {
-        CommandContext commandContext = Context.getCommandContext();
-        if (commandContext == null) {
-            throw new ActivitiException("lazy loading outside command context");
-        }
-        return commandContext
-            .getVariableInstanceEntityManager()
-            .findVariableInstancesByExecutionAndNames(id, variableNames);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // event subscription support //////////////////////////////////////////////
-
     public List<EventSubscriptionEntity> getEventSubscriptions() {
-        ensureEventSubscriptionsInitialized();
-        return eventSubscriptions;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void ensureEventSubscriptionsInitialized() {
-        if (eventSubscriptions == null) {
-            eventSubscriptions = Context.getCommandContext()
-                .getEventSubscriptionEntityManager()
-                .findEventSubscriptionsByExecution(id);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // referenced job entities //////////////////////////////////////////////////
-
     public List<JobEntity> getJobs() {
-        ensureJobsInitialized();
-        return jobs;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void ensureJobsInitialized() {
-        if (jobs == null) {
-            jobs = Context.getCommandContext().getJobEntityManager().findJobsByExecutionId(id);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<TimerJobEntity> getTimerJobs() {
-        ensureTimerJobsInitialized();
-        return timerJobs;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void ensureTimerJobsInitialized() {
-        if (timerJobs == null) {
-            timerJobs = Context.getCommandContext().getTimerJobEntityManager().findJobsByExecutionId(id);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // referenced task entities ///////////////////////////////////////////////////
-
     protected void ensureTasksInitialized() {
-        if (tasks == null) {
-            tasks = Context.getCommandContext().getTaskEntityManager().findTasksByExecutionId(id);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<TaskEntity> getTasks() {
-        ensureTasksInitialized();
-        return tasks;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // identity links ///////////////////////////////////////////////////////////
-
     public List<IdentityLinkEntity> getIdentityLinks() {
-        ensureIdentityLinksInitialized();
-        return identityLinks;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void ensureIdentityLinksInitialized() {
-        if (identityLinks == null) {
-            identityLinks = Context.getCommandContext()
-                .getIdentityLinkEntityManager()
-                .findIdentityLinksByProcessInstanceId(id);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // getters and setters //////////////////////////////////////////////////////
-
     public String getProcessInstanceId() {
-        return processInstanceId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setProcessInstanceId(String processInstanceId) {
-        this.processInstanceId = processInstanceId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getParentId() {
-        return parentId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setParentId(String parentId) {
-        this.parentId = parentId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getActivityId() {
-        return activityId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isConcurrent() {
-        return isConcurrent;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setConcurrent(boolean isConcurrent) {
-        this.isConcurrent = isConcurrent;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isActive() {
-        return isActive;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setActive(boolean isActive) {
-        this.isActive = isActive;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void inactivate() {
-        this.isActive = false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isEnded() {
-        return isEnded;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setEnded(boolean isEnded) {
-        this.isEnded = isEnded;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getEventName() {
-        return eventName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setEventName(String eventName) {
-        this.eventName = eventName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getDeleteReason() {
-        return deleteReason;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDeleteReason(String deleteReason) {
-        this.deleteReason = deleteReason;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getSuspensionState() {
-        return suspensionState;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setSuspensionState(int suspensionState) {
-        this.suspensionState = suspensionState;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isSuspended() {
-        return suspensionState == SuspensionState.SUSPENDED.getStateCode();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isEventScope() {
-        return isEventScope;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setEventScope(boolean isEventScope) {
-        this.isEventScope = isEventScope;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isMultiInstanceRoot() {
-        return isMultiInstanceRoot;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setMultiInstanceRoot(boolean isMultiInstanceRoot) {
-        this.isMultiInstanceRoot = isMultiInstanceRoot;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isCountEnabled() {
-        return isCountEnabled;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setCountEnabled(boolean isCountEnabled) {
-        this.isCountEnabled = isCountEnabled;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getCurrentActivityId() {
-        return activityId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getName() {
-        if (localizedName != null && localizedName.length() > 0) {
-            return localizedName;
-        } else {
-            return name;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setName(String name) {
-        this.name = name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getDescription() {
-        if (localizedDescription != null && localizedDescription.length() > 0) {
-            return localizedDescription;
-        } else {
-            return description;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDescription(String description) {
-        this.description = description;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getLocalizedName() {
-        return localizedName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setLocalizedName(String localizedName) {
-        this.localizedName = localizedName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getLocalizedDescription() {
-        return localizedDescription;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setLocalizedDescription(String localizedDescription) {
-        this.localizedDescription = localizedDescription;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getTenantId() {
-        return tenantId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setTenantId(String tenantId) {
-        this.tenantId = tenantId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Date getLockTime() {
-        return lockTime;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setLockTime(Date lockTime) {
-        this.lockTime = lockTime;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Map<String, Object> getProcessVariables() {
-        Map<String, Object> variables = new HashMap<String, Object>();
-        if (queryVariables != null) {
-            for (VariableInstanceEntity variableInstance : queryVariables) {
-                if (variableInstance.getId() != null && variableInstance.getTaskId() == null) {
-                    variables.put(variableInstance.getName(), variableInstance.getValue());
-                }
-            }
-        }
-        return variables;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<VariableInstanceEntity> getQueryVariables() {
-        if (queryVariables == null && Context.getCommandContext() != null) {
-            queryVariables = new VariableInitializingList();
-        }
-        return queryVariables;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setQueryVariables(List<VariableInstanceEntity> queryVariables) {
-        this.queryVariables = queryVariables;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isDeleted() {
-        return isDeleted;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDeleted(boolean isDeleted) {
-        this.isDeleted = isDeleted;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getActivityName() {
-        return activityName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getStartUserId() {
-        return startUserId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setStartUserId(String startUserId) {
-        this.startUserId = startUserId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Date getStartTime() {
-        return startTime;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setStartTime(Date startTime) {
-        this.startTime = startTime;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getEventSubscriptionCount() {
-        return eventSubscriptionCount;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setEventSubscriptionCount(int eventSubscriptionCount) {
-        this.eventSubscriptionCount = eventSubscriptionCount;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getTaskCount() {
-        return taskCount;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setTaskCount(int taskCount) {
-        this.taskCount = taskCount;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getJobCount() {
-        return jobCount;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setJobCount(int jobCount) {
-        this.jobCount = jobCount;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getTimerJobCount() {
-        return timerJobCount;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setTimerJobCount(int timerJobCount) {
-        this.timerJobCount = timerJobCount;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getSuspendedJobCount() {
-        return suspendedJobCount;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setSuspendedJobCount(int suspendedJobCount) {
-        this.suspendedJobCount = suspendedJobCount;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getDeadLetterJobCount() {
-        return deadLetterJobCount;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDeadLetterJobCount(int deadLetterJobCount) {
-        this.deadLetterJobCount = deadLetterJobCount;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getVariableCount() {
-        return variableCount;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setVariableCount(int variableCount) {
-        this.variableCount = variableCount;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getIdentityLinkCount() {
-        return identityLinkCount;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setIdentityLinkCount(int identityLinkCount) {
-        this.identityLinkCount = identityLinkCount;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setAppVersion(Integer appVersion) {
-        this.appVersion = appVersion;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Integer getAppVersion() {
-        return appVersion;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     //toString /////////////////////////////////////////////////////////////////
-
     public String toString() {
-        if (isProcessInstanceType()) {
-            return "ProcessInstance[" + getId() + "]";
-        } else {
-            StringBuilder strb = new StringBuilder();
-            if (isScope) {
-                strb.append("Scoped execution[ id '" + getId() + "' ]");
-            } else if (isMultiInstanceRoot) {
-                strb.append("Multi instance root execution[ id '" + getId() + "' ]");
-            } else {
-                strb.append("Execution[ id '" + getId() + "' ]");
-            }
-            if (activityId != null) {
-                strb.append(" - activity '" + activityId);
-            }
-            if (parentId != null) {
-                strb.append(" - parent '" + parentId + "'");
-            }
-            return strb.toString();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

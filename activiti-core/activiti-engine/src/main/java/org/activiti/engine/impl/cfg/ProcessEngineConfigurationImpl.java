@@ -341,30 +341,37 @@ public abstract class ProcessEngineConfigurationImpl extends ProcessEngineConfig
     private static Logger log = LoggerFactory.getLogger(ProcessEngineConfigurationImpl.class);
 
     public static final String DB_SCHEMA_UPDATE_CREATE = "create";
+
     public static final String DB_SCHEMA_UPDATE_DROP_CREATE = "drop-create";
 
-    public static final String DEFAULT_WS_SYNC_FACTORY =
-        "org.activiti.engine.impl.webservice.CxfWebServiceClientFactory";
+    public static final String DEFAULT_WS_SYNC_FACTORY = "org.activiti.engine.impl.webservice.CxfWebServiceClientFactory";
 
     public static final String DEFAULT_MYBATIS_MAPPING_FILE = "org/activiti/db/mapping/mappings.xml";
 
     public static final int DEFAULT_GENERIC_MAX_LENGTH_STRING = 4000;
+
     public static final int DEFAULT_ORACLE_MAX_LENGTH_STRING = 2000;
 
     // SERVICES /////////////////////////////////////////////////////////////////
-
     protected RepositoryService repositoryService = new RepositoryServiceImpl();
+
     protected RuntimeService runtimeService = new RuntimeServiceImpl();
+
     protected HistoryService historyService = new HistoryServiceImpl(this);
+
     protected TaskService taskService = new TaskServiceImpl(this);
+
     protected ManagementService managementService = new ManagementServiceImpl();
+
     protected DynamicBpmnService dynamicBpmnService = new DynamicBpmnServiceImpl(this);
+
     protected UserGroupManager userGroupManager;
+
     private IntegrationContextService integrationContextService;
 
     // COMMAND EXECUTORS ////////////////////////////////////////////////////////
-
     protected CommandConfig defaultCommandConfig;
+
     protected CommandConfig schemaCommandConfig;
 
     protected CommandInterceptor commandInvoker;
@@ -373,127 +380,198 @@ public abstract class ProcessEngineConfigurationImpl extends ProcessEngineConfig
      * the configurable list which will be {@link #initInterceptorChain(java.util.List) processed} to build the {@link #commandExecutor}
      */
     protected List<CommandInterceptor> customPreCommandInterceptors;
+
     protected List<CommandInterceptor> customPostCommandInterceptors;
 
     protected List<CommandInterceptor> commandInterceptors;
 
-    /** this will be initialized during the configurationComplete() */
+    /**
+     * this will be initialized during the configurationComplete()
+     */
     protected CommandExecutor commandExecutor;
 
     // DATA MANAGERS /////////////////////////////////////////////////////////////
-
     protected AttachmentDataManager attachmentDataManager;
+
     protected ByteArrayDataManager byteArrayDataManager;
+
     protected CommentDataManager commentDataManager;
+
     protected DeploymentDataManager deploymentDataManager;
+
     protected EventLogEntryDataManager eventLogEntryDataManager;
+
     protected EventSubscriptionDataManager eventSubscriptionDataManager;
+
     protected ExecutionDataManager executionDataManager;
+
     protected HistoricActivityInstanceDataManager historicActivityInstanceDataManager;
+
     protected HistoricDetailDataManager historicDetailDataManager;
+
     protected HistoricIdentityLinkDataManager historicIdentityLinkDataManager;
+
     protected HistoricProcessInstanceDataManager historicProcessInstanceDataManager;
+
     protected HistoricTaskInstanceDataManager historicTaskInstanceDataManager;
+
     protected HistoricVariableInstanceDataManager historicVariableInstanceDataManager;
+
     protected IdentityLinkDataManager identityLinkDataManager;
+
     protected JobDataManager jobDataManager;
+
     protected TimerJobDataManager timerJobDataManager;
+
     protected SuspendedJobDataManager suspendedJobDataManager;
+
     protected DeadLetterJobDataManager deadLetterJobDataManager;
+
     protected ModelDataManager modelDataManager;
+
     protected ProcessDefinitionDataManager processDefinitionDataManager;
+
     protected ProcessDefinitionInfoDataManager processDefinitionInfoDataManager;
+
     protected PropertyDataManager propertyDataManager;
+
     protected ResourceDataManager resourceDataManager;
+
     protected TaskDataManager taskDataManager;
+
     protected VariableInstanceDataManager variableInstanceDataManager;
+
     private IntegrationContextDataManager integrationContextDataManager;
 
     // ENTITY MANAGERS ///////////////////////////////////////////////////////////
-
     protected AttachmentEntityManager attachmentEntityManager;
-    protected ByteArrayEntityManager byteArrayEntityManager;
-    protected CommentEntityManager commentEntityManager;
-    protected DeploymentEntityManager deploymentEntityManager;
-    protected EventLogEntryEntityManager eventLogEntryEntityManager;
-    protected EventSubscriptionEntityManager eventSubscriptionEntityManager;
-    protected ExecutionEntityManager executionEntityManager;
-    protected HistoricActivityInstanceEntityManager historicActivityInstanceEntityManager;
-    protected HistoricDetailEntityManager historicDetailEntityManager;
-    protected HistoricIdentityLinkEntityManager historicIdentityLinkEntityManager;
-    protected HistoricProcessInstanceEntityManager historicProcessInstanceEntityManager;
-    protected HistoricTaskInstanceEntityManager historicTaskInstanceEntityManager;
-    protected HistoricVariableInstanceEntityManager historicVariableInstanceEntityManager;
-    protected IdentityLinkEntityManager identityLinkEntityManager;
-    protected JobEntityManager jobEntityManager;
-    protected TimerJobEntityManager timerJobEntityManager;
-    protected SuspendedJobEntityManager suspendedJobEntityManager;
-    protected DeadLetterJobEntityManager deadLetterJobEntityManager;
-    protected ModelEntityManager modelEntityManager;
-    protected ProcessDefinitionEntityManager processDefinitionEntityManager;
-    protected ProcessDefinitionInfoEntityManager processDefinitionInfoEntityManager;
-    protected PropertyEntityManager propertyEntityManager;
-    protected ResourceEntityManager resourceEntityManager;
-    protected TableDataManager tableDataManager;
-    protected TaskEntityManager taskEntityManager;
-    protected VariableInstanceEntityManager variableInstanceEntityManager;
-    private IntegrationContextManager integrationContextManager;
-    private EventSubscriptionPayloadMappingProvider eventSubscriptionPayloadMappingProvider =
-        new EventSubscriptionPayloadMappingProvider() {};
-    // History Manager
 
+    protected ByteArrayEntityManager byteArrayEntityManager;
+
+    protected CommentEntityManager commentEntityManager;
+
+    protected DeploymentEntityManager deploymentEntityManager;
+
+    protected EventLogEntryEntityManager eventLogEntryEntityManager;
+
+    protected EventSubscriptionEntityManager eventSubscriptionEntityManager;
+
+    protected ExecutionEntityManager executionEntityManager;
+
+    protected HistoricActivityInstanceEntityManager historicActivityInstanceEntityManager;
+
+    protected HistoricDetailEntityManager historicDetailEntityManager;
+
+    protected HistoricIdentityLinkEntityManager historicIdentityLinkEntityManager;
+
+    protected HistoricProcessInstanceEntityManager historicProcessInstanceEntityManager;
+
+    protected HistoricTaskInstanceEntityManager historicTaskInstanceEntityManager;
+
+    protected HistoricVariableInstanceEntityManager historicVariableInstanceEntityManager;
+
+    protected IdentityLinkEntityManager identityLinkEntityManager;
+
+    protected JobEntityManager jobEntityManager;
+
+    protected TimerJobEntityManager timerJobEntityManager;
+
+    protected SuspendedJobEntityManager suspendedJobEntityManager;
+
+    protected DeadLetterJobEntityManager deadLetterJobEntityManager;
+
+    protected ModelEntityManager modelEntityManager;
+
+    protected ProcessDefinitionEntityManager processDefinitionEntityManager;
+
+    protected ProcessDefinitionInfoEntityManager processDefinitionInfoEntityManager;
+
+    protected PropertyEntityManager propertyEntityManager;
+
+    protected ResourceEntityManager resourceEntityManager;
+
+    protected TableDataManager tableDataManager;
+
+    protected TaskEntityManager taskEntityManager;
+
+    protected VariableInstanceEntityManager variableInstanceEntityManager;
+
+    private IntegrationContextManager integrationContextManager;
+
+    private EventSubscriptionPayloadMappingProvider eventSubscriptionPayloadMappingProvider = new EventSubscriptionPayloadMappingProvider() {
+    };
+
+    // History Manager
     protected HistoryManager historyManager;
 
     // Job Manager
-
     protected JobManager jobManager;
 
     // SESSION FACTORIES /////////////////////////////////////////////////////////
-
     protected List<SessionFactory> customSessionFactories;
+
     protected DbSqlSessionFactory dbSqlSessionFactory;
+
     protected Map<Class<?>, SessionFactory> sessionFactories;
 
     // CONFIGURATORS ////////////////////////////////////////////////////////////
+    // Enabled by default. In certain environments this should be set to false (eg osgi)
+    protected boolean enableConfiguratorServiceLoader = true;
 
-    protected boolean enableConfiguratorServiceLoader = true; // Enabled by default. In certain environments this should be set to false (eg osgi)
-    protected List<ProcessEngineConfigurator> configurators; // The injected configurators
-    protected List<ProcessEngineConfigurator> allConfigurators; // Including auto-discovered configurators
+    // The injected configurators
+    protected List<ProcessEngineConfigurator> configurators;
+
+    // Including auto-discovered configurators
+    protected List<ProcessEngineConfigurator> allConfigurators;
 
     // DEPLOYERS //////////////////////////////////////////////////////////////////
-
     protected BpmnDeployer bpmnDeployer;
+
     protected BpmnParser bpmnParser;
+
     protected ParsedDeploymentBuilderFactory parsedDeploymentBuilderFactory;
+
     protected TimerManager timerManager;
+
     protected EventSubscriptionManager eventSubscriptionManager;
+
     protected BpmnDeploymentHelper bpmnDeploymentHelper;
+
     protected CachingAndArtifactsManager cachingAndArtifactsManager;
+
     protected List<Deployer> customPreDeployers;
+
     protected List<Deployer> customPostDeployers;
+
     protected List<Deployer> deployers;
+
     protected DeploymentManager deploymentManager;
 
-    protected int processDefinitionCacheLimit = -1; // By default, no limit
+    // By default, no limit
+    protected int processDefinitionCacheLimit = -1;
+
     protected DeploymentCache<ProcessDefinitionCacheEntry> processDefinitionCache;
 
-    protected int processDefinitionInfoCacheLimit = -1; // By default, no limit
+    // By default, no limit
+    protected int processDefinitionInfoCacheLimit = -1;
+
     protected ProcessDefinitionInfoCache processDefinitionInfoCache;
 
     protected int knowledgeBaseCacheLimit = -1;
+
     protected DeploymentCache<Object> knowledgeBaseCache;
 
     // JOB EXECUTOR /////////////////////////////////////////////////////////////
-
     protected List<JobHandler> customJobHandlers;
+
     protected Map<String, JobHandler> jobHandlers;
 
     // HELPERS //////////////////////////////////////////////////////////////////
     protected ProcessInstanceHelper processInstanceHelper;
+
     protected ListenerNotificationHelper listenerNotificationHelper;
 
     // ASYNC EXECUTOR ///////////////////////////////////////////////////////////
-
     /**
      * The number of retries for a job.
      */
@@ -689,36 +767,42 @@ public abstract class ProcessEngineConfigurationImpl extends ProcessEngineConfig
     protected ExecuteAsyncRunnableFactory asyncExecutorExecuteAsyncRunnableFactory;
 
     // MYBATIS SQL SESSION FACTORY //////////////////////////////////////////////
-
     protected SqlSessionFactory sqlSessionFactory;
+
     protected TransactionFactory transactionFactory;
 
     protected Set<Class<?>> customMybatisMappers;
+
     protected Set<String> customMybatisXMLMappers;
 
     // ID GENERATOR ///////////////////////////////////////////////////////////////
-
     protected IdGenerator idGenerator;
+
     protected DataSource idGeneratorDataSource;
+
     protected String idGeneratorDataSourceJndiName;
 
     // BPMN PARSER //////////////////////////////////////////////////////////////
-
     protected List<BpmnParseHandler> preBpmnParseHandlers;
+
     protected List<BpmnParseHandler> postBpmnParseHandlers;
+
     protected List<BpmnParseHandler> customDefaultBpmnParseHandlers;
+
     protected ActivityBehaviorFactory activityBehaviorFactory;
+
     protected ListenerFactory listenerFactory;
+
     protected BpmnParseFactory bpmnParseFactory;
 
     // PROCESS VALIDATION //////////////////////////////////////////////////////////////
-
     protected ProcessValidator processValidator;
 
     // OTHER //////////////////////////////////////////////////////////////////////
-
     protected List<VariableType> customPreVariableTypes;
+
     protected List<VariableType> customPostVariableTypes;
+
     protected VariableTypes variableTypes;
 
     /**
@@ -736,26 +820,37 @@ public abstract class ProcessEngineConfigurationImpl extends ProcessEngineConfig
     protected boolean serializableVariableTypeTrackDeserializedObjects = true;
 
     protected boolean serializePOJOsInVariablesToJson = false;
+
     protected String javaClassFieldForJackson = JsonTypeInfo.Id.CLASS.getDefaultPropertyName();
 
     protected ExpressionManager expressionManager;
+
     protected List<String> customScriptingEngineClasses;
+
     protected ScriptingEngines scriptingEngines;
+
     protected List<ResolverFactory> resolverFactories;
+
     protected List<CustomFunctionProvider> customFunctionProviders;
+
     private List<ELResolver> customELResolvers;
 
     protected BusinessCalendarManager businessCalendarManager;
 
     protected int executionQueryLimit = 20000;
+
     protected int taskQueryLimit = 20000;
+
     protected int historicTaskQueryLimit = 20000;
+
     protected int historicProcessInstancesQueryLimit = 20000;
 
     protected String wsSyncFactoryClassName = DEFAULT_WS_SYNC_FACTORY;
+
     protected ConcurrentMap<QName, URL> wsOverridenEndpointAddresses = new ConcurrentHashMap<QName, URL>();
 
     protected CommandContextFactory commandContextFactory;
+
     protected TransactionContextFactory transactionContextFactory;
 
     protected boolean isRollbackDeployment;
@@ -765,6 +860,7 @@ public abstract class ProcessEngineConfigurationImpl extends ProcessEngineConfig
     protected DelegateInterceptor delegateInterceptor;
 
     protected Map<String, EventHandler> eventHandlers;
+
     protected List<EventHandler> customEventHandlers;
 
     protected FailedJobCommandFactory failedJobCommandFactory;
@@ -784,11 +880,15 @@ public abstract class ProcessEngineConfigurationImpl extends ProcessEngineConfig
      * The default setting is quite low, as not to surprise anyone with sudden memory spikes. Change it to something higher if the environment Activiti runs in allows it.
      */
     protected int batchSizeProcessInstances = 25;
+
     protected int batchSizeTasks = 25;
 
     protected boolean enableEventDispatcher = true;
+
     protected ActivitiEventDispatcher eventDispatcher;
+
     protected List<ActivitiEventListener> eventListeners;
+
     protected Map<String, List<ActivitiEventListener>> typedEventListeners;
 
     // Event logging to database
@@ -804,8 +904,7 @@ public abstract class ProcessEngineConfigurationImpl extends ProcessEngineConfig
      *
      * @since 5.21
      */
-    protected DelegateExpressionFieldInjectionMode delegateExpressionFieldInjectionMode =
-        DelegateExpressionFieldInjectionMode.MIXED;
+    protected DelegateExpressionFieldInjectionMode delegateExpressionFieldInjectionMode = DelegateExpressionFieldInjectionMode.MIXED;
 
     /**
      *  Define a max length for storing String variable types in the database.
@@ -828,7 +927,8 @@ public abstract class ProcessEngineConfigurationImpl extends ProcessEngineConfig
      */
     protected int maxNrOfStatementsInBulkInsert = 100;
 
-    public int DEFAULT_MAX_NR_OF_STATEMENTS_BULK_INSERT_SQL_SERVER = 70; // currently Execution has most params (28). 2000 / 28 = 71.
+    // currently Execution has most params (28). 2000 / 28 = 71.
+    public int DEFAULT_MAX_NR_OF_STATEMENTS_BULK_INSERT_SQL_SERVER = 70;
 
     protected ObjectMapper objectMapper = new ObjectMapper();
 
@@ -857,1531 +957,475 @@ public abstract class ProcessEngineConfigurationImpl extends ProcessEngineConfig
 
     // buildProcessEngine
     // ///////////////////////////////////////////////////////
-
     @Override
     public ProcessEngine buildProcessEngine() {
-        init();
-        ProcessEngineImpl processEngine = new ProcessEngineImpl(this);
-        postProcessEngineInitialisation();
-
-        return processEngine;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // init
     // /////////////////////////////////////////////////////////////////////
-
     public void init() {
-        initConfigurators();
-        configuratorsBeforeInit();
-        initHistoryLevel();
-        initExpressionManager();
-
-        if (usingRelationalDatabase) {
-            initDataSource();
-        }
-
-        initAgendaFactory();
-        initHelpers();
-        initVariableTypes();
-        initBeans();
-        initScriptingEngines();
-        initClock();
-        initBusinessCalendarManager();
-        initCommandContextFactory();
-        initTransactionContextFactory();
-        initCommandExecutors();
-        initServices();
-        initIdGenerator();
-        initBehaviorFactory();
-        initListenerFactory();
-        initBpmnParser();
-        initProcessDefinitionCache();
-        initProcessDefinitionInfoCache();
-        initKnowledgeBaseCache();
-        initJobHandlers();
-        initJobManager();
-        initAsyncExecutor();
-
-        initTransactionFactory();
-
-        if (usingRelationalDatabase) {
-            initSqlSessionFactory();
-        }
-
-        initSessionFactories();
-        initDataManagers();
-        initEntityManagers();
-        initHistoryManager();
-        initJpa();
-        initDeployers();
-        initDelegateInterceptor();
-        initEventHandlers();
-        initFailedJobCommandFactory();
-        initEventDispatcher();
-        initProcessValidator();
-        initDatabaseEventLogging();
-        configuratorsAfterInit();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // failedJobCommandFactory
     // ////////////////////////////////////////////////////////
-
     public void initFailedJobCommandFactory() {
-        if (failedJobCommandFactory == null) {
-            failedJobCommandFactory = new DefaultFailedJobCommandFactory();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // command executors
     // ////////////////////////////////////////////////////////
-
     public void initCommandExecutors() {
-        initDefaultCommandConfig();
-        initSchemaCommandConfig();
-        initCommandInvoker();
-        initCommandInterceptors();
-        initCommandExecutor();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void initDefaultCommandConfig() {
-        if (defaultCommandConfig == null) {
-            defaultCommandConfig = new CommandConfig();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void initSchemaCommandConfig() {
-        if (schemaCommandConfig == null) {
-            schemaCommandConfig = new CommandConfig().transactionNotSupported();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void initCommandInvoker() {
-        if (commandInvoker == null) {
-            if (enableVerboseExecutionTreeLogging) {
-                commandInvoker = new DebugCommandInvoker();
-            } else {
-                commandInvoker = new CommandInvoker();
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void initCommandInterceptors() {
-        if (commandInterceptors == null) {
-            commandInterceptors = new ArrayList<CommandInterceptor>();
-            if (customPreCommandInterceptors != null) {
-                commandInterceptors.addAll(customPreCommandInterceptors);
-            }
-            commandInterceptors.addAll(getDefaultCommandInterceptors());
-            if (customPostCommandInterceptors != null) {
-                commandInterceptors.addAll(customPostCommandInterceptors);
-            }
-            commandInterceptors.add(commandInvoker);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Collection<? extends CommandInterceptor> getDefaultCommandInterceptors() {
-        List<CommandInterceptor> interceptors = new ArrayList<CommandInterceptor>();
-        interceptors.add(new LogInterceptor());
-
-        CommandInterceptor transactionInterceptor = createTransactionInterceptor();
-        if (transactionInterceptor != null) {
-            interceptors.add(transactionInterceptor);
-        }
-
-        if (commandContextFactory != null) {
-            interceptors.add(new CommandContextInterceptor(commandContextFactory, this));
-        }
-
-        if (transactionContextFactory != null) {
-            interceptors.add(new TransactionContextInterceptor(transactionContextFactory));
-        }
-
-        return interceptors;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void initCommandExecutor() {
-        if (commandExecutor == null) {
-            CommandInterceptor first = initInterceptorChain(commandInterceptors);
-            commandExecutor = new CommandExecutorImpl(getDefaultCommandConfig(), first);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CommandInterceptor initInterceptorChain(List<CommandInterceptor> chain) {
-        if (chain == null || chain.isEmpty()) {
-            throw new ActivitiException("invalid command interceptor chain configuration: " + chain);
-        }
-        for (int i = 0; i < chain.size() - 1; i++) {
-            chain.get(i).setNext(chain.get(i + 1));
-        }
-        return chain.getFirst();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public abstract CommandInterceptor createTransactionInterceptor();
 
     // services
     // /////////////////////////////////////////////////////////////////
-
     public void initServices() {
-        initService(repositoryService);
-        initService(runtimeService);
-        initService(historyService);
-        initService(taskService);
-        initService(managementService);
-        initService(dynamicBpmnService);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void initService(Object service) {
-        if (service instanceof ServiceImpl) {
-            ((ServiceImpl) service).setCommandExecutor(commandExecutor);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // DataSource
     // ///////////////////////////////////////////////////////////////
-
     public void initDataSource() {
-        if (dataSource == null) {
-            if (dataSourceJndiName != null) {
-                try {
-                    dataSource = (DataSource) new InitialContext().lookup(dataSourceJndiName);
-                } catch (Exception e) {
-                    throw new ActivitiException(
-                        "couldn't lookup datasource from " + dataSourceJndiName + ": " + e.getMessage(),
-                        e
-                    );
-                }
-            } else if (jdbcUrl != null) {
-                if ((jdbcDriver == null) || (jdbcUsername == null)) {
-                    throw new ActivitiException(
-                        "DataSource or JDBC properties have to be specified in a process engine configuration"
-                    );
-                }
-
-                log.debug("initializing datasource to db: {}", jdbcUrl);
-
-                PooledDataSource pooledDataSource = new PooledDataSource(
-                    ReflectUtil.getClassLoader(),
-                    jdbcDriver,
-                    jdbcUrl,
-                    jdbcUsername,
-                    jdbcPassword
-                );
-
-                if (jdbcMaxActiveConnections > 0) {
-                    pooledDataSource.setPoolMaximumActiveConnections(jdbcMaxActiveConnections);
-                }
-                if (jdbcMaxIdleConnections > 0) {
-                    pooledDataSource.setPoolMaximumIdleConnections(jdbcMaxIdleConnections);
-                }
-                if (jdbcMaxCheckoutTime > 0) {
-                    pooledDataSource.setPoolMaximumCheckoutTime(jdbcMaxCheckoutTime);
-                }
-                if (jdbcMaxWaitTime > 0) {
-                    pooledDataSource.setPoolTimeToWait(jdbcMaxWaitTime);
-                }
-                if (jdbcPingEnabled) {
-                    pooledDataSource.setPoolPingEnabled(true);
-                    if (jdbcPingQuery != null) {
-                        pooledDataSource.setPoolPingQuery(jdbcPingQuery);
-                    }
-                    pooledDataSource.setPoolPingConnectionsNotUsedFor(jdbcPingConnectionNotUsedFor);
-                }
-                if (jdbcDefaultTransactionIsolationLevel > 0) {
-                    pooledDataSource.setDefaultTransactionIsolationLevel(jdbcDefaultTransactionIsolationLevel);
-                }
-                dataSource = pooledDataSource;
-            }
-
-            if (dataSource instanceof PooledDataSource) {
-                // ACT-233: connection pool of Ibatis is not properly
-                // initialized if this is not called!
-                ((PooledDataSource) dataSource).forceCloseAll();
-            }
-        }
-
-        if (databaseType == null) {
-            initDatabaseType();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected static Properties databaseVendorMappings = getDefaultDatabaseTypeMappings();
 
     public static final String DATABASE_TYPE_H2 = "h2";
+
     public static final String DATABASE_TYPE_HSQL = "hsql";
+
     public static final String DATABASE_TYPE_MYSQL = "mysql";
+
     public static final String DATABASE_TYPE_ORACLE = "oracle";
+
     public static final String DATABASE_TYPE_POSTGRES = "postgres";
+
     public static final String DATABASE_TYPE_MSSQL = "mssql";
+
     public static final String DATABASE_TYPE_MARIADB = "mariadb";
+
     public static final String DATABASE_TYPE_DB2 = "db2";
 
     public static Properties getDefaultDatabaseTypeMappings() {
-        Properties databaseTypeMappings = new Properties();
-        databaseTypeMappings.setProperty("H2", DATABASE_TYPE_H2);
-        databaseTypeMappings.setProperty("HSQL Database Engine", DATABASE_TYPE_HSQL);
-        databaseTypeMappings.setProperty("MySQL", DATABASE_TYPE_MYSQL);
-        databaseTypeMappings.setProperty("Oracle", DATABASE_TYPE_ORACLE);
-        databaseTypeMappings.setProperty("PostgreSQL", DATABASE_TYPE_POSTGRES);
-        databaseTypeMappings.setProperty("Microsoft SQL Server", DATABASE_TYPE_MSSQL);
-        databaseTypeMappings.setProperty(DATABASE_TYPE_DB2, DATABASE_TYPE_DB2);
-        databaseTypeMappings.setProperty("DB2", DATABASE_TYPE_DB2);
-        databaseTypeMappings.setProperty("DB2/NT", DATABASE_TYPE_DB2);
-        databaseTypeMappings.setProperty("DB2/NT64", DATABASE_TYPE_DB2);
-        databaseTypeMappings.setProperty("DB2 UDP", DATABASE_TYPE_DB2);
-        databaseTypeMappings.setProperty("DB2/LINUX", DATABASE_TYPE_DB2);
-        databaseTypeMappings.setProperty("DB2/LINUX390", DATABASE_TYPE_DB2);
-        databaseTypeMappings.setProperty("DB2/LINUXX8664", DATABASE_TYPE_DB2);
-        databaseTypeMappings.setProperty("DB2/LINUXZ64", DATABASE_TYPE_DB2);
-        databaseTypeMappings.setProperty("DB2/LINUXPPC64", DATABASE_TYPE_DB2);
-        databaseTypeMappings.setProperty("DB2/LINUXPPC64LE", DATABASE_TYPE_DB2);
-        databaseTypeMappings.setProperty("DB2/400 SQL", DATABASE_TYPE_DB2);
-        databaseTypeMappings.setProperty("DB2/6000", DATABASE_TYPE_DB2);
-        databaseTypeMappings.setProperty("DB2 UDB iSeries", DATABASE_TYPE_DB2);
-        databaseTypeMappings.setProperty("DB2/AIX64", DATABASE_TYPE_DB2);
-        databaseTypeMappings.setProperty("DB2/HPUX", DATABASE_TYPE_DB2);
-        databaseTypeMappings.setProperty("DB2/HP64", DATABASE_TYPE_DB2);
-        databaseTypeMappings.setProperty("DB2/SUN", DATABASE_TYPE_DB2);
-        databaseTypeMappings.setProperty("DB2/SUN64", DATABASE_TYPE_DB2);
-        databaseTypeMappings.setProperty("DB2/PTX", DATABASE_TYPE_DB2);
-        databaseTypeMappings.setProperty("DB2/2", DATABASE_TYPE_DB2);
-        databaseTypeMappings.setProperty("DB2 UDB AS400", DATABASE_TYPE_DB2);
-        databaseTypeMappings.setProperty("MariaDB", DATABASE_TYPE_MARIADB);
-        return databaseTypeMappings;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void initDatabaseType() {
-        Connection connection = null;
-        try {
-            connection = dataSource.getConnection();
-            DatabaseMetaData databaseMetaData = connection.getMetaData();
-            String databaseProductName = databaseMetaData.getDatabaseProductName();
-            log.debug("database product name: '{}'", databaseProductName);
-            String databaseVendor = databaseVendorMappings.getProperty(databaseProductName);
-            if (databaseVendor == null) {
-                throw new ActivitiException(
-                    "couldn't deduct database vendor from database product name '" + databaseProductName + "'"
-                );
-            }
-
-            databaseType = databaseVendor;
-
-            switch (databaseVendor) {
-                case DATABASE_TYPE_MYSQL:
-                    String databaseProductVersion = databaseMetaData.getDatabaseProductVersion();
-                    if (databaseProductVersion.toLowerCase().contains(DATABASE_TYPE_MARIADB)) {
-                        databaseType = DATABASE_TYPE_MARIADB;
-                    }
-                    break;
-                // Special care for MSSQL, as it has a hard limit of 2000 params per statement (incl bulk statement).
-                // Especially with executions, with 100 as default, this limit is passed.
-                case DATABASE_TYPE_MSSQL:
-                    maxNrOfStatementsInBulkInsert = DEFAULT_MAX_NR_OF_STATEMENTS_BULK_INSERT_SQL_SERVER;
-                    break;
-            }
-            log.debug("using database type: {}", databaseType);
-        } catch (SQLException e) {
-            log.error("Exception while initializing Database connection", e);
-        } finally {
-            try {
-                if (connection != null) {
-                    connection.close();
-                }
-            } catch (SQLException e) {
-                log.error("Exception while closing the Database connection", e);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // myBatis SqlSessionFactory
     // ////////////////////////////////////////////////
-
     public void initTransactionFactory() {
-        if (transactionFactory == null) {
-            if (transactionsExternallyManaged) {
-                transactionFactory = new ManagedTransactionFactory();
-            } else {
-                transactionFactory = new JdbcTransactionFactory();
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void initSqlSessionFactory() {
-        if (sqlSessionFactory == null) {
-            InputStream inputStream = null;
-            try {
-                inputStream = getMyBatisXmlConfigurationStream();
-
-                Environment environment = new Environment("default", transactionFactory, dataSource);
-                Reader reader = new InputStreamReader(inputStream);
-                Properties properties = new Properties();
-                properties.put("prefix", databaseTablePrefix);
-                String wildcardEscapeClause = "";
-                if ((databaseWildcardEscapeCharacter != null) && (databaseWildcardEscapeCharacter.length() != 0)) {
-                    wildcardEscapeClause = " escape '" + databaseWildcardEscapeCharacter + "'";
-                }
-                properties.put("wildcardEscapeClause", wildcardEscapeClause);
-                //set default properties
-                properties.put("limitBefore", "");
-                properties.put("limitAfter", "");
-                properties.put("limitBetween", "");
-                properties.put("limitOuterJoinBetween", "");
-                properties.put("limitBeforeNativeQuery", "");
-                properties.put("orderBy", "order by ${orderByColumns}");
-                properties.put("blobType", "BLOB");
-                properties.put("boolValue", "TRUE");
-
-                if (databaseType != null) {
-                    properties.load(getResourceAsStream("org/activiti/db/properties/" + databaseType + ".properties"));
-                }
-
-                Configuration configuration = initMybatisConfiguration(environment, reader, properties);
-                sqlSessionFactory = new DefaultSqlSessionFactory(configuration);
-            } catch (Exception e) {
-                throw new ActivitiException("Error while building ibatis SqlSessionFactory: " + e.getMessage(), e);
-            } finally {
-                IoUtil.closeSilently(inputStream);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Configuration initMybatisConfiguration(Environment environment, Reader reader, Properties properties) {
-        XMLConfigBuilder parser = new XMLConfigBuilder(reader, "", properties);
-        Configuration configuration = parser.getConfiguration();
-
-        if (databaseType != null) {
-            configuration.setDatabaseId(databaseType);
-        }
-
-        configuration.setEnvironment(environment);
-
-        initMybatisTypeHandlers(configuration);
-        initCustomMybatisMappers(configuration);
-
-        configuration = parseMybatisConfiguration(configuration, parser);
-        return configuration;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void initMybatisTypeHandlers(Configuration configuration) {
-        configuration
-            .getTypeHandlerRegistry()
-            .register(VariableType.class, JdbcType.VARCHAR, new IbatisVariableTypeHandler());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void initCustomMybatisMappers(Configuration configuration) {
-        if (getCustomMybatisMappers() != null) {
-            for (Class<?> clazz : getCustomMybatisMappers()) {
-                configuration.addMapper(clazz);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Configuration parseMybatisConfiguration(Configuration configuration, XMLConfigBuilder parser) {
-        return parseCustomMybatisXMLMappers(parser.parse());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Configuration parseCustomMybatisXMLMappers(Configuration configuration) {
-        if (
-            getCustomMybatisXMLMappers() != null // see XMLConfigBuilder.mapperElement()
-        ) for (String resource : getCustomMybatisXMLMappers()) {
-            XMLMapperBuilder mapperParser = new XMLMapperBuilder(
-                getResourceAsStream(resource),
-                configuration,
-                resource,
-                configuration.getSqlFragments()
-            );
-            mapperParser.parse();
-        }
-        return configuration;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected InputStream getResourceAsStream(String resource) {
-        return ReflectUtil.getResourceAsStream(resource);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public InputStream getMyBatisXmlConfigurationStream() {
-        return getResourceAsStream(DEFAULT_MYBATIS_MAPPING_FILE);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Set<Class<?>> getCustomMybatisMappers() {
-        return customMybatisMappers;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setCustomMybatisMappers(Set<Class<?>> customMybatisMappers) {
-        this.customMybatisMappers = customMybatisMappers;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Set<String> getCustomMybatisXMLMappers() {
-        return customMybatisXMLMappers;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setCustomMybatisXMLMappers(Set<String> customMybatisXMLMappers) {
-        this.customMybatisXMLMappers = customMybatisXMLMappers;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // Data managers ///////////////////////////////////////////////////////////
-
     public void initDataManagers() {
-        if (attachmentDataManager == null) {
-            attachmentDataManager = new MybatisAttachmentDataManager(this);
-        }
-        if (byteArrayDataManager == null) {
-            byteArrayDataManager = new MybatisByteArrayDataManager(this);
-        }
-        if (commentDataManager == null) {
-            commentDataManager = new MybatisCommentDataManager(this);
-        }
-        if (deploymentDataManager == null) {
-            deploymentDataManager = new MybatisDeploymentDataManager(this);
-        }
-        if (eventLogEntryDataManager == null) {
-            eventLogEntryDataManager = new MybatisEventLogEntryDataManager(this);
-        }
-        if (eventSubscriptionDataManager == null) {
-            eventSubscriptionDataManager = new MybatisEventSubscriptionDataManager(this);
-        }
-        if (executionDataManager == null) {
-            executionDataManager = new MybatisExecutionDataManager(this);
-        }
-        if (historicActivityInstanceDataManager == null) {
-            historicActivityInstanceDataManager = new MybatisHistoricActivityInstanceDataManager(this);
-        }
-        if (historicDetailDataManager == null) {
-            historicDetailDataManager = new MybatisHistoricDetailDataManager(this);
-        }
-        if (historicIdentityLinkDataManager == null) {
-            historicIdentityLinkDataManager = new MybatisHistoricIdentityLinkDataManager(this);
-        }
-        if (historicProcessInstanceDataManager == null) {
-            historicProcessInstanceDataManager = new MybatisHistoricProcessInstanceDataManager(this);
-        }
-        if (historicTaskInstanceDataManager == null) {
-            historicTaskInstanceDataManager = new MybatisHistoricTaskInstanceDataManager(this);
-        }
-        if (historicVariableInstanceDataManager == null) {
-            historicVariableInstanceDataManager = new MybatisHistoricVariableInstanceDataManager(this);
-        }
-        if (identityLinkDataManager == null) {
-            identityLinkDataManager = new MybatisIdentityLinkDataManager(this);
-        }
-        if (jobDataManager == null) {
-            jobDataManager = new MybatisJobDataManager(this);
-        }
-        if (timerJobDataManager == null) {
-            timerJobDataManager = new MybatisTimerJobDataManager(this);
-        }
-        if (suspendedJobDataManager == null) {
-            suspendedJobDataManager = new MybatisSuspendedJobDataManager(this);
-        }
-        if (deadLetterJobDataManager == null) {
-            deadLetterJobDataManager = new MybatisDeadLetterJobDataManager(this);
-        }
-        if (modelDataManager == null) {
-            modelDataManager = new MybatisModelDataManager(this);
-        }
-        if (processDefinitionDataManager == null) {
-            processDefinitionDataManager = new MybatisProcessDefinitionDataManager(this);
-        }
-        if (processDefinitionInfoDataManager == null) {
-            processDefinitionInfoDataManager = new MybatisProcessDefinitionInfoDataManager(this);
-        }
-        if (propertyDataManager == null) {
-            propertyDataManager = new MybatisPropertyDataManager(this);
-        }
-        if (resourceDataManager == null) {
-            resourceDataManager = new MybatisResourceDataManager(this);
-        }
-        if (taskDataManager == null) {
-            taskDataManager = new MybatisTaskDataManager(this);
-        }
-        if (variableInstanceDataManager == null) {
-            variableInstanceDataManager = new MybatisVariableInstanceDataManager(this);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // Entity managers //////////////////////////////////////////////////////////
-
     public void initEntityManagers() {
-        if (attachmentEntityManager == null) {
-            attachmentEntityManager = new AttachmentEntityManagerImpl(this, attachmentDataManager);
-        }
-        if (byteArrayEntityManager == null) {
-            byteArrayEntityManager = new ByteArrayEntityManagerImpl(this, byteArrayDataManager);
-        }
-        if (commentEntityManager == null) {
-            commentEntityManager = new CommentEntityManagerImpl(this, commentDataManager);
-        }
-        if (deploymentEntityManager == null) {
-            deploymentEntityManager = new DeploymentEntityManagerImpl(this, deploymentDataManager);
-        }
-        if (eventLogEntryEntityManager == null) {
-            eventLogEntryEntityManager = new EventLogEntryEntityManagerImpl(this, eventLogEntryDataManager);
-        }
-        if (eventSubscriptionEntityManager == null) {
-            eventSubscriptionEntityManager = new EventSubscriptionEntityManagerImpl(this, eventSubscriptionDataManager);
-        }
-        if (executionEntityManager == null) {
-            executionEntityManager = new ExecutionEntityManagerImpl(this, executionDataManager);
-        }
-        if (historicActivityInstanceEntityManager == null) {
-            historicActivityInstanceEntityManager = new HistoricActivityInstanceEntityManagerImpl(
-                this,
-                historicActivityInstanceDataManager
-            );
-        }
-        if (historicDetailEntityManager == null) {
-            historicDetailEntityManager = new HistoricDetailEntityManagerImpl(this, historicDetailDataManager);
-        }
-        if (historicIdentityLinkEntityManager == null) {
-            historicIdentityLinkEntityManager = new HistoricIdentityLinkEntityManagerImpl(
-                this,
-                historicIdentityLinkDataManager
-            );
-        }
-        if (historicProcessInstanceEntityManager == null) {
-            historicProcessInstanceEntityManager = new HistoricProcessInstanceEntityManagerImpl(
-                this,
-                historicProcessInstanceDataManager
-            );
-        }
-        if (historicTaskInstanceEntityManager == null) {
-            historicTaskInstanceEntityManager = new HistoricTaskInstanceEntityManagerImpl(
-                this,
-                historicTaskInstanceDataManager
-            );
-        }
-        if (historicVariableInstanceEntityManager == null) {
-            historicVariableInstanceEntityManager = new HistoricVariableInstanceEntityManagerImpl(
-                this,
-                historicVariableInstanceDataManager
-            );
-        }
-
-        if (identityLinkEntityManager == null) {
-            identityLinkEntityManager = new IdentityLinkEntityManagerImpl(this, identityLinkDataManager);
-        }
-        if (jobEntityManager == null) {
-            jobEntityManager = new JobEntityManagerImpl(this, jobDataManager);
-        }
-        if (timerJobEntityManager == null) {
-            timerJobEntityManager = new TimerJobEntityManagerImpl(this, timerJobDataManager);
-        }
-        if (suspendedJobEntityManager == null) {
-            suspendedJobEntityManager = new SuspendedJobEntityManagerImpl(this, suspendedJobDataManager);
-        }
-        if (deadLetterJobEntityManager == null) {
-            deadLetterJobEntityManager = new DeadLetterJobEntityManagerImpl(this, deadLetterJobDataManager);
-        }
-        if (modelEntityManager == null) {
-            modelEntityManager = new ModelEntityManagerImpl(this, modelDataManager);
-        }
-        if (processDefinitionEntityManager == null) {
-            processDefinitionEntityManager = new ProcessDefinitionEntityManagerImpl(this, processDefinitionDataManager);
-        }
-        if (processDefinitionInfoEntityManager == null) {
-            processDefinitionInfoEntityManager = new ProcessDefinitionInfoEntityManagerImpl(
-                this,
-                processDefinitionInfoDataManager
-            );
-        }
-        if (propertyEntityManager == null) {
-            propertyEntityManager = new PropertyEntityManagerImpl(this, propertyDataManager);
-        }
-        if (resourceEntityManager == null) {
-            resourceEntityManager = new ResourceEntityManagerImpl(this, resourceDataManager);
-        }
-        if (tableDataManager == null) {
-            tableDataManager = new TableDataManagerImpl(this);
-        }
-        if (taskEntityManager == null) {
-            taskEntityManager = new TaskEntityManagerImpl(this, taskDataManager);
-        }
-        if (variableInstanceEntityManager == null) {
-            variableInstanceEntityManager = new VariableInstanceEntityManagerImpl(this, variableInstanceDataManager);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // History manager ///////////////////////////////////////////////////////////
-
     public void initHistoryManager() {
-        if (historyManager == null) {
-            historyManager = new DefaultHistoryManager(this, historyLevel);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // Job manager ///////////////////////////////////////////////////////////
-
     public void initJobManager() {
-        if (jobManager == null) {
-            jobManager = new DefaultJobManager(this);
-        }
-
-        jobManager.setProcessEngineConfiguration(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // session factories ////////////////////////////////////////////////////////
-
     public void initSessionFactories() {
-        if (sessionFactories == null) {
-            sessionFactories = new HashMap<Class<?>, SessionFactory>();
-
-            if (usingRelationalDatabase) {
-                initDbSqlSessionFactory();
-            }
-
-            addSessionFactory(new GenericManagerFactory(EntityCache.class, EntityCacheImpl.class));
-        }
-
-        if (customSessionFactories != null) {
-            for (SessionFactory sessionFactory : customSessionFactories) {
-                addSessionFactory(sessionFactory);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void initDbSqlSessionFactory() {
-        if (dbSqlSessionFactory == null) {
-            dbSqlSessionFactory = createDbSqlSessionFactory();
-        }
-        dbSqlSessionFactory.setDatabaseType(databaseType);
-        dbSqlSessionFactory.setIdGenerator(idGenerator);
-        dbSqlSessionFactory.setSqlSessionFactory(sqlSessionFactory);
-        dbSqlSessionFactory.setDbHistoryUsed(isDbHistoryUsed);
-        dbSqlSessionFactory.setDatabaseTablePrefix(databaseTablePrefix);
-        dbSqlSessionFactory.setTablePrefixIsSchema(tablePrefixIsSchema);
-        dbSqlSessionFactory.setDatabaseCatalog(databaseCatalog);
-        dbSqlSessionFactory.setDatabaseSchema(databaseSchema);
-        dbSqlSessionFactory.setBulkInsertEnabled(isBulkInsertEnabled, databaseType);
-        dbSqlSessionFactory.setMaxNrOfStatementsInBulkInsert(maxNrOfStatementsInBulkInsert);
-        addSessionFactory(dbSqlSessionFactory);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public DbSqlSessionFactory createDbSqlSessionFactory() {
-        return new DbSqlSessionFactory();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addSessionFactory(SessionFactory sessionFactory) {
-        sessionFactories.put(sessionFactory.getSessionType(), sessionFactory);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void initConfigurators() {
-        allConfigurators = new ArrayList<ProcessEngineConfigurator>();
-
-        // Configurators that are explicitly added to the config
-        if (configurators != null) {
-            for (ProcessEngineConfigurator configurator : configurators) {
-                allConfigurators.add(configurator);
-            }
-        }
-
-        // Auto discovery through ServiceLoader
-        if (enableConfiguratorServiceLoader) {
-            ClassLoader classLoader = getClassLoader();
-            if (classLoader == null) {
-                classLoader = ReflectUtil.getClassLoader();
-            }
-
-            ServiceLoader<ProcessEngineConfigurator> configuratorServiceLoader = ServiceLoader.load(
-                ProcessEngineConfigurator.class,
-                classLoader
-            );
-            int nrOfServiceLoadedConfigurators = 0;
-            for (ProcessEngineConfigurator configurator : configuratorServiceLoader) {
-                allConfigurators.add(configurator);
-                nrOfServiceLoadedConfigurators++;
-            }
-
-            if (nrOfServiceLoadedConfigurators > 0) {
-                log.info(
-                    "Found {} auto-discoverable Process Engine Configurator{}",
-                    nrOfServiceLoadedConfigurators++,
-                    nrOfServiceLoadedConfigurators > 1 ? "s" : ""
-                );
-            }
-
-            if (!allConfigurators.isEmpty()) {
-                // Order them according to the priorities (useful for dependent
-                // configurator)
-                Collections.sort(
-                    allConfigurators,
-                    new Comparator<ProcessEngineConfigurator>() {
-                        @Override
-                        public int compare(
-                            ProcessEngineConfigurator configurator1,
-                            ProcessEngineConfigurator configurator2
-                        ) {
-                            int priority1 = configurator1.getPriority();
-                            int priority2 = configurator2.getPriority();
-
-                            if (priority1 < priority2) {
-                                return -1;
-                            } else if (priority1 > priority2) {
-                                return 1;
-                            }
-                            return 0;
-                        }
-                    }
-                );
-
-                // Execute the configurators
-                log.info("Found {} Process Engine Configurators in total:", allConfigurators.size());
-                for (ProcessEngineConfigurator configurator : allConfigurators) {
-                    log.info("{} (priority:{})", configurator.getClass(), configurator.getPriority());
-                }
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void configuratorsBeforeInit() {
-        for (ProcessEngineConfigurator configurator : allConfigurators) {
-            log.info("Executing beforeInit() of {} (priority:{})", configurator.getClass(), configurator.getPriority());
-            configurator.beforeInit(this);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void configuratorsAfterInit() {
-        for (ProcessEngineConfigurator configurator : allConfigurators) {
-            log.info("Executing configure() of {} (priority:{})", configurator.getClass(), configurator.getPriority());
-            configurator.configure(this);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // deployers
     // ////////////////////////////////////////////////////////////////
-
     public void initProcessDefinitionCache() {
-        if (processDefinitionCache == null) {
-            if (processDefinitionCacheLimit <= 0) {
-                processDefinitionCache = new DefaultDeploymentCache<ProcessDefinitionCacheEntry>();
-            } else {
-                processDefinitionCache = new DefaultDeploymentCache<ProcessDefinitionCacheEntry>(
-                    processDefinitionCacheLimit
-                );
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void initProcessDefinitionInfoCache() {
-        if (processDefinitionInfoCache == null) {
-            if (processDefinitionInfoCacheLimit <= 0) {
-                processDefinitionInfoCache = new ProcessDefinitionInfoCache(commandExecutor);
-            } else {
-                processDefinitionInfoCache = new ProcessDefinitionInfoCache(
-                    commandExecutor,
-                    processDefinitionInfoCacheLimit
-                );
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void initKnowledgeBaseCache() {
-        if (knowledgeBaseCache == null) {
-            if (knowledgeBaseCacheLimit <= 0) {
-                knowledgeBaseCache = new DefaultDeploymentCache<Object>();
-            } else {
-                knowledgeBaseCache = new DefaultDeploymentCache<Object>(knowledgeBaseCacheLimit);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void initDeployers() {
-        if (this.deployers == null) {
-            this.deployers = new ArrayList<Deployer>();
-            if (customPreDeployers != null) {
-                this.deployers.addAll(customPreDeployers);
-            }
-            this.deployers.addAll(getDefaultDeployers());
-            if (customPostDeployers != null) {
-                this.deployers.addAll(customPostDeployers);
-            }
-        }
-
-        if (deploymentManager == null) {
-            deploymentManager = new DeploymentManager();
-            deploymentManager.setDeployers(deployers);
-
-            deploymentManager.setProcessDefinitionCache(processDefinitionCache);
-            deploymentManager.setProcessDefinitionInfoCache(processDefinitionInfoCache);
-            deploymentManager.setKnowledgeBaseCache(knowledgeBaseCache);
-            deploymentManager.setProcessEngineConfiguration(this);
-            deploymentManager.setProcessDefinitionEntityManager(processDefinitionEntityManager);
-            deploymentManager.setDeploymentEntityManager(deploymentEntityManager);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void initBpmnDeployerDependencies() {
-        if (parsedDeploymentBuilderFactory == null) {
-            parsedDeploymentBuilderFactory = new ParsedDeploymentBuilderFactory();
-        }
-        if (parsedDeploymentBuilderFactory.getBpmnParser() == null) {
-            parsedDeploymentBuilderFactory.setBpmnParser(bpmnParser);
-        }
-
-        if (timerManager == null) {
-            timerManager = new TimerManager();
-        }
-
-        if (eventSubscriptionManager == null) {
-            eventSubscriptionManager = new EventSubscriptionManager();
-        }
-
-        if (bpmnDeploymentHelper == null) {
-            bpmnDeploymentHelper = new BpmnDeploymentHelper();
-        }
-        if (bpmnDeploymentHelper.getTimerManager() == null) {
-            bpmnDeploymentHelper.setTimerManager(timerManager);
-        }
-        if (bpmnDeploymentHelper.getEventSubscriptionManager() == null) {
-            bpmnDeploymentHelper.setEventSubscriptionManager(eventSubscriptionManager);
-        }
-
-        if (cachingAndArtifactsManager == null) {
-            cachingAndArtifactsManager = new CachingAndArtifactsManager();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Collection<? extends Deployer> getDefaultDeployers() {
-        List<Deployer> defaultDeployers = new ArrayList<Deployer>();
-
-        if (bpmnDeployer == null) {
-            bpmnDeployer = new BpmnDeployer();
-        }
-
-        initBpmnDeployerDependencies();
-
-        bpmnDeployer.setIdGenerator(idGenerator);
-        bpmnDeployer.setParsedDeploymentBuilderFactory(parsedDeploymentBuilderFactory);
-        bpmnDeployer.setBpmnDeploymentHelper(bpmnDeploymentHelper);
-        bpmnDeployer.setCachingAndArtifactsManager(cachingAndArtifactsManager);
-        bpmnDeployer.setDisableExistingStartEventSubscriptions(disableExistingStartEventSubscriptions);
-
-        defaultDeployers.add(bpmnDeployer);
-        return defaultDeployers;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void initListenerFactory() {
-        if (listenerFactory == null) {
-            DefaultListenerFactory defaultListenerFactory = new DefaultListenerFactory();
-            defaultListenerFactory.setExpressionManager(expressionManager);
-            listenerFactory = defaultListenerFactory;
-        } else if (
-            (listenerFactory instanceof AbstractBehaviorFactory) &&
-            ((AbstractBehaviorFactory) listenerFactory).getExpressionManager() == null
-        ) {
-            ((AbstractBehaviorFactory) listenerFactory).setExpressionManager(expressionManager);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void initBehaviorFactory() {
-        if (activityBehaviorFactory == null) {
-            DefaultActivityBehaviorFactory defaultActivityBehaviorFactory = new DefaultActivityBehaviorFactory();
-            defaultActivityBehaviorFactory.setExpressionManager(expressionManager);
-            activityBehaviorFactory = defaultActivityBehaviorFactory;
-        } else if (
-            (activityBehaviorFactory instanceof AbstractBehaviorFactory) &&
-            ((AbstractBehaviorFactory) activityBehaviorFactory).getExpressionManager() == null
-        ) {
-            ((AbstractBehaviorFactory) activityBehaviorFactory).setExpressionManager(expressionManager);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void initBpmnParser() {
-        if (bpmnParser == null) {
-            bpmnParser = new BpmnParser();
-        }
-
-        if (bpmnParseFactory == null) {
-            bpmnParseFactory = new DefaultBpmnParseFactory();
-        }
-
-        bpmnParser.setBpmnParseFactory(bpmnParseFactory);
-        bpmnParser.setActivityBehaviorFactory(activityBehaviorFactory);
-        bpmnParser.setListenerFactory(listenerFactory);
-
-        List<BpmnParseHandler> parseHandlers = new ArrayList<BpmnParseHandler>();
-        if (getPreBpmnParseHandlers() != null) {
-            parseHandlers.addAll(getPreBpmnParseHandlers());
-        }
-        parseHandlers.addAll(getDefaultBpmnParseHandlers());
-        if (getPostBpmnParseHandlers() != null) {
-            parseHandlers.addAll(getPostBpmnParseHandlers());
-        }
-
-        BpmnParseHandlers bpmnParseHandlers = new BpmnParseHandlers();
-        bpmnParseHandlers.addHandlers(parseHandlers);
-        bpmnParser.setBpmnParserHandlers(bpmnParseHandlers);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<BpmnParseHandler> getDefaultBpmnParseHandlers() {
-        // Alphabetic list of default parse handler classes
-        List<BpmnParseHandler> bpmnParserHandlers = new ArrayList<BpmnParseHandler>();
-        bpmnParserHandlers.add(new BoundaryEventParseHandler());
-        bpmnParserHandlers.add(new BusinessRuleParseHandler());
-        bpmnParserHandlers.add(new CallActivityParseHandler());
-        bpmnParserHandlers.add(new CancelEventDefinitionParseHandler());
-        bpmnParserHandlers.add(new CompensateEventDefinitionParseHandler());
-        bpmnParserHandlers.add(new EndEventParseHandler());
-        bpmnParserHandlers.add(new ErrorEventDefinitionParseHandler());
-        bpmnParserHandlers.add(new EventBasedGatewayParseHandler());
-        bpmnParserHandlers.add(new ExclusiveGatewayParseHandler());
-        bpmnParserHandlers.add(new InclusiveGatewayParseHandler());
-        bpmnParserHandlers.add(new IntermediateCatchEventParseHandler());
-        bpmnParserHandlers.add(new IntermediateThrowEventParseHandler());
-        bpmnParserHandlers.add(new ManualTaskParseHandler());
-        bpmnParserHandlers.add(new MessageEventDefinitionParseHandler());
-        bpmnParserHandlers.add(new LinkEventDefinitionParseHandler());
-        bpmnParserHandlers.add(new ParallelGatewayParseHandler());
-        bpmnParserHandlers.add(new ProcessParseHandler());
-        bpmnParserHandlers.add(new ReceiveTaskParseHandler());
-        bpmnParserHandlers.add(new ScriptTaskParseHandler());
-        bpmnParserHandlers.add(new SendTaskParseHandler());
-        bpmnParserHandlers.add(new SequenceFlowParseHandler());
-        bpmnParserHandlers.add(new ServiceTaskParseHandler());
-        bpmnParserHandlers.add(new SignalEventDefinitionParseHandler());
-        bpmnParserHandlers.add(new StartEventParseHandler());
-        bpmnParserHandlers.add(new SubProcessParseHandler());
-        bpmnParserHandlers.add(new EventSubProcessParseHandler());
-        bpmnParserHandlers.add(new AdhocSubProcessParseHandler());
-        bpmnParserHandlers.add(new TaskParseHandler());
-        bpmnParserHandlers.add(new TimerEventDefinitionParseHandler());
-        bpmnParserHandlers.add(new TransactionParseHandler());
-        bpmnParserHandlers.add(new UserTaskParseHandler());
-
-        // Replace any default handler if the user wants to replace them
-        if (customDefaultBpmnParseHandlers != null) {
-            Map<Class<?>, BpmnParseHandler> customParseHandlerMap = new HashMap<Class<?>, BpmnParseHandler>();
-            for (BpmnParseHandler bpmnParseHandler : customDefaultBpmnParseHandlers) {
-                for (Class<?> handledType : bpmnParseHandler.getHandledTypes()) {
-                    customParseHandlerMap.put(handledType, bpmnParseHandler);
-                }
-            }
-
-            for (int i = 0; i < bpmnParserHandlers.size(); i++) {
-                // All the default handlers support only one type
-                BpmnParseHandler defaultBpmnParseHandler = bpmnParserHandlers.get(i);
-                if (defaultBpmnParseHandler.getHandledTypes().size() != 1) {
-                    StringBuilder supportedTypes = new StringBuilder();
-                    for (Class<?> type : defaultBpmnParseHandler.getHandledTypes()) {
-                        supportedTypes.append(" ").append(type.getCanonicalName()).append(" ");
-                    }
-                    throw new ActivitiException(
-                        "The default BPMN parse handlers should only support one type, but " +
-                        defaultBpmnParseHandler.getClass() +
-                        " supports " +
-                        supportedTypes.toString() +
-                        ". This is likely a programmatic error"
-                    );
-                } else {
-                    Class<?> handledType = defaultBpmnParseHandler.getHandledTypes().iterator().next();
-                    if (customParseHandlerMap.containsKey(handledType)) {
-                        BpmnParseHandler newBpmnParseHandler = customParseHandlerMap.get(handledType);
-                        log.info(
-                            "Replacing default BpmnParseHandler " +
-                            defaultBpmnParseHandler.getClass().getName() +
-                            " with " +
-                            newBpmnParseHandler.getClass().getName()
-                        );
-                        bpmnParserHandlers.set(i, newBpmnParseHandler);
-                    }
-                }
-            }
-        }
-
-        return bpmnParserHandlers;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void initClock() {
-        if (clock == null) {
-            clock = new DefaultClockImpl();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void initAgendaFactory() {
-        if (this.engineAgendaFactory == null) {
-            this.engineAgendaFactory = new DefaultActivitiEngineAgendaFactory();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void initJobHandlers() {
-        jobHandlers = new HashMap<String, JobHandler>();
-
-        AsyncContinuationJobHandler asyncContinuationJobHandler = new AsyncContinuationJobHandler();
-        jobHandlers.put(asyncContinuationJobHandler.getType(), asyncContinuationJobHandler);
-
-        TriggerTimerEventJobHandler triggerTimerEventJobHandler = new TriggerTimerEventJobHandler();
-        jobHandlers.put(triggerTimerEventJobHandler.getType(), triggerTimerEventJobHandler);
-
-        TimerStartEventJobHandler timerStartEvent = new TimerStartEventJobHandler();
-        jobHandlers.put(timerStartEvent.getType(), timerStartEvent);
-
-        TimerSuspendProcessDefinitionHandler suspendProcessDefinitionHandler =
-            new TimerSuspendProcessDefinitionHandler();
-        jobHandlers.put(suspendProcessDefinitionHandler.getType(), suspendProcessDefinitionHandler);
-
-        TimerActivateProcessDefinitionHandler activateProcessDefinitionHandler =
-            new TimerActivateProcessDefinitionHandler();
-        jobHandlers.put(activateProcessDefinitionHandler.getType(), activateProcessDefinitionHandler);
-
-        ProcessEventJobHandler processEventJobHandler = new ProcessEventJobHandler();
-        jobHandlers.put(processEventJobHandler.getType(), processEventJobHandler);
-
-        // if we have custom job handlers, register them
-        if (getCustomJobHandlers() != null) {
-            for (JobHandler customJobHandler : getCustomJobHandlers()) {
-                jobHandlers.put(customJobHandler.getType(), customJobHandler);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // async executor
     // /////////////////////////////////////////////////////////////
-
     public void initAsyncExecutor() {
-        if (asyncExecutor == null) {
-            DefaultAsyncJobExecutor defaultAsyncExecutor = new DefaultAsyncJobExecutor();
-            defaultAsyncExecutor.applyConfig(this);
-            asyncExecutor = defaultAsyncExecutor;
-        }
-
-        asyncExecutor.setProcessEngineConfiguration(this);
-        asyncExecutor.setAutoActivate(asyncExecutorActivate);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // history
     // //////////////////////////////////////////////////////////////////
-
     public void initHistoryLevel() {
-        if (historyLevel == null) {
-            historyLevel = HistoryLevel.getHistoryLevelForKey(getHistory());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // id generator
     // /////////////////////////////////////////////////////////////
-
     public void initIdGenerator() {
-        if (idGenerator == null) {
-            CommandExecutor idGeneratorCommandExecutor = null;
-            if (idGeneratorDataSource != null) {
-                ProcessEngineConfigurationImpl processEngineConfiguration = new StandaloneProcessEngineConfiguration();
-                processEngineConfiguration.setDataSource(idGeneratorDataSource);
-                processEngineConfiguration.setDatabaseSchemaUpdate(DB_SCHEMA_UPDATE_FALSE);
-                processEngineConfiguration.init();
-                idGeneratorCommandExecutor = processEngineConfiguration.getCommandExecutor();
-            } else if (idGeneratorDataSourceJndiName != null) {
-                ProcessEngineConfigurationImpl processEngineConfiguration = new StandaloneProcessEngineConfiguration();
-                processEngineConfiguration.setDataSourceJndiName(idGeneratorDataSourceJndiName);
-                processEngineConfiguration.setDatabaseSchemaUpdate(DB_SCHEMA_UPDATE_FALSE);
-                processEngineConfiguration.init();
-                idGeneratorCommandExecutor = processEngineConfiguration.getCommandExecutor();
-            } else {
-                idGeneratorCommandExecutor = getCommandExecutor();
-            }
-
-            DbIdGenerator dbIdGenerator = new DbIdGenerator();
-            dbIdGenerator.setIdBlockSize(idBlockSize);
-            dbIdGenerator.setCommandExecutor(idGeneratorCommandExecutor);
-            dbIdGenerator.setCommandConfig(getDefaultCommandConfig().transactionRequiresNew());
-            idGenerator = dbIdGenerator;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // OTHER
     // ////////////////////////////////////////////////////////////////////
-
     public void initCommandContextFactory() {
-        if (commandContextFactory == null) {
-            commandContextFactory = new CommandContextFactory();
-        }
-        commandContextFactory.setProcessEngineConfiguration(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void initTransactionContextFactory() {
-        if (transactionContextFactory == null) {
-            transactionContextFactory = new StandaloneMybatisTransactionContextFactory();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void initHelpers() {
-        if (processInstanceHelper == null) {
-            processInstanceHelper = new ProcessInstanceHelper();
-        }
-        if (listenerNotificationHelper == null) {
-            listenerNotificationHelper = new ListenerNotificationHelper();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void initVariableTypes() {
-        if (variableTypes == null) {
-            variableTypes = new DefaultVariableTypes();
-            if (customPreVariableTypes != null) {
-                for (VariableType customVariableType : customPreVariableTypes) {
-                    variableTypes.addType(customVariableType);
-                }
-            }
-            variableTypes.addType(new NullType());
-            variableTypes.addType(new StringType(getMaxLengthString()));
-            variableTypes.addType(new LongStringType(getMaxLengthString() + 1));
-            variableTypes.addType(new BooleanType());
-            variableTypes.addType(new ShortType());
-            variableTypes.addType(new IntegerType());
-            variableTypes.addType(new LongType());
-            variableTypes.addType(new DateType());
-            variableTypes.addType(new LocalDateTimeType());
-            variableTypes.addType(new LocalDateType());
-            variableTypes.addType(new JodaDateType());
-            variableTypes.addType(new JodaDateTimeType());
-            variableTypes.addType(new DoubleType());
-            variableTypes.addType(new UUIDType());
-            variableTypes.addType(new BigDecimalType());
-
-            objectMapper.configOverride(BigDecimal.class).setFormat(JsonFormat.Value.forShape(JsonFormat.Shape.STRING));
-            JsonTypeConverter jsonTypeConverter = new JsonTypeConverter(objectMapper, javaClassFieldForJackson);
-            variableTypes.addType(
-                new JsonType(getMaxLengthString(), objectMapper, serializePOJOsInVariablesToJson, jsonTypeConverter)
-            );
-            variableTypes.addType(
-                new LongJsonType(
-                    getMaxLengthString() + 1,
-                    objectMapper,
-                    serializePOJOsInVariablesToJson,
-                    jsonTypeConverter
-                )
-            );
-
-            //java serialization only supported OOTB if not defaulting to json
-            //if java serliazation needed together with json defaulting then add to customPostVariableTypes
-            if (!serializePOJOsInVariablesToJson) {
-                variableTypes.addType(new ByteArrayType());
-                variableTypes.addType(new SerializableType(serializableVariableTypeTrackDeserializedObjects));
-                variableTypes.addType(new CustomObjectType("item", ItemInstance.class));
-                variableTypes.addType(new CustomObjectType("message", MessageInstance.class));
-            }
-            if (customPostVariableTypes != null) {
-                for (VariableType customVariableType : customPostVariableTypes) {
-                    variableTypes.addType(customVariableType);
-                }
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getMaxLengthString() {
-        if (maxLengthStringVariableType == -1) {
-            if ("oracle".equalsIgnoreCase(databaseType)) {
-                return DEFAULT_ORACLE_MAX_LENGTH_STRING;
-            } else {
-                return DEFAULT_GENERIC_MAX_LENGTH_STRING;
-            }
-        } else {
-            return maxLengthStringVariableType;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void initScriptingEngines() {
-        if (resolverFactories == null) {
-            resolverFactories = new ArrayList<ResolverFactory>();
-            resolverFactories.add(new VariableScopeResolverFactory());
-            resolverFactories.add(new BeansResolverFactory());
-        }
-        if (scriptingEngines == null) {
-            scriptingEngines = new ScriptingEngines(new ScriptBindingsFactory(this, resolverFactories));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void initExpressionManager() {
-        if (expressionManager == null) {
-            expressionManager = new ExpressionManager(beans);
-            if (customFunctionProviders != null) {
-                expressionManager.setCustomFunctionProviders(customFunctionProviders);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setCustomELResolvers(List<ELResolver> customELResolvers) {
-        this.customELResolvers = customELResolvers;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<ELResolver> getCustomELResolvers() {
-        return this.customELResolvers;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void initBusinessCalendarManager() {
-        if (businessCalendarManager == null) {
-            MapBusinessCalendarManager mapBusinessCalendarManager = new MapBusinessCalendarManager();
-            mapBusinessCalendarManager.addBusinessCalendar(
-                DurationBusinessCalendar.NAME,
-                new DurationBusinessCalendar(this.clock)
-            );
-            mapBusinessCalendarManager.addBusinessCalendar(
-                DueDateBusinessCalendar.NAME,
-                new DueDateBusinessCalendar(this.clock)
-            );
-            mapBusinessCalendarManager.addBusinessCalendar(
-                CycleBusinessCalendar.NAME,
-                new CycleBusinessCalendar(this.clock)
-            );
-
-            businessCalendarManager = mapBusinessCalendarManager;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void initDelegateInterceptor() {
-        if (delegateInterceptor == null) {
-            delegateInterceptor = new DefaultDelegateInterceptor();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void initEventHandlers() {
-        if (eventHandlers == null) {
-            eventHandlers = new HashMap<String, EventHandler>();
-
-            SignalEventHandler signalEventHandler = new SignalEventHandler();
-            eventHandlers.put(signalEventHandler.getEventHandlerType(), signalEventHandler);
-
-            CompensationEventHandler compensationEventHandler = new CompensationEventHandler();
-            eventHandlers.put(compensationEventHandler.getEventHandlerType(), compensationEventHandler);
-
-            MessageEventHandler messageEventHandler = new MessageEventHandler(eventSubscriptionPayloadMappingProvider);
-            eventHandlers.put(messageEventHandler.getEventHandlerType(), messageEventHandler);
-        }
-        if (customEventHandlers != null) {
-            for (EventHandler eventHandler : customEventHandlers) {
-                eventHandlers.put(eventHandler.getEventHandlerType(), eventHandler);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // JPA
     // //////////////////////////////////////////////////////////////////////
-
     public void initJpa() {
-        if (jpaPersistenceUnitName != null) {
-            jpaEntityManagerFactory = JpaHelper.createEntityManagerFactory(jpaPersistenceUnitName);
-        }
-        if (jpaEntityManagerFactory != null) {
-            sessionFactories.put(
-                EntityManagerSession.class,
-                new EntityManagerSessionFactory(jpaEntityManagerFactory, jpaHandleTransaction, jpaCloseEntityManager)
-            );
-            VariableType jpaType = variableTypes.getVariableType(JPAEntityVariableType.TYPE_NAME);
-            // Add JPA-type
-            if (jpaType == null) {
-                // We try adding the variable right before SerializableType, if
-                // available
-                int serializableIndex = variableTypes.getTypeIndex(SerializableType.TYPE_NAME);
-                if (serializableIndex > -1) {
-                    variableTypes.addType(new JPAEntityVariableType(), serializableIndex);
-                } else {
-                    variableTypes.addType(new JPAEntityVariableType());
-                }
-            }
-
-            jpaType = variableTypes.getVariableType(JPAEntityListVariableType.TYPE_NAME);
-
-            // Add JPA-list type after regular JPA type if not already present
-            if (jpaType == null) {
-                variableTypes.addType(
-                    new JPAEntityListVariableType(),
-                    variableTypes.getTypeIndex(JPAEntityVariableType.TYPE_NAME)
-                );
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void initBeans() {
-        if (beans == null) {
-            beans = new HashMap<Object, Object>();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void initEventDispatcher() {
-        if (this.eventDispatcher == null) {
-            this.eventDispatcher = new ActivitiEventDispatcherImpl();
-        }
-
-        this.eventDispatcher.setEnabled(enableEventDispatcher);
-
-        if (eventListeners != null) {
-            for (ActivitiEventListener listenerToAdd : eventListeners) {
-                this.eventDispatcher.addEventListener(listenerToAdd);
-            }
-        }
-
-        if (typedEventListeners != null) {
-            for (Entry<String, List<ActivitiEventListener>> listenersToAdd : typedEventListeners.entrySet()) {
-                // Extract types from the given string
-                ActivitiEventType[] types = ActivitiEventType.getTypesFromString(listenersToAdd.getKey());
-
-                for (ActivitiEventListener listenerToAdd : listenersToAdd.getValue()) {
-                    this.eventDispatcher.addEventListener(listenerToAdd, types);
-                }
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void initProcessValidator() {
-        if (this.processValidator == null) {
-            this.processValidator = new ProcessValidatorFactory().createDefaultProcessValidator();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void initDatabaseEventLogging() {
-        if (enableDatabaseEventLogging) {
-            // Database event logging uses the default logging mechanism and adds
-            // a specific event listener to the list of event listeners
-            getEventDispatcher().addEventListener(new EventLogger(clock, objectMapper));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Called when the {@link ProcessEngine} is initialized, but before it is returned
-     */
     protected void postProcessEngineInitialisation() {
-        if (performanceSettings.isValidateExecutionRelationshipCountConfigOnBoot()) {
-            commandExecutor.execute(new ValidateExecutionRelatedEntityCountCfgCmd());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // getters and setters
     // //////////////////////////////////////////////////////
-
     public CommandConfig getDefaultCommandConfig() {
-        return defaultCommandConfig;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDefaultCommandConfig(CommandConfig defaultCommandConfig) {
-        this.defaultCommandConfig = defaultCommandConfig;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CommandConfig getSchemaCommandConfig() {
-        return schemaCommandConfig;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setSchemaCommandConfig(CommandConfig schemaCommandConfig) {
-        this.schemaCommandConfig = schemaCommandConfig;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CommandInterceptor getCommandInvoker() {
-        return commandInvoker;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setCommandInvoker(CommandInterceptor commandInvoker) {
-        this.commandInvoker = commandInvoker;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<CommandInterceptor> getCustomPreCommandInterceptors() {
-        return customPreCommandInterceptors;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public ProcessEngineConfigurationImpl setCustomPreCommandInterceptors(
-        List<CommandInterceptor> customPreCommandInterceptors
-    ) {
-        this.customPreCommandInterceptors = customPreCommandInterceptors;
-        return this;
+    public ProcessEngineConfigurationImpl setCustomPreCommandInterceptors(List<CommandInterceptor> customPreCommandInterceptors) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<CommandInterceptor> getCustomPostCommandInterceptors() {
-        return customPostCommandInterceptors;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public ProcessEngineConfigurationImpl setCustomPostCommandInterceptors(
-        List<CommandInterceptor> customPostCommandInterceptors
-    ) {
-        this.customPostCommandInterceptors = customPostCommandInterceptors;
-        return this;
+    public ProcessEngineConfigurationImpl setCustomPostCommandInterceptors(List<CommandInterceptor> customPostCommandInterceptors) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<CommandInterceptor> getCommandInterceptors() {
-        return commandInterceptors;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfigurationImpl setCommandInterceptors(List<CommandInterceptor> commandInterceptors) {
-        this.commandInterceptors = commandInterceptors;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CommandExecutor getCommandExecutor() {
-        return commandExecutor;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfigurationImpl setCommandExecutor(CommandExecutor commandExecutor) {
-        this.commandExecutor = commandExecutor;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public RepositoryService getRepositoryService() {
-        return repositoryService;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfigurationImpl setRepositoryService(RepositoryService repositoryService) {
-        this.repositoryService = repositoryService;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public RuntimeService getRuntimeService() {
-        return runtimeService;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfigurationImpl setRuntimeService(RuntimeService runtimeService) {
-        this.runtimeService = runtimeService;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public HistoryService getHistoryService() {
-        return historyService;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfigurationImpl setHistoryService(HistoryService historyService) {
-        this.historyService = historyService;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public TaskService getTaskService() {
-        return taskService;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfigurationImpl setTaskService(TaskService taskService) {
-        this.taskService = taskService;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ManagementService getManagementService() {
-        return managementService;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfigurationImpl setManagementService(ManagementService managementService) {
-        this.managementService = managementService;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public DynamicBpmnService getDynamicBpmnService() {
-        return dynamicBpmnService;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfigurationImpl setDynamicBpmnService(DynamicBpmnService dynamicBpmnService) {
-        this.dynamicBpmnService = dynamicBpmnService;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setUserGroupManager(UserGroupManager userGroupManager) {
-        this.userGroupManager = userGroupManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public UserGroupManager getUserGroupManager() {
-        return userGroupManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public IntegrationContextManager getIntegrationContextManager() {
-        if (integrationContextManager == null) {
-            integrationContextManager = new IntegrationContextManagerImpl(this, getIntegrationContextDataManager());
-        }
-        return integrationContextManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private IntegrationContextDataManager getIntegrationContextDataManager() {
@@ -2393,1552 +1437,1272 @@ public abstract class ProcessEngineConfigurationImpl extends ProcessEngineConfig
 
     @Override
     public IntegrationContextService getIntegrationContextService() {
-        if (integrationContextService == null) {
-            integrationContextService = new IntegrationContextServiceImpl(commandExecutor);
-        }
-        return integrationContextService;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ProcessEngineConfigurationImpl getProcessEngineConfiguration() {
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Map<Class<?>, SessionFactory> getSessionFactories() {
-        return sessionFactories;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfigurationImpl setSessionFactories(Map<Class<?>, SessionFactory> sessionFactories) {
-        this.sessionFactories = sessionFactories;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<ProcessEngineConfigurator> getConfigurators() {
-        return configurators;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfigurationImpl addConfigurator(ProcessEngineConfigurator configurator) {
-        if (this.configurators == null) {
-            this.configurators = new ArrayList<ProcessEngineConfigurator>();
-        }
-        this.configurators.add(configurator);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfigurationImpl setConfigurators(List<ProcessEngineConfigurator> configurators) {
-        this.configurators = configurators;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setEnableConfiguratorServiceLoader(boolean enableConfiguratorServiceLoader) {
-        this.enableConfiguratorServiceLoader = enableConfiguratorServiceLoader;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<ProcessEngineConfigurator> getAllConfigurators() {
-        return allConfigurators;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public BpmnDeployer getBpmnDeployer() {
-        return bpmnDeployer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfigurationImpl setBpmnDeployer(BpmnDeployer bpmnDeployer) {
-        this.bpmnDeployer = bpmnDeployer;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public BpmnParser getBpmnParser() {
-        return bpmnParser;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfigurationImpl setBpmnParser(BpmnParser bpmnParser) {
-        this.bpmnParser = bpmnParser;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ParsedDeploymentBuilderFactory getParsedDeploymentBuilderFactory() {
-        return parsedDeploymentBuilderFactory;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public ProcessEngineConfigurationImpl setParsedDeploymentBuilderFactory(
-        ParsedDeploymentBuilderFactory parsedDeploymentBuilderFactory
-    ) {
-        this.parsedDeploymentBuilderFactory = parsedDeploymentBuilderFactory;
-        return this;
+    public ProcessEngineConfigurationImpl setParsedDeploymentBuilderFactory(ParsedDeploymentBuilderFactory parsedDeploymentBuilderFactory) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public TimerManager getTimerManager() {
-        return timerManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setTimerManager(TimerManager timerManager) {
-        this.timerManager = timerManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public EventSubscriptionManager getEventSubscriptionManager() {
-        return eventSubscriptionManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setEventSubscriptionManager(EventSubscriptionManager eventSubscriptionManager) {
-        this.eventSubscriptionManager = eventSubscriptionManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public BpmnDeploymentHelper getBpmnDeploymentHelper() {
-        return bpmnDeploymentHelper;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfigurationImpl setBpmnDeploymentHelper(BpmnDeploymentHelper bpmnDeploymentHelper) {
-        this.bpmnDeploymentHelper = bpmnDeploymentHelper;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CachingAndArtifactsManager getCachingAndArtifactsManager() {
-        return cachingAndArtifactsManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setCachingAndArtifactsManager(CachingAndArtifactsManager cachingAndArtifactsManager) {
-        this.cachingAndArtifactsManager = cachingAndArtifactsManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<Deployer> getDeployers() {
-        return deployers;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfigurationImpl setDeployers(List<Deployer> deployers) {
-        this.deployers = deployers;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public IdGenerator getIdGenerator() {
-        return idGenerator;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfigurationImpl setIdGenerator(IdGenerator idGenerator) {
-        this.idGenerator = idGenerator;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getWsSyncFactoryClassName() {
-        return wsSyncFactoryClassName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfigurationImpl setWsSyncFactoryClassName(String wsSyncFactoryClassName) {
-        this.wsSyncFactoryClassName = wsSyncFactoryClassName;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Add or replace the address of the given web-service endpoint with the given value
-     * @param endpointName The endpoint name for which a new address must be set
-     * @param address The new address of the endpoint
-     */
     public ProcessEngineConfiguration addWsEndpointAddress(QName endpointName, URL address) {
-        this.wsOverridenEndpointAddresses.put(endpointName, address);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Remove the address definition of the given web-service endpoint
-     * @param endpointName The endpoint name for which the address definition must be removed
-     */
     public ProcessEngineConfiguration removeWsEndpointAddress(QName endpointName) {
-        this.wsOverridenEndpointAddresses.remove(endpointName);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ConcurrentMap<QName, URL> getWsOverridenEndpointAddresses() {
-        return this.wsOverridenEndpointAddresses;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public ProcessEngineConfiguration setWsOverridenEndpointAddresses(
-        final ConcurrentMap<QName, URL> wsOverridenEndpointAddress
-    ) {
-        this.wsOverridenEndpointAddresses.putAll(wsOverridenEndpointAddress);
-        return this;
+    public ProcessEngineConfiguration setWsOverridenEndpointAddresses(final ConcurrentMap<QName, URL> wsOverridenEndpointAddress) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ScriptingEngines getScriptingEngines() {
-        return scriptingEngines;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfigurationImpl setScriptingEngines(ScriptingEngines scriptingEngines) {
-        this.scriptingEngines = scriptingEngines;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public VariableTypes getVariableTypes() {
-        return variableTypes;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfigurationImpl setVariableTypes(VariableTypes variableTypes) {
-        this.variableTypes = variableTypes;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isSerializableVariableTypeTrackDeserializedObjects() {
-        return serializableVariableTypeTrackDeserializedObjects;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public void setSerializableVariableTypeTrackDeserializedObjects(
-        boolean serializableVariableTypeTrackDeserializedObjects
-    ) {
-        this.serializableVariableTypeTrackDeserializedObjects = serializableVariableTypeTrackDeserializedObjects;
+    public void setSerializableVariableTypeTrackDeserializedObjects(boolean serializableVariableTypeTrackDeserializedObjects) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isSerializePOJOsInVariablesToJson() {
-        return serializePOJOsInVariablesToJson;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setSerializePOJOsInVariablesToJson(boolean serializePOJOsInVariablesToJson) {
-        this.serializePOJOsInVariablesToJson = serializePOJOsInVariablesToJson;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getJavaClassFieldForJackson() {
-        return javaClassFieldForJackson;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setJavaClassFieldForJackson(String javaClassFieldForJackson) {
-        this.javaClassFieldForJackson = javaClassFieldForJackson;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ExpressionManager getExpressionManager() {
-        return expressionManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfigurationImpl setExpressionManager(ExpressionManager expressionManager) {
-        this.expressionManager = expressionManager;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public BusinessCalendarManager getBusinessCalendarManager() {
-        return businessCalendarManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfigurationImpl setBusinessCalendarManager(BusinessCalendarManager businessCalendarManager) {
-        this.businessCalendarManager = businessCalendarManager;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getExecutionQueryLimit() {
-        return executionQueryLimit;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfigurationImpl setExecutionQueryLimit(int executionQueryLimit) {
-        this.executionQueryLimit = executionQueryLimit;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getTaskQueryLimit() {
-        return taskQueryLimit;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfigurationImpl setTaskQueryLimit(int taskQueryLimit) {
-        this.taskQueryLimit = taskQueryLimit;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getHistoricTaskQueryLimit() {
-        return historicTaskQueryLimit;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfigurationImpl setHistoricTaskQueryLimit(int historicTaskQueryLimit) {
-        this.historicTaskQueryLimit = historicTaskQueryLimit;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getHistoricProcessInstancesQueryLimit() {
-        return historicProcessInstancesQueryLimit;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public ProcessEngineConfigurationImpl setHistoricProcessInstancesQueryLimit(
-        int historicProcessInstancesQueryLimit
-    ) {
-        this.historicProcessInstancesQueryLimit = historicProcessInstancesQueryLimit;
-        return this;
+    public ProcessEngineConfigurationImpl setHistoricProcessInstancesQueryLimit(int historicProcessInstancesQueryLimit) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CommandContextFactory getCommandContextFactory() {
-        return commandContextFactory;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfigurationImpl setCommandContextFactory(CommandContextFactory commandContextFactory) {
-        this.commandContextFactory = commandContextFactory;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public TransactionContextFactory getTransactionContextFactory() {
-        return transactionContextFactory;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public ProcessEngineConfigurationImpl setTransactionContextFactory(
-        TransactionContextFactory transactionContextFactory
-    ) {
-        this.transactionContextFactory = transactionContextFactory;
-        return this;
+    public ProcessEngineConfigurationImpl setTransactionContextFactory(TransactionContextFactory transactionContextFactory) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<Deployer> getCustomPreDeployers() {
-        return customPreDeployers;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfigurationImpl setCustomPreDeployers(List<Deployer> customPreDeployers) {
-        this.customPreDeployers = customPreDeployers;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<Deployer> getCustomPostDeployers() {
-        return customPostDeployers;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfigurationImpl setCustomPostDeployers(List<Deployer> customPostDeployers) {
-        this.customPostDeployers = customPostDeployers;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Map<String, JobHandler> getJobHandlers() {
-        return jobHandlers;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfigurationImpl setJobHandlers(Map<String, JobHandler> jobHandlers) {
-        this.jobHandlers = jobHandlers;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessInstanceHelper getProcessInstanceHelper() {
-        return processInstanceHelper;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfigurationImpl setProcessInstanceHelper(ProcessInstanceHelper processInstanceHelper) {
-        this.processInstanceHelper = processInstanceHelper;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ListenerNotificationHelper getListenerNotificationHelper() {
-        return listenerNotificationHelper;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public ProcessEngineConfigurationImpl setListenerNotificationHelper(
-        ListenerNotificationHelper listenerNotificationHelper
-    ) {
-        this.listenerNotificationHelper = listenerNotificationHelper;
-        return this;
+    public ProcessEngineConfigurationImpl setListenerNotificationHelper(ListenerNotificationHelper listenerNotificationHelper) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public SqlSessionFactory getSqlSessionFactory() {
-        return sqlSessionFactory;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfigurationImpl setSqlSessionFactory(SqlSessionFactory sqlSessionFactory) {
-        this.sqlSessionFactory = sqlSessionFactory;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public DbSqlSessionFactory getDbSqlSessionFactory() {
-        return dbSqlSessionFactory;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfigurationImpl setDbSqlSessionFactory(DbSqlSessionFactory dbSqlSessionFactory) {
-        this.dbSqlSessionFactory = dbSqlSessionFactory;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public TransactionFactory getTransactionFactory() {
-        return transactionFactory;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfigurationImpl setTransactionFactory(TransactionFactory transactionFactory) {
-        this.transactionFactory = transactionFactory;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<SessionFactory> getCustomSessionFactories() {
-        return customSessionFactories;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfigurationImpl setCustomSessionFactories(List<SessionFactory> customSessionFactories) {
-        this.customSessionFactories = customSessionFactories;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<JobHandler> getCustomJobHandlers() {
-        return customJobHandlers;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfigurationImpl setCustomJobHandlers(List<JobHandler> customJobHandlers) {
-        this.customJobHandlers = customJobHandlers;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<String> getCustomScriptingEngineClasses() {
-        return customScriptingEngineClasses;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfigurationImpl setCustomScriptingEngineClasses(List<String> customScriptingEngineClasses) {
-        this.customScriptingEngineClasses = customScriptingEngineClasses;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<VariableType> getCustomPreVariableTypes() {
-        return customPreVariableTypes;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfigurationImpl setCustomPreVariableTypes(List<VariableType> customPreVariableTypes) {
-        this.customPreVariableTypes = customPreVariableTypes;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<VariableType> getCustomPostVariableTypes() {
-        return customPostVariableTypes;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfigurationImpl setCustomPostVariableTypes(List<VariableType> customPostVariableTypes) {
-        this.customPostVariableTypes = customPostVariableTypes;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<BpmnParseHandler> getPreBpmnParseHandlers() {
-        return preBpmnParseHandlers;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfigurationImpl setPreBpmnParseHandlers(List<BpmnParseHandler> preBpmnParseHandlers) {
-        this.preBpmnParseHandlers = preBpmnParseHandlers;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<BpmnParseHandler> getCustomDefaultBpmnParseHandlers() {
-        return customDefaultBpmnParseHandlers;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public ProcessEngineConfigurationImpl setCustomDefaultBpmnParseHandlers(
-        List<BpmnParseHandler> customDefaultBpmnParseHandlers
-    ) {
-        this.customDefaultBpmnParseHandlers = customDefaultBpmnParseHandlers;
-        return this;
+    public ProcessEngineConfigurationImpl setCustomDefaultBpmnParseHandlers(List<BpmnParseHandler> customDefaultBpmnParseHandlers) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<BpmnParseHandler> getPostBpmnParseHandlers() {
-        return postBpmnParseHandlers;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfigurationImpl setPostBpmnParseHandlers(List<BpmnParseHandler> postBpmnParseHandlers) {
-        this.postBpmnParseHandlers = postBpmnParseHandlers;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ActivityBehaviorFactory getActivityBehaviorFactory() {
-        return activityBehaviorFactory;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfigurationImpl setActivityBehaviorFactory(ActivityBehaviorFactory activityBehaviorFactory) {
-        this.activityBehaviorFactory = activityBehaviorFactory;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ListenerFactory getListenerFactory() {
-        return listenerFactory;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfigurationImpl setListenerFactory(ListenerFactory listenerFactory) {
-        this.listenerFactory = listenerFactory;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public BpmnParseFactory getBpmnParseFactory() {
-        return bpmnParseFactory;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfigurationImpl setBpmnParseFactory(BpmnParseFactory bpmnParseFactory) {
-        this.bpmnParseFactory = bpmnParseFactory;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Map<Object, Object> getBeans() {
-        return beans;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfigurationImpl setBeans(Map<Object, Object> beans) {
-        this.beans = beans;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<ResolverFactory> getResolverFactories() {
-        return resolverFactories;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfigurationImpl setResolverFactories(List<ResolverFactory> resolverFactories) {
-        this.resolverFactories = resolverFactories;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<CustomFunctionProvider> getCustomFunctionProviders() {
-        return customFunctionProviders;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public ProcessEngineConfigurationImpl setCustomFunctionProviders(
-        List<CustomFunctionProvider> customFunctionProviders
-    ) {
-        this.customFunctionProviders = customFunctionProviders;
-        return this;
+    public ProcessEngineConfigurationImpl setCustomFunctionProviders(List<CustomFunctionProvider> customFunctionProviders) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfigurationImpl addCustomFunctionProvider(CustomFunctionProvider customFunctionProvider) {
-        if (customFunctionProviders == null) {
-            customFunctionProviders = new ArrayList<>();
-        }
-        customFunctionProviders.add(customFunctionProvider);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public DeploymentManager getDeploymentManager() {
-        return deploymentManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfigurationImpl setDeploymentManager(DeploymentManager deploymentManager) {
-        this.deploymentManager = deploymentManager;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfigurationImpl setDelegateInterceptor(DelegateInterceptor delegateInterceptor) {
-        this.delegateInterceptor = delegateInterceptor;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public DelegateInterceptor getDelegateInterceptor() {
-        return delegateInterceptor;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public EventHandler getEventHandler(String eventType) {
-        return eventHandlers.get(eventType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfigurationImpl setEventHandlers(Map<String, EventHandler> eventHandlers) {
-        this.eventHandlers = eventHandlers;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Map<String, EventHandler> getEventHandlers() {
-        return eventHandlers;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<EventHandler> getCustomEventHandlers() {
-        return customEventHandlers;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfigurationImpl setCustomEventHandlers(List<EventHandler> customEventHandlers) {
-        this.customEventHandlers = customEventHandlers;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public FailedJobCommandFactory getFailedJobCommandFactory() {
-        return failedJobCommandFactory;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfigurationImpl setFailedJobCommandFactory(FailedJobCommandFactory failedJobCommandFactory) {
-        this.failedJobCommandFactory = failedJobCommandFactory;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public DataSource getIdGeneratorDataSource() {
-        return idGeneratorDataSource;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfigurationImpl setIdGeneratorDataSource(DataSource idGeneratorDataSource) {
-        this.idGeneratorDataSource = idGeneratorDataSource;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getIdGeneratorDataSourceJndiName() {
-        return idGeneratorDataSourceJndiName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfigurationImpl setIdGeneratorDataSourceJndiName(String idGeneratorDataSourceJndiName) {
-        this.idGeneratorDataSourceJndiName = idGeneratorDataSourceJndiName;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getBatchSizeProcessInstances() {
-        return batchSizeProcessInstances;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfigurationImpl setBatchSizeProcessInstances(int batchSizeProcessInstances) {
-        this.batchSizeProcessInstances = batchSizeProcessInstances;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getBatchSizeTasks() {
-        return batchSizeTasks;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfigurationImpl setBatchSizeTasks(int batchSizeTasks) {
-        this.batchSizeTasks = batchSizeTasks;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getProcessDefinitionCacheLimit() {
-        return processDefinitionCacheLimit;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfigurationImpl setProcessDefinitionCacheLimit(int processDefinitionCacheLimit) {
-        this.processDefinitionCacheLimit = processDefinitionCacheLimit;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public DeploymentCache<ProcessDefinitionCacheEntry> getProcessDefinitionCache() {
-        return processDefinitionCache;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public ProcessEngineConfigurationImpl setProcessDefinitionCache(
-        DeploymentCache<ProcessDefinitionCacheEntry> processDefinitionCache
-    ) {
-        this.processDefinitionCache = processDefinitionCache;
-        return this;
+    public ProcessEngineConfigurationImpl setProcessDefinitionCache(DeploymentCache<ProcessDefinitionCacheEntry> processDefinitionCache) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getKnowledgeBaseCacheLimit() {
-        return knowledgeBaseCacheLimit;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfigurationImpl setKnowledgeBaseCacheLimit(int knowledgeBaseCacheLimit) {
-        this.knowledgeBaseCacheLimit = knowledgeBaseCacheLimit;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public DeploymentCache<Object> getKnowledgeBaseCache() {
-        return knowledgeBaseCache;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfigurationImpl setKnowledgeBaseCache(DeploymentCache<Object> knowledgeBaseCache) {
-        this.knowledgeBaseCache = knowledgeBaseCache;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isEnableSafeBpmnXml() {
-        return enableSafeBpmnXml;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfigurationImpl setEnableSafeBpmnXml(boolean enableSafeBpmnXml) {
-        this.enableSafeBpmnXml = enableSafeBpmnXml;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ActivitiEventDispatcher getEventDispatcher() {
-        return eventDispatcher;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfigurationImpl setEventDispatcher(ActivitiEventDispatcher eventDispatcher) {
-        this.eventDispatcher = eventDispatcher;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfigurationImpl setEnableEventDispatcher(boolean enableEventDispatcher) {
-        this.enableEventDispatcher = enableEventDispatcher;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Map<String, List<ActivitiEventListener>> getTypedEventListeners() {
-        return typedEventListeners;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public ProcessEngineConfigurationImpl setTypedEventListeners(
-        Map<String, List<ActivitiEventListener>> typedListeners
-    ) {
-        this.typedEventListeners = typedListeners;
-        return this;
+    public ProcessEngineConfigurationImpl setTypedEventListeners(Map<String, List<ActivitiEventListener>> typedListeners) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<ActivitiEventListener> getEventListeners() {
-        return eventListeners;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfigurationImpl setEventListeners(List<ActivitiEventListener> eventListeners) {
-        this.eventListeners = eventListeners;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessValidator getProcessValidator() {
-        return processValidator;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfigurationImpl setProcessValidator(ProcessValidator processValidator) {
-        this.processValidator = processValidator;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isEnableEventDispatcher() {
-        return enableEventDispatcher;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isEnableDatabaseEventLogging() {
-        return enableDatabaseEventLogging;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfigurationImpl setEnableDatabaseEventLogging(boolean enableDatabaseEventLogging) {
-        this.enableDatabaseEventLogging = enableDatabaseEventLogging;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getMaxLengthStringVariableType() {
-        return maxLengthStringVariableType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfigurationImpl setMaxLengthStringVariableType(int maxLengthStringVariableType) {
-        this.maxLengthStringVariableType = maxLengthStringVariableType;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isBulkInsertEnabled() {
-        return isBulkInsertEnabled;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfigurationImpl setBulkInsertEnabled(boolean isBulkInsertEnabled) {
-        this.isBulkInsertEnabled = isBulkInsertEnabled;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getMaxNrOfStatementsInBulkInsert() {
-        return maxNrOfStatementsInBulkInsert;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfigurationImpl setMaxNrOfStatementsInBulkInsert(int maxNrOfStatementsInBulkInsert) {
-        this.maxNrOfStatementsInBulkInsert = maxNrOfStatementsInBulkInsert;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isUsingRelationalDatabase() {
-        return usingRelationalDatabase;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfigurationImpl setUsingRelationalDatabase(boolean usingRelationalDatabase) {
-        this.usingRelationalDatabase = usingRelationalDatabase;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isEnableVerboseExecutionTreeLogging() {
-        return enableVerboseExecutionTreeLogging;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public ProcessEngineConfigurationImpl setEnableVerboseExecutionTreeLogging(
-        boolean enableVerboseExecutionTreeLogging
-    ) {
-        this.enableVerboseExecutionTreeLogging = enableVerboseExecutionTreeLogging;
-        return this;
+    public ProcessEngineConfigurationImpl setEnableVerboseExecutionTreeLogging(boolean enableVerboseExecutionTreeLogging) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public ProcessEngineConfigurationImpl setEnableEagerExecutionTreeFetching(
-        boolean enableEagerExecutionTreeFetching
-    ) {
-        this.performanceSettings.setEnableEagerExecutionTreeFetching(enableEagerExecutionTreeFetching);
-        return this;
+    public ProcessEngineConfigurationImpl setEnableEagerExecutionTreeFetching(boolean enableEagerExecutionTreeFetching) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public ProcessEngineConfigurationImpl setEnableExecutionRelationshipCounts(
-        boolean enableExecutionRelationshipCounts
-    ) {
-        this.performanceSettings.setEnableExecutionRelationshipCounts(enableExecutionRelationshipCounts);
-        return this;
+    public ProcessEngineConfigurationImpl setEnableExecutionRelationshipCounts(boolean enableExecutionRelationshipCounts) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public PerformanceSettings getPerformanceSettings() {
-        return performanceSettings;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setPerformanceSettings(PerformanceSettings performanceSettings) {
-        this.performanceSettings = performanceSettings;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfigurationImpl setEnableLocalization(boolean enableLocalization) {
-        this.performanceSettings.setEnableLocalization(enableLocalization);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public AttachmentDataManager getAttachmentDataManager() {
-        return attachmentDataManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfigurationImpl setAttachmentDataManager(AttachmentDataManager attachmentDataManager) {
-        this.attachmentDataManager = attachmentDataManager;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ByteArrayDataManager getByteArrayDataManager() {
-        return byteArrayDataManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfigurationImpl setByteArrayDataManager(ByteArrayDataManager byteArrayDataManager) {
-        this.byteArrayDataManager = byteArrayDataManager;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CommentDataManager getCommentDataManager() {
-        return commentDataManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfigurationImpl setCommentDataManager(CommentDataManager commentDataManager) {
-        this.commentDataManager = commentDataManager;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public DeploymentDataManager getDeploymentDataManager() {
-        return deploymentDataManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfigurationImpl setDeploymentDataManager(DeploymentDataManager deploymentDataManager) {
-        this.deploymentDataManager = deploymentDataManager;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public EventLogEntryDataManager getEventLogEntryDataManager() {
-        return eventLogEntryDataManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public ProcessEngineConfigurationImpl setEventLogEntryDataManager(
-        EventLogEntryDataManager eventLogEntryDataManager
-    ) {
-        this.eventLogEntryDataManager = eventLogEntryDataManager;
-        return this;
+    public ProcessEngineConfigurationImpl setEventLogEntryDataManager(EventLogEntryDataManager eventLogEntryDataManager) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public EventSubscriptionDataManager getEventSubscriptionDataManager() {
-        return eventSubscriptionDataManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public ProcessEngineConfigurationImpl setEventSubscriptionDataManager(
-        EventSubscriptionDataManager eventSubscriptionDataManager
-    ) {
-        this.eventSubscriptionDataManager = eventSubscriptionDataManager;
-        return this;
+    public ProcessEngineConfigurationImpl setEventSubscriptionDataManager(EventSubscriptionDataManager eventSubscriptionDataManager) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ExecutionDataManager getExecutionDataManager() {
-        return executionDataManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfigurationImpl setExecutionDataManager(ExecutionDataManager executionDataManager) {
-        this.executionDataManager = executionDataManager;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public HistoricActivityInstanceDataManager getHistoricActivityInstanceDataManager() {
-        return historicActivityInstanceDataManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public ProcessEngineConfigurationImpl setHistoricActivityInstanceDataManager(
-        HistoricActivityInstanceDataManager historicActivityInstanceDataManager
-    ) {
-        this.historicActivityInstanceDataManager = historicActivityInstanceDataManager;
-        return this;
+    public ProcessEngineConfigurationImpl setHistoricActivityInstanceDataManager(HistoricActivityInstanceDataManager historicActivityInstanceDataManager) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public HistoricDetailDataManager getHistoricDetailDataManager() {
-        return historicDetailDataManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public ProcessEngineConfigurationImpl setHistoricDetailDataManager(
-        HistoricDetailDataManager historicDetailDataManager
-    ) {
-        this.historicDetailDataManager = historicDetailDataManager;
-        return this;
+    public ProcessEngineConfigurationImpl setHistoricDetailDataManager(HistoricDetailDataManager historicDetailDataManager) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public HistoricIdentityLinkDataManager getHistoricIdentityLinkDataManager() {
-        return historicIdentityLinkDataManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public ProcessEngineConfigurationImpl setHistoricIdentityLinkDataManager(
-        HistoricIdentityLinkDataManager historicIdentityLinkDataManager
-    ) {
-        this.historicIdentityLinkDataManager = historicIdentityLinkDataManager;
-        return this;
+    public ProcessEngineConfigurationImpl setHistoricIdentityLinkDataManager(HistoricIdentityLinkDataManager historicIdentityLinkDataManager) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public HistoricProcessInstanceDataManager getHistoricProcessInstanceDataManager() {
-        return historicProcessInstanceDataManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public ProcessEngineConfigurationImpl setHistoricProcessInstanceDataManager(
-        HistoricProcessInstanceDataManager historicProcessInstanceDataManager
-    ) {
-        this.historicProcessInstanceDataManager = historicProcessInstanceDataManager;
-        return this;
+    public ProcessEngineConfigurationImpl setHistoricProcessInstanceDataManager(HistoricProcessInstanceDataManager historicProcessInstanceDataManager) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public HistoricTaskInstanceDataManager getHistoricTaskInstanceDataManager() {
-        return historicTaskInstanceDataManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public ProcessEngineConfigurationImpl setHistoricTaskInstanceDataManager(
-        HistoricTaskInstanceDataManager historicTaskInstanceDataManager
-    ) {
-        this.historicTaskInstanceDataManager = historicTaskInstanceDataManager;
-        return this;
+    public ProcessEngineConfigurationImpl setHistoricTaskInstanceDataManager(HistoricTaskInstanceDataManager historicTaskInstanceDataManager) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public HistoricVariableInstanceDataManager getHistoricVariableInstanceDataManager() {
-        return historicVariableInstanceDataManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public ProcessEngineConfigurationImpl setHistoricVariableInstanceDataManager(
-        HistoricVariableInstanceDataManager historicVariableInstanceDataManager
-    ) {
-        this.historicVariableInstanceDataManager = historicVariableInstanceDataManager;
-        return this;
+    public ProcessEngineConfigurationImpl setHistoricVariableInstanceDataManager(HistoricVariableInstanceDataManager historicVariableInstanceDataManager) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public IdentityLinkDataManager getIdentityLinkDataManager() {
-        return identityLinkDataManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfigurationImpl setIdentityLinkDataManager(IdentityLinkDataManager identityLinkDataManager) {
-        this.identityLinkDataManager = identityLinkDataManager;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public JobDataManager getJobDataManager() {
-        return jobDataManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfigurationImpl setJobDataManager(JobDataManager jobDataManager) {
-        this.jobDataManager = jobDataManager;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public TimerJobDataManager getTimerJobDataManager() {
-        return timerJobDataManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfigurationImpl setTimerJobDataManager(TimerJobDataManager timerJobDataManager) {
-        this.timerJobDataManager = timerJobDataManager;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public SuspendedJobDataManager getSuspendedJobDataManager() {
-        return suspendedJobDataManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfigurationImpl setSuspendedJobDataManager(SuspendedJobDataManager suspendedJobDataManager) {
-        this.suspendedJobDataManager = suspendedJobDataManager;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public DeadLetterJobDataManager getDeadLetterJobDataManager() {
-        return deadLetterJobDataManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public ProcessEngineConfigurationImpl setDeadLetterJobDataManager(
-        DeadLetterJobDataManager deadLetterJobDataManager
-    ) {
-        this.deadLetterJobDataManager = deadLetterJobDataManager;
-        return this;
+    public ProcessEngineConfigurationImpl setDeadLetterJobDataManager(DeadLetterJobDataManager deadLetterJobDataManager) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ModelDataManager getModelDataManager() {
-        return modelDataManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfigurationImpl setModelDataManager(ModelDataManager modelDataManager) {
-        this.modelDataManager = modelDataManager;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessDefinitionDataManager getProcessDefinitionDataManager() {
-        return processDefinitionDataManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public ProcessEngineConfigurationImpl setProcessDefinitionDataManager(
-        ProcessDefinitionDataManager processDefinitionDataManager
-    ) {
-        this.processDefinitionDataManager = processDefinitionDataManager;
-        return this;
+    public ProcessEngineConfigurationImpl setProcessDefinitionDataManager(ProcessDefinitionDataManager processDefinitionDataManager) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessDefinitionInfoDataManager getProcessDefinitionInfoDataManager() {
-        return processDefinitionInfoDataManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public ProcessEngineConfigurationImpl setProcessDefinitionInfoDataManager(
-        ProcessDefinitionInfoDataManager processDefinitionInfoDataManager
-    ) {
-        this.processDefinitionInfoDataManager = processDefinitionInfoDataManager;
-        return this;
+    public ProcessEngineConfigurationImpl setProcessDefinitionInfoDataManager(ProcessDefinitionInfoDataManager processDefinitionInfoDataManager) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public PropertyDataManager getPropertyDataManager() {
-        return propertyDataManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfigurationImpl setPropertyDataManager(PropertyDataManager propertyDataManager) {
-        this.propertyDataManager = propertyDataManager;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ResourceDataManager getResourceDataManager() {
-        return resourceDataManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfigurationImpl setResourceDataManager(ResourceDataManager resourceDataManager) {
-        this.resourceDataManager = resourceDataManager;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public TaskDataManager getTaskDataManager() {
-        return taskDataManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfigurationImpl setTaskDataManager(TaskDataManager taskDataManager) {
-        this.taskDataManager = taskDataManager;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public VariableInstanceDataManager getVariableInstanceDataManager() {
-        return variableInstanceDataManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public ProcessEngineConfigurationImpl setVariableInstanceDataManager(
-        VariableInstanceDataManager variableInstanceDataManager
-    ) {
-        this.variableInstanceDataManager = variableInstanceDataManager;
-        return this;
+    public ProcessEngineConfigurationImpl setVariableInstanceDataManager(VariableInstanceDataManager variableInstanceDataManager) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isEnableConfiguratorServiceLoader() {
-        return enableConfiguratorServiceLoader;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public AttachmentEntityManager getAttachmentEntityManager() {
-        return attachmentEntityManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfigurationImpl setAttachmentEntityManager(AttachmentEntityManager attachmentEntityManager) {
-        this.attachmentEntityManager = attachmentEntityManager;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ByteArrayEntityManager getByteArrayEntityManager() {
-        return byteArrayEntityManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfigurationImpl setByteArrayEntityManager(ByteArrayEntityManager byteArrayEntityManager) {
-        this.byteArrayEntityManager = byteArrayEntityManager;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CommentEntityManager getCommentEntityManager() {
-        return commentEntityManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfigurationImpl setCommentEntityManager(CommentEntityManager commentEntityManager) {
-        this.commentEntityManager = commentEntityManager;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public DeploymentEntityManager getDeploymentEntityManager() {
-        return deploymentEntityManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfigurationImpl setDeploymentEntityManager(DeploymentEntityManager deploymentEntityManager) {
-        this.deploymentEntityManager = deploymentEntityManager;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public EventLogEntryEntityManager getEventLogEntryEntityManager() {
-        return eventLogEntryEntityManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public ProcessEngineConfigurationImpl setEventLogEntryEntityManager(
-        EventLogEntryEntityManager eventLogEntryEntityManager
-    ) {
-        this.eventLogEntryEntityManager = eventLogEntryEntityManager;
-        return this;
+    public ProcessEngineConfigurationImpl setEventLogEntryEntityManager(EventLogEntryEntityManager eventLogEntryEntityManager) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public EventSubscriptionEntityManager getEventSubscriptionEntityManager() {
-        return eventSubscriptionEntityManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public ProcessEngineConfigurationImpl setEventSubscriptionEntityManager(
-        EventSubscriptionEntityManager eventSubscriptionEntityManager
-    ) {
-        this.eventSubscriptionEntityManager = eventSubscriptionEntityManager;
-        return this;
+    public ProcessEngineConfigurationImpl setEventSubscriptionEntityManager(EventSubscriptionEntityManager eventSubscriptionEntityManager) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ExecutionEntityManager getExecutionEntityManager() {
-        return executionEntityManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfigurationImpl setExecutionEntityManager(ExecutionEntityManager executionEntityManager) {
-        this.executionEntityManager = executionEntityManager;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public HistoricActivityInstanceEntityManager getHistoricActivityInstanceEntityManager() {
-        return historicActivityInstanceEntityManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public ProcessEngineConfigurationImpl setHistoricActivityInstanceEntityManager(
-        HistoricActivityInstanceEntityManager historicActivityInstanceEntityManager
-    ) {
-        this.historicActivityInstanceEntityManager = historicActivityInstanceEntityManager;
-        return this;
+    public ProcessEngineConfigurationImpl setHistoricActivityInstanceEntityManager(HistoricActivityInstanceEntityManager historicActivityInstanceEntityManager) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public HistoricDetailEntityManager getHistoricDetailEntityManager() {
-        return historicDetailEntityManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public ProcessEngineConfigurationImpl setHistoricDetailEntityManager(
-        HistoricDetailEntityManager historicDetailEntityManager
-    ) {
-        this.historicDetailEntityManager = historicDetailEntityManager;
-        return this;
+    public ProcessEngineConfigurationImpl setHistoricDetailEntityManager(HistoricDetailEntityManager historicDetailEntityManager) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public HistoricIdentityLinkEntityManager getHistoricIdentityLinkEntityManager() {
-        return historicIdentityLinkEntityManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public ProcessEngineConfigurationImpl setHistoricIdentityLinkEntityManager(
-        HistoricIdentityLinkEntityManager historicIdentityLinkEntityManager
-    ) {
-        this.historicIdentityLinkEntityManager = historicIdentityLinkEntityManager;
-        return this;
+    public ProcessEngineConfigurationImpl setHistoricIdentityLinkEntityManager(HistoricIdentityLinkEntityManager historicIdentityLinkEntityManager) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public HistoricProcessInstanceEntityManager getHistoricProcessInstanceEntityManager() {
-        return historicProcessInstanceEntityManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public ProcessEngineConfigurationImpl setHistoricProcessInstanceEntityManager(
-        HistoricProcessInstanceEntityManager historicProcessInstanceEntityManager
-    ) {
-        this.historicProcessInstanceEntityManager = historicProcessInstanceEntityManager;
-        return this;
+    public ProcessEngineConfigurationImpl setHistoricProcessInstanceEntityManager(HistoricProcessInstanceEntityManager historicProcessInstanceEntityManager) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public HistoricTaskInstanceEntityManager getHistoricTaskInstanceEntityManager() {
-        return historicTaskInstanceEntityManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public ProcessEngineConfigurationImpl setHistoricTaskInstanceEntityManager(
-        HistoricTaskInstanceEntityManager historicTaskInstanceEntityManager
-    ) {
-        this.historicTaskInstanceEntityManager = historicTaskInstanceEntityManager;
-        return this;
+    public ProcessEngineConfigurationImpl setHistoricTaskInstanceEntityManager(HistoricTaskInstanceEntityManager historicTaskInstanceEntityManager) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public HistoricVariableInstanceEntityManager getHistoricVariableInstanceEntityManager() {
-        return historicVariableInstanceEntityManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public ProcessEngineConfigurationImpl setHistoricVariableInstanceEntityManager(
-        HistoricVariableInstanceEntityManager historicVariableInstanceEntityManager
-    ) {
-        this.historicVariableInstanceEntityManager = historicVariableInstanceEntityManager;
-        return this;
+    public ProcessEngineConfigurationImpl setHistoricVariableInstanceEntityManager(HistoricVariableInstanceEntityManager historicVariableInstanceEntityManager) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public IdentityLinkEntityManager getIdentityLinkEntityManager() {
-        return identityLinkEntityManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public ProcessEngineConfigurationImpl setIdentityLinkEntityManager(
-        IdentityLinkEntityManager identityLinkEntityManager
-    ) {
-        this.identityLinkEntityManager = identityLinkEntityManager;
-        return this;
+    public ProcessEngineConfigurationImpl setIdentityLinkEntityManager(IdentityLinkEntityManager identityLinkEntityManager) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public JobEntityManager getJobEntityManager() {
-        return jobEntityManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfigurationImpl setJobEntityManager(JobEntityManager jobEntityManager) {
-        this.jobEntityManager = jobEntityManager;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public TimerJobEntityManager getTimerJobEntityManager() {
-        return timerJobEntityManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfigurationImpl setTimerJobEntityManager(TimerJobEntityManager timerJobEntityManager) {
-        this.timerJobEntityManager = timerJobEntityManager;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public SuspendedJobEntityManager getSuspendedJobEntityManager() {
-        return suspendedJobEntityManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public ProcessEngineConfigurationImpl setSuspendedJobEntityManager(
-        SuspendedJobEntityManager suspendedJobEntityManager
-    ) {
-        this.suspendedJobEntityManager = suspendedJobEntityManager;
-        return this;
+    public ProcessEngineConfigurationImpl setSuspendedJobEntityManager(SuspendedJobEntityManager suspendedJobEntityManager) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public DeadLetterJobEntityManager getDeadLetterJobEntityManager() {
-        return deadLetterJobEntityManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public ProcessEngineConfigurationImpl setDeadLetterJobEntityManager(
-        DeadLetterJobEntityManager deadLetterJobEntityManager
-    ) {
-        this.deadLetterJobEntityManager = deadLetterJobEntityManager;
-        return this;
+    public ProcessEngineConfigurationImpl setDeadLetterJobEntityManager(DeadLetterJobEntityManager deadLetterJobEntityManager) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ModelEntityManager getModelEntityManager() {
-        return modelEntityManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfigurationImpl setModelEntityManager(ModelEntityManager modelEntityManager) {
-        this.modelEntityManager = modelEntityManager;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessDefinitionEntityManager getProcessDefinitionEntityManager() {
-        return processDefinitionEntityManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public ProcessEngineConfigurationImpl setProcessDefinitionEntityManager(
-        ProcessDefinitionEntityManager processDefinitionEntityManager
-    ) {
-        this.processDefinitionEntityManager = processDefinitionEntityManager;
-        return this;
+    public ProcessEngineConfigurationImpl setProcessDefinitionEntityManager(ProcessDefinitionEntityManager processDefinitionEntityManager) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessDefinitionInfoEntityManager getProcessDefinitionInfoEntityManager() {
-        return processDefinitionInfoEntityManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public ProcessEngineConfigurationImpl setProcessDefinitionInfoEntityManager(
-        ProcessDefinitionInfoEntityManager processDefinitionInfoEntityManager
-    ) {
-        this.processDefinitionInfoEntityManager = processDefinitionInfoEntityManager;
-        return this;
+    public ProcessEngineConfigurationImpl setProcessDefinitionInfoEntityManager(ProcessDefinitionInfoEntityManager processDefinitionInfoEntityManager) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public PropertyEntityManager getPropertyEntityManager() {
-        return propertyEntityManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfigurationImpl setPropertyEntityManager(PropertyEntityManager propertyEntityManager) {
-        this.propertyEntityManager = propertyEntityManager;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ResourceEntityManager getResourceEntityManager() {
-        return resourceEntityManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfigurationImpl setResourceEntityManager(ResourceEntityManager resourceEntityManager) {
-        this.resourceEntityManager = resourceEntityManager;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public TaskEntityManager getTaskEntityManager() {
-        return taskEntityManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfigurationImpl setTaskEntityManager(TaskEntityManager taskEntityManager) {
-        this.taskEntityManager = taskEntityManager;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public VariableInstanceEntityManager getVariableInstanceEntityManager() {
-        return variableInstanceEntityManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public ProcessEngineConfigurationImpl setVariableInstanceEntityManager(
-        VariableInstanceEntityManager variableInstanceEntityManager
-    ) {
-        this.variableInstanceEntityManager = variableInstanceEntityManager;
-        return this;
+    public ProcessEngineConfigurationImpl setVariableInstanceEntityManager(VariableInstanceEntityManager variableInstanceEntityManager) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public TableDataManager getTableDataManager() {
-        return tableDataManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfigurationImpl setTableDataManager(TableDataManager tableDataManager) {
-        this.tableDataManager = tableDataManager;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public HistoryManager getHistoryManager() {
-        return historyManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfigurationImpl setHistoryManager(HistoryManager historyManager) {
-        this.historyManager = historyManager;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public JobManager getJobManager() {
-        return jobManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfigurationImpl setJobManager(JobManager jobManager) {
-        this.jobManager = jobManager;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ProcessEngineConfigurationImpl setClock(Clock clock) {
-        if (this.clock == null) {
-            this.clock = clock;
-        } else {
-            this.clock.setCurrentCalendar(clock.getCurrentCalendar());
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void resetClock() {
-        if (this.clock != null) {
-            clock.reset();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public DelegateExpressionFieldInjectionMode getDelegateExpressionFieldInjectionMode() {
-        return delegateExpressionFieldInjectionMode;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public ProcessEngineConfigurationImpl setDelegateExpressionFieldInjectionMode(
-        DelegateExpressionFieldInjectionMode delegateExpressionFieldInjectionMode
-    ) {
-        this.delegateExpressionFieldInjectionMode = delegateExpressionFieldInjectionMode;
-        return this;
+    public ProcessEngineConfigurationImpl setDelegateExpressionFieldInjectionMode(DelegateExpressionFieldInjectionMode delegateExpressionFieldInjectionMode) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ObjectMapper getObjectMapper() {
-        return objectMapper;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfigurationImpl setObjectMapper(ObjectMapper objectMapper) {
-        this.objectMapper = objectMapper;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getAsyncExecutorCorePoolSize() {
-        return asyncExecutorCorePoolSize;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfigurationImpl setAsyncExecutorCorePoolSize(int asyncExecutorCorePoolSize) {
-        this.asyncExecutorCorePoolSize = asyncExecutorCorePoolSize;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getAsyncExecutorNumberOfRetries() {
-        return asyncExecutorNumberOfRetries;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfigurationImpl setAsyncExecutorNumberOfRetries(int asyncExecutorNumberOfRetries) {
-        this.asyncExecutorNumberOfRetries = asyncExecutorNumberOfRetries;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getAsyncExecutorMaxPoolSize() {
-        return asyncExecutorMaxPoolSize;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfigurationImpl setAsyncExecutorMaxPoolSize(int asyncExecutorMaxPoolSize) {
-        this.asyncExecutorMaxPoolSize = asyncExecutorMaxPoolSize;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public long getAsyncExecutorThreadKeepAliveTime() {
-        return asyncExecutorThreadKeepAliveTime;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfigurationImpl setAsyncExecutorThreadKeepAliveTime(long asyncExecutorThreadKeepAliveTime) {
-        this.asyncExecutorThreadKeepAliveTime = asyncExecutorThreadKeepAliveTime;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getAsyncExecutorThreadPoolQueueSize() {
-        return asyncExecutorThreadPoolQueueSize;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfigurationImpl setAsyncExecutorThreadPoolQueueSize(int asyncExecutorThreadPoolQueueSize) {
-        this.asyncExecutorThreadPoolQueueSize = asyncExecutorThreadPoolQueueSize;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public BlockingQueue<Runnable> getAsyncExecutorThreadPoolQueue() {
-        return asyncExecutorThreadPoolQueue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public ProcessEngineConfigurationImpl setAsyncExecutorThreadPoolQueue(
-        BlockingQueue<Runnable> asyncExecutorThreadPoolQueue
-    ) {
-        this.asyncExecutorThreadPoolQueue = asyncExecutorThreadPoolQueue;
-        return this;
+    public ProcessEngineConfigurationImpl setAsyncExecutorThreadPoolQueue(BlockingQueue<Runnable> asyncExecutorThreadPoolQueue) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public long getAsyncExecutorSecondsToWaitOnShutdown() {
-        return asyncExecutorSecondsToWaitOnShutdown;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public ProcessEngineConfigurationImpl setAsyncExecutorSecondsToWaitOnShutdown(
-        long asyncExecutorSecondsToWaitOnShutdown
-    ) {
-        this.asyncExecutorSecondsToWaitOnShutdown = asyncExecutorSecondsToWaitOnShutdown;
-        return this;
+    public ProcessEngineConfigurationImpl setAsyncExecutorSecondsToWaitOnShutdown(long asyncExecutorSecondsToWaitOnShutdown) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getAsyncExecutorMaxTimerJobsPerAcquisition() {
-        return asyncExecutorMaxTimerJobsPerAcquisition;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public ProcessEngineConfigurationImpl setAsyncExecutorMaxTimerJobsPerAcquisition(
-        int asyncExecutorMaxTimerJobsPerAcquisition
-    ) {
-        this.asyncExecutorMaxTimerJobsPerAcquisition = asyncExecutorMaxTimerJobsPerAcquisition;
-        return this;
+    public ProcessEngineConfigurationImpl setAsyncExecutorMaxTimerJobsPerAcquisition(int asyncExecutorMaxTimerJobsPerAcquisition) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getAsyncExecutorMaxAsyncJobsDuePerAcquisition() {
-        return asyncExecutorMaxAsyncJobsDuePerAcquisition;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public ProcessEngineConfigurationImpl setAsyncExecutorMaxAsyncJobsDuePerAcquisition(
-        int asyncExecutorMaxAsyncJobsDuePerAcquisition
-    ) {
-        this.asyncExecutorMaxAsyncJobsDuePerAcquisition = asyncExecutorMaxAsyncJobsDuePerAcquisition;
-        return this;
+    public ProcessEngineConfigurationImpl setAsyncExecutorMaxAsyncJobsDuePerAcquisition(int asyncExecutorMaxAsyncJobsDuePerAcquisition) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getAsyncExecutorDefaultTimerJobAcquireWaitTime() {
-        return asyncExecutorDefaultTimerJobAcquireWaitTime;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public ProcessEngineConfigurationImpl setAsyncExecutorDefaultTimerJobAcquireWaitTime(
-        int asyncExecutorDefaultTimerJobAcquireWaitTime
-    ) {
-        this.asyncExecutorDefaultTimerJobAcquireWaitTime = asyncExecutorDefaultTimerJobAcquireWaitTime;
-        return this;
+    public ProcessEngineConfigurationImpl setAsyncExecutorDefaultTimerJobAcquireWaitTime(int asyncExecutorDefaultTimerJobAcquireWaitTime) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getAsyncExecutorDefaultAsyncJobAcquireWaitTime() {
-        return asyncExecutorDefaultAsyncJobAcquireWaitTime;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public ProcessEngineConfigurationImpl setAsyncExecutorDefaultAsyncJobAcquireWaitTime(
-        int asyncExecutorDefaultAsyncJobAcquireWaitTime
-    ) {
-        this.asyncExecutorDefaultAsyncJobAcquireWaitTime = asyncExecutorDefaultAsyncJobAcquireWaitTime;
-        return this;
+    public ProcessEngineConfigurationImpl setAsyncExecutorDefaultAsyncJobAcquireWaitTime(int asyncExecutorDefaultAsyncJobAcquireWaitTime) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getAsyncExecutorDefaultQueueSizeFullWaitTime() {
-        return asyncExecutorDefaultQueueSizeFullWaitTime;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public ProcessEngineConfigurationImpl setAsyncExecutorDefaultQueueSizeFullWaitTime(
-        int asyncExecutorDefaultQueueSizeFullWaitTime
-    ) {
-        this.asyncExecutorDefaultQueueSizeFullWaitTime = asyncExecutorDefaultQueueSizeFullWaitTime;
-        return this;
+    public ProcessEngineConfigurationImpl setAsyncExecutorDefaultQueueSizeFullWaitTime(int asyncExecutorDefaultQueueSizeFullWaitTime) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getAsyncExecutorLockOwner() {
-        return asyncExecutorLockOwner;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfigurationImpl setAsyncExecutorLockOwner(String asyncExecutorLockOwner) {
-        this.asyncExecutorLockOwner = asyncExecutorLockOwner;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getAsyncExecutorTimerLockTimeInMillis() {
-        return asyncExecutorTimerLockTimeInMillis;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public ProcessEngineConfigurationImpl setAsyncExecutorTimerLockTimeInMillis(
-        int asyncExecutorTimerLockTimeInMillis
-    ) {
-        this.asyncExecutorTimerLockTimeInMillis = asyncExecutorTimerLockTimeInMillis;
-        return this;
+    public ProcessEngineConfigurationImpl setAsyncExecutorTimerLockTimeInMillis(int asyncExecutorTimerLockTimeInMillis) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getAsyncExecutorAsyncJobLockTimeInMillis() {
-        return asyncExecutorAsyncJobLockTimeInMillis;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public ProcessEngineConfigurationImpl setAsyncExecutorAsyncJobLockTimeInMillis(
-        int asyncExecutorAsyncJobLockTimeInMillis
-    ) {
-        this.asyncExecutorAsyncJobLockTimeInMillis = asyncExecutorAsyncJobLockTimeInMillis;
-        return this;
+    public ProcessEngineConfigurationImpl setAsyncExecutorAsyncJobLockTimeInMillis(int asyncExecutorAsyncJobLockTimeInMillis) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getAsyncExecutorResetExpiredJobsInterval() {
-        return asyncExecutorResetExpiredJobsInterval;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public ProcessEngineConfigurationImpl setAsyncExecutorResetExpiredJobsInterval(
-        int asyncExecutorResetExpiredJobsInterval
-    ) {
-        this.asyncExecutorResetExpiredJobsInterval = asyncExecutorResetExpiredJobsInterval;
-        return this;
+    public ProcessEngineConfigurationImpl setAsyncExecutorResetExpiredJobsInterval(int asyncExecutorResetExpiredJobsInterval) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ExecuteAsyncRunnableFactory getAsyncExecutorExecuteAsyncRunnableFactory() {
-        return asyncExecutorExecuteAsyncRunnableFactory;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public ProcessEngineConfigurationImpl setAsyncExecutorExecuteAsyncRunnableFactory(
-        ExecuteAsyncRunnableFactory asyncExecutorExecuteAsyncRunnableFactory
-    ) {
-        this.asyncExecutorExecuteAsyncRunnableFactory = asyncExecutorExecuteAsyncRunnableFactory;
-        return this;
+    public ProcessEngineConfigurationImpl setAsyncExecutorExecuteAsyncRunnableFactory(ExecuteAsyncRunnableFactory asyncExecutorExecuteAsyncRunnableFactory) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getAsyncExecutorResetExpiredJobsPageSize() {
-        return asyncExecutorResetExpiredJobsPageSize;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public ProcessEngineConfigurationImpl setAsyncExecutorResetExpiredJobsPageSize(
-        int asyncExecutorResetExpiredJobsPageSize
-    ) {
-        this.asyncExecutorResetExpiredJobsPageSize = asyncExecutorResetExpiredJobsPageSize;
-        return this;
+    public ProcessEngineConfigurationImpl setAsyncExecutorResetExpiredJobsPageSize(int asyncExecutorResetExpiredJobsPageSize) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isAsyncExecutorIsMessageQueueMode() {
-        return asyncExecutorMessageQueueMode;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfigurationImpl setAsyncExecutorMessageQueueMode(boolean asyncExecutorMessageQueueMode) {
-        this.asyncExecutorMessageQueueMode = asyncExecutorMessageQueueMode;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isRollbackDeployment() {
-        return isRollbackDeployment;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setRollbackDeployment(boolean rollbackDeployment) {
-        isRollbackDeployment = rollbackDeployment;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public EventSubscriptionPayloadMappingProvider getEventSubscriptionPayloadMappingProvider() {
-        return eventSubscriptionPayloadMappingProvider;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public void setEventSubscriptionPayloadMappingProvider(
-        EventSubscriptionPayloadMappingProvider eventSubscriptionPayloadMappingProvider
-    ) {
-        this.eventSubscriptionPayloadMappingProvider = eventSubscriptionPayloadMappingProvider;
+    public void setEventSubscriptionPayloadMappingProvider(EventSubscriptionPayloadMappingProvider eventSubscriptionPayloadMappingProvider) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessDefinitionHelper getProcessDefinitionHelper() {
-        return processDefinitionHelper;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfigurationImpl setProcessDefinitionHelper(ProcessDefinitionHelper processDefinitionHelper) {
-        this.processDefinitionHelper = processDefinitionHelper;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

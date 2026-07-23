@@ -19,21 +19,20 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
-
  */
 public abstract class AbstractDebugInfo implements DebugInfo {
 
     protected List<DebugInfoExecutionTree> executionTrees = new ArrayList<DebugInfoExecutionTree>();
 
     public List<DebugInfoExecutionTree> getExecutionTrees() {
-        return executionTrees;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setExecutionTrees(List<DebugInfoExecutionTree> executionTrees) {
-        this.executionTrees = executionTrees;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addExecutionTree(DebugInfoExecutionTree executionTree) {
-        executionTrees.add(executionTree);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

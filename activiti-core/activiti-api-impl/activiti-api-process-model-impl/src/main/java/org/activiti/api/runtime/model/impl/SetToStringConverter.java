@@ -30,10 +30,6 @@ public class SetToStringConverter implements Converter<Set<Object>, String> {
 
     @Override
     public String convert(Set<Object> source) {
-        try {
-            return objectMapper.writeValueAsString(source);
-        } catch (Exception cause) {
-            throw new RuntimeException(cause);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

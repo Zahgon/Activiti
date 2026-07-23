@@ -47,10 +47,15 @@ public final class TreeMethodExpression extends MethodExpression {
     private static final long serialVersionUID = 1L;
 
     private final TreeBuilder builder;
+
     private final Bindings bindings;
+
     private final String expr;
+
     private final Class<?> type;
+
     private final Class<?>[] types;
+
     private final boolean deferred;
 
     private transient ExpressionNode node;
@@ -70,18 +75,9 @@ public final class TreeMethodExpression extends MethodExpression {
      * @param returnType the expected return type (may be <code>null</code>)
      * @param paramTypes the expected parameter types (must not be <code>null</code> for lvalues)
      */
-    public TreeMethodExpression(
-        TreeStore store,
-        FunctionMapper functions,
-        VariableMapper variables,
-        TypeConverter converter,
-        String expr,
-        Class<?> returnType,
-        Class<?>[] paramTypes
-    ) {
+    public TreeMethodExpression(TreeStore store, FunctionMapper functions, VariableMapper variables, TypeConverter converter, String expr, Class<?> returnType, Class<?>[] paramTypes) {
         super();
         Tree tree = store.get(expr);
-
         this.builder = store.getBuilder();
         this.bindings = tree.bind(functions, variables, converter);
         this.expr = expr;
@@ -89,7 +85,6 @@ public final class TreeMethodExpression extends MethodExpression {
         this.types = paramTypes;
         this.node = tree.getRoot();
         this.deferred = tree.isDeferred();
-
         if (node.isLiteralText()) {
             if (returnType == void.class || returnType == Void.class) {
                 throw new ELException(LocalMessages.get("error.method.literal.void", expr));
@@ -99,7 +94,8 @@ public final class TreeMethodExpression extends MethodExpression {
                 throw new ELException(LocalMessages.get("error.method.invalid", expr));
             }
             if (paramTypes == null) {
-                throw new NullPointerException(LocalMessages.get("error.method.notypes")); // EL specification requires NPE
+                // EL specification requires NPE
+                throw new NullPointerException(LocalMessages.get("error.method.notypes"));
             }
         }
     }
@@ -111,104 +107,52 @@ public final class TreeMethodExpression extends MethodExpression {
         return structure;
     }
 
-    /**
-     * Evaluates the expression and answers information about the method
-     * @param context used to resolve properties (<code>base.property</code> and <code>base[property]</code>)
-     * @return method information or <code>null</code> for literal expressions
-     * @throws ELException if evaluation fails (e.g. suitable method not found)
-     */
     @Override
     public MethodInfo getMethodInfo(ELContext context) throws ELException {
-        return node.getMethodInfo(bindings, context, type, types);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getExpressionString() {
-        return expr;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Evaluates the expression and invokes the method.
-     * @param context used to resolve properties (<code>base.property</code> and <code>base[property]</code>)
-     * @param paramValues
-     * @return method result or <code>null</code> if this is a literal text expression
-     * @throws ELException if evaluation fails (e.g. suitable method not found)
-     */
     @Override
     public Object invoke(ELContext context, Object[] paramValues) throws ELException {
-        return node.invoke(bindings, context, type, types, paramValues);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return <code>true</code> if this is a literal text expression
-     */
     @Override
     public boolean isLiteralText() {
-        return node.isLiteralText();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return <code>true</code> if this is a method invocation expression
-     */
     @Override
     public boolean isParametersProvided() {
-        return node.isMethodInvocation();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Answer <code>true</code> if this is a deferred expression (starting with <code>#{</code>)
-     */
     public boolean isDeferred() {
-        return deferred;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Expressions are compared using the concept of a <em>structural id</em>:
-     * variable and function names are anonymized such that two expressions with
-     * same tree structure will also have the same structural id and vice versa.
-     * Two method expressions are equal if
-     * <ol>
-     * <li>their builders are equal</li>
-     * <li>their structural id's are equal</li>
-     * <li>their bindings are equal</li>
-     * <li>their expected types match</li>
-     * <li>their parameter types are equal</li>
-     * </ol>
-     */
     @Override
     public boolean equals(Object obj) {
-        if (obj != null && obj.getClass() == getClass()) {
-            TreeMethodExpression other = (TreeMethodExpression) obj;
-            if (!builder.equals(other.builder)) {
-                return false;
-            }
-            if (type != other.type) {
-                return false;
-            }
-            if (!Arrays.equals(types, other.types)) {
-                return false;
-            }
-            return (getStructuralId().equals(other.getStructuralId()) && bindings.equals(other.bindings));
-        }
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return getStructuralId().hashCode();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "TreeMethodExpression(" + expr + ")";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Print the parse tree.
-     * @param writer
-     */
     public void dump(PrintWriter writer) {
-        NodePrinter.dump(writer, node);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void readObject(ObjectInputStream in) throws IOException, ClassNotFoundException {

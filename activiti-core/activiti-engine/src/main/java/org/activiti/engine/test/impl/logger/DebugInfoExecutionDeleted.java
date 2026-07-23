@@ -19,7 +19,6 @@ import org.activiti.engine.impl.persistence.entity.ExecutionEntity;
 import org.slf4j.Logger;
 
 /**
-
  */
 public class DebugInfoExecutionDeleted extends AbstractDebugInfo {
 
@@ -31,6 +30,6 @@ public class DebugInfoExecutionDeleted extends AbstractDebugInfo {
 
     @Override
     public void printOut(Logger logger) {
-        logger.info("Execution " + executionEntity.getId() + " deleted");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

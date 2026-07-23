@@ -32,21 +32,10 @@ public class ToTaskCancelledConverter implements EventConverter<TaskCancelledEve
 
     @Override
     public Optional<TaskCancelledEvent> from(ActivitiEntityEvent internalEvent) {
-        TaskCancelledEvent event = null;
-        if (isTaskCancelled(internalEvent)) {
-            TaskEntity taskEntity = (TaskEntity) internalEvent.getEntity();
-            Task task = taskConverter.from(taskEntity, Task.TaskStatus.CANCELLED);
-            String reason = internalEvent.getReason();
-            event = new TaskCancelledImpl(task, reason);
-        }
-        return Optional.ofNullable(event);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private boolean isTaskCancelled(ActivitiEntityEvent internalEvent) {
-        return (
-            internalEvent.getEntity() != null &&
-            internalEvent.getEntity() instanceof TaskEntity &&
-            ((TaskEntity) internalEvent.getEntity()).isCanceled()
-        );
+        return (internalEvent.getEntity() != null && internalEvent.getEntity() instanceof TaskEntity && ((TaskEntity) internalEvent.getEntity()).isCanceled());
     }
 }

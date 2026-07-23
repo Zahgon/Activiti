@@ -23,8 +23,6 @@ import org.activiti.engine.delegate.Expression;
 
 /**
  * An {@link CustomPropertiesResolver} that evaluates a {@link Expression} when notified.
- *
-
  */
 public class ExpressionCustomPropertiesResolver implements CustomPropertiesResolver {
 
@@ -36,20 +34,10 @@ public class ExpressionCustomPropertiesResolver implements CustomPropertiesResol
 
     @Override
     public Map<String, Object> getCustomPropertiesMap(DelegateExecution execution) {
-        Object expressionValue = expression.getValue(execution);
-        if (expressionValue instanceof Map) {
-            return (Map<String, Object>) expressionValue;
-        } else {
-            throw new ActivitiIllegalArgumentException(
-                "Custom properties resolver expression " + expression + " did not return a Map<String, Object>"
-            );
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * returns the expression text for this execution listener. Comes in handy if you want to check which listeners you already have.
-     */
     public String getExpressionText() {
-        return expression.getExpressionText();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

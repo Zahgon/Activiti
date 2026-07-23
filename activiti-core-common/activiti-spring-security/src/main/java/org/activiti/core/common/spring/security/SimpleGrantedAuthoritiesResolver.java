@@ -16,7 +16,6 @@
 package org.activiti.core.common.spring.security;
 
 import static java.util.Collections.emptyList;
-
 import java.security.Principal;
 import java.util.Collection;
 import java.util.Optional;
@@ -28,30 +27,26 @@ public class SimpleGrantedAuthoritiesResolver implements GrantedAuthoritiesResol
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities(@NonNull Principal principal) {
-        return Optional.of(principal)
-            .filter(this::isSupportedPrincipal)
-            .map(this.getPrincipalClass()::cast)
-            .map(this::getAuthorities)
-            .orElseThrow(this::securityException);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected SecurityException securityException() {
-        return new SecurityException("Invalid principal authorities");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected <T> Collection<? extends GrantedAuthority> getAuthorities(Authentication authentication) {
-        return Optional.ofNullable(authentication.getAuthorities()).orElseGet(this::emptyAuthorities);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected <T> Collection<T> emptyAuthorities() {
-        return emptyList();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected Boolean isSupportedPrincipal(Principal principal) {
-        return getPrincipalClass().isInstance(principal);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected <T> Class<? extends Authentication> getPrincipalClass() {
-        return Authentication.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -21,21 +21,14 @@ import org.activiti.bpmn.model.ErrorEventDefinition;
 import org.activiti.engine.impl.bpmn.parser.BpmnParse;
 
 /**
-
-
  */
 public class ErrorEventDefinitionParseHandler extends AbstractBpmnParseHandler<ErrorEventDefinition> {
 
     public Class<? extends BaseElement> getHandledType() {
-        return ErrorEventDefinition.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void executeParse(BpmnParse bpmnParse, ErrorEventDefinition eventDefinition) {
-        if (bpmnParse.getCurrentFlowElement() instanceof BoundaryEvent) {
-            BoundaryEvent boundaryEvent = (BoundaryEvent) bpmnParse.getCurrentFlowElement();
-            boundaryEvent.setBehavior(
-                bpmnParse.getActivityBehaviorFactory().createBoundaryEventActivityBehavior(boundaryEvent, true)
-            );
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

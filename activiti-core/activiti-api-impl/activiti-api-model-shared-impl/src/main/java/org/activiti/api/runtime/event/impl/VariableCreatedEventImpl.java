@@ -23,7 +23,8 @@ public class VariableCreatedEventImpl extends VariableEventImpl implements Varia
 
     private boolean isEphemeralVariable;
 
-    public VariableCreatedEventImpl() {}
+    public VariableCreatedEventImpl() {
+    }
 
     public VariableCreatedEventImpl(VariableInstance entity, String processDefinitionId, boolean isEphemeralVariable) {
         super(entity);
@@ -34,11 +35,11 @@ public class VariableCreatedEventImpl extends VariableEventImpl implements Varia
 
     @Override
     public VariableEvent.VariableEvents getEventType() {
-        return VariableEvent.VariableEvents.VARIABLE_CREATED;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isEphemeralVariable() {
-        return isEphemeralVariable;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

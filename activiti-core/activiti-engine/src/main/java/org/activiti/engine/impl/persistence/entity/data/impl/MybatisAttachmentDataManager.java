@@ -23,11 +23,8 @@ import org.activiti.engine.impl.persistence.entity.data.AbstractDataManager;
 import org.activiti.engine.impl.persistence.entity.data.AttachmentDataManager;
 
 /**
-
  */
-public class MybatisAttachmentDataManager
-    extends AbstractDataManager<AttachmentEntity>
-    implements AttachmentDataManager {
+public class MybatisAttachmentDataManager extends AbstractDataManager<AttachmentEntity> implements AttachmentDataManager {
 
     public MybatisAttachmentDataManager(ProcessEngineConfigurationImpl processEngineConfiguration) {
         super(processEngineConfiguration);
@@ -35,23 +32,23 @@ public class MybatisAttachmentDataManager
 
     @Override
     public Class<? extends AttachmentEntity> getManagedEntityClass() {
-        return AttachmentEntityImpl.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public AttachmentEntity create() {
-        return new AttachmentEntityImpl();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("unchecked")
     public List<AttachmentEntity> findAttachmentsByProcessInstanceId(String processInstanceId) {
-        return getDbSqlSession().selectList("selectAttachmentsByProcessInstanceId", processInstanceId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("unchecked")
     public List<AttachmentEntity> findAttachmentsByTaskId(String taskId) {
-        return getDbSqlSession().selectList("selectAttachmentsByTaskId", taskId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

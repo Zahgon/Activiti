@@ -29,38 +29,23 @@ import org.activiti.spring.process.ProcessVariablesInitiator;
 public class MappingAwareCallActivityBehavior extends CallActivityBehavior {
 
     private VariablesCalculator variablesCalculator;
+
     private ProcessVariablesInitiator processVariablesInitiator;
 
-    public MappingAwareCallActivityBehavior(
-        String processDefinitionKey,
-        List<MapExceptionEntry> mapExceptions,
-        VariablesCalculator variablesCalculator,
-        ProcessVariablesInitiator processVariablesInitiator,
-        VariablesPropagator variablesPropagator
-    ) {
+    public MappingAwareCallActivityBehavior(String processDefinitionKey, List<MapExceptionEntry> mapExceptions, VariablesCalculator variablesCalculator, ProcessVariablesInitiator processVariablesInitiator, VariablesPropagator variablesPropagator) {
         super(processDefinitionKey, mapExceptions, variablesPropagator);
         this.variablesCalculator = variablesCalculator;
         this.processVariablesInitiator = processVariablesInitiator;
     }
 
-    public MappingAwareCallActivityBehavior(
-        Expression processDefinitionExpression,
-        List<MapExceptionEntry> mapExceptions,
-        VariablesCalculator variablesCalculator,
-        ProcessVariablesInitiator processVariablesInitiator,
-        VariablesPropagator variablesPropagator
-    ) {
+    public MappingAwareCallActivityBehavior(Expression processDefinitionExpression, List<MapExceptionEntry> mapExceptions, VariablesCalculator variablesCalculator, ProcessVariablesInitiator processVariablesInitiator, VariablesPropagator variablesPropagator) {
         super(processDefinitionExpression, mapExceptions, variablesPropagator);
         this.variablesCalculator = variablesCalculator;
         this.processVariablesInitiator = processVariablesInitiator;
     }
 
     @Override
-    protected Map<String, Object> calculateInboundVariables(
-        DelegateExecution execution,
-        ProcessDefinition processDefinition
-    ) {
-        Map<String, Object> inputVariables = variablesCalculator.calculateInputVariables(execution);
-        return processVariablesInitiator.calculateVariablesFromExtensionFile(processDefinition, inputVariables);
+    protected Map<String, Object> calculateInboundVariables(DelegateExecution execution, ProcessDefinition processDefinition) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

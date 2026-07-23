@@ -29,29 +29,18 @@ public class MessageSentListenerDelegate implements ActivitiEventListener {
 
     private ToMessageSentConverter converter;
 
-    public MessageSentListenerDelegate(
-        List<BPMNElementEventListener<BPMNMessageSentEvent>> processRuntimeEventListeners,
-        ToMessageSentConverter converter
-    ) {
+    public MessageSentListenerDelegate(List<BPMNElementEventListener<BPMNMessageSentEvent>> processRuntimeEventListeners, ToMessageSentConverter converter) {
         this.processRuntimeEventListeners = processRuntimeEventListeners;
         this.converter = converter;
     }
 
     @Override
     public void onEvent(ActivitiEvent event) {
-        if (event instanceof ActivitiMessageEvent) {
-            converter
-                .from((ActivitiMessageEvent) event)
-                .ifPresent(convertedEvent -> {
-                    for (BPMNElementEventListener<BPMNMessageSentEvent> listener : processRuntimeEventListeners) {
-                        listener.onEvent(convertedEvent);
-                    }
-                });
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isFailOnException() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

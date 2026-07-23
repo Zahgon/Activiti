@@ -20,8 +20,6 @@ import org.activiti.engine.impl.bpmn.data.StructureInstance;
 
 /**
  * An instance of a {@link MessageDefinition}
- *
-
  */
 public class MessageInstance {
 
@@ -35,10 +33,10 @@ public class MessageInstance {
     }
 
     public StructureInstance getStructureInstance() {
-        return this.item.getStructureInstance();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public MessageDefinition getMessage() {
-        return this.message;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

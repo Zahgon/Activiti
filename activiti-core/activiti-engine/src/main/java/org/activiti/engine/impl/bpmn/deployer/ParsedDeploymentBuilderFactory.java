@@ -24,21 +24,18 @@ public class ParsedDeploymentBuilderFactory {
     protected BpmnParser bpmnParser;
 
     public BpmnParser getBpmnParser() {
-        return bpmnParser;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setBpmnParser(BpmnParser bpmnParser) {
-        this.bpmnParser = bpmnParser;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ParsedDeploymentBuilder getBuilderForDeployment(DeploymentEntity deployment) {
-        return getBuilderForDeploymentAndSettings(deployment, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public ParsedDeploymentBuilder getBuilderForDeploymentAndSettings(
-        DeploymentEntity deployment,
-        Map<String, Object> deploymentSettings
-    ) {
-        return new ParsedDeploymentBuilder(deployment, bpmnParser, deploymentSettings);
+    public ParsedDeploymentBuilder getBuilderForDeploymentAndSettings(DeploymentEntity deployment, Map<String, Object> deploymentSettings) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

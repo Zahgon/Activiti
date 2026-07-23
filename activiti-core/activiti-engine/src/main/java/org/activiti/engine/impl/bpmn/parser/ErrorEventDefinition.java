@@ -19,20 +19,22 @@ import java.io.Serializable;
 import java.util.Comparator;
 
 /**
-
  */
 public class ErrorEventDefinition implements Serializable {
 
     public static Comparator<ErrorEventDefinition> comparator = new Comparator<ErrorEventDefinition>() {
+
         public int compare(ErrorEventDefinition o1, ErrorEventDefinition o2) {
-            return o2.getPrecedence().compareTo(o1.getPrecedence());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     };
 
     private static final long serialVersionUID = 1L;
 
     protected final String handlerActivityId;
+
     protected String errorCode;
+
     protected Integer precedence = 0;
 
     public ErrorEventDefinition(String handlerActivityId) {
@@ -40,27 +42,26 @@ public class ErrorEventDefinition implements Serializable {
     }
 
     public String getErrorCode() {
-        return errorCode;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setErrorCode(String errorCode) {
-        this.errorCode = errorCode;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getHandlerActivityId() {
-        return handlerActivityId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Integer getPrecedence() {
-        // handlers with error code take precedence over catchall-handlers
-        return precedence + (errorCode != null ? 1 : 0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setPrecedence(Integer precedence) {
-        this.precedence = precedence;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean catches(String errorCode) {
-        return errorCode == null || this.errorCode == null || this.errorCode.equals(errorCode);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

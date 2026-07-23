@@ -30,15 +30,15 @@ import org.springframework.core.task.TaskExecutor;
  * The idea behind this implementation is to externalize the configuration of the task executor, so it can leverage to Application servers controller thread pools, for example using the commonj API.
  * The use of unmanaged thread in application servers is discouraged by the Java EE spec.
  * </p>
- *
-
  */
 public class SpringAsyncExecutor extends DefaultAsyncJobExecutor {
 
     protected TaskExecutor taskExecutor;
+
     protected SpringRejectedJobsHandler rejectedJobsHandler;
 
-    public SpringAsyncExecutor() {}
+    public SpringAsyncExecutor() {
+    }
 
     public SpringAsyncExecutor(TaskExecutor taskExecutor, SpringRejectedJobsHandler rejectedJobsHandler) {
         this.taskExecutor = taskExecutor;
@@ -46,44 +46,28 @@ public class SpringAsyncExecutor extends DefaultAsyncJobExecutor {
     }
 
     public TaskExecutor getTaskExecutor() {
-        return taskExecutor;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Required spring injected {@link TaskExecutor} implementation that will be used to execute runnable jobs.
-     *
-     * @param taskExecutor
-     */
     public void setTaskExecutor(TaskExecutor taskExecutor) {
-        this.taskExecutor = taskExecutor;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public SpringRejectedJobsHandler getRejectedJobsHandler() {
-        return rejectedJobsHandler;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Required spring injected {@link SpringRejectedJobsHandler} implementation that will be used when jobs were rejected by the task executor.
-     *
-     * @param rejectedJobsHandler
-     */
     public void setRejectedJobsHandler(SpringRejectedJobsHandler rejectedJobsHandler) {
-        this.rejectedJobsHandler = rejectedJobsHandler;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean executeAsyncJob(Job job) {
-        try {
-            taskExecutor.execute(new ExecuteAsyncRunnable((JobEntity) job, processEngineConfiguration));
-            return true;
-        } catch (RejectedExecutionException e) {
-            rejectedJobsHandler.jobRejected(this, job);
-            return false;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void initAsyncJobExecutionThreadPool() {
-        // Do nothing, using the Spring taskExecutor
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -27,21 +27,20 @@ import org.activiti.engine.impl.persistence.entity.EventSubscriptionEntityManage
 import org.activiti.engine.impl.persistence.entity.ExecutionEntity;
 
 /**
-
-
  */
 public class MessageEventReceivedCmd extends NeedsActiveExecutionCmd<Void> {
 
     private static final long serialVersionUID = 1L;
 
     protected final Map<String, Object> payload;
+
     protected final String messageName;
+
     protected final boolean async;
 
     public MessageEventReceivedCmd(String messageName, String executionId, Map<String, Object> processVariables) {
         super(executionId);
         this.messageName = messageName;
-
         if (processVariables != null) {
             this.payload = new HashMap<String, Object>(processVariables);
         } else {
@@ -58,36 +57,10 @@ public class MessageEventReceivedCmd extends NeedsActiveExecutionCmd<Void> {
     }
 
     protected Void execute(CommandContext commandContext, ExecutionEntity execution) {
-        if (messageName == null) {
-            throw new ActivitiIllegalArgumentException("messageName cannot be null");
-        }
-
-        executeInternal(commandContext, execution);
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void executeInternal(CommandContext commandContext, ExecutionEntity execution) {
-        EventSubscriptionEntityManager eventSubscriptionEntityManager =
-            commandContext.getEventSubscriptionEntityManager();
-        List<EventSubscriptionEntity> eventSubscriptions =
-            eventSubscriptionEntityManager.findEventSubscriptionsByNameAndExecution(
-                MessageEventHandler.EVENT_HANDLER_TYPE,
-                messageName,
-                executionId
-            );
-
-        if (eventSubscriptions.isEmpty()) {
-            throw new ActivitiException(
-                "Execution with id '" +
-                executionId +
-                "' does not have a subscription to a message event with name '" +
-                messageName +
-                "'"
-            );
-        }
-
-        // there can be only one:
-        EventSubscriptionEntity eventSubscriptionEntity = eventSubscriptions.getFirst();
-        eventSubscriptionEntityManager.eventReceived(eventSubscriptionEntity, payload, async);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

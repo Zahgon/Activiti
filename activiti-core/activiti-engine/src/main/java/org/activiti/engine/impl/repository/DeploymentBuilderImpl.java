@@ -41,240 +41,160 @@ import org.activiti.engine.repository.DeploymentBuilder;
 import org.springframework.core.io.Resource;
 
 /**
-
-
  */
 public class DeploymentBuilderImpl implements DeploymentBuilder, Serializable {
 
     private static final long serialVersionUID = 1L;
+
     protected static final String DEFAULT_ENCODING = "UTF-8";
 
     protected transient RepositoryServiceImpl repositoryService;
+
     protected transient ResourceEntityManager resourceEntityManager;
 
     protected DeploymentEntity deployment;
+
     protected boolean isBpmn20XsdValidationEnabled = true;
+
     protected boolean isProcessValidationEnabled = true;
+
     protected boolean isDuplicateFilterEnabled;
+
     protected Date processDefinitionsActivationDate;
+
     protected Map<String, Object> deploymentProperties = new HashMap<>();
+
     private ProjectManifest projectManifest;
+
     private Integer enforcedAppVersion;
 
     public DeploymentBuilderImpl(RepositoryServiceImpl repositoryService) {
-        this(
-            repositoryService,
-            Context.getProcessEngineConfiguration().getDeploymentEntityManager().create(),
-            Context.getProcessEngineConfiguration().getResourceEntityManager()
-        );
+        this(repositoryService, Context.getProcessEngineConfiguration().getDeploymentEntityManager().create(), Context.getProcessEngineConfiguration().getResourceEntityManager());
     }
 
-    public DeploymentBuilderImpl(
-        RepositoryServiceImpl repositoryService,
-        DeploymentEntity deployment,
-        ResourceEntityManager resourceEntityManager
-    ) {
+    public DeploymentBuilderImpl(RepositoryServiceImpl repositoryService, DeploymentEntity deployment, ResourceEntityManager resourceEntityManager) {
         this.repositoryService = repositoryService;
         this.deployment = deployment;
         this.resourceEntityManager = resourceEntityManager;
     }
 
     public DeploymentBuilder addInputStream(String resourceName, InputStream inputStream) {
-        if (inputStream == null) {
-            throw new ActivitiIllegalArgumentException("inputStream for resource '" + resourceName + "' is null");
-        }
-        byte[] bytes = IoUtil.readInputStream(inputStream, resourceName);
-        ResourceEntity resource = resourceEntityManager.create();
-        resource.setName(resourceName);
-        resource.setBytes(bytes);
-        deployment.addResource(resource);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public DeploymentBuilder setProjectManifest(ProjectManifest projectManifest) {
-        this.projectManifest = projectManifest;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProjectManifest getProjectManifest() {
-        return this.projectManifest;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean hasProjectManifestSet() {
-        return this.projectManifest != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public DeploymentBuilder setEnforcedAppVersion(Integer enforcedAppVersion) {
-        this.enforcedAppVersion = enforcedAppVersion;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Integer getEnforcedAppVersion() {
-        return this.enforcedAppVersion;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean hasEnforcedAppVersion() {
-        return this.enforcedAppVersion != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public DeploymentBuilder addInputStream(String resourceName, Resource resource) {
-        try {
-            if (resourceName.endsWith(".bar") || resourceName.endsWith(".zip") || resourceName.endsWith(".jar")) {
-                try (ZipInputStream inputStream = new ZipInputStream(resource.getInputStream())) {
-                    addZipInputStream(inputStream);
-                }
-            } else {
-                try (InputStream inputStream = resource.getInputStream()) {
-                    addInputStream(resourceName, inputStream);
-                }
-            }
-        } catch (IOException e) {
-            throw new ActivitiException("Couldn't auto deploy resource '" + resource + "': " + e.getMessage(), e);
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public DeploymentBuilder addClasspathResource(String resource) {
-        InputStream inputStream = ReflectUtil.getResourceAsStream(resource);
-        if (inputStream == null) {
-            throw new ActivitiIllegalArgumentException("resource '" + resource + "' not found");
-        }
-        return addInputStream(resource, inputStream);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public DeploymentBuilder addString(String resourceName, String text) {
-        if (text == null) {
-            throw new ActivitiIllegalArgumentException("text is null");
-        }
-        ResourceEntity resource = resourceEntityManager.create();
-        resource.setName(resourceName);
-        try {
-            resource.setBytes(text.getBytes(DEFAULT_ENCODING));
-        } catch (UnsupportedEncodingException e) {
-            throw new ActivitiException("Unable to get process bytes.", e);
-        }
-        deployment.addResource(resource);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public DeploymentBuilder addBytes(String resourceName, byte[] bytes) {
-        if (bytes == null) {
-            throw new ActivitiIllegalArgumentException("bytes is null");
-        }
-        ResourceEntity resource = resourceEntityManager.create();
-        resource.setName(resourceName);
-        resource.setBytes(bytes);
-
-        deployment.addResource(resource);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public DeploymentBuilder addZipInputStream(ZipInputStream zipInputStream) {
-        try {
-            ZipEntry entry = zipInputStream.getNextEntry();
-            while (entry != null) {
-                if (!entry.isDirectory()) {
-                    String entryName = entry.getName();
-                    byte[] bytes = IoUtil.readInputStream(zipInputStream, entryName);
-                    ResourceEntity resource = resourceEntityManager.create();
-                    resource.setName(entryName);
-                    resource.setBytes(bytes);
-                    deployment.addResource(resource);
-                }
-                entry = zipInputStream.getNextEntry();
-            }
-        } catch (Exception e) {
-            throw new ActivitiException("problem reading zip input stream", e);
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public DeploymentBuilder addBpmnModel(String resourceName, BpmnModel bpmnModel) {
-        BpmnXMLConverter bpmnXMLConverter = new BpmnXMLConverter();
-        try {
-            String bpmn20Xml = new String(bpmnXMLConverter.convertToXML(bpmnModel), "UTF-8");
-            addString(resourceName, bpmn20Xml);
-        } catch (UnsupportedEncodingException e) {
-            throw new ActivitiException("Error while transforming BPMN model to xml: not UTF-8 encoded", e);
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public DeploymentBuilder name(String name) {
-        deployment.setName(name);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public DeploymentBuilder category(String category) {
-        deployment.setCategory(category);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public DeploymentBuilder key(String key) {
-        deployment.setKey(key);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public DeploymentBuilder disableBpmnValidation() {
-        this.isProcessValidationEnabled = false;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public DeploymentBuilder disableSchemaValidation() {
-        this.isBpmn20XsdValidationEnabled = false;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public DeploymentBuilder tenantId(String tenantId) {
-        deployment.setTenantId(tenantId);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public DeploymentBuilder enableDuplicateFiltering() {
-        this.isDuplicateFilterEnabled = true;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public DeploymentBuilder activateProcessDefinitionsOn(Date date) {
-        this.processDefinitionsActivationDate = date;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public DeploymentBuilder deploymentProperty(String propertyKey, Object propertyValue) {
-        deploymentProperties.put(propertyKey, propertyValue);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Deployment deploy() {
-        return repositoryService.deploy(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // getters and setters
     // //////////////////////////////////////////////////////
-
     public DeploymentEntity getDeployment() {
-        return deployment;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isProcessValidationEnabled() {
-        return isProcessValidationEnabled;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isBpmn20XsdValidationEnabled() {
-        return isBpmn20XsdValidationEnabled;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isDuplicateFilterEnabled() {
-        return isDuplicateFilterEnabled;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Date getProcessDefinitionsActivationDate() {
-        return processDefinitionsActivationDate;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Map<String, Object> getDeploymentProperties() {
-        return deploymentProperties;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

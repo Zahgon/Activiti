@@ -28,6 +28,7 @@ import org.activiti.core.el.juel.tree.Node;
 public class AstMethod extends AstNode {
 
     private final AstProperty property;
+
     private final AstParameters params;
 
     public AstMethod(AstProperty property, AstParameters params) {
@@ -36,92 +37,65 @@ public class AstMethod extends AstNode {
     }
 
     public boolean isLiteralText() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Class<?> getType(Bindings bindings, ELContext context) {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isReadOnly(Bindings bindings, ELContext context) {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setValue(Bindings bindings, ELContext context, Object value) {
-        throw new ELException(LocalMessages.get("error.value.set.rvalue", getStructuralId(bindings)));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public MethodInfo getMethodInfo(Bindings bindings, ELContext context, Class<?> returnType, Class<?>[] paramTypes) {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isLeftValue() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isMethodInvocation() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public final ValueReference getValueReference(Bindings bindings, ELContext context) {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void appendStructure(StringBuilder builder, Bindings bindings) {
-        property.appendStructure(builder, bindings);
-        params.appendStructure(builder, bindings);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected Object eval(Bindings bindings, ELContext context, boolean answerNullIfBaseIsNull) {
-        Object base = property.getPrefix().eval(bindings, context);
-        if (base == null) {
-            if (answerNullIfBaseIsNull) {
-                return null;
-            }
-            throw new PropertyNotFoundException(LocalMessages.get("error.property.base.null", property.getPrefix()));
-        }
-        Object method = property.getProperty(bindings, context);
-        if (method == null) {
-            throw new PropertyNotFoundException(LocalMessages.get("error.property.method.notfound", "null", base));
-        }
-        String name = bindings.convert(method, String.class);
-
-        context.setPropertyResolved(false);
-        Object result = context.getELResolver().invoke(context, base, name, null, params.eval(bindings, context));
-        if (!context.isPropertyResolved()) {
-            throw new MethodNotFoundException(
-                LocalMessages.get("error.property.method.notfound", name, base.getClass())
-            );
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Object eval(Bindings bindings, ELContext context) {
-        return eval(bindings, context, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public Object invoke(
-        Bindings bindings,
-        ELContext context,
-        Class<?> returnType,
-        Class<?>[] paramTypes,
-        Object[] paramValues
-    ) {
-        return eval(bindings, context, false);
+    public Object invoke(Bindings bindings, ELContext context, Class<?> returnType, Class<?>[] paramTypes, Object[] paramValues) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getCardinality() {
-        return 2;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Node getChild(int i) {
-        return i == 0 ? property : i == 1 ? params : null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "<method>";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

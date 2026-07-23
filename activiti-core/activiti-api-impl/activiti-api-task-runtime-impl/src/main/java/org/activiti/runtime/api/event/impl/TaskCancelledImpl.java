@@ -20,9 +20,7 @@ import org.activiti.api.task.model.Task;
 import org.activiti.api.task.model.events.TaskRuntimeEvent;
 import org.activiti.api.task.runtime.events.TaskCancelledEvent;
 
-public class TaskCancelledImpl
-    extends RuntimeEventImpl<Task, TaskRuntimeEvent.TaskEvents>
-    implements TaskCancelledEvent {
+public class TaskCancelledImpl extends RuntimeEventImpl<Task, TaskRuntimeEvent.TaskEvents> implements TaskCancelledEvent {
 
     private final String reason;
 
@@ -33,10 +31,10 @@ public class TaskCancelledImpl
 
     @Override
     public TaskRuntimeEvent.TaskEvents getEventType() {
-        return TaskRuntimeEvent.TaskEvents.TASK_CANCELLED;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getReason() {
-        return reason;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

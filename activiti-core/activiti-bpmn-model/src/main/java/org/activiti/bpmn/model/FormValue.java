@@ -20,21 +20,18 @@ public class FormValue extends BaseElement {
     protected String name;
 
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setName(String name) {
-        this.name = name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public FormValue clone() {
-        FormValue clone = new FormValue();
-        clone.setValues(this);
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setValues(FormValue otherValue) {
-        super.setValues(otherValue);
-        setName(otherValue.getName());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -20,15 +20,15 @@ import java.util.LinkedList;
 
 /**
  * Iterates over an {@link ExecutionTree} using breadth-first search
- *
-
  */
 public class ExecutionTreeBfsIterator implements Iterator<ExecutionTreeNode> {
 
     protected ExecutionTreeNode rootNode;
+
     protected boolean reverseOrder;
 
     protected LinkedList<ExecutionTreeNode> flattenedList;
+
     protected Iterator<ExecutionTreeNode> flattenedListIterator;
 
     public ExecutionTreeBfsIterator(ExecutionTreeNode executionTree) {
@@ -41,49 +41,21 @@ public class ExecutionTreeBfsIterator implements Iterator<ExecutionTreeNode> {
     }
 
     protected void flattenTree() {
-        flattenedList = new LinkedList<ExecutionTreeNode>();
-
-        LinkedList<ExecutionTreeNode> nodesToHandle = new LinkedList<ExecutionTreeNode>();
-        nodesToHandle.add(rootNode);
-        while (!nodesToHandle.isEmpty()) {
-            ExecutionTreeNode currentNode = nodesToHandle.pop();
-            if (reverseOrder) {
-                flattenedList.addFirst(currentNode);
-            } else {
-                flattenedList.add(currentNode);
-            }
-
-            if (currentNode.getChildren() != null && currentNode.getChildren().size() > 0) {
-                for (ExecutionTreeNode childNode : currentNode.getChildren()) {
-                    nodesToHandle.add(childNode);
-                }
-            }
-        }
-
-        flattenedListIterator = flattenedList.iterator();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean hasNext() {
-        if (flattenedList == null) {
-            flattenTree();
-        }
-        return flattenedListIterator.hasNext();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ExecutionTreeNode next() {
-        if (flattenedList == null) {
-            flattenTree();
-        }
-        return flattenedListIterator.next();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void remove() {
-        if (flattenedList == null) {
-            flattenTree();
-        }
-        flattenedListIterator.remove();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

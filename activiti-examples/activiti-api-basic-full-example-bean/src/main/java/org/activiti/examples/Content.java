@@ -25,15 +25,13 @@ import java.util.List;
 public class Content {
 
     private String body;
+
     private boolean approved;
+
     private List<String> tags;
 
     @JsonCreator
-    public Content(
-        @JsonProperty("body") String body,
-        @JsonProperty("approved") boolean approved,
-        @JsonProperty("tags") List<String> tags
-    ) {
+    public Content(@JsonProperty("body") String body, @JsonProperty("approved") boolean approved, @JsonProperty("tags") List<String> tags) {
         this.body = body;
         this.approved = approved;
         this.tags = tags;
@@ -43,31 +41,31 @@ public class Content {
     }
 
     public String getBody() {
-        return body;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setBody(String body) {
-        this.body = body;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isApproved() {
-        return approved;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setApproved(boolean approved) {
-        this.approved = approved;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<String> getTags() {
-        return tags;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setTags(List<String> tags) {
-        this.tags = tags;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "Content{" + "body='" + body + '\'' + ", approved=" + approved + ", tags=" + tags + '}';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -22,9 +22,6 @@ import org.activiti.engine.impl.Condition;
 
 /**
  * {@link Condition} that resolves an UEL expression at runtime.
- *
-
-
  */
 public class UelExpressionCondition implements Condition {
 
@@ -35,30 +32,6 @@ public class UelExpressionCondition implements Condition {
     }
 
     public boolean evaluate(String sequenceFlowId, DelegateExecution execution) {
-        Object result = expression.getValue(execution);
-
-        if (result == null) {
-            throw new ActivitiException(
-                "condition expression returns null (sequenceFlowId: " +
-                sequenceFlowId +
-                " execution: " +
-                execution +
-                ")"
-            );
-        }
-        if (!(result instanceof Boolean)) {
-            throw new ActivitiException(
-                "condition expression returns non-Boolean (sequenceFlowId: " +
-                sequenceFlowId +
-                " execution: " +
-                execution +
-                "): " +
-                result +
-                " (" +
-                result.getClass().getName() +
-                ")"
-            );
-        }
-        return (Boolean) result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

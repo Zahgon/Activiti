@@ -28,14 +28,14 @@ public class ApplicationStatusHolder {
     private static boolean running = true;
 
     public static void shutdown() {
-        ApplicationStatusHolder.running = false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static boolean isShutdownInProgress() {
-        return !running;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static boolean isRunning() {
-        return running;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

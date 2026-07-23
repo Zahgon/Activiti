@@ -23,6 +23,7 @@ import org.activiti.core.el.juel.tree.Bindings;
 public final class AstEval extends AstNode {
 
     private final AstNode child;
+
     private final boolean deferred;
 
     public AstEval(AstNode child, boolean deferred) {
@@ -31,73 +32,65 @@ public final class AstEval extends AstNode {
     }
 
     public boolean isDeferred() {
-        return deferred;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isLeftValue() {
-        return getChild(0).isLeftValue();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isMethodInvocation() {
-        return getChild(0).isMethodInvocation();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ValueReference getValueReference(Bindings bindings, ELContext context) {
-        return child.getValueReference(bindings, context);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Object eval(Bindings bindings, ELContext context) {
-        return child.eval(bindings, context);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return (deferred ? "#" : "$") + "{...}";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void appendStructure(StringBuilder b, Bindings bindings) {
-        b.append(deferred ? "#{" : "${");
-        child.appendStructure(b, bindings);
-        b.append("}");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public MethodInfo getMethodInfo(Bindings bindings, ELContext context, Class<?> returnType, Class<?>[] paramTypes) {
-        return child.getMethodInfo(bindings, context, returnType, paramTypes);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public Object invoke(
-        Bindings bindings,
-        ELContext context,
-        Class<?> returnType,
-        Class<?>[] paramTypes,
-        Object[] paramValues
-    ) {
-        return child.invoke(bindings, context, returnType, paramTypes, paramValues);
+    public Object invoke(Bindings bindings, ELContext context, Class<?> returnType, Class<?>[] paramTypes, Object[] paramValues) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Class<?> getType(Bindings bindings, ELContext context) {
-        return child.getType(bindings, context);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isLiteralText() {
-        return child.isLiteralText();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isReadOnly(Bindings bindings, ELContext context) {
-        return child.isReadOnly(bindings, context);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setValue(Bindings bindings, ELContext context, Object value) {
-        child.setValue(bindings, context, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getCardinality() {
-        return 1;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public AstNode getChild(int i) {
-        return i == 0 ? child : null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

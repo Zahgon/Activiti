@@ -21,11 +21,11 @@ import org.activiti.engine.impl.interceptor.CommandContext;
 import org.activiti.engine.impl.util.ProcessDefinitionUtil;
 
 /**
-
  */
 public class IsProcessDefinitionSuspendedCmd implements Command<Boolean>, Serializable {
 
     private static final long serialVersionUID = 1L;
+
     protected String processDefinitionId;
 
     public IsProcessDefinitionSuspendedCmd(String processDefinitionId) {
@@ -33,6 +33,6 @@ public class IsProcessDefinitionSuspendedCmd implements Command<Boolean>, Serial
     }
 
     public Boolean execute(CommandContext commandContext) {
-        return ProcessDefinitionUtil.isProcessDefinitionSuspended(processDefinitionId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -22,9 +22,6 @@ import org.activiti.engine.repository.ModelQuery;
 
 /**
  * Contains the possible properties that can be used in a {@link ModelQuery}.
- *
-
-
  */
 public class ModelQueryProperty implements QueryProperty {
 
@@ -33,12 +30,19 @@ public class ModelQueryProperty implements QueryProperty {
     private static final Map<String, ModelQueryProperty> properties = new HashMap<String, ModelQueryProperty>();
 
     public static final ModelQueryProperty MODEL_CATEGORY = new ModelQueryProperty("RES.CATEGORY_");
+
     public static final ModelQueryProperty MODEL_ID = new ModelQueryProperty("RES.ID_");
+
     public static final ModelQueryProperty MODEL_VERSION = new ModelQueryProperty("RES.VERSION_");
+
     public static final ModelQueryProperty MODEL_NAME = new ModelQueryProperty("RES.NAME_");
+
     public static final ModelQueryProperty MODEL_CREATE_TIME = new ModelQueryProperty("RES.CREATE_TIME_");
+
     public static final ModelQueryProperty MODEL_LAST_UPDATE_TIME = new ModelQueryProperty("RES.LAST_UPDATE_TIME_");
+
     public static final ModelQueryProperty MODEL_KEY = new ModelQueryProperty("RES.KEY_");
+
     public static final ModelQueryProperty MODEL_TENANT_ID = new ModelQueryProperty("RES.TENANT_ID_");
 
     private String name;
@@ -49,10 +53,10 @@ public class ModelQueryProperty implements QueryProperty {
     }
 
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static ModelQueryProperty findByName(String propertyName) {
-        return properties.get(propertyName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

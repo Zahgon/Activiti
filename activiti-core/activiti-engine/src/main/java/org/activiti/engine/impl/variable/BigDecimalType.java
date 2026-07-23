@@ -22,28 +22,26 @@ public class BigDecimalType implements VariableType {
 
     @Override
     public String getTypeName() {
-        return "bigdecimal";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isCachable() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Object getValue(ValueFields valueFields) {
-        return Optional.ofNullable(valueFields).map(ValueFields::getTextValue).map(BigDecimal::new).orElse(null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setValue(Object value, ValueFields valueFields) {
-        String textValue = Optional.ofNullable(value).map(Object::toString).orElse(null);
-
-        valueFields.setTextValue(textValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isAbleToStore(Object value) {
-        return Optional.ofNullable(value).map(Object::getClass).map(BigDecimal.class::isAssignableFrom).orElse(true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

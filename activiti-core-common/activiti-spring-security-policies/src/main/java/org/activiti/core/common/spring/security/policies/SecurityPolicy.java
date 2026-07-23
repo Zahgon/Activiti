@@ -20,57 +20,62 @@ import java.util.List;
 public class SecurityPolicy {
 
     private String name;
+
     private List<String> groups;
+
     private List<String> users;
+
     private String serviceName;
+
     private SecurityPolicyAccess access;
+
     private List<String> keys;
 
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setName(String name) {
-        this.name = name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<String> getGroups() {
-        return groups;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setGroups(List<String> groups) {
-        this.groups = groups;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<String> getUsers() {
-        return users;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setUsers(List<String> users) {
-        this.users = users;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getServiceName() {
-        return serviceName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setServiceName(String serviceName) {
-        this.serviceName = serviceName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public SecurityPolicyAccess getAccess() {
-        return access;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setAccess(SecurityPolicyAccess access) {
-        this.access = access;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<String> getKeys() {
-        return keys;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setKeys(List<String> keys) {
-        this.keys = keys;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

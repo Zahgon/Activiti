@@ -22,11 +22,11 @@ import org.activiti.engine.impl.interceptor.CommandContext;
 import org.activiti.engine.task.Comment;
 
 /**
-
  */
 public class GetTypeCommentsCmd implements Command<List<Comment>>, Serializable {
 
     private static final long serialVersionUID = 1L;
+
     protected String type;
 
     public GetTypeCommentsCmd(String type) {
@@ -34,6 +34,6 @@ public class GetTypeCommentsCmd implements Command<List<Comment>>, Serializable 
     }
 
     public List<Comment> execute(CommandContext commandContext) {
-        return commandContext.getCommentEntityManager().findCommentsByType(type);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

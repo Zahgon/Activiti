@@ -23,6 +23,6 @@ public class DefaultActivitiEngineAgendaFactory implements ActivitiEngineAgendaF
 
     @Override
     public ActivitiEngineAgenda createAgenda(CommandContext commandContext) {
-        return new DefaultActivitiEngineAgenda(commandContext);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

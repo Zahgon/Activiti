@@ -25,11 +25,11 @@ public class ProcessEntryDiscovery implements ApplicationEntryDiscovery {
 
     @Override
     public Predicate<ZipEntry> filter(ZipEntry entry) {
-        return zipEntry -> !zipEntry.isDirectory() && zipEntry.getName().contains(PROCESSES);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getEntryType() {
-        return PROCESSES;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

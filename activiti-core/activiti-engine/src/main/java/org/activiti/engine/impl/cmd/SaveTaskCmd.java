@@ -28,7 +28,6 @@ import org.activiti.engine.task.Task;
 import org.activiti.engine.task.TaskInfo;
 
 /**
-
  */
 public class SaveTaskCmd implements Command<Task>, Serializable {
 
@@ -41,37 +40,6 @@ public class SaveTaskCmd implements Command<Task>, Serializable {
     }
 
     public Task execute(CommandContext commandContext) {
-        if (task == null) {
-            throw new ActivitiIllegalArgumentException("task is null");
-        }
-
-        if (task.getRevision() == 0) {
-            commandContext.getTaskEntityManager().insert(task, null);
-
-            if (commandContext.getEventDispatcher().isEnabled()) {
-                commandContext
-                    .getEventDispatcher()
-                    .dispatchEvent(ActivitiEventBuilder.createEntityEvent(ActivitiEventType.TASK_CREATED, task));
-                if (task.getAssignee() != null) {
-                    commandContext
-                        .getEventDispatcher()
-                        .dispatchEvent(ActivitiEventBuilder.createEntityEvent(ActivitiEventType.TASK_ASSIGNED, task));
-                }
-            }
-        } else {
-            TaskInfo originalTaskEntity = null;
-            if (commandContext.getProcessEngineConfiguration().getHistoryLevel().isAtLeast(HistoryLevel.AUDIT)) {
-                originalTaskEntity = commandContext.getHistoricTaskInstanceEntityManager().findById(task.getId());
-            }
-            if (originalTaskEntity == null) {
-                originalTaskEntity = commandContext.getTaskEntityManager().findById(task.getId());
-            }
-
-            TaskUpdater taskUpdater = new TaskUpdater(commandContext);
-            taskUpdater.updateTask(originalTaskEntity, task);
-            return commandContext.getTaskEntityManager().update(task);
-        }
-
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

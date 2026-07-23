@@ -21,28 +21,10 @@ import org.activiti.api.runtime.event.impl.BPMNSequenceFlowTakenImpl;
 import org.activiti.api.runtime.model.impl.BPMNSequenceFlowImpl;
 import org.activiti.engine.delegate.event.ActivitiSequenceFlowTakenEvent;
 
-public class ToSequenceFlowTakenConverter
-    implements EventConverter<BPMNSequenceFlowTakenEvent, ActivitiSequenceFlowTakenEvent> {
+public class ToSequenceFlowTakenConverter implements EventConverter<BPMNSequenceFlowTakenEvent, ActivitiSequenceFlowTakenEvent> {
 
     @Override
     public Optional<BPMNSequenceFlowTakenEvent> from(ActivitiSequenceFlowTakenEvent internalEvent) {
-        BPMNSequenceFlowImpl sequenceFlow = new BPMNSequenceFlowImpl(
-            internalEvent.getId(),
-            internalEvent.getSourceActivityId(),
-            internalEvent.getTargetActivityId()
-        );
-
-        sequenceFlow.setProcessDefinitionId(internalEvent.getProcessDefinitionId());
-        sequenceFlow.setProcessInstanceId(internalEvent.getProcessInstanceId());
-        sequenceFlow.setSourceActivityName(internalEvent.getSourceActivityName());
-        sequenceFlow.setSourceActivityType(internalEvent.getSourceActivityType());
-        sequenceFlow.setTargetActivityName(internalEvent.getTargetActivityName());
-        sequenceFlow.setTargetActivityType(internalEvent.getTargetActivityType());
-
-        BPMNSequenceFlowTakenImpl sequenceFlowTaken = new BPMNSequenceFlowTakenImpl(sequenceFlow);
-        sequenceFlowTaken.setProcessInstanceId(internalEvent.getProcessInstanceId());
-        sequenceFlowTaken.setProcessDefinitionId(internalEvent.getProcessDefinitionId());
-
-        return Optional.of(sequenceFlowTaken);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

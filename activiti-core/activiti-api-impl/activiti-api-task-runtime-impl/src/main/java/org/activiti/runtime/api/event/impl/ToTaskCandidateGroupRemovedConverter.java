@@ -21,12 +21,11 @@ import org.activiti.engine.delegate.event.ActivitiEntityEvent;
 import org.activiti.engine.task.IdentityLink;
 import org.activiti.runtime.api.model.impl.APITaskCandidateGroupConverter;
 
-public class ToTaskCandidateGroupRemovedConverter
-    implements EventConverter<TaskCandidateGroupRemovedEvent, ActivitiEntityEvent> {
+public class ToTaskCandidateGroupRemovedConverter implements EventConverter<TaskCandidateGroupRemovedEvent, ActivitiEntityEvent> {
 
     private APITaskCandidateGroupConverter converter;
-    private TaskCandidateEventConverterHelper taskCandidateEventConverterHelper =
-        new TaskCandidateEventConverterHelper();
+
+    private TaskCandidateEventConverterHelper taskCandidateEventConverterHelper = new TaskCandidateEventConverterHelper();
 
     public ToTaskCandidateGroupRemovedConverter(APITaskCandidateGroupConverter converter) {
         this.converter = converter;
@@ -34,13 +33,6 @@ public class ToTaskCandidateGroupRemovedConverter
 
     @Override
     public Optional<TaskCandidateGroupRemovedEvent> from(ActivitiEntityEvent internalEvent) {
-        TaskCandidateGroupRemovedEvent event = null;
-        if (internalEvent.getEntity() instanceof IdentityLink) {
-            IdentityLink identityLink = (IdentityLink) internalEvent.getEntity();
-            if (taskCandidateEventConverterHelper.isTaskCandidateGroupLink(identityLink)) {
-                event = new TaskCandidateGroupRemovedImpl(converter.from(identityLink));
-            }
-        }
-        return Optional.ofNullable(event);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

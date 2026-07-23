@@ -23,16 +23,14 @@ public class GetVariablesPayloadBuilder {
     private String processInstanceId;
 
     public GetVariablesPayloadBuilder withProcessInstanceId(String processInstanceId) {
-        this.processInstanceId = processInstanceId;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public GetVariablesPayloadBuilder withProcessInstance(ProcessInstance processInstance) {
-        this.processInstanceId = processInstance.getId();
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public GetVariablesPayload build() {
-        return new GetVariablesPayload(processInstanceId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

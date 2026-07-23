@@ -18,63 +18,61 @@ package org.activiti.engine.impl.persistence.entity;
 import java.io.Serializable;
 
 /**
-
-
  */
 public class ResourceEntityImpl extends AbstractEntityNoRevision implements ResourceEntity, Serializable {
 
     private static final long serialVersionUID = 1L;
 
     protected String name;
+
     protected byte[] bytes;
+
     protected String deploymentId;
+
     protected boolean generated;
 
-    public ResourceEntityImpl() {}
+    public ResourceEntityImpl() {
+    }
 
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setName(String name) {
-        this.name = name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public byte[] getBytes() {
-        return bytes;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setBytes(byte[] bytes) {
-        this.bytes = bytes;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getDeploymentId() {
-        return deploymentId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDeploymentId(String deploymentId) {
-        this.deploymentId = deploymentId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Object getPersistentState() {
-        return ResourceEntityImpl.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setGenerated(boolean generated) {
-        this.generated = generated;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Indicated whether or not the resource has been generated while deploying rather than being actual part of the deployment.
-     */
     public boolean isGenerated() {
-        return generated;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // common methods //////////////////////////////////////////////////////////
-
     @Override
     public String toString() {
-        return "ResourceEntity[id=" + id + ", name=" + name + "]";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -17,8 +17,6 @@ package org.activiti.engine.impl.persistence.entity;
 
 /**
  * TimerJob entity, necessary for persistence.
- *
-
  */
 public class SuspendedJobEntityImpl extends AbstractJobEntityImpl implements SuspendedJobEntity {
 
@@ -26,6 +24,6 @@ public class SuspendedJobEntityImpl extends AbstractJobEntityImpl implements Sus
 
     @Override
     public String toString() {
-        return "SuspendedJobEntity [id=" + id + "]";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

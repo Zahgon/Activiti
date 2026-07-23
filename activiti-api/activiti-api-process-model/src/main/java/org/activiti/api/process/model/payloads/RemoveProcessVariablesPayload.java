@@ -23,7 +23,9 @@ import org.activiti.api.model.shared.Payload;
 public class RemoveProcessVariablesPayload implements Payload {
 
     private String id;
+
     private String processInstanceId;
+
     private List<String> variableNames = new ArrayList<>();
 
     public RemoveProcessVariablesPayload() {
@@ -38,22 +40,22 @@ public class RemoveProcessVariablesPayload implements Payload {
 
     @Override
     public String getId() {
-        return id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getProcessInstanceId() {
-        return processInstanceId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setProcessInstanceId(String processInstanceId) {
-        this.processInstanceId = processInstanceId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<String> getVariableNames() {
-        return variableNames;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setVariableNames(List<String> variableNames) {
-        this.variableNames = variableNames;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

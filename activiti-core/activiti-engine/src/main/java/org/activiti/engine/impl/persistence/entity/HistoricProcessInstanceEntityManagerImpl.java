@@ -16,7 +16,6 @@
 package org.activiti.engine.impl.persistence.entity;
 
 import static java.util.Collections.emptyList;
-
 import java.util.List;
 import java.util.Map;
 import org.activiti.engine.history.HistoricProcessInstance;
@@ -27,138 +26,67 @@ import org.activiti.engine.impl.persistence.entity.data.HistoricProcessInstanceD
 
 /**
  */
-public class HistoricProcessInstanceEntityManagerImpl
-    extends AbstractEntityManager<HistoricProcessInstanceEntity>
-    implements HistoricProcessInstanceEntityManager {
+public class HistoricProcessInstanceEntityManagerImpl extends AbstractEntityManager<HistoricProcessInstanceEntity> implements HistoricProcessInstanceEntityManager {
 
     protected HistoricProcessInstanceDataManager historicProcessInstanceDataManager;
 
-    public HistoricProcessInstanceEntityManagerImpl(
-        ProcessEngineConfigurationImpl processEngineConfiguration,
-        HistoricProcessInstanceDataManager historicProcessInstanceDataManager
-    ) {
+    public HistoricProcessInstanceEntityManagerImpl(ProcessEngineConfigurationImpl processEngineConfiguration, HistoricProcessInstanceDataManager historicProcessInstanceDataManager) {
         super(processEngineConfiguration);
         this.historicProcessInstanceDataManager = historicProcessInstanceDataManager;
     }
 
     @Override
     protected DataManager<HistoricProcessInstanceEntity> getDataManager() {
-        return historicProcessInstanceDataManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public HistoricProcessInstanceEntity create(ExecutionEntity processInstanceExecutionEntity) {
-        return historicProcessInstanceDataManager.create(processInstanceExecutionEntity);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void deleteHistoricProcessInstanceByProcessDefinitionId(String processDefinitionId) {
-        if (getHistoryManager().isHistoryEnabled()) {
-            List<String> historicProcessInstanceIds =
-                historicProcessInstanceDataManager.findHistoricProcessInstanceIdsByProcessDefinitionId(
-                    processDefinitionId
-                );
-            for (String historicProcessInstanceId : historicProcessInstanceIds) {
-                delete(historicProcessInstanceId);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void delete(String historicProcessInstanceId) {
-        if (getHistoryManager().isHistoryEnabled()) {
-            HistoricProcessInstanceEntity historicProcessInstance = findById(historicProcessInstanceId);
-
-            getHistoricDetailEntityManager().deleteHistoricDetailsByProcessInstanceId(historicProcessInstanceId);
-            getHistoricVariableInstanceEntityManager().deleteHistoricVariableInstanceByProcessInstanceId(
-                historicProcessInstanceId
-            );
-            getHistoricActivityInstanceEntityManager().deleteHistoricActivityInstancesByProcessInstanceId(
-                historicProcessInstanceId
-            );
-            getHistoricTaskInstanceEntityManager().deleteHistoricTaskInstancesByProcessInstanceId(
-                historicProcessInstanceId
-            );
-            getHistoricIdentityLinkEntityManager().deleteHistoricIdentityLinksByProcInstance(historicProcessInstanceId);
-            getCommentEntityManager().deleteCommentsByProcessInstanceId(historicProcessInstanceId);
-
-            delete(historicProcessInstance, false);
-
-            // Also delete any sub-processes that may be active (ACT-821)
-
-            List<HistoricProcessInstanceEntity> selectList =
-                historicProcessInstanceDataManager.findHistoricProcessInstancesBySuperProcessInstanceId(
-                    historicProcessInstanceId
-                );
-            for (HistoricProcessInstanceEntity child : selectList) {
-                delete(child.getId()); // NEEDS to be by id, to come again through this method!
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public long findHistoricProcessInstanceCountByQueryCriteria(
-        HistoricProcessInstanceQueryImpl historicProcessInstanceQuery
-    ) {
-        if (getHistoryManager().isHistoryEnabled()) {
-            return historicProcessInstanceDataManager.findHistoricProcessInstanceCountByQueryCriteria(
-                historicProcessInstanceQuery
-            );
-        }
-        return 0;
+    public long findHistoricProcessInstanceCountByQueryCriteria(HistoricProcessInstanceQueryImpl historicProcessInstanceQuery) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("unchecked")
-    public List<HistoricProcessInstance> findHistoricProcessInstancesByQueryCriteria(
-        HistoricProcessInstanceQueryImpl historicProcessInstanceQuery
-    ) {
-        if (getHistoryManager().isHistoryEnabled()) {
-            return historicProcessInstanceDataManager.findHistoricProcessInstancesByQueryCriteria(
-                historicProcessInstanceQuery
-            );
-        }
-        return emptyList();
+    public List<HistoricProcessInstance> findHistoricProcessInstancesByQueryCriteria(HistoricProcessInstanceQueryImpl historicProcessInstanceQuery) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("unchecked")
-    public List<HistoricProcessInstance> findHistoricProcessInstancesAndVariablesByQueryCriteria(
-        HistoricProcessInstanceQueryImpl historicProcessInstanceQuery
-    ) {
-        if (getHistoryManager().isHistoryEnabled()) {
-            return historicProcessInstanceDataManager.findHistoricProcessInstancesAndVariablesByQueryCriteria(
-                historicProcessInstanceQuery
-            );
-        }
-        return emptyList();
+    public List<HistoricProcessInstance> findHistoricProcessInstancesAndVariablesByQueryCriteria(HistoricProcessInstanceQueryImpl historicProcessInstanceQuery) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public List<HistoricProcessInstance> findHistoricProcessInstancesByNativeQuery(
-        Map<String, Object> parameterMap,
-        int firstResult,
-        int maxResults
-    ) {
-        return historicProcessInstanceDataManager.findHistoricProcessInstancesByNativeQuery(
-            parameterMap,
-            firstResult,
-            maxResults
-        );
+    public List<HistoricProcessInstance> findHistoricProcessInstancesByNativeQuery(Map<String, Object> parameterMap, int firstResult, int maxResults) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long findHistoricProcessInstanceCountByNativeQuery(Map<String, Object> parameterMap) {
-        return historicProcessInstanceDataManager.findHistoricProcessInstanceCountByNativeQuery(parameterMap);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public HistoricProcessInstanceDataManager getHistoricProcessInstanceDataManager() {
-        return historicProcessInstanceDataManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public void setHistoricProcessInstanceDataManager(
-        HistoricProcessInstanceDataManager historicProcessInstanceDataManager
-    ) {
-        this.historicProcessInstanceDataManager = historicProcessInstanceDataManager;
+    public void setHistoricProcessInstanceDataManager(HistoricProcessInstanceDataManager historicProcessInstanceDataManager) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

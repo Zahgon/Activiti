@@ -75,7 +75,6 @@ import org.activiti.engine.runtime.Clock;
  * </p>
  *
  * @see ProcessEngines
-
  */
 public abstract class ProcessEngineConfiguration {
 
@@ -94,52 +93,91 @@ public abstract class ProcessEngineConfiguration {
      */
     public static final String DB_SCHEMA_UPDATE_TRUE = "true";
 
-    /** The tenant id indicating 'no tenant' */
+    /**
+     * The tenant id indicating 'no tenant'
+     */
     public static final String NO_TENANT_ID = "";
 
     protected String processEngineName = ProcessEngines.NAME_DEFAULT;
+
     protected int idBlockSize = 2500;
+
     protected String history = HistoryLevel.AUDIT.getKey();
+
     protected boolean asyncExecutorActivate;
 
     protected String mailServerHost = "localhost";
-    protected String mailServerUsername; // by default no name and password are provided, which
-    protected String mailServerPassword; // means no authentication for mail server
+
+    // by default no name and password are provided, which
+    protected String mailServerUsername;
+
+    // means no authentication for mail server
+    protected String mailServerPassword;
+
     protected int mailServerPort = 25;
+
     protected boolean useSSL;
+
     protected boolean useTLS;
+
     protected String mailServerDefaultFrom = "activiti@localhost";
+
     protected String mailSessionJndi;
+
     protected Map<String, MailServerInfo> mailServers = new HashMap<String, MailServerInfo>();
+
     protected Map<String, String> mailSessionsJndi = new HashMap<String, String>();
 
     protected String databaseType;
+
     protected String databaseSchemaUpdate = DB_SCHEMA_UPDATE_FALSE;
+
     protected String jdbcDriver = "org.h2.Driver";
+
     protected String jdbcUrl = "jdbc:h2:tcp://localhost/~/activiti";
+
     protected String jdbcUsername = "sa";
+
     protected String jdbcPassword = "";
+
     protected String dataSourceJndiName;
+
     protected boolean isDbHistoryUsed = true;
+
     protected HistoryLevel historyLevel;
+
     protected int jdbcMaxActiveConnections;
+
     protected int jdbcMaxIdleConnections;
+
     protected int jdbcMaxCheckoutTime;
+
     protected int jdbcMaxWaitTime;
+
     protected boolean jdbcPingEnabled;
+
     protected String jdbcPingQuery;
+
     protected int jdbcPingConnectionNotUsedFor;
+
     protected int jdbcDefaultTransactionIsolationLevel;
+
     protected DataSource dataSource;
+
     protected boolean transactionsExternallyManaged;
 
     protected String jpaPersistenceUnitName;
+
     protected Object jpaEntityManagerFactory;
+
     protected boolean jpaHandleTransaction;
+
     protected boolean jpaCloseEntityManager;
 
     protected Clock clock;
+
     protected AsyncExecutor asyncExecutor;
+
     protected boolean disableExistingStartEventSubscriptions;
 
     /**
@@ -147,9 +185,15 @@ public abstract class ProcessEngineConfiguration {
      * retried again.
      */
     protected int lockTimeAsyncJobWaitTime = 60;
-    /** define the default wait time for a failed job in seconds */
+
+    /**
+     * define the default wait time for a failed job in seconds
+     */
     protected int defaultFailedJobWaitTime = 10;
-    /** define the default wait time for a failed async job in seconds */
+
+    /**
+     * define the default wait time for a failed async job in seconds
+     */
     protected int asyncFailedJobWaitTime = 10;
 
     /**
@@ -196,54 +240,54 @@ public abstract class ProcessEngineConfiguration {
     protected String defaultCamelContext = "camelContext";
 
     protected ClassLoader classLoader;
+
     /**
      * Either use Class.forName or ClassLoader.loadClass for class loading. See http://forums.activiti.org/content/reflectutilloadclass-and-custom- classloader
      */
     protected boolean useClassForNameClassLoading = true;
+
     protected ProcessEngineLifecycleListener processEngineLifecycleListener;
 
     protected boolean enableProcessDefinitionInfoCache = false;
+
     protected ActivitiEngineAgendaFactory engineAgendaFactory;
 
     protected boolean copyVariablesToLocalForTasks = false;
 
-    /** use one of the static createXxxx methods instead */
-    protected ProcessEngineConfiguration() {}
+    /**
+     * use one of the static createXxxx methods instead
+     */
+    protected ProcessEngineConfiguration() {
+    }
 
     public abstract ProcessEngine buildProcessEngine();
 
     public static ProcessEngineConfiguration createProcessEngineConfigurationFromResourceDefault() {
-        return createProcessEngineConfigurationFromResource("activiti.cfg.xml", "processEngineConfiguration");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static ProcessEngineConfiguration createProcessEngineConfigurationFromResource(String resource) {
-        return createProcessEngineConfigurationFromResource(resource, "processEngineConfiguration");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public static ProcessEngineConfiguration createProcessEngineConfigurationFromResource(
-        String resource,
-        String beanName
-    ) {
-        return BeansConfigurationHelper.parseProcessEngineConfigurationFromResource(resource, beanName);
+    public static ProcessEngineConfiguration createProcessEngineConfigurationFromResource(String resource, String beanName) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static ProcessEngineConfiguration createProcessEngineConfigurationFromInputStream(InputStream inputStream) {
-        return createProcessEngineConfigurationFromInputStream(inputStream, "processEngineConfiguration");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public static ProcessEngineConfiguration createProcessEngineConfigurationFromInputStream(
-        InputStream inputStream,
-        String beanName
-    ) {
-        return BeansConfigurationHelper.parseProcessEngineConfigurationFromInputStream(inputStream, beanName);
+    public static ProcessEngineConfiguration createProcessEngineConfigurationFromInputStream(InputStream inputStream, String beanName) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static ProcessEngineConfiguration createStandaloneProcessEngineConfiguration() {
-        return new StandaloneProcessEngineConfiguration();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static ProcessEngineConfiguration createStandaloneInMemProcessEngineConfiguration() {
-        return new StandaloneInMemProcessEngineConfiguration();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public abstract RepositoryService getRepositoryService();
@@ -266,519 +310,459 @@ public abstract class ProcessEngineConfiguration {
 
     // getters and setters
     // //////////////////////////////////////////////////////
-
     public String getProcessEngineName() {
-        return processEngineName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfiguration setProcessEngineName(String processEngineName) {
-        this.processEngineName = processEngineName;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getIdBlockSize() {
-        return idBlockSize;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfiguration setIdBlockSize(int idBlockSize) {
-        this.idBlockSize = idBlockSize;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getHistory() {
-        return history;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfiguration setHistory(String history) {
-        this.history = history;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getMailServerHost() {
-        return mailServerHost;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfiguration setMailServerHost(String mailServerHost) {
-        this.mailServerHost = mailServerHost;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getMailServerUsername() {
-        return mailServerUsername;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfiguration setMailServerUsername(String mailServerUsername) {
-        this.mailServerUsername = mailServerUsername;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getMailServerPassword() {
-        return mailServerPassword;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfiguration setMailServerPassword(String mailServerPassword) {
-        this.mailServerPassword = mailServerPassword;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getMailSessionJndi() {
-        return mailSessionJndi;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfiguration setMailSessionJndi(String mailSessionJndi) {
-        this.mailSessionJndi = mailSessionJndi;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getMailServerPort() {
-        return mailServerPort;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfiguration setMailServerPort(int mailServerPort) {
-        this.mailServerPort = mailServerPort;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean getMailServerUseSSL() {
-        return useSSL;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfiguration setMailServerUseSSL(boolean useSSL) {
-        this.useSSL = useSSL;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean getMailServerUseTLS() {
-        return useTLS;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfiguration setMailServerUseTLS(boolean useTLS) {
-        this.useTLS = useTLS;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getMailServerDefaultFrom() {
-        return mailServerDefaultFrom;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfiguration setMailServerDefaultFrom(String mailServerDefaultFrom) {
-        this.mailServerDefaultFrom = mailServerDefaultFrom;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public MailServerInfo getMailServer(String tenantId) {
-        return mailServers.get(tenantId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Map<String, MailServerInfo> getMailServers() {
-        return mailServers;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfiguration setMailServers(Map<String, MailServerInfo> mailServers) {
-        this.mailServers.putAll(mailServers);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getMailSessionJndi(String tenantId) {
-        return mailSessionsJndi.get(tenantId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Map<String, String> getMailSessionsJndi() {
-        return mailSessionsJndi;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfiguration setMailSessionsJndi(Map<String, String> mailSessionsJndi) {
-        this.mailSessionsJndi.putAll(mailSessionsJndi);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getDatabaseType() {
-        return databaseType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfiguration setDatabaseType(String databaseType) {
-        this.databaseType = databaseType;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getDatabaseSchemaUpdate() {
-        return databaseSchemaUpdate;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfiguration setDatabaseSchemaUpdate(String databaseSchemaUpdate) {
-        this.databaseSchemaUpdate = databaseSchemaUpdate;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public DataSource getDataSource() {
-        return dataSource;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfiguration setDataSource(DataSource dataSource) {
-        this.dataSource = dataSource;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getJdbcDriver() {
-        return jdbcDriver;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfiguration setJdbcDriver(String jdbcDriver) {
-        this.jdbcDriver = jdbcDriver;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getJdbcUrl() {
-        return jdbcUrl;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfiguration setJdbcUrl(String jdbcUrl) {
-        this.jdbcUrl = jdbcUrl;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getJdbcUsername() {
-        return jdbcUsername;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfiguration setJdbcUsername(String jdbcUsername) {
-        this.jdbcUsername = jdbcUsername;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getJdbcPassword() {
-        return jdbcPassword;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfiguration setJdbcPassword(String jdbcPassword) {
-        this.jdbcPassword = jdbcPassword;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isTransactionsExternallyManaged() {
-        return transactionsExternallyManaged;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfiguration setTransactionsExternallyManaged(boolean transactionsExternallyManaged) {
-        this.transactionsExternallyManaged = transactionsExternallyManaged;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfiguration setDisableExistingStartEventSubscriptions(boolean disableAllPreviousStartEvents) {
-        this.disableExistingStartEventSubscriptions = disableAllPreviousStartEvents;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean shouldDisableExistingStartEventSubscriptions() {
-        return disableExistingStartEventSubscriptions;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public HistoryLevel getHistoryLevel() {
-        return historyLevel;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfiguration setHistoryLevel(HistoryLevel historyLevel) {
-        this.historyLevel = historyLevel;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isDbHistoryUsed() {
-        return isDbHistoryUsed;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfiguration setDbHistoryUsed(boolean isDbHistoryUsed) {
-        this.isDbHistoryUsed = isDbHistoryUsed;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getJdbcMaxActiveConnections() {
-        return jdbcMaxActiveConnections;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfiguration setJdbcMaxActiveConnections(int jdbcMaxActiveConnections) {
-        this.jdbcMaxActiveConnections = jdbcMaxActiveConnections;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getJdbcMaxIdleConnections() {
-        return jdbcMaxIdleConnections;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfiguration setJdbcMaxIdleConnections(int jdbcMaxIdleConnections) {
-        this.jdbcMaxIdleConnections = jdbcMaxIdleConnections;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getJdbcMaxCheckoutTime() {
-        return jdbcMaxCheckoutTime;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfiguration setJdbcMaxCheckoutTime(int jdbcMaxCheckoutTime) {
-        this.jdbcMaxCheckoutTime = jdbcMaxCheckoutTime;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getJdbcMaxWaitTime() {
-        return jdbcMaxWaitTime;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfiguration setJdbcMaxWaitTime(int jdbcMaxWaitTime) {
-        this.jdbcMaxWaitTime = jdbcMaxWaitTime;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isJdbcPingEnabled() {
-        return jdbcPingEnabled;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfiguration setJdbcPingEnabled(boolean jdbcPingEnabled) {
-        this.jdbcPingEnabled = jdbcPingEnabled;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getJdbcPingQuery() {
-        return jdbcPingQuery;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfiguration setJdbcPingQuery(String jdbcPingQuery) {
-        this.jdbcPingQuery = jdbcPingQuery;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getJdbcPingConnectionNotUsedFor() {
-        return jdbcPingConnectionNotUsedFor;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfiguration setJdbcPingConnectionNotUsedFor(int jdbcPingNotUsedFor) {
-        this.jdbcPingConnectionNotUsedFor = jdbcPingNotUsedFor;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getJdbcDefaultTransactionIsolationLevel() {
-        return jdbcDefaultTransactionIsolationLevel;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public ProcessEngineConfiguration setJdbcDefaultTransactionIsolationLevel(
-        int jdbcDefaultTransactionIsolationLevel
-    ) {
-        this.jdbcDefaultTransactionIsolationLevel = jdbcDefaultTransactionIsolationLevel;
-        return this;
+    public ProcessEngineConfiguration setJdbcDefaultTransactionIsolationLevel(int jdbcDefaultTransactionIsolationLevel) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isAsyncExecutorActivate() {
-        return asyncExecutorActivate;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfiguration setAsyncExecutorActivate(boolean asyncExecutorActivate) {
-        this.asyncExecutorActivate = asyncExecutorActivate;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ClassLoader getClassLoader() {
-        return classLoader;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfiguration setClassLoader(ClassLoader classLoader) {
-        this.classLoader = classLoader;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isUseClassForNameClassLoading() {
-        return useClassForNameClassLoading;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfiguration setUseClassForNameClassLoading(boolean useClassForNameClassLoading) {
-        this.useClassForNameClassLoading = useClassForNameClassLoading;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Object getJpaEntityManagerFactory() {
-        return jpaEntityManagerFactory;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfiguration setJpaEntityManagerFactory(Object jpaEntityManagerFactory) {
-        this.jpaEntityManagerFactory = jpaEntityManagerFactory;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isJpaHandleTransaction() {
-        return jpaHandleTransaction;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfiguration setJpaHandleTransaction(boolean jpaHandleTransaction) {
-        this.jpaHandleTransaction = jpaHandleTransaction;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isJpaCloseEntityManager() {
-        return jpaCloseEntityManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfiguration setJpaCloseEntityManager(boolean jpaCloseEntityManager) {
-        this.jpaCloseEntityManager = jpaCloseEntityManager;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getJpaPersistenceUnitName() {
-        return jpaPersistenceUnitName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfiguration setJpaPersistenceUnitName(String jpaPersistenceUnitName) {
-        this.jpaPersistenceUnitName = jpaPersistenceUnitName;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getDataSourceJndiName() {
-        return dataSourceJndiName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfiguration setDataSourceJndiName(String dataSourceJndiName) {
-        this.dataSourceJndiName = dataSourceJndiName;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getDefaultCamelContext() {
-        return defaultCamelContext;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfiguration setDefaultCamelContext(String defaultCamelContext) {
-        this.defaultCamelContext = defaultCamelContext;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public ProcessEngineConfiguration setProcessEngineLifecycleListener(
-        ProcessEngineLifecycleListener processEngineLifecycleListener
-    ) {
-        this.processEngineLifecycleListener = processEngineLifecycleListener;
-        return this;
+    public ProcessEngineConfiguration setProcessEngineLifecycleListener(ProcessEngineLifecycleListener processEngineLifecycleListener) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineLifecycleListener getProcessEngineLifecycleListener() {
-        return processEngineLifecycleListener;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getDatabaseTablePrefix() {
-        return databaseTablePrefix;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfiguration setDatabaseTablePrefix(String databaseTablePrefix) {
-        this.databaseTablePrefix = databaseTablePrefix;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfiguration setTablePrefixIsSchema(boolean tablePrefixIsSchema) {
-        this.tablePrefixIsSchema = tablePrefixIsSchema;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isTablePrefixIsSchema() {
-        return tablePrefixIsSchema;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getDatabaseWildcardEscapeCharacter() {
-        return databaseWildcardEscapeCharacter;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfiguration setDatabaseWildcardEscapeCharacter(String databaseWildcardEscapeCharacter) {
-        this.databaseWildcardEscapeCharacter = databaseWildcardEscapeCharacter;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getDatabaseCatalog() {
-        return databaseCatalog;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfiguration setDatabaseCatalog(String databaseCatalog) {
-        this.databaseCatalog = databaseCatalog;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getDatabaseSchema() {
-        return databaseSchema;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfiguration setDatabaseSchema(String databaseSchema) {
-        this.databaseSchema = databaseSchema;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getXmlEncoding() {
-        return xmlEncoding;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfiguration setXmlEncoding(String xmlEncoding) {
-        this.xmlEncoding = xmlEncoding;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Clock getClock() {
-        return clock;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfiguration setClock(Clock clock) {
-        this.clock = clock;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public AsyncExecutor getAsyncExecutor() {
-        return asyncExecutor;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfiguration setAsyncExecutor(AsyncExecutor asyncExecutor) {
-        this.asyncExecutor = asyncExecutor;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getLockTimeAsyncJobWaitTime() {
-        return lockTimeAsyncJobWaitTime;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfiguration setLockTimeAsyncJobWaitTime(int lockTimeAsyncJobWaitTime) {
-        this.lockTimeAsyncJobWaitTime = lockTimeAsyncJobWaitTime;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getDefaultFailedJobWaitTime() {
-        return defaultFailedJobWaitTime;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfiguration setDefaultFailedJobWaitTime(int defaultFailedJobWaitTime) {
-        this.defaultFailedJobWaitTime = defaultFailedJobWaitTime;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getAsyncFailedJobWaitTime() {
-        return asyncFailedJobWaitTime;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfiguration setAsyncFailedJobWaitTime(int asyncFailedJobWaitTime) {
-        this.asyncFailedJobWaitTime = asyncFailedJobWaitTime;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isEnableProcessDefinitionInfoCache() {
-        return enableProcessDefinitionInfoCache;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfiguration setEnableProcessDefinitionInfoCache(boolean enableProcessDefinitionInfoCache) {
-        this.enableProcessDefinitionInfoCache = enableProcessDefinitionInfoCache;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfiguration setCopyVariablesToLocalForTasks(boolean copyVariablesToLocalForTasks) {
-        this.copyVariablesToLocalForTasks = copyVariablesToLocalForTasks;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isCopyVariablesToLocalForTasks() {
-        return copyVariablesToLocalForTasks;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setEngineAgendaFactory(ActivitiEngineAgendaFactory engineAgendaFactory) {
-        this.engineAgendaFactory = engineAgendaFactory;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ActivitiEngineAgendaFactory getEngineAgendaFactory() {
-        return engineAgendaFactory;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

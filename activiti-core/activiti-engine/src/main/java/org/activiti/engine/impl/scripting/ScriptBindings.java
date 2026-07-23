@@ -16,7 +16,6 @@
 package org.activiti.engine.impl.scripting;
 
 import static java.util.Arrays.asList;
-
 import java.util.Collection;
 import java.util.HashSet;
 import java.util.List;
@@ -36,14 +35,16 @@ public class ScriptBindings implements Bindings {
      *
      * This list contains the keywords for JUEL, Javascript and Groovy.
      */
-    protected static final Set<String> UNSTORED_KEYS = new HashSet<String>(
-        asList("out", "out:print", "lang:import", "context", "elcontext", "print", "println", "nashorn.global")
-    );
+    protected static final Set<String> UNSTORED_KEYS = new HashSet<String>(asList("out", "out:print", "lang:import", "context", "elcontext", "print", "println", "nashorn.global"));
 
     protected List<Resolver> scriptResolvers;
+
     protected VariableScope variableScope;
+
     protected Bindings defaultBindings;
-    protected boolean storeScriptVariables = true; // By default everything is stored (backwards compatibility)
+
+    // By default everything is stored (backwards compatibility)
+    protected boolean storeScriptVariables = true;
 
     public ScriptBindings(List<Resolver> scriptResolvers, VariableScope variableScope) {
         this.scriptResolvers = scriptResolvers;
@@ -57,75 +58,54 @@ public class ScriptBindings implements Bindings {
     }
 
     public boolean containsKey(Object key) {
-        for (Resolver scriptResolver : scriptResolvers) {
-            if (scriptResolver.containsKey(key)) {
-                return true;
-            }
-        }
-        return defaultBindings.containsKey(key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Object get(Object key) {
-        for (Resolver scriptResolver : scriptResolvers) {
-            if (scriptResolver.containsKey(key)) {
-                return scriptResolver.get(key);
-            }
-        }
-        return defaultBindings.get(key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Object put(String name, Object value) {
-        if (storeScriptVariables) {
-            Object oldValue = null;
-            if (!UNSTORED_KEYS.contains(name)) {
-                oldValue = variableScope.getVariable(name);
-                variableScope.setVariable(name, value);
-                return oldValue;
-            }
-        }
-        return defaultBindings.put(name, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Set<Map.Entry<String, Object>> entrySet() {
-        return variableScope.getVariables().entrySet();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Set<String> keySet() {
-        return variableScope.getVariables().keySet();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int size() {
-        return variableScope.getVariables().size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Collection<Object> values() {
-        return variableScope.getVariables().values();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void putAll(Map<? extends String, ? extends Object> toMerge) {
-        throw new UnsupportedOperationException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Object remove(Object key) {
-        if (UNSTORED_KEYS.contains(key)) {
-            return null;
-        }
-        return defaultBindings.remove(key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void clear() {
-        throw new UnsupportedOperationException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean containsValue(Object value) {
-        throw new UnsupportedOperationException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isEmpty() {
-        throw new UnsupportedOperationException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addUnstoredKey(String unstoredKey) {
-        UNSTORED_KEYS.add(unstoredKey);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

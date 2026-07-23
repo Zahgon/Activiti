@@ -58,109 +58,36 @@ public class DemoApplication implements CommandLineRunner {
     }
 
     public static void main(String[] args) {
-        SpringApplication.run(DemoApplication.class, args);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void run(String... args) {
-        securityUtil.logInAs("system");
-
-        Page<ProcessDefinition> processDefinitionPage = processRuntime.processDefinitions(Pageable.of(0, 10));
-        logger.info("> Available Process definitions: " + processDefinitionPage.getTotalItems());
-        for (ProcessDefinition pd : processDefinitionPage.getContent()) {
-            logger.info("\t > Process definition: " + pd);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Scheduled(initialDelay = 1000, fixedDelay = 5000)
     public void processText() {
-        securityUtil.logInAs("system");
-
-        Content content = pickRandomString();
-
-        SimpleDateFormat formatter = new SimpleDateFormat("dd-MM-yy HH:mm:ss");
-
-        logger.info("> Starting process to process content: " + content + " at " + formatter.format(new Date()));
-
-        ProcessInstance processInstance = processRuntime.start(
-            ProcessPayloadBuilder.start()
-                .withProcessDefinitionKey("categorizeHumanProcess")
-                .withName("Processing Content: " + content)
-                .withVariable("content", content)
-                .build()
-        );
-        logger.info(">>> Created Process Instance: " + processInstance);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Scheduled(initialDelay = 1000, fixedDelay = 5000)
     public void checkAndWorkOnTasksWhenAvailable() {
-        securityUtil.logInAs("bob");
-
-        Page<Task> tasks = taskRuntime.tasks(Pageable.of(0, 10));
-        if (tasks.getTotalItems() > 0) {
-            for (Task t : tasks.getContent()) {
-                logger.info("> Claiming task: " + t.getId());
-                taskRuntime.claim(TaskPayloadBuilder.claim().withTaskId(t.getId()).build());
-
-                List<VariableInstance> variables = taskRuntime.variables(
-                    TaskPayloadBuilder.variables().withTaskId(t.getId()).build()
-                );
-                VariableInstance variableInstance = variables.getFirst();
-                if (variableInstance.getName().equals("content")) {
-                    Content contentToProcess = variableInstance.getValue();
-                    logger.info("> Content received inside the task to approve: " + contentToProcess);
-
-                    if (contentToProcess.getBody().contains("activiti")) {
-                        logger.info("> User Approving content");
-                        contentToProcess.setApproved(true);
-                    } else {
-                        logger.info("> User Discarding content");
-                        contentToProcess.setApproved(false);
-                    }
-                    taskRuntime.complete(
-                        TaskPayloadBuilder.complete()
-                            .withTaskId(t.getId())
-                            .withVariable("content", contentToProcess)
-                            .build()
-                    );
-                }
-            }
-        } else {
-            logger.info("> There are no task for me to work on.");
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Bean
     public Connector tagTextConnector() {
-        return integrationContext -> {
-            Content contentToTag = (Content) integrationContext.getInBoundVariables().get("content");
-            contentToTag.getTags().add(" :) ");
-            integrationContext.addOutBoundVariable("content", contentToTag);
-            logger.info("Final Content: " + contentToTag);
-            return integrationContext;
-        };
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Bean
     public Connector discardTextConnector() {
-        return integrationContext -> {
-            Content contentToDiscard = (Content) integrationContext.getInBoundVariables().get("content");
-            contentToDiscard.getTags().add(" :( ");
-            integrationContext.addOutBoundVariable("content", contentToDiscard);
-            logger.info("Final Content: " + contentToDiscard);
-            return integrationContext;
-        };
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Content pickRandomString() {
-        String[] texts = {
-            "hello from london",
-            "Hi there from activiti!",
-            "all good news over here.",
-            "I've tweeted about activiti today.",
-            "other boring projects.",
-            "activiti cloud - Cloud Native Java BPM",
-        };
+        String[] texts = { "hello from london", "Hi there from activiti!", "all good news over here.", "I've tweeted about activiti today.", "other boring projects.", "activiti cloud - Cloud Native Java BPM" };
         return new Content(texts[new Random().nextInt(texts.length)], false, null);
     }
 }

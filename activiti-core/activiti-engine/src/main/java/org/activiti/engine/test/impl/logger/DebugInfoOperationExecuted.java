@@ -21,26 +21,28 @@ import org.activiti.engine.impl.agenda.AbstractOperation;
 import org.slf4j.Logger;
 
 /**
-
  */
 public class DebugInfoOperationExecuted extends AbstractDebugInfo {
 
     protected long preExecutionTime;
+
     protected long postExecutionTime;
+
     protected AbstractOperation operation;
+
     protected String executionId;
+
     protected String flowElementId;
+
     protected Class<?> flowElementClass;
 
     protected SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy/MM/dd HH:mm:ss:SSS");
 
     public DebugInfoOperationExecuted(AbstractOperation operation) {
         this.operation = operation;
-
         // Need to capture data here, as it will change when other steps are executed
         if (operation.getExecution() != null) {
             this.executionId = operation.getExecution().getId();
-
             if (operation.getExecution().getCurrentFlowElement() != null) {
                 this.flowElementId = operation.getExecution().getCurrentFlowElement().getId();
                 this.flowElementClass = operation.getExecution().getCurrentFlowElement().getClass();
@@ -50,93 +52,58 @@ public class DebugInfoOperationExecuted extends AbstractDebugInfo {
 
     @Override
     public void printOut(Logger logger) {
-        printOperationInfo(logger);
-
-        if (getExecutionTrees().size() > 0) {
-            for (DebugInfoExecutionTree executionTree : getExecutionTrees()) {
-                executionTree.getProcessInstance().print(logger);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void printOperationInfo(Logger logger) {
-        StringBuilder strb = new StringBuilder(35);
-
-        // Timing info
-        strb
-            .append("[")
-            .append(dateFormat.format(new Date(getPreExecutionTime())))
-            .append(" - ")
-            .append(dateFormat.format(new Date(getPostExecutionTime())))
-            .append(" (")
-            .append(getPostExecutionTime() - getPreExecutionTime())
-            .append("ms)]");
-
-        // Operation info
-        strb.append(" ").append(getOperation().getClass().getSimpleName()).append(" ");
-
-        // Execution info
-        if (getExecutionId() != null) {
-            strb.append("with execution ").append(getExecutionId());
-
-            if (getFlowElementId() != null) {
-                strb
-                    .append(" at flow element ")
-                    .append(getFlowElementId())
-                    .append(" (")
-                    .append(getFlowElementClass().getSimpleName())
-                    .append(")");
-            }
-        }
-
-        logger.info(strb.toString());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public long getPreExecutionTime() {
-        return preExecutionTime;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setPreExecutionTime(long preExecutionTime) {
-        this.preExecutionTime = preExecutionTime;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public long getPostExecutionTime() {
-        return postExecutionTime;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setPostExecutionTime(long postExecutionTime) {
-        this.postExecutionTime = postExecutionTime;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public AbstractOperation getOperation() {
-        return operation;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setOperation(AbstractOperation operation) {
-        this.operation = operation;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getExecutionId() {
-        return executionId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setExecutionId(String executionId) {
-        this.executionId = executionId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getFlowElementId() {
-        return flowElementId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setFlowElementId(String flowElementId) {
-        this.flowElementId = flowElementId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Class<?> getFlowElementClass() {
-        return flowElementClass;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setFlowElementClass(Class<?> flowElementClass) {
-        this.flowElementClass = flowElementClass;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

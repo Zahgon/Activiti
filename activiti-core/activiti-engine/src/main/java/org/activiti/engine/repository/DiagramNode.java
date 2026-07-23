@@ -17,16 +17,17 @@ package org.activiti.engine.repository;
 
 /**
  * Stores position and dimensions of a diagram node.
- *
-
  */
 public class DiagramNode extends DiagramElement {
 
     private static final long serialVersionUID = 1L;
 
     private Double x;
+
     private Double y;
+
     private Double width;
+
     private Double height;
 
     public DiagramNode() {
@@ -46,51 +47,49 @@ public class DiagramNode extends DiagramElement {
     }
 
     public Double getX() {
-        return x;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setX(Double x) {
-        this.x = x;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Double getY() {
-        return y;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setY(Double y) {
-        this.y = y;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Double getWidth() {
-        return width;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setWidth(Double width) {
-        this.width = width;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Double getHeight() {
-        return height;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setHeight(Double height) {
-        this.height = height;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return (
-            super.toString() + ", x=" + getX() + ", y=" + getY() + ", width=" + getWidth() + ", height=" + getHeight()
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isNode() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isEdge() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

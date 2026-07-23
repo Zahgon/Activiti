@@ -24,7 +24,6 @@ import org.activiti.engine.impl.persistence.entity.ExecutionEntity;
 import org.activiti.engine.task.IdentityLink;
 
 /**
-
  */
 public class GetIdentityLinksForProcessInstanceCmd implements Command<List<IdentityLink>>, Serializable {
 
@@ -38,15 +37,6 @@ public class GetIdentityLinksForProcessInstanceCmd implements Command<List<Ident
 
     @SuppressWarnings({ "unchecked", "rawtypes" })
     public List<IdentityLink> execute(CommandContext commandContext) {
-        ExecutionEntity processInstance = commandContext.getExecutionEntityManager().findById(processInstanceId);
-
-        if (processInstance == null) {
-            throw new ActivitiObjectNotFoundException(
-                "Cannot find process definition with id " + processInstanceId,
-                ExecutionEntity.class
-            );
-        }
-
-        return (List) processInstance.getIdentityLinks();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

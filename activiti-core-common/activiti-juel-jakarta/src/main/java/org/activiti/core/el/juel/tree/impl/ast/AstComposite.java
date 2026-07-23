@@ -29,30 +29,24 @@ public class AstComposite extends AstRightValue {
 
     @Override
     public Object eval(Bindings bindings, ELContext context) {
-        StringBuilder b = new StringBuilder(16);
-        for (int i = 0; i < getCardinality(); i++) {
-            b.append(bindings.convert(nodes.get(i).eval(bindings, context), String.class));
-        }
-        return b.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "composite";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void appendStructure(StringBuilder b, Bindings bindings) {
-        for (int i = 0; i < getCardinality(); i++) {
-            nodes.get(i).appendStructure(b, bindings);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getCardinality() {
-        return nodes.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public AstNode getChild(int i) {
-        return nodes.get(i);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

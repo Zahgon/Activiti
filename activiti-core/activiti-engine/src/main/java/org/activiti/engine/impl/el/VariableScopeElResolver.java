@@ -35,13 +35,11 @@ import org.activiti.engine.impl.el.variable.VariableScopeItemELResolver;
  * process variables of a given {@link VariableScope} as context. <br>
  * Also exposes the currently logged in username to be used in expressions (if
  * any)
- *
- *
- *
  */
 public class VariableScopeElResolver extends ELResolver {
 
     protected VariableScope variableScope;
+
     private List<VariableScopeItemELResolver> variableScopeItemELResolvers;
 
     public VariableScopeElResolver(VariableScope variableScope) {
@@ -50,72 +48,35 @@ public class VariableScopeElResolver extends ELResolver {
 
     @Override
     public Object getValue(ELContext context, Object base, Object property) {
-        if (base == null) {
-            String variable = (String) property; // according to javadoc, can
-            // only be a String
-
-            for (VariableScopeItemELResolver variableScopeItemELResolver : getVariableScopeItemELResolvers()) {
-                if (variableScopeItemELResolver.canResolve(variable, variableScope)) {
-                    // if not set, the next elResolver in the CompositeElResolver
-                    // will be called
-                    context.setPropertyResolved(true);
-
-                    return variableScopeItemELResolver.resolve(variable, variableScope);
-                }
-            }
-        }
-
-        // property resolution (eg. bean.value) will be done by the
-        // BeanElResolver (part of the CompositeElResolver)
-        // It will use the bean resolved in this resolver as base.
-
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected List<VariableScopeItemELResolver> getVariableScopeItemELResolvers() {
-        if (variableScopeItemELResolvers == null) {
-            variableScopeItemELResolvers = Arrays.asList(
-                new ExecutionElResolver(),
-                new TaskElResolver(),
-                new AuthenticatedUserELResolver(),
-                new ProcessInitiatorELResolver(),
-                new VariableElResolver(Context.getProcessEngineConfiguration().getObjectMapper())
-            );
-        }
-        return variableScopeItemELResolvers;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isReadOnly(ELContext context, Object base, Object property) {
-        if (base == null) {
-            String variable = (String) property;
-            return !variableScope.hasVariable(variable);
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setValue(ELContext context, Object base, Object property, Object value) {
-        if (base == null) {
-            String variable = (String) property;
-            if (variableScope.hasVariable(variable)) {
-                variableScope.setVariable(variable, value);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Class<?> getCommonPropertyType(ELContext arg0, Object arg1) {
-        return Object.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Iterator<FeatureDescriptor> getFeatureDescriptors(ELContext arg0, Object arg1) {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Class<?> getType(ELContext arg0, Object arg1, Object arg2) {
-        return Object.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

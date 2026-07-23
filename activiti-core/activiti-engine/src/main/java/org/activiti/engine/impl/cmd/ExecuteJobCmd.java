@@ -27,8 +27,6 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
-
-
  */
 public class ExecuteJobCmd implements Command<Object>, Serializable {
 
@@ -43,38 +41,14 @@ public class ExecuteJobCmd implements Command<Object>, Serializable {
     }
 
     public Object execute(CommandContext commandContext) {
-        if (jobId == null) {
-            throw new ActivitiIllegalArgumentException("jobId and job is null");
-        }
-
-        Job job = commandContext.getJobEntityManager().findById(jobId);
-
-        if (job == null) {
-            throw new JobNotFoundException(jobId);
-        }
-
-        if (log.isDebugEnabled()) {
-            log.debug("Executing job {}", job.getId());
-        }
-
-        executeInternal(commandContext, job);
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void executeInternal(CommandContext commandContext, Job job) {
-        commandContext.addCloseListener(
-            new FailedJobListener(commandContext.getProcessEngineConfiguration().getCommandExecutor(), job)
-        );
-
-        try {
-            commandContext.getJobManager().execute(job);
-        } catch (Throwable exception) {
-            // Finally, Throw the exception to indicate the ExecuteJobCmd failed
-            throw new ActivitiException("Job " + jobId + " failed", exception);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getJobId() {
-        return jobId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

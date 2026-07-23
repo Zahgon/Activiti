@@ -20,12 +20,11 @@ import org.activiti.engine.delegate.event.ActivitiMembershipEvent;
 
 /**
  * Implementation of {@link ActivitiMembershipEvent}.
- *
-
  */
 public class ActivitiMembershipEventImpl extends ActivitiEventImpl implements ActivitiMembershipEvent {
 
     protected String userId;
+
     protected String groupId;
 
     public ActivitiMembershipEventImpl(ActivitiEventType type) {
@@ -33,18 +32,18 @@ public class ActivitiMembershipEventImpl extends ActivitiEventImpl implements Ac
     }
 
     public void setUserId(String userId) {
-        this.userId = userId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getUserId() {
-        return userId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setGroupId(String groupId) {
-        this.groupId = groupId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getGroupId() {
-        return groupId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

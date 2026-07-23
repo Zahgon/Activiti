@@ -23,45 +23,30 @@ import org.activiti.bpmn.model.FlowElement;
 import org.activiti.bpmn.model.ServiceTask;
 
 /**
-
  */
 public class MuleTaskJsonConverter extends BaseBpmnJsonConverter {
 
-    public static void fillTypes(
-        Map<String, Class<? extends BaseBpmnJsonConverter>> convertersToBpmnMap,
-        Map<Class<? extends BaseElement>, Class<? extends BaseBpmnJsonConverter>> convertersToJsonMap
-    ) {
-        fillJsonTypes(convertersToBpmnMap);
-        fillBpmnTypes(convertersToJsonMap);
+    public static void fillTypes(Map<String, Class<? extends BaseBpmnJsonConverter>> convertersToBpmnMap, Map<Class<? extends BaseElement>, Class<? extends BaseBpmnJsonConverter>> convertersToJsonMap) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static void fillJsonTypes(Map<String, Class<? extends BaseBpmnJsonConverter>> convertersToBpmnMap) {
-        convertersToBpmnMap.put(STENCIL_TASK_MULE, MuleTaskJsonConverter.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public static void fillBpmnTypes(
-        Map<Class<? extends BaseElement>, Class<? extends BaseBpmnJsonConverter>> convertersToJsonMap
-    ) {}
+    public static void fillBpmnTypes(Map<Class<? extends BaseElement>, Class<? extends BaseBpmnJsonConverter>> convertersToJsonMap) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     protected String getStencilId(BaseElement baseElement) {
-        return STENCIL_TASK_MULE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void convertElementToJson(ObjectNode propertiesNode, BaseElement baseElement) {
-        // done in service task
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    protected FlowElement convertJsonToElement(
-        JsonNode elementNode,
-        JsonNode modelNode,
-        Map<String, JsonNode> shapeMap
-    ) {
-        ServiceTask task = new ServiceTask();
-        task.setType("mule");
-        addField("endpointUrl", PROPERTY_MULETASK_ENDPOINT_URL, elementNode, task);
-        addField("language", PROPERTY_MULETASK_LANGUAGE, elementNode, task);
-        addField("payloadExpression", PROPERTY_MULETASK_PAYLOAD_EXPRESSION, elementNode, task);
-        addField("resultVariable", PROPERTY_MULETASK_RESULT_VARIABLE, elementNode, task);
-        return task;
+    protected FlowElement convertJsonToElement(JsonNode elementNode, JsonNode modelNode, Map<String, JsonNode> shapeMap) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

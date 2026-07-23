@@ -22,13 +22,14 @@ public class ObjectValue {
 
     private Object object;
 
-    ObjectValue() {}
+    ObjectValue() {
+    }
 
     public ObjectValue(Object object) {
         this.object = object;
     }
 
     public Object getObject() {
-        return object;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

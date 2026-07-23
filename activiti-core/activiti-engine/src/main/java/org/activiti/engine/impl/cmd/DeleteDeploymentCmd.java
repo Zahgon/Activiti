@@ -21,12 +21,13 @@ import org.activiti.engine.impl.interceptor.Command;
 import org.activiti.engine.impl.interceptor.CommandContext;
 
 /**
-
  */
 public class DeleteDeploymentCmd implements Command<Void>, Serializable {
 
     private static final long serialVersionUID = 1L;
+
     protected String deploymentId;
+
     protected boolean cascade;
 
     public DeleteDeploymentCmd(String deploymentId, boolean cascade) {
@@ -35,13 +36,6 @@ public class DeleteDeploymentCmd implements Command<Void>, Serializable {
     }
 
     public Void execute(CommandContext commandContext) {
-        if (deploymentId == null) {
-            throw new ActivitiIllegalArgumentException("deploymentId is null");
-        }
-
-        // Remove process definitions from cache:
-        commandContext.getProcessEngineConfiguration().getDeploymentManager().removeDeployment(deploymentId, cascade);
-
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

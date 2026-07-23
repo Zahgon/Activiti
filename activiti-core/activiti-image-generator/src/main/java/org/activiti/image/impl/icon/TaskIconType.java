@@ -23,53 +23,35 @@ public abstract class TaskIconType extends IconType {
 
     @Override
     public String getAnchorValue() {
-        return "top left";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getStrokeValue() {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getFillValue() {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Integer getWidth() {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Integer getHeight() {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getStrokeWidth() {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public void drawIcon(
-        final int imageX,
-        final int imageY,
-        final int iconPadding,
-        final ProcessDiagramSVGGraphics2D svgGenerator
-    ) {
-        Element gTag = svgGenerator.getDOMFactory().createElementNS(null, SVGGraphics2D.SVG_G_TAG);
-        gTag.setAttributeNS(
-            null,
-            "transform",
-            "translate(" + (imageX + iconPadding) + "," + (imageY + iconPadding) + ")"
-        );
-
-        Element pathTag = svgGenerator.getDOMFactory().createElementNS(null, SVGGraphics2D.SVG_PATH_TAG);
-        pathTag.setAttributeNS(null, "d", this.getDValue());
-        pathTag.setAttributeNS(null, "anchors", this.getAnchorValue());
-        pathTag.setAttributeNS(null, "style", this.getStyleValue());
-
-        gTag.appendChild(pathTag);
-        svgGenerator.getExtendDOMGroupManager().addElement(gTag);
+    public void drawIcon(final int imageX, final int imageY, final int iconPadding, final ProcessDiagramSVGGraphics2D svgGenerator) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

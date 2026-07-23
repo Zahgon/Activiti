@@ -24,25 +24,19 @@ import org.springframework.security.provisioning.InMemoryUserDetailsManager;
 public class ExtendedInMemoryUserDetailsManager extends InMemoryUserDetailsManager {
 
     private List<String> users = new ArrayList<>();
+
     private List<String> groups = new ArrayList<>();
 
     @Override
     public void createUser(UserDetails user) {
-        super.createUser(user);
-        users.add(user.getUsername());
-        groups = user
-            .getAuthorities()
-            .stream()
-            .filter(x -> (x.getAuthority().contains("GROUP")))
-            .map(x -> (x.getAuthority()))
-            .collect(Collectors.toList());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<String> getUsers() {
-        return users;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<String> getGroups() {
-        return groups;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

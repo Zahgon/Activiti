@@ -30,10 +30,6 @@ public class JsonNodeToStringConverter implements Converter<JsonNode, String> {
 
     @Override
     public String convert(JsonNode source) {
-        try {
-            return objectMapper.writeValueAsString(source);
-        } catch (Exception cause) {
-            throw new RuntimeException(cause);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

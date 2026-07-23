@@ -38,13 +38,11 @@ package org.activiti.engine.impl.util.json;
  OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  SOFTWARE.
  */
-
 import java.util.Iterator;
 
 /**
  * This provides static methods to convert an XML text into a JSONArray or JSONObject, and to covert a JSONArray or JSONObject into an XML text using the JsonML transform.
  *
-
  * @version 2010-02-12
  */
 public class JSONML {
@@ -70,13 +68,11 @@ public class JSONML {
         JSONObject newjo = null;
         Object token;
         String tagName = null;
-
         // Test for and skip past these forms:
         // <!-- ... -->
         // <![ ... ]]>
         // <! ... >
         // <? ... ?>
-
         while (true) {
             token = x.nextContent();
             if (token == XML.LT) {
@@ -84,7 +80,6 @@ public class JSONML {
                 if (token instanceof Character) {
                     if (token == XML.SLASH) {
                         // Close tag </
-
                         token = x.nextToken();
                         if (!(token instanceof String)) {
                             throw new JSONException("Expected a closing name instead of '" + token + "'.");
@@ -95,7 +90,6 @@ public class JSONML {
                         return token;
                     } else if (token == XML.BANG) {
                         // <!
-
                         c = x.next();
                         if (c == '-') {
                             if (x.next() == '-') {
@@ -126,12 +120,10 @@ public class JSONML {
                         }
                     } else if (token == XML.QUEST) {
                         // <?
-
                         x.skipPast("?>");
                     } else {
                         throw x.syntaxError("Misshaped tag");
                     }
-
                     // Open tag <
                 } else {
                     if (!(token instanceof String)) {
@@ -152,7 +144,7 @@ public class JSONML {
                         }
                     }
                     token = null;
-                    for (;;) {
+                    for (; ; ) {
                         if (token == null) {
                             token = x.nextToken();
                         }
@@ -162,9 +154,7 @@ public class JSONML {
                         if (!(token instanceof String)) {
                             break;
                         }
-
                         // attribute = value
-
                         attribute = (String) token;
                         if (!arrayForm && ("tagName".equals(attribute) || "childNode".equals(attribute))) {
                             throw x.syntaxError("Reserved attribute.");
@@ -184,9 +174,7 @@ public class JSONML {
                     if (arrayForm && newjo.length() > 0) {
                         newja.put(newjo);
                     }
-
                     // Empty tag <.../>
-
                     if (token == XML.SLASH) {
                         if (x.nextToken() != XML.GT) {
                             throw x.syntaxError("Misshaped tag");
@@ -198,7 +186,6 @@ public class JSONML {
                                 return newjo;
                             }
                         }
-
                         // Content, between <...> and </...>
                     } else {
                         if (token != XML.GT) {
@@ -231,224 +218,28 @@ public class JSONML {
         }
     }
 
-    /**
-     * Convert a well-formed (but not necessarily valid) XML string into a JSONArray using the JsonML transform. Each XML tag is represented as a JSONArray in which the first element is the tag name. If
-     * the tag has attributes, then the second element will be JSONObject containing the name/value pairs. If the tag contains children, then strings and JSONArrays will represent the child tags.
-     * Comments, prologs, DTDs, and <code>&lt;[ [ ]]></code> are ignored.
-     *
-     * @param string
-     *          The source string.
-     * @return A JSONArray containing the structured signalData from the XML string.
-     * @throws JSONException
-     */
     public static JSONArray toJSONArray(String string) throws JSONException {
-        return toJSONArray(new XMLTokener(string));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Convert a well-formed (but not necessarily valid) XML string into a JSONArray using the JsonML transform. Each XML tag is represented as a JSONArray in which the first element is the tag name. If
-     * the tag has attributes, then the second element will be JSONObject containing the name/value pairs. If the tag contains children, then strings and JSONArrays will represent the child content and
-     * tags. Comments, prologs, DTDs, and <code>&lt;[ [ ]]></code> are ignored.
-     *
-     * @param x
-     *          An XMLTokener.
-     * @return A JSONArray containing the structured signalData from the XML string.
-     * @throws JSONException
-     */
     public static JSONArray toJSONArray(XMLTokener x) throws JSONException {
-        return (JSONArray) parse(x, true, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Convert a well-formed (but not necessarily valid) XML string into a JSONObject using the JsonML transform. Each XML tag is represented as a JSONObject with a "tagName" property. If the tag has
-     * attributes, then the attributes will be in the JSONObject as properties. If the tag contains children, the object will have a "childNodes" property which will be an array of strings and JsonML
-     * JSONObjects.
-     *
-     * Comments, prologs, DTDs, and <code>&lt;[ [ ]]></code> are ignored.
-     *
-     * @param x
-     *          An XMLTokener of the XML source text.
-     * @return A JSONObject containing the structured signalData from the XML string.
-     * @throws JSONException
-     */
     public static JSONObject toJSONObject(XMLTokener x) throws JSONException {
-        return (JSONObject) parse(x, false, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Convert a well-formed (but not necessarily valid) XML string into a JSONObject using the JsonML transform. Each XML tag is represented as a JSONObject with a "tagName" property. If the tag has
-     * attributes, then the attributes will be in the JSONObject as properties. If the tag contains children, the object will have a "childNodes" property which will be an array of strings and JsonML
-     * JSONObjects.
-     *
-     * Comments, prologs, DTDs, and <code>&lt;[ [ ]]></code> are ignored.
-     *
-     * @param string
-     *          The XML source text.
-     * @return A JSONObject containing the structured signalData from the XML string.
-     * @throws JSONException
-     */
     public static JSONObject toJSONObject(String string) throws JSONException {
-        return toJSONObject(new XMLTokener(string));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Reverse the JSONML transformation, making an XML text from a JSONArray.
-     *
-     * @param ja
-     *          A JSONArray.
-     * @return An XML string.
-     * @throws JSONException
-     */
     public static String toString(JSONArray ja) throws JSONException {
-        Object e;
-        int i;
-        JSONObject jo;
-        String k;
-        Iterator keys;
-        int length;
-        StringBuilder sb = new StringBuilder();
-        String tagName;
-        String v;
-
-        // Emit <tagName
-
-        tagName = ja.getString(0);
-        XML.noSpace(tagName);
-        tagName = XML.escape(tagName);
-        sb.append('<');
-        sb.append(tagName);
-
-        e = ja.opt(1);
-        if (e instanceof JSONObject) {
-            i = 2;
-            jo = (JSONObject) e;
-
-            // Emit the attributes
-
-            keys = jo.keys();
-            while (keys.hasNext()) {
-                k = keys.next().toString();
-                XML.noSpace(k);
-                v = jo.optString(k);
-                if (v != null) {
-                    sb.append(' ');
-                    sb.append(XML.escape(k));
-                    sb.append('=');
-                    sb.append('"');
-                    sb.append(XML.escape(v));
-                    sb.append('"');
-                }
-            }
-        } else {
-            i = 1;
-        }
-
-        // Emit content in body
-
-        length = ja.length();
-        if (i >= length) {
-            sb.append('/');
-            sb.append('>');
-        } else {
-            sb.append('>');
-            do {
-                e = ja.get(i);
-                i += 1;
-                if (e != null) {
-                    if (e instanceof String) {
-                        sb.append(XML.escape(e.toString()));
-                    } else if (e instanceof JSONObject) {
-                        sb.append(toString((JSONObject) e));
-                    } else if (e instanceof JSONArray) {
-                        sb.append(toString((JSONArray) e));
-                    }
-                }
-            } while (i < length);
-            sb.append('<');
-            sb.append('/');
-            sb.append(tagName);
-            sb.append('>');
-        }
-        return sb.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Reverse the JSONML transformation, making an XML text from a JSONObject. The JSONObject must contain a "tagName" property. If it has children, then it must have a "childNodes" property containing
-     * an array of objects. The other properties are attributes with string values.
-     *
-     * @param jo
-     *          A JSONObject.
-     * @return An XML string.
-     * @throws JSONException
-     */
     @SuppressWarnings("unchecked")
     public static String toString(JSONObject jo) throws JSONException {
-        StringBuilder sb = new StringBuilder();
-        Object e;
-        int i;
-        JSONArray ja;
-        String k;
-        Iterator keys;
-        int len;
-        String tagName;
-        String v;
-
-        // Emit <tagName
-
-        tagName = jo.optString("tagName");
-        if (tagName == null) {
-            return XML.escape(jo.toString());
-        }
-        XML.noSpace(tagName);
-        tagName = XML.escape(tagName);
-        sb.append('<');
-        sb.append(tagName);
-
-        // Emit the attributes
-
-        keys = jo.keys();
-        while (keys.hasNext()) {
-            k = keys.next().toString();
-            if (!k.equals("tagName") && !k.equals("childNodes")) {
-                XML.noSpace(k);
-                v = jo.optString(k);
-                if (v != null) {
-                    sb.append(' ');
-                    sb.append(XML.escape(k));
-                    sb.append('=');
-                    sb.append('"');
-                    sb.append(XML.escape(v));
-                    sb.append('"');
-                }
-            }
-        }
-
-        // Emit content in body
-
-        ja = jo.optJSONArray("childNodes");
-        if (ja == null) {
-            sb.append('/');
-            sb.append('>');
-        } else {
-            sb.append('>');
-            len = ja.length();
-            for (i = 0; i < len; i += 1) {
-                e = ja.get(i);
-                if (e != null) {
-                    if (e instanceof String) {
-                        sb.append(XML.escape(e.toString()));
-                    } else if (e instanceof JSONObject) {
-                        sb.append(toString((JSONObject) e));
-                    } else if (e instanceof JSONArray) {
-                        sb.append(toString((JSONArray) e));
-                    }
-                }
-            }
-            sb.append('<');
-            sb.append('/');
-            sb.append(tagName);
-            sb.append('>');
-        }
-        return sb.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -29,9 +29,6 @@ public class RetrieveIntegrationContextsCmd implements Command<IntegrationContex
 
     @Override
     public IntegrationContextEntity execute(CommandContext commandContext) {
-        return commandContext
-            .getProcessEngineConfiguration()
-            .getIntegrationContextManager()
-            .findById(integrationContextId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

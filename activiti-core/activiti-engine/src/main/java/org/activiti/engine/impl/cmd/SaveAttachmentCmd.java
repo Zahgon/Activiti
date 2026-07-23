@@ -25,11 +25,11 @@ import org.activiti.engine.impl.persistence.entity.ExecutionEntity;
 import org.activiti.engine.task.Attachment;
 
 /**
-
  */
 public class SaveAttachmentCmd implements Command<Object>, Serializable {
 
     private static final long serialVersionUID = 1L;
+
     protected Attachment attachment;
 
     public SaveAttachmentCmd(Attachment attachment) {
@@ -37,42 +37,10 @@ public class SaveAttachmentCmd implements Command<Object>, Serializable {
     }
 
     public Object execute(CommandContext commandContext) {
-        AttachmentEntity updateAttachment = commandContext.getAttachmentEntityManager().findById(attachment.getId());
-
-        String processInstanceId = updateAttachment.getProcessInstanceId();
-        String processDefinitionId = null;
-        if (updateAttachment.getProcessInstanceId() != null) {
-            ExecutionEntity process = commandContext.getExecutionEntityManager().findById(processInstanceId);
-            if (process != null) {
-                processDefinitionId = process.getProcessDefinitionId();
-            }
-        }
-        executeInternal(commandContext, updateAttachment, processInstanceId, processDefinitionId);
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    protected void executeInternal(
-        CommandContext commandContext,
-        AttachmentEntity updateAttachment,
-        String processInstanceId,
-        String processDefinitionId
-    ) {
-        updateAttachment.setName(attachment.getName());
-        updateAttachment.setDescription(attachment.getDescription());
-
-        if (commandContext.getProcessEngineConfiguration().getEventDispatcher().isEnabled()) {
-            commandContext
-                .getProcessEngineConfiguration()
-                .getEventDispatcher()
-                .dispatchEvent(
-                    ActivitiEventBuilder.createEntityEvent(
-                        ActivitiEventType.ENTITY_UPDATED,
-                        attachment,
-                        processInstanceId,
-                        processInstanceId,
-                        processDefinitionId
-                    )
-                );
-        }
+    protected void executeInternal(CommandContext commandContext, AttachmentEntity updateAttachment, String processInstanceId, String processDefinitionId) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

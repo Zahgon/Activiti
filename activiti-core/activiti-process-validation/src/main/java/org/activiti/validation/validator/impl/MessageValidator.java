@@ -24,21 +24,11 @@ import org.activiti.validation.validator.ValidatorImpl;
 import org.apache.commons.lang3.StringUtils;
 
 /**
-
  */
 public class MessageValidator extends ValidatorImpl {
 
     @Override
     public void validate(BpmnModel bpmnModel, List<ValidationError> errors) {
-        if (bpmnModel.getMessages() != null && !bpmnModel.getMessages().isEmpty()) {
-            for (Message message : bpmnModel.getMessages()) {
-                // Item ref
-                if (StringUtils.isNotEmpty(message.getItemRef())) {
-                    if (!bpmnModel.getItemDefinitions().containsKey(message.getItemRef())) {
-                        addError(errors, Problems.MESSAGE_INVALID_ITEM_REF, null, message);
-                    }
-                }
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

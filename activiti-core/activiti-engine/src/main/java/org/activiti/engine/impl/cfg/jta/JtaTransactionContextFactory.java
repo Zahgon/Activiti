@@ -21,7 +21,6 @@ import org.activiti.engine.impl.cfg.TransactionContextFactory;
 import org.activiti.engine.impl.interceptor.CommandContext;
 
 /**
-
  */
 public class JtaTransactionContextFactory implements TransactionContextFactory {
 
@@ -32,6 +31,6 @@ public class JtaTransactionContextFactory implements TransactionContextFactory {
     }
 
     public TransactionContext openTransactionContext(CommandContext commandContext) {
-        return new JtaTransactionContext(transactionManager);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -16,7 +16,6 @@
 package org.activiti.application;
 
 import static java.util.Arrays.asList;
-
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
@@ -26,6 +25,7 @@ import org.springframework.core.io.support.ResourcePatternResolver;
 public class ApplicationDiscovery {
 
     private ResourcePatternResolver resourceLoader;
+
     private String applicationsLocation;
 
     public ApplicationDiscovery(ResourcePatternResolver resourceLoader, String applicationsLocation) {
@@ -34,15 +34,6 @@ public class ApplicationDiscovery {
     }
 
     public List<Resource> discoverApplications() {
-        List<Resource> resources = new ArrayList<>();
-        Resource resource = resourceLoader.getResource(applicationsLocation);
-        if (resource.exists()) {
-            try {
-                resources = asList(resourceLoader.getResources(applicationsLocation + "**.zip"));
-            } catch (IOException e) {
-                throw new ApplicationLoadException("Unable to load application resources", e);
-            }
-        }
-        return resources;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

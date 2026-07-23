@@ -24,39 +24,26 @@ public abstract class Event extends FlowNode {
     protected List<EventDefinition> eventDefinitions = new ArrayList<>();
 
     public List<EventDefinition> getEventDefinitions() {
-        return eventDefinitions;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setEventDefinitions(List<EventDefinition> eventDefinitions) {
-        this.eventDefinitions = eventDefinitions;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addEventDefinition(EventDefinition eventDefinition) {
-        eventDefinitions.add(eventDefinition);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setValues(Event otherEvent) {
-        super.setValues(otherEvent);
-
-        eventDefinitions = new ArrayList<>();
-        if (otherEvent.getEventDefinitions() != null && !otherEvent.getEventDefinitions().isEmpty()) {
-            for (EventDefinition eventDef : otherEvent.getEventDefinitions()) {
-                eventDefinitions.add(eventDef.clone());
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isLinkEvent() {
-        if (this.getEventDefinitions().size() == 1) {
-            return this.getEventDefinitions().getFirst() instanceof LinkEventDefinition;
-        }
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Optional<ErrorEventDefinition> getErrorEventDefinition() {
-        return eventDefinitions != null && !eventDefinitions.isEmpty() &&
-               eventDefinitions.getFirst() instanceof ErrorEventDefinition errorEventDefinition
-            ? Optional.of(errorEventDefinition)
-            : Optional.empty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

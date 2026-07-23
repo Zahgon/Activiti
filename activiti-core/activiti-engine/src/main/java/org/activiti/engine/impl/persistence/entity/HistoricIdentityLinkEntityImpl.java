@@ -22,110 +22,83 @@ import org.activiti.engine.ActivitiException;
 import org.activiti.engine.impl.db.BulkDeleteable;
 
 /**
-
  */
-public class HistoricIdentityLinkEntityImpl
-    extends AbstractEntityNoRevision
-    implements HistoricIdentityLinkEntity, Serializable, BulkDeleteable {
+public class HistoricIdentityLinkEntityImpl extends AbstractEntityNoRevision implements HistoricIdentityLinkEntity, Serializable, BulkDeleteable {
 
     private static final long serialVersionUID = 1L;
 
     protected String type;
+
     protected String userId;
+
     protected String groupId;
+
     protected String taskId;
+
     protected String processInstanceId;
+
     protected byte[] details;
 
-    public HistoricIdentityLinkEntityImpl() {}
+    public HistoricIdentityLinkEntityImpl() {
+    }
 
     public Object getPersistentState() {
-        Map<String, Object> persistentState = new HashMap<String, Object>();
-        persistentState.put("id", this.id);
-        persistentState.put("type", this.type);
-
-        if (this.userId != null) {
-            persistentState.put("userId", this.userId);
-        }
-
-        if (this.groupId != null) {
-            persistentState.put("groupId", this.groupId);
-        }
-
-        if (this.taskId != null) {
-            persistentState.put("taskId", this.taskId);
-        }
-
-        if (this.processInstanceId != null) {
-            persistentState.put("processInstanceId", this.processInstanceId);
-        }
-
-        if (this.details != null) {
-            persistentState.put("details", this.details);
-        }
-
-        return persistentState;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isUser() {
-        return userId != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isGroup() {
-        return groupId != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getType() {
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setType(String type) {
-        this.type = type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getUserId() {
-        return userId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setUserId(String userId) {
-        if (this.groupId != null && userId != null) {
-            throw new ActivitiException("Cannot assign a userId to a task assignment that already has a groupId");
-        }
-        this.userId = userId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getGroupId() {
-        return groupId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setGroupId(String groupId) {
-        if (this.userId != null && groupId != null) {
-            throw new ActivitiException("Cannot assign a groupId to a task assignment that already has a userId");
-        }
-        this.groupId = groupId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getTaskId() {
-        return taskId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setTaskId(String taskId) {
-        this.taskId = taskId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getProcessInstanceId() {
-        return processInstanceId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setProcessInstanceId(String processInstanceId) {
-        this.processInstanceId = processInstanceId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public byte[] getDetails() {
-        return this.details;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDetails(byte[] details) {
-        this.details = details;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

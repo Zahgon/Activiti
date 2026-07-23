@@ -19,129 +19,140 @@ import java.util.Date;
 
 /**
  * An event log entry can only be inserted (and maybe deleted).
- *
-
  */
 public class EventLogEntryEntityImpl extends AbstractEntityNoRevision implements EventLogEntryEntity {
 
-    protected long logNumber; // cant use id here, it would clash with entity
+    // cant use id here, it would clash with entity
+    protected long logNumber;
+
     protected String type;
+
     protected String processDefinitionId;
+
     protected String processInstanceId;
+
     protected String executionId;
+
     protected String taskId;
+
     protected Date timeStamp;
+
     protected String userId;
+
     protected byte[] data;
+
     protected String lockOwner;
+
     protected String lockTime;
+
     protected int isProcessed;
 
-    public EventLogEntryEntityImpl() {}
+    public EventLogEntryEntityImpl() {
+    }
 
     @Override
     public Object getPersistentState() {
-        return null; // Not updateable
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public long getLogNumber() {
-        return logNumber;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setLogNumber(long logNumber) {
-        this.logNumber = logNumber;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getType() {
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setType(String type) {
-        this.type = type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getProcessDefinitionId() {
-        return processDefinitionId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setProcessDefinitionId(String processDefinitionId) {
-        this.processDefinitionId = processDefinitionId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getProcessInstanceId() {
-        return processInstanceId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setProcessInstanceId(String processInstanceId) {
-        this.processInstanceId = processInstanceId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getExecutionId() {
-        return executionId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setExecutionId(String executionId) {
-        this.executionId = executionId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getTaskId() {
-        return taskId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setTaskId(String taskId) {
-        this.taskId = taskId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Date getTimeStamp() {
-        return timeStamp;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setTimeStamp(Date timeStamp) {
-        this.timeStamp = timeStamp;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getUserId() {
-        return userId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setUserId(String userId) {
-        this.userId = userId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public byte[] getData() {
-        return data;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setData(byte[] data) {
-        this.data = data;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getLockOwner() {
-        return lockOwner;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setLockOwner(String lockOwner) {
-        this.lockOwner = lockOwner;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getLockTime() {
-        return lockTime;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setLockTime(String lockTime) {
-        this.lockTime = lockTime;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getProcessed() {
-        return isProcessed;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setProcessed(int isProcessed) {
-        this.isProcessed = isProcessed;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return timeStamp.toString() + " : " + type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

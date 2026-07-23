@@ -18,7 +18,9 @@ package org.activiti.bpmn.model;
 public class Error {
 
     private String id;
+
     private String name;
+
     private String errorCode;
 
     public Error(String id) {
@@ -37,26 +39,26 @@ public class Error {
     }
 
     public String getId() {
-        return id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setId(String id) {
-        this.id = id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setName(String name) {
-        this.name = name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getErrorCode() {
-        return errorCode;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setErrorCode(String errorCode) {
-        this.errorCode = errorCode;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

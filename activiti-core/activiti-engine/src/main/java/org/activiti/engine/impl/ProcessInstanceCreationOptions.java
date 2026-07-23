@@ -19,12 +19,19 @@ import org.activiti.engine.repository.ProcessDefinition;
 import java.util.Map;
 
 public class ProcessInstanceCreationOptions {
+
     private final ProcessDefinition processDefinition;
+
     private final String businessKey;
+
     private final String processInstanceName;
+
     private final Map<String, Object> variables;
+
     private final Map<String, Object> transientVariables;
+
     private final String linkedProcessInstanceId;
+
     private final String linkedProcessInstanceType;
 
     private ProcessInstanceCreationOptions(Builder builder) {
@@ -38,16 +45,23 @@ public class ProcessInstanceCreationOptions {
     }
 
     public static Builder builder(ProcessDefinition processDefinition) {
-        return new Builder(processDefinition);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Builder {
+
         private final ProcessDefinition processDefinition;
+
         private String businessKey;
+
         private String processInstanceName;
+
         private Map<String, Object> variables;
+
         private Map<String, Object> transientVariables;
+
         private String linkedProcessInstanceId;
+
         private String linkedProcessInstanceType;
 
         private Builder(ProcessDefinition processDefinition) {
@@ -55,45 +69,59 @@ public class ProcessInstanceCreationOptions {
         }
 
         public Builder businessKey(String businessKey) {
-            this.businessKey = businessKey;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder processInstanceName(String processInstanceName) {
-            this.processInstanceName = processInstanceName;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder variables(Map<String, Object> variables) {
-            this.variables = variables;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder transientVariables(Map<String, Object> transientVariables) {
-            this.transientVariables = transientVariables;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder linkedProcessInstanceId(String linkedProcessInstanceId) {
-            this.linkedProcessInstanceId = linkedProcessInstanceId;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder linkedProcessInstanceType(String linkedProcessInstanceType) {
-            this.linkedProcessInstanceType = linkedProcessInstanceType;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public ProcessInstanceCreationOptions build() {
-            return new ProcessInstanceCreationOptions(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
-    public ProcessDefinition getProcessDefinition() { return processDefinition; }
-    public String getBusinessKey() { return businessKey; }
-    public String getProcessInstanceName() { return processInstanceName; }
-    public Map<String, Object> getVariables() { return variables; }
-    public Map<String, Object> getTransientVariables() { return transientVariables; }
-    public String getLinkedProcessInstanceId() { return linkedProcessInstanceId; }
-    public String getLinkedProcessInstanceType() { return linkedProcessInstanceType; }
+    public ProcessDefinition getProcessDefinition() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public String getBusinessKey() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public String getProcessInstanceName() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public Map<String, Object> getVariables() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public Map<String, Object> getTransientVariables() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public String getLinkedProcessInstanceId() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public String getLinkedProcessInstanceType() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

@@ -23,55 +23,33 @@ public class BPMNMessageImpl extends BPMNElementImpl implements BPMNMessage {
 
     private MessageEventPayload messagePayload;
 
-    public BPMNMessageImpl() {}
+    public BPMNMessageImpl() {
+    }
 
     public BPMNMessageImpl(String elementId) {
         this.setElementId(elementId);
     }
 
     public MessageEventPayload getMessagePayload() {
-        return messagePayload;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setMessagePayload(MessageEventPayload messagePayload) {
-        this.messagePayload = messagePayload;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) {
-            return true;
-        }
-        if (o == null || getClass() != o.getClass()) {
-            return false;
-        }
-        BPMNMessageImpl that = (BPMNMessageImpl) o;
-
-        return (
-            Objects.equals(getElementId(), that.getElementId()) &&
-            Objects.equals(messagePayload, that.getMessagePayload())
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        final int prime = 31;
-        int result = super.hashCode();
-        result = prime * result + ((messagePayload == null) ? 0 : messagePayload.hashCode());
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return (
-            "BPMNMessageImpl{" +
-            ", elementId='" +
-            getElementId() +
-            '\'' +
-            ", messagePayload='" +
-            (messagePayload != null ? messagePayload.toString() : null) +
-            '\'' +
-            '}'
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

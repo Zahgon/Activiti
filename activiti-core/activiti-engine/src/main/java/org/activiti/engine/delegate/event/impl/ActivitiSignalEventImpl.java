@@ -20,12 +20,11 @@ import org.activiti.engine.delegate.event.ActivitiSignalEvent;
 
 /**
  * An {@link ActivitiSignalEvent} implementation.
- *
-
  */
 public class ActivitiSignalEventImpl extends ActivitiActivityEventImpl implements ActivitiSignalEvent {
 
     protected String signalName;
+
     protected Object signalData;
 
     public ActivitiSignalEventImpl(ActivitiEventType type) {
@@ -34,19 +33,19 @@ public class ActivitiSignalEventImpl extends ActivitiActivityEventImpl implement
 
     @Override
     public String getSignalName() {
-        return signalName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setSignalName(String signalName) {
-        this.signalName = signalName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Object getSignalData() {
-        return signalData;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setSignalData(Object signalData) {
-        this.signalData = signalData;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

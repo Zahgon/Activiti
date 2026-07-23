@@ -22,72 +22,46 @@ import org.slf4j.LoggerFactory;
 
 /**
  * Intercepts {@link ActivitiOptimisticLockingException} and tries to run the same command again. The number of retries and the time waited between retries is configurable.
- *
-
  */
 public class RetryInterceptor extends AbstractCommandInterceptor {
 
     private static Logger log = LoggerFactory.getLogger(RetryInterceptor.class);
 
     protected int numOfRetries = 3;
+
     protected int waitTimeInMs = 50;
+
     protected int waitIncreaseFactor = 5;
 
     public <T> T execute(CommandConfig config, Command<T> command) {
-        long waitTime = waitTimeInMs;
-        int failedAttempts = 0;
-
-        do {
-            if (failedAttempts > 0) {
-                log.info("Waiting for {}ms before retrying the command.", waitTime);
-                waitBeforeRetry(waitTime);
-                waitTime *= waitIncreaseFactor;
-            }
-
-            try {
-                // try to execute the command
-                return next.execute(config, command);
-            } catch (ActivitiOptimisticLockingException e) {
-                log.info("Caught optimistic locking exception: " + e);
-            }
-
-            failedAttempts++;
-        } while (failedAttempts <= numOfRetries);
-
-        throw new ActivitiException(
-            numOfRetries + " retries failed with ActivitiOptimisticLockingException. Giving up."
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void waitBeforeRetry(long waitTime) {
-        try {
-            Thread.sleep(waitTime);
-        } catch (InterruptedException e) {
-            log.debug("I am interrupted while waiting for a retry.");
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setNumOfRetries(int numOfRetries) {
-        this.numOfRetries = numOfRetries;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setWaitIncreaseFactor(int waitIncreaseFactor) {
-        this.waitIncreaseFactor = waitIncreaseFactor;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setWaitTimeInMs(int waitTimeInMs) {
-        this.waitTimeInMs = waitTimeInMs;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getNumOfRetries() {
-        return numOfRetries;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getWaitIncreaseFactor() {
-        return waitIncreaseFactor;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getWaitTimeInMs() {
-        return waitTimeInMs;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

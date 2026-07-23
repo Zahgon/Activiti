@@ -26,9 +26,7 @@ public class ActivitiCoreCommonUtilAutoConfiguration {
 
     @Bean
     @ConditionalOnMissingBean
-    public DateFormatterProvider dateFormatterProvider(
-        @Value("${spring.activiti.date-format-pattern:yyyy-MM-dd[['T']HH:mm:ss[.SSS][XXX]]}") String dateFormatPattern
-    ) {
-        return new DateFormatterProvider(dateFormatPattern);
+    public DateFormatterProvider dateFormatterProvider(@Value("${spring.activiti.date-format-pattern:yyyy-MM-dd[['T']HH:mm:ss[.SSS][XXX]]}") String dateFormatPattern) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

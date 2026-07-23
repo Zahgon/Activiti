@@ -24,54 +24,30 @@ import org.activiti.bpmn.model.SequenceFlow;
 import org.apache.commons.lang3.StringUtils;
 
 /**
-
  */
 public class SequenceFlowXMLConverter extends BaseBpmnXMLConverter {
 
     public Class<? extends BaseElement> getBpmnElementType() {
-        return SequenceFlow.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected String getXMLElementName() {
-        return ELEMENT_SEQUENCE_FLOW;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected BaseElement convertXMLToElement(XMLStreamReader xtr, BpmnModel model) throws Exception {
-        SequenceFlow sequenceFlow = new SequenceFlow();
-        BpmnXMLUtil.addXMLLocation(sequenceFlow, xtr);
-        sequenceFlow.setSourceRef(xtr.getAttributeValue(null, ATTRIBUTE_FLOW_SOURCE_REF));
-        sequenceFlow.setTargetRef(xtr.getAttributeValue(null, ATTRIBUTE_FLOW_TARGET_REF));
-        sequenceFlow.setName(xtr.getAttributeValue(null, ATTRIBUTE_NAME));
-        sequenceFlow.setSkipExpression(xtr.getAttributeValue(null, ATTRIBUTE_FLOW_SKIP_EXPRESSION));
-
-        parseChildElements(getXMLElementName(), sequenceFlow, model, xtr);
-
-        return sequenceFlow;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    protected void writeAdditionalAttributes(BaseElement element, BpmnModel model, XMLStreamWriter xtw)
-        throws Exception {
-        SequenceFlow sequenceFlow = (SequenceFlow) element;
-        writeDefaultAttribute(ATTRIBUTE_FLOW_SOURCE_REF, sequenceFlow.getSourceRef(), xtw);
-        writeDefaultAttribute(ATTRIBUTE_FLOW_TARGET_REF, sequenceFlow.getTargetRef(), xtw);
-        if (StringUtils.isNotEmpty(sequenceFlow.getSkipExpression())) {
-            writeDefaultAttribute(ATTRIBUTE_FLOW_SKIP_EXPRESSION, sequenceFlow.getSkipExpression(), xtw);
-        }
+    protected void writeAdditionalAttributes(BaseElement element, BpmnModel model, XMLStreamWriter xtw) throws Exception {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    protected void writeAdditionalChildElements(BaseElement element, BpmnModel model, XMLStreamWriter xtw)
-        throws Exception {
-        SequenceFlow sequenceFlow = (SequenceFlow) element;
-
-        if (StringUtils.isNotEmpty(sequenceFlow.getConditionExpression())) {
-            xtw.writeStartElement(ELEMENT_FLOW_CONDITION);
-            xtw.writeAttribute(XSI_PREFIX, XSI_NAMESPACE, "type", "tFormalExpression");
-            xtw.writeCData(sequenceFlow.getConditionExpression());
-            xtw.writeEndElement();
-        }
+    protected void writeAdditionalChildElements(BaseElement element, BpmnModel model, XMLStreamWriter xtw) throws Exception {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -24,6 +24,7 @@ import org.springframework.core.io.Resource;
 public class ApplicationService {
 
     private ApplicationDiscovery applicationDiscovery;
+
     private ApplicationReader applicationReader;
 
     public ApplicationService(ApplicationDiscovery applicationDiscovery, ApplicationReader applicationReader) {
@@ -32,17 +33,6 @@ public class ApplicationService {
     }
 
     public List<ApplicationContent> loadApplications() {
-        List<ApplicationContent> applications = new ArrayList<>();
-        List<Resource> applicationResources = applicationDiscovery.discoverApplications();
-        try {
-            for (Resource applicationResource : applicationResources) {
-                try (InputStream inputStream = applicationResource.getInputStream()) {
-                    applications.add(applicationReader.read(inputStream));
-                }
-            }
-        } catch (IOException e) {
-            throw new ApplicationLoadException("Unable to load application resource", e);
-        }
-        return applications;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

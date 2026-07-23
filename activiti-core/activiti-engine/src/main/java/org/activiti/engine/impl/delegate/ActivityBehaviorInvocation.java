@@ -19,8 +19,6 @@ import org.activiti.engine.delegate.DelegateExecution;
 import org.activiti.engine.impl.delegate.invocation.DelegateInvocation;
 
 /**
- *
-
  */
 public class ActivityBehaviorInvocation extends DelegateInvocation {
 
@@ -34,10 +32,10 @@ public class ActivityBehaviorInvocation extends DelegateInvocation {
     }
 
     protected void invoke() {
-        behaviorInstance.execute(execution);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Object getTarget() {
-        return behaviorInstance;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

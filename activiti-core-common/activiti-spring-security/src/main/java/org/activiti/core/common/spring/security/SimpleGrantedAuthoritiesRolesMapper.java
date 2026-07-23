@@ -19,9 +19,7 @@ import java.util.Collection;
 import java.util.List;
 import org.springframework.security.core.GrantedAuthority;
 
-public class SimpleGrantedAuthoritiesRolesMapper
-    extends AbstractSimpleGrantedAuthoritiesMapper
-    implements GrantedAuthoritiesRolesMapper {
+public class SimpleGrantedAuthoritiesRolesMapper extends AbstractSimpleGrantedAuthoritiesMapper implements GrantedAuthoritiesRolesMapper {
 
     private final String prefix;
 
@@ -35,6 +33,6 @@ public class SimpleGrantedAuthoritiesRolesMapper
 
     @Override
     public List<String> getRoles(Collection<? extends GrantedAuthority> authorities) {
-        return getAuthoritesFilteredByPrefix(authorities, prefix);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

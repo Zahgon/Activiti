@@ -28,8 +28,6 @@ import org.springframework.test.context.TestExecutionListeners;
 import org.springframework.test.context.support.DependencyInjectionTestExecutionListener;
 
 /**
-
-
  */
 @TestExecutionListeners(DependencyInjectionTestExecutionListener.class)
 public abstract class SpringActivitiTestCase extends AbstractActivitiTestCase implements ApplicationContextAware {
@@ -40,7 +38,6 @@ public abstract class SpringActivitiTestCase extends AbstractActivitiTestCase im
 
     // protected static Map<String, ProcessEngine> cachedProcessEngines = new
     // HashMap<String, ProcessEngine>();
-
     protected TestContextManager testContextManager;
 
     @Autowired
@@ -52,26 +49,15 @@ public abstract class SpringActivitiTestCase extends AbstractActivitiTestCase im
 
     @Override
     public void runBare() throws Throwable {
-        testContextManager.prepareTestInstance(this); // this will initialize
-        // all dependencies
-        super.runBare();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void initializeProcessEngine() {
-        ContextConfiguration contextConfiguration = getClass().getAnnotation(ContextConfiguration.class);
-        String[] value = contextConfiguration.value();
-        boolean hasOneArg = value != null && value.length == 1;
-        String key = hasOneArg ? value[0] : ProcessEngine.class.getName();
-        ProcessEngine engine = this.cachedProcessEngines.containsKey(key)
-            ? this.cachedProcessEngines.get(key)
-            : this.applicationContext.getBean(ProcessEngine.class);
-
-        this.cachedProcessEngines.put(key, engine);
-        this.processEngine = engine;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setApplicationContext(ApplicationContext applicationContext) {
-        this.applicationContext = applicationContext;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

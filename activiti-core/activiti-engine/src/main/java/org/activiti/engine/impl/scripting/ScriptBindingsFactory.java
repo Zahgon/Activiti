@@ -22,46 +22,35 @@ import org.activiti.engine.delegate.VariableScope;
 import org.activiti.engine.impl.cfg.ProcessEngineConfigurationImpl;
 
 /**
-
-
  */
 public class ScriptBindingsFactory {
 
     protected ProcessEngineConfigurationImpl processEngineConfiguration;
+
     protected List<ResolverFactory> resolverFactories;
 
-    public ScriptBindingsFactory(
-        ProcessEngineConfigurationImpl processEngineConfiguration,
-        List<ResolverFactory> resolverFactories
-    ) {
+    public ScriptBindingsFactory(ProcessEngineConfigurationImpl processEngineConfiguration, List<ResolverFactory> resolverFactories) {
         this.processEngineConfiguration = processEngineConfiguration;
         this.resolverFactories = resolverFactories;
     }
 
     public Bindings createBindings(VariableScope variableScope) {
-        return new ScriptBindings(createResolvers(variableScope), variableScope);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Bindings createBindings(VariableScope variableScope, boolean storeScriptVariables) {
-        return new ScriptBindings(createResolvers(variableScope), variableScope, storeScriptVariables);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected List<Resolver> createResolvers(VariableScope variableScope) {
-        List<Resolver> scriptResolvers = new ArrayList<Resolver>();
-        for (ResolverFactory scriptResolverFactory : resolverFactories) {
-            Resolver resolver = scriptResolverFactory.createResolver(processEngineConfiguration, variableScope);
-            if (resolver != null) {
-                scriptResolvers.add(resolver);
-            }
-        }
-        return scriptResolvers;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<ResolverFactory> getResolverFactories() {
-        return resolverFactories;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setResolverFactories(List<ResolverFactory> resolverFactories) {
-        this.resolverFactories = resolverFactories;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

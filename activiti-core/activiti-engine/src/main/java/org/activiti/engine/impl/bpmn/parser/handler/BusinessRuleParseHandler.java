@@ -20,18 +20,15 @@ import org.activiti.bpmn.model.BusinessRuleTask;
 import org.activiti.engine.impl.bpmn.parser.BpmnParse;
 
 /**
-
  */
 public class BusinessRuleParseHandler extends AbstractActivityBpmnParseHandler<BusinessRuleTask> {
 
     public Class<? extends BaseElement> getHandledType() {
-        return BusinessRuleTask.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void executeParse(BpmnParse bpmnParse, BusinessRuleTask businessRuleTask) {
-        businessRuleTask.setBehavior(
-            bpmnParse.getActivityBehaviorFactory().createBusinessRuleTaskActivityBehavior(businessRuleTask)
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -21,6 +21,7 @@ import org.activiti.api.runtime.shared.query.Page;
 public class PageImpl<T> implements Page<T> {
 
     private List<T> content;
+
     private int totalItems;
 
     public PageImpl(List<T> content, int totalItems) {
@@ -30,11 +31,11 @@ public class PageImpl<T> implements Page<T> {
 
     @Override
     public List<T> getContent() {
-        return content;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getTotalItems() {
-        return totalItems;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

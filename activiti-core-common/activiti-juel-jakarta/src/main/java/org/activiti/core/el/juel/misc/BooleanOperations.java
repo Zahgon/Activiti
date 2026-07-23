@@ -26,6 +26,7 @@ import java.util.Set;
 public class BooleanOperations {
 
     private static final Set<Class<? extends Number>> SIMPLE_INTEGER_TYPES = new HashSet<Class<? extends Number>>();
+
     private static final Set<Class<? extends Number>> SIMPLE_FLOAT_TYPES = new HashSet<Class<? extends Number>>();
 
     static {
@@ -94,98 +95,30 @@ public class BooleanOperations {
     }
 
     public static final boolean lt(TypeConverter converter, Object o1, Object o2) {
-        if (o1 == o2) {
-            return false;
-        }
-        if (o1 == null || o2 == null) {
-            return false;
-        }
-        return lt0(converter, o1, o2);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static final boolean gt(TypeConverter converter, Object o1, Object o2) {
-        if (o1 == o2) {
-            return false;
-        }
-        if (o1 == null || o2 == null) {
-            return false;
-        }
-        return gt0(converter, o1, o2);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static final boolean ge(TypeConverter converter, Object o1, Object o2) {
-        if (o1 == o2) {
-            return true;
-        }
-        if (o1 == null || o2 == null) {
-            return false;
-        }
-        return !lt0(converter, o1, o2);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static final boolean le(TypeConverter converter, Object o1, Object o2) {
-        if (o1 == o2) {
-            return true;
-        }
-        if (o1 == null || o2 == null) {
-            return false;
-        }
-        return !gt0(converter, o1, o2);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static final boolean eq(TypeConverter converter, Object o1, Object o2) {
-        if (o1 == o2) {
-            return true;
-        }
-        if (o1 == null || o2 == null) {
-            return false;
-        }
-        Class<?> t1 = o1.getClass();
-        Class<?> t2 = o2.getClass();
-        if (BigDecimal.class.isAssignableFrom(t1) || BigDecimal.class.isAssignableFrom(t2)) {
-            return (converter.convert(o1, BigDecimal.class).compareTo(converter.convert(o2, BigDecimal.class)) == 0);
-        }
-        if (SIMPLE_FLOAT_TYPES.contains(t1) || SIMPLE_FLOAT_TYPES.contains(t2)) {
-            return converter.convert(o1, Double.class).equals(converter.convert(o2, Double.class));
-        }
-        if (BigInteger.class.isAssignableFrom(t1) || BigInteger.class.isAssignableFrom(t2)) {
-            return (converter.convert(o1, BigInteger.class).compareTo(converter.convert(o2, BigInteger.class)) == 0);
-        }
-        if (SIMPLE_INTEGER_TYPES.contains(t1) || SIMPLE_INTEGER_TYPES.contains(t2)) {
-            return converter.convert(o1, Long.class).equals(converter.convert(o2, Long.class));
-        }
-        if (t1 == Boolean.class || t2 == Boolean.class) {
-            return converter.convert(o1, Boolean.class).equals(converter.convert(o2, Boolean.class));
-        }
-        if (o1 instanceof Enum<?>) {
-            return o1 == converter.convert(o2, o1.getClass());
-        }
-        if (o2 instanceof Enum<?>) {
-            return converter.convert(o1, o2.getClass()) == o2;
-        }
-        if (t1 == String.class || t2 == String.class) {
-            return converter.convert(o1, String.class).equals(converter.convert(o2, String.class));
-        }
-        return o1.equals(o2);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static final boolean ne(TypeConverter converter, Object o1, Object o2) {
-        return !eq(converter, o1, o2);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static final boolean empty(TypeConverter converter, Object o) {
-        if (o == null || "".equals(o)) {
-            return true;
-        }
-        if (o instanceof Object[]) {
-            return ((Object[]) o).length == 0;
-        }
-        if (o instanceof Map<?, ?>) {
-            return ((Map<?, ?>) o).isEmpty();
-        }
-        if (o instanceof Collection<?>) {
-            return ((Collection<?>) o).isEmpty();
-        }
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -20,18 +20,21 @@ import javax.xml.stream.XMLStreamException;
 import javax.xml.stream.XMLStreamWriter;
 
 /**
-
  */
 public class IndentingXMLStreamWriter extends DelegatingXMLStreamWriter {
 
     private static final Object SEEN_NOTHING = new Object();
+
     private static final Object SEEN_ELEMENT = new Object();
+
     private static final Object SEEN_DATA = new Object();
 
     private Object state = SEEN_NOTHING;
+
     private Stack<Object> stateStack = new Stack<Object>();
 
     private String indentStep = "  ";
+
     private int depth = 0;
 
     public IndentingXMLStreamWriter(XMLStreamWriter writer) {
@@ -72,7 +75,7 @@ public class IndentingXMLStreamWriter extends DelegatingXMLStreamWriter {
     }
 
     public void setIndentStep(String s) {
-        this.indentStep = s;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void onStartElement() throws XMLStreamException {
@@ -115,67 +118,54 @@ public class IndentingXMLStreamWriter extends DelegatingXMLStreamWriter {
     }
 
     public void writeStartDocument() throws XMLStreamException {
-        super.writeStartDocument();
-        super.writeCharacters("\n");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void writeStartDocument(String version) throws XMLStreamException {
-        super.writeStartDocument(version);
-        super.writeCharacters("\n");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void writeStartDocument(String encoding, String version) throws XMLStreamException {
-        super.writeStartDocument(encoding, version);
-        super.writeCharacters("\n");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void writeStartElement(String localName) throws XMLStreamException {
-        onStartElement();
-        super.writeStartElement(localName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void writeStartElement(String namespaceURI, String localName) throws XMLStreamException {
-        onStartElement();
-        super.writeStartElement(namespaceURI, localName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void writeStartElement(String prefix, String localName, String namespaceURI) throws XMLStreamException {
-        onStartElement();
-        super.writeStartElement(prefix, localName, namespaceURI);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void writeEmptyElement(String namespaceURI, String localName) throws XMLStreamException {
-        onEmptyElement();
-        super.writeEmptyElement(namespaceURI, localName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void writeEmptyElement(String prefix, String localName, String namespaceURI) throws XMLStreamException {
-        onEmptyElement();
-        super.writeEmptyElement(prefix, localName, namespaceURI);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void writeEmptyElement(String localName) throws XMLStreamException {
-        onEmptyElement();
-        super.writeEmptyElement(localName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void writeEndElement() throws XMLStreamException {
-        onEndElement();
-        super.writeEndElement();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void writeCharacters(String text) throws XMLStreamException {
-        state = SEEN_DATA;
-        super.writeCharacters(text);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void writeCharacters(char[] text, int start, int len) throws XMLStreamException {
-        state = SEEN_DATA;
-        super.writeCharacters(text, start, len);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void writeCData(String data) throws XMLStreamException {
-        state = SEEN_DATA;
-        super.writeCData(data);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

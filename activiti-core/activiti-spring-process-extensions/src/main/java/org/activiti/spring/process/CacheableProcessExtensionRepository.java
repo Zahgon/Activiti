@@ -16,7 +16,6 @@
 package org.activiti.spring.process;
 
 import static org.activiti.spring.process.CacheableProcessExtensionRepository.PROCESS_EXTENSIONS_CACHE_NAME;
-
 import java.util.Optional;
 import org.activiti.spring.process.model.Extension;
 import org.springframework.cache.annotation.CacheConfig;
@@ -37,6 +36,6 @@ public class CacheableProcessExtensionRepository implements ProcessExtensionRepo
     @Override
     @Cacheable
     public Optional<Extension> getExtensionsForId(@NonNull String processDefinitionId) {
-        return delegate.getExtensionsForId(processDefinitionId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

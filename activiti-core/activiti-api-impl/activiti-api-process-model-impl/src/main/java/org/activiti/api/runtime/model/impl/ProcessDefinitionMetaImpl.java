@@ -21,11 +21,15 @@ import org.activiti.api.process.model.ProcessDefinitionMeta;
 public class ProcessDefinitionMetaImpl implements ProcessDefinitionMeta {
 
     private String processDefinitionKey;
+
     private List<String> usersIds;
+
     private List<String> groupIds;
+
     private List<String> connectorsIds;
 
-    public ProcessDefinitionMetaImpl() {}
+    public ProcessDefinitionMetaImpl() {
+    }
 
     public ProcessDefinitionMetaImpl(String processDefinitionKey) {
         this.processDefinitionKey = processDefinitionKey;
@@ -33,34 +37,34 @@ public class ProcessDefinitionMetaImpl implements ProcessDefinitionMeta {
 
     @Override
     public String getProcessDefinitionKey() {
-        return processDefinitionKey;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setProcessDefinitionKey(String processDefinitionKey) {
-        this.processDefinitionKey = processDefinitionKey;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<String> getUsersIds() {
-        return usersIds;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setUsersIds(List<String> usersIds) {
-        this.usersIds = usersIds;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<String> getGroupIds() {
-        return groupIds;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setGroupIds(List<String> groupIds) {
-        this.groupIds = groupIds;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<String> getConnectorsIds() {
-        return connectorsIds;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setConnectorsIds(List<String> connectorsIds) {
-        this.connectorsIds = connectorsIds;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

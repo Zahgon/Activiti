@@ -19,13 +19,12 @@ import org.activiti.api.process.model.ProcessDefinition;
 import org.activiti.api.process.model.events.ProcessDefinitionEvent;
 import org.activiti.api.process.model.events.ProcessDeployedEvent;
 
-public class ProcessDeployedEventImpl
-    extends RuntimeEventImpl<ProcessDefinition, ProcessDefinitionEvent.ProcessDefinitionEvents>
-    implements ProcessDeployedEvent {
+public class ProcessDeployedEventImpl extends RuntimeEventImpl<ProcessDefinition, ProcessDefinitionEvent.ProcessDefinitionEvents> implements ProcessDeployedEvent {
 
     private String processModelContent;
 
-    public ProcessDeployedEventImpl() {}
+    public ProcessDeployedEventImpl() {
+    }
 
     public ProcessDeployedEventImpl(ProcessDefinition entity) {
         super(entity);
@@ -40,11 +39,11 @@ public class ProcessDeployedEventImpl
 
     @Override
     public ProcessDefinitionEvents getEventType() {
-        return ProcessDefinitionEvents.PROCESS_DEPLOYED;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getProcessModelContent() {
-        return processModelContent;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

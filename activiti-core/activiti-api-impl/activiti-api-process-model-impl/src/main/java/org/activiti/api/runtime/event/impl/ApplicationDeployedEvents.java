@@ -27,6 +27,6 @@ public class ApplicationDeployedEvents {
     }
 
     public List<ApplicationDeployedEvent> getApplicationDeployedEvents() {
-        return applicationDeployedEvents;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

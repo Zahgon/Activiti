@@ -21,7 +21,6 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
-
  */
 public class CommandInvoker extends AbstractCommandInterceptor {
 
@@ -30,66 +29,24 @@ public class CommandInvoker extends AbstractCommandInterceptor {
     @Override
     @SuppressWarnings("unchecked")
     public <T> T execute(final CommandConfig config, final Command<T> command) {
-        final CommandContext commandContext = Context.getCommandContext();
-
-        // Execute the command.
-        // This will produce operations that will be put on the agenda.
-        commandContext
-            .getAgenda()
-            .planOperation(
-                new Runnable() {
-                    @Override
-                    public void run() {
-                        commandContext.setResult(command.execute(commandContext));
-                    }
-                }
-            );
-
-        // Run loop for agenda
-        executeOperations(commandContext);
-
-        // At the end, call the execution tree change listeners.
-        // TODO: optimization: only do this when the tree has actually changed (ie check dbSqlSession).
-        if (commandContext.hasInvolvedExecutions()) {
-            Context.getAgenda().planExecuteInactiveBehaviorsOperation();
-            executeOperations(commandContext);
-        }
-
-        return (T) commandContext.getResult();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void executeOperations(final CommandContext commandContext) {
-        while (!commandContext.getAgenda().isEmpty()) {
-            Runnable runnable = commandContext.getAgenda().getNextOperation();
-            executeOperation(runnable);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void executeOperation(Runnable runnable) {
-        if (runnable instanceof AbstractOperation) {
-            AbstractOperation operation = (AbstractOperation) runnable;
-
-            // Execute the operation if the operation has no execution (i.e. it's an operation not working on a process instance)
-            // or the operation has an execution and it is not ended
-            if (operation.getExecution() == null || !operation.getExecution().isEnded()) {
-                if (logger.isDebugEnabled()) {
-                    logger.debug("Executing operation {} ", operation.getClass());
-                }
-
-                runnable.run();
-            }
-        } else {
-            runnable.run();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public CommandInterceptor getNext() {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setNext(CommandInterceptor next) {
-        throw new UnsupportedOperationException("CommandInvoker must be the last interceptor in the chain");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

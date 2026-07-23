@@ -23,21 +23,21 @@ import org.activiti.engine.impl.context.Context;
 
 /**
  * Contains a predefined set of states for process definitions and process instances
- *
-
  */
 @Internal
 public interface SuspensionState {
+
     SuspensionState ACTIVE = new SuspensionStateImpl(1, "active");
+
     SuspensionState SUSPENDED = new SuspensionStateImpl(2, "suspended");
 
     int getStateCode();
 
     // default implementation ///////////////////////////////////////////////////
-
     static class SuspensionStateImpl implements SuspensionState {
 
         public final int stateCode;
+
         protected final String name;
 
         public SuspensionStateImpl(int suspensionCode, String string) {
@@ -46,97 +46,42 @@ public interface SuspensionState {
         }
 
         public int getStateCode() {
-            return stateCode;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public int hashCode() {
-            final int prime = 31;
-            int result = 1;
-            result = prime * result + stateCode;
-            return result;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean equals(Object obj) {
-            if (this == obj) return true;
-            if (obj == null) return false;
-            if (getClass() != obj.getClass()) return false;
-            SuspensionStateImpl other = (SuspensionStateImpl) obj;
-            if (stateCode != other.stateCode) return false;
-            return true;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String toString() {
-            return name;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     // helper class /////////////////////////////////////////
-
     public static class SuspensionStateUtil {
 
         public static void setSuspensionState(ProcessDefinitionEntity processDefinitionEntity, SuspensionState state) {
-            if (processDefinitionEntity.getSuspensionState() == state.getStateCode()) {
-                throw new ActivitiException(
-                    "Cannot set suspension state '" +
-                    state +
-                    "' for " +
-                    processDefinitionEntity +
-                    "': already in state '" +
-                    state +
-                    "'."
-                );
-            }
-            processDefinitionEntity.setSuspensionState(state.getStateCode());
-            dispatchStateChangeEvent(processDefinitionEntity, state);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public static void setSuspensionState(ExecutionEntity executionEntity, SuspensionState state) {
-            if (executionEntity.getSuspensionState() == state.getStateCode()) {
-                throw new ActivitiException(
-                    "Cannot set suspension state '" +
-                    state +
-                    "' for " +
-                    executionEntity +
-                    "': already in state '" +
-                    state +
-                    "'."
-                );
-            }
-            executionEntity.setSuspensionState(state.getStateCode());
-            dispatchStateChangeEvent(executionEntity, state);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public static void setSuspensionState(TaskEntity taskEntity, SuspensionState state) {
-            if (taskEntity.getSuspensionState() == state.getStateCode()) {
-                throw new ActivitiException(
-                    "Cannot set suspension state '" +
-                    state +
-                    "' for " +
-                    taskEntity +
-                    "': already in state '" +
-                    state +
-                    "'."
-                );
-            }
-            taskEntity.setSuspensionState(state.getStateCode());
-            dispatchStateChangeEvent(taskEntity, state);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         protected static void dispatchStateChangeEvent(Object entity, SuspensionState state) {
-            if (Context.getCommandContext() != null && Context.getCommandContext().getEventDispatcher().isEnabled()) {
-                ActivitiEventType eventType = null;
-                if (state == SuspensionState.ACTIVE) {
-                    eventType = ActivitiEventType.ENTITY_ACTIVATED;
-                } else {
-                    eventType = ActivitiEventType.ENTITY_SUSPENDED;
-                }
-                Context.getCommandContext()
-                    .getEventDispatcher()
-                    .dispatchEvent(ActivitiEventBuilder.createEntityEvent(eventType, entity));
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

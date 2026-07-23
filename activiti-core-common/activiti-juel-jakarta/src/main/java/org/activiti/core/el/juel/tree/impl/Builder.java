@@ -43,6 +43,7 @@ public class Builder implements TreeBuilder {
      * Feature enumeration type.
      */
     public static enum Feature {
+
         /**
          * Method invocations as in <code>${foo.bar(1)}</code> as specified in JSR 245,
          * maintenance release 2.
@@ -66,7 +67,7 @@ public class Builder implements TreeBuilder {
          * Do not verify that a method's return type matches the expected return type passed to
          * {@link ExpressionFactory#createMethodExpression(ELContext, String, Class, Class[])}.
          */
-        IGNORE_RETURN_TYPE,
+        IGNORE_RETURN_TYPE
     }
 
     protected final EnumSet<Feature> features;
@@ -89,86 +90,29 @@ public class Builder implements TreeBuilder {
         }
     }
 
-    /**
-     * @return <code>true</code> iff the specified feature is supported.
-     */
     public boolean isEnabled(Feature feature) {
-        return features.contains(feature);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Parse expression.
-     */
     public Tree build(String expression) throws TreeBuilderException {
-        try {
-            return createParser(expression).tree();
-        } catch (Scanner.ScanException e) {
-            throw new TreeBuilderException(expression, e.position, e.encountered, e.expected, e.getMessage());
-        } catch (ParseException e) {
-            throw new TreeBuilderException(expression, e.position, e.encountered, e.expected, e.getMessage());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected Parser createParser(String expression) {
-        return new Parser(this, expression);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object obj) {
-        if (obj == null || obj.getClass() != getClass()) {
-            return false;
-        }
-        return features.equals(((Builder) obj).features);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return getClass().hashCode();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Dump out abstract syntax tree for a given expression
-     *
-     * @param args array with one element, containing the expression string
-     */
     public static void main(String[] args) {
-        if (args.length != 1) {
-            System.err.println("usage: java " + Builder.class.getName() + " <expression string>");
-            System.exit(1);
-        }
-        PrintWriter out = new PrintWriter(System.out);
-        Tree tree = null;
-        try {
-            tree = new Builder(Feature.METHOD_INVOCATIONS).build(args[0]);
-        } catch (TreeBuilderException e) {
-            IO.println(e.getMessage());
-            System.exit(0);
-        }
-        NodePrinter.dump(out, tree.getRoot());
-        if (!tree.getFunctionNodes().iterator().hasNext() && !tree.getIdentifierNodes().iterator().hasNext()) {
-            ELContext context = new ELContext() {
-                @Override
-                public VariableMapper getVariableMapper() {
-                    return null;
-                }
-
-                @Override
-                public FunctionMapper getFunctionMapper() {
-                    return null;
-                }
-
-                @Override
-                public ELResolver getELResolver() {
-                    return null;
-                }
-            };
-            out.print(">> ");
-            try {
-                out.println(tree.getRoot().getValue(new Bindings(null, null), context, null));
-            } catch (ELException e) {
-                out.println(e.getMessage());
-            }
-        }
-        out.flush();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

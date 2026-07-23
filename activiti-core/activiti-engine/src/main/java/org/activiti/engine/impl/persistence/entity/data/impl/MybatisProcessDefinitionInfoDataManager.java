@@ -22,11 +22,8 @@ import org.activiti.engine.impl.persistence.entity.data.AbstractDataManager;
 import org.activiti.engine.impl.persistence.entity.data.ProcessDefinitionInfoDataManager;
 
 /**
-
  */
-public class MybatisProcessDefinitionInfoDataManager
-    extends AbstractDataManager<ProcessDefinitionInfoEntity>
-    implements ProcessDefinitionInfoDataManager {
+public class MybatisProcessDefinitionInfoDataManager extends AbstractDataManager<ProcessDefinitionInfoEntity> implements ProcessDefinitionInfoDataManager {
 
     public MybatisProcessDefinitionInfoDataManager(ProcessEngineConfigurationImpl processEngineConfiguration) {
         super(processEngineConfiguration);
@@ -34,19 +31,16 @@ public class MybatisProcessDefinitionInfoDataManager
 
     @Override
     public Class<? extends ProcessDefinitionInfoEntity> getManagedEntityClass() {
-        return ProcessDefinitionInfoEntityImpl.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ProcessDefinitionInfoEntity create() {
-        return new ProcessDefinitionInfoEntityImpl();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ProcessDefinitionInfoEntity findProcessDefinitionInfoByProcessDefinitionId(String processDefinitionId) {
-        return (ProcessDefinitionInfoEntity) getDbSqlSession().selectOne(
-            "selectProcessDefinitionInfoByProcessDefinitionId",
-            processDefinitionId
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

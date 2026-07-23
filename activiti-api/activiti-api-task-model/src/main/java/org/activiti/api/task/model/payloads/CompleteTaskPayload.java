@@ -22,7 +22,9 @@ import org.activiti.api.model.shared.Payload;
 public class CompleteTaskPayload implements Payload {
 
     private String id;
+
     private String taskId;
+
     private Map<String, Object> variables;
 
     public CompleteTaskPayload() {
@@ -37,22 +39,22 @@ public class CompleteTaskPayload implements Payload {
 
     @Override
     public String getId() {
-        return id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getTaskId() {
-        return taskId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setTaskId(String taskId) {
-        this.taskId = taskId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Map<String, Object> getVariables() {
-        return variables;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setVariables(Map<String, Object> variables) {
-        this.variables = variables;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

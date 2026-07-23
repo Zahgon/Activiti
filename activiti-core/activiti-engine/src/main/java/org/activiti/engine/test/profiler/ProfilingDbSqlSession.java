@@ -25,7 +25,6 @@ import org.activiti.engine.impl.persistence.cache.EntityCache;
 import org.activiti.engine.impl.persistence.entity.Entity;
 
 /**
-
  */
 public class ProfilingDbSqlSession extends DbSqlSession {
 
@@ -35,13 +34,7 @@ public class ProfilingDbSqlSession extends DbSqlSession {
         super(dbSqlSessionFactory, entityCache);
     }
 
-    public ProfilingDbSqlSession(
-        DbSqlSessionFactory dbSqlSessionFactory,
-        EntityCache entityCache,
-        Connection connection,
-        String catalog,
-        String schema
-    ) {
+    public ProfilingDbSqlSession(DbSqlSessionFactory dbSqlSessionFactory, EntityCache entityCache, Connection connection, String catalog, String schema) {
         super(dbSqlSessionFactory, entityCache, connection, catalog, schema);
     }
 
@@ -53,139 +46,67 @@ public class ProfilingDbSqlSession extends DbSqlSession {
     // Connection connection, String catalog, String schema) {
     // super(dbSqlSessionFactory, connection, catalog, schema);
     // }
-
     @Override
     public void flush() {
-        long startTime = System.currentTimeMillis();
-        super.flush();
-        long endTime = System.currentTimeMillis();
-
-        CommandExecutionResult commandExecutionResult = getCurrentCommandExecution();
-        if (commandExecutionResult != null) {
-            commandExecutionResult.addDatabaseTime(endTime - startTime);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void commit() {
-        long startTime = System.currentTimeMillis();
-        super.commit();
-        long endTime = System.currentTimeMillis();
-
-        CommandExecutionResult commandExecutionResult = getCurrentCommandExecution();
-        if (commandExecutionResult != null) {
-            commandExecutionResult.addDatabaseTime(endTime - startTime);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // SELECT ONE
-
     @Override
     public Object selectOne(String statement, Object parameter) {
-        if (getCurrentCommandExecution() != null) {
-            getCurrentCommandExecution().addDbSelect(statement);
-        }
-        return super.selectOne(statement, parameter);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T extends Entity> T selectById(Class<T> entityClass, String id, boolean useCache) {
-        if (getCurrentCommandExecution() != null) {
-            getCurrentCommandExecution().addDbSelect("selectById " + entityClass.getName());
-        }
-        return super.selectById(entityClass, id, useCache);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // SELECT LIST
-
     @Override
-    public List selectListWithRawParameter(
-        String statement,
-        Object parameter,
-        int firstResult,
-        int maxResults,
-        boolean useCache
-    ) {
-        if (getCurrentCommandExecution() != null) {
-            getCurrentCommandExecution().addDbSelect(statement);
-        }
-        return super.selectListWithRawParameter(statement, parameter, firstResult, maxResults, useCache);
+    public List selectListWithRawParameter(String statement, Object parameter, int firstResult, int maxResults, boolean useCache) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public List selectListWithRawParameterWithoutFilter(
-        String statement,
-        Object parameter,
-        int firstResult,
-        int maxResults
-    ) {
-        if (getCurrentCommandExecution() != null) {
-            getCurrentCommandExecution().addDbSelect(statement);
-        }
-        return super.selectListWithRawParameterWithoutFilter(statement, parameter, firstResult, maxResults);
+    public List selectListWithRawParameterWithoutFilter(String statement, Object parameter, int firstResult, int maxResults) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // INSERTS
-
     @Override
     protected void flushRegularInsert(Entity entity, Class<? extends Entity> clazz) {
-        super.flushRegularInsert(entity, clazz);
-        if (getCurrentCommandExecution() != null) {
-            getCurrentCommandExecution().addDbInsert(clazz.getName());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void flushBulkInsert(Collection<Entity> entities, Class<? extends Entity> clazz) {
-        if (getCurrentCommandExecution() != null && entities.size() > 0) {
-            getCurrentCommandExecution().addDbInsert(clazz.getName() + "-bulk-with-" + entities.size());
-        }
-        super.flushBulkInsert(entities, clazz);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // UPDATES
-
     @Override
     protected void flushUpdates() {
-        super.flushUpdates();
-        if (getCurrentCommandExecution() != null) {
-            for (Entity persistentObject : updatedObjects) {
-                getCurrentCommandExecution().addDbUpdate(persistentObject.getClass().getName());
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // DELETES
-
     @Override
     protected void flushDeleteEntities(Class<? extends Entity> entityClass, Collection<Entity> entitiesToDelete) {
-        super.flushDeleteEntities(entityClass, entitiesToDelete);
-        if (getCurrentCommandExecution() != null) {
-            for (Entity entity : entitiesToDelete) {
-                getCurrentCommandExecution().addDbDelete(entity.getClass().getName());
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void flushBulkDeletes(Class<? extends Entity> entityClass) {
-        if (getCurrentCommandExecution() != null) {
-            if (bulkDeleteOperations.containsKey(entityClass)) {
-                for (BulkDeleteOperation bulkDeleteOperation : bulkDeleteOperations.get(entityClass)) {
-                    getCurrentCommandExecution().addDbDelete("Bulk-delete-" + bulkDeleteOperation.getClass());
-                }
-            }
-        }
-        super.flushBulkDeletes(entityClass);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CommandExecutionResult getCurrentCommandExecution() {
-        if (commandExecutionResult == null) {
-            ProfileSession profileSession = ActivitiProfiler.getInstance().getCurrentProfileSession();
-            if (profileSession != null) {
-                this.commandExecutionResult = profileSession.getCurrentCommandExecution();
-            }
-        }
-        return commandExecutionResult;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

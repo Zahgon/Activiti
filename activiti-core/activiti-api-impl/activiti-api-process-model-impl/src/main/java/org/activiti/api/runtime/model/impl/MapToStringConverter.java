@@ -30,10 +30,6 @@ public class MapToStringConverter implements Converter<Map<String, Object>, Stri
 
     @Override
     public String convert(Map<String, Object> source) {
-        try {
-            return objectMapper.writeValueAsString(source);
-        } catch (Exception cause) {
-            throw new RuntimeException(cause);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

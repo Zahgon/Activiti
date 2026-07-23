@@ -21,46 +21,41 @@ import org.activiti.engine.impl.persistence.entity.data.DataManager;
 import org.activiti.engine.impl.persistence.entity.data.ResourceDataManager;
 
 /**
-
-
  */
 public class ResourceEntityManagerImpl extends AbstractEntityManager<ResourceEntity> implements ResourceEntityManager {
 
     protected ResourceDataManager resourceDataManager;
 
-    public ResourceEntityManagerImpl(
-        ProcessEngineConfigurationImpl processEngineConfiguration,
-        ResourceDataManager resourceDataManager
-    ) {
+    public ResourceEntityManagerImpl(ProcessEngineConfigurationImpl processEngineConfiguration, ResourceDataManager resourceDataManager) {
         super(processEngineConfiguration);
         this.resourceDataManager = resourceDataManager;
     }
 
     @Override
     protected DataManager<ResourceEntity> getDataManager() {
-        return resourceDataManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void deleteResourcesByDeploymentId(String deploymentId) {
-        resourceDataManager.deleteResourcesByDeploymentId(deploymentId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ResourceEntity findResourceByDeploymentIdAndResourceName(String deploymentId, String resourceName) {
-        return resourceDataManager.findResourceByDeploymentIdAndResourceName(deploymentId, resourceName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<ResourceEntity> findResourcesByDeploymentId(String deploymentId) {
-        return resourceDataManager.findResourcesByDeploymentId(deploymentId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ResourceDataManager getResourceDataManager() {
-        return resourceDataManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setResourceDataManager(ResourceDataManager resourceDataManager) {
-        this.resourceDataManager = resourceDataManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -54,14 +54,10 @@ public class ContinueProcessOperation extends AbstractOperation {
     private static Logger logger = LoggerFactory.getLogger(ContinueProcessOperation.class);
 
     protected boolean forceSynchronousOperation;
+
     protected boolean inCompensation;
 
-    public ContinueProcessOperation(
-        CommandContext commandContext,
-        ExecutionEntity execution,
-        boolean forceSynchronousOperation,
-        boolean inCompensation
-    ) {
+    public ContinueProcessOperation(CommandContext commandContext, ExecutionEntity execution, boolean forceSynchronousOperation, boolean inCompensation) {
         super(commandContext, execution);
         this.forceSynchronousOperation = forceSynchronousOperation;
         this.inCompensation = inCompensation;
@@ -73,43 +69,15 @@ public class ContinueProcessOperation extends AbstractOperation {
 
     @Override
     public void run() {
-        FlowElement currentFlowElement = getCurrentFlowElement(execution);
-        if (currentFlowElement instanceof FlowNode) {
-            continueThroughFlowNode((FlowNode) currentFlowElement);
-        } else if (currentFlowElement instanceof SequenceFlow) {
-            continueThroughSequenceFlow((SequenceFlow) currentFlowElement);
-        } else {
-            throw new ActivitiException(
-                "Programmatic error: no current flow element found or invalid type: " +
-                currentFlowElement +
-                ". Halting."
-            );
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void executeProcessStartExecutionListeners() {
-        Process process = ProcessDefinitionUtil.getProcess(execution.getProcessDefinitionId());
-        executeExecutionListeners(process, execution.getParent(), ExecutionListener.EVENTNAME_START);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void continueThroughFlowNode(FlowNode flowNode) {
-        triggerProcessStartExecutionListener(flowNode);
-
-        // For a subprocess, a new child execution is created that will visit the steps of the subprocess
-        // The original execution that arrived here will wait until the subprocess is finished
-        // and will then be used to continue the process instance.
-        if (SubProcess.class.isInstance(flowNode) && !isMultiInstance(flowNode)) {
-            createChildExecutionForSubProcess((SubProcess) flowNode);
-        }
-
-        if (isMultiInstance(flowNode)) {
-            // the multi instance execution will look at async
-            executeMultiInstanceSynchronous(flowNode);
-        } else if (forceSynchronousOperation || !flowNode.isAsynchronous()) {
-            executeSynchronous(flowNode);
-        } else {
-            executeAsynchronous(flowNode);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void triggerProcessStartExecutionListener(FlowNode flowNode) {
@@ -119,188 +87,34 @@ public class ContinueProcessOperation extends AbstractOperation {
     }
 
     protected Boolean isMultiInstance(FlowNode flowNode) {
-        return Optional.ofNullable(flowNode)
-            .filter(Activity.class::isInstance)
-            .map(Activity.class::cast)
-            .map(Activity::hasMultiInstanceLoopCharacteristics)
-            .orElse(false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void createChildExecutionForSubProcess(SubProcess subProcess) {
-        ExecutionEntity parentScopeExecution = findFirstParentScopeExecution(execution);
-
-        // Create the sub process execution that can be used to set variables
-        // We create a new execution and delete the incoming one to have a proper scope that
-        // does not conflict anything with any existing scopes
-
-        ExecutionEntity subProcessExecution = commandContext
-            .getExecutionEntityManager()
-            .createChildExecution(parentScopeExecution);
-        subProcessExecution.setCurrentFlowElement(subProcess);
-        subProcessExecution.setScope(true);
-
-        commandContext.getExecutionEntityManager().deleteExecutionAndRelatedData(execution, null);
-        execution = subProcessExecution;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void executeSynchronous(FlowNode flowNode) {
-        commandContext.getHistoryManager().recordActivityStart(execution);
-
-        // Execution listener: event 'start'
-        if (CollectionUtil.isNotEmpty(flowNode.getExecutionListeners())) {
-            executeExecutionListeners(flowNode, ExecutionListener.EVENTNAME_START);
-        }
-
-        // Execute any boundary events, sub process boundary events will be executed from the activity behavior
-        if (!inCompensation && flowNode instanceof Activity) {
-            // Only activities can have boundary events
-            List<BoundaryEvent> boundaryEvents = ((Activity) flowNode).getBoundaryEvents();
-            if (CollectionUtil.isNotEmpty(boundaryEvents)) {
-                executeBoundaryEvents(boundaryEvents, execution);
-            }
-        }
-
-        // Execute actual behavior
-        ActivityBehavior activityBehavior = (ActivityBehavior) flowNode.getBehavior();
-
-        if (activityBehavior != null) {
-            executeActivityBehavior(activityBehavior, flowNode);
-        } else {
-            logger.debug("No activityBehavior on activity '{}' with execution {}", flowNode.getId(), execution.getId());
-            Context.getAgenda().planTakeOutgoingSequenceFlowsOperation(execution, true);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void executeAsynchronous(FlowNode flowNode) {
-        JobEntity job = commandContext.getJobManager().createAsyncJob(execution, flowNode.isExclusive());
-        commandContext.getJobManager().scheduleAsyncJob(job);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void executeMultiInstanceSynchronous(FlowNode flowNode) {
-        // Execution listener: event 'start'
-        if (CollectionUtil.isNotEmpty(flowNode.getExecutionListeners())) {
-            executeExecutionListeners(flowNode, ExecutionListener.EVENTNAME_START);
-        }
-
-        // Execute any boundary events, sub process boundary events will be executed from the activity behavior
-        if (!inCompensation && flowNode instanceof Activity) {
-            // Only activities can have boundary events
-            List<BoundaryEvent> boundaryEvents = ((Activity) flowNode).getBoundaryEvents();
-            if (CollectionUtil.isNotEmpty(boundaryEvents)) {
-                executeBoundaryEvents(boundaryEvents, execution);
-            }
-        }
-
-        // Execute the multi instance behavior
-        ActivityBehavior activityBehavior = (ActivityBehavior) flowNode.getBehavior();
-
-        if (activityBehavior != null) {
-            executeActivityBehavior(activityBehavior, flowNode);
-        } else {
-            throw new ActivitiException("Expected an activity behavior in flow node " + flowNode.getId());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void executeActivityBehavior(ActivityBehavior activityBehavior, FlowNode flowNode) {
-        logger.debug(
-            "Executing activityBehavior {} on activity '{}' with execution {}",
-            activityBehavior.getClass(),
-            flowNode.getId(),
-            execution.getId()
-        );
-
-        if (
-            Context.getProcessEngineConfiguration() != null &&
-            Context.getProcessEngineConfiguration().getEventDispatcher().isEnabled() &&
-            !(activityBehavior instanceof MultiInstanceActivityBehavior)
-        ) {
-            Context.getProcessEngineConfiguration()
-                .getEventDispatcher()
-                .dispatchEvent(
-                    ActivitiEventBuilder.createActivityEvent(ActivitiEventType.ACTIVITY_STARTED, execution, flowNode)
-                );
-        }
-
-        try {
-            activityBehavior.execute(execution);
-        } catch (RuntimeException e) {
-            if (LogMDC.isMDCEnabled()) {
-                LogMDC.putMDCExecution(execution);
-            }
-            throw e;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void continueThroughSequenceFlow(SequenceFlow sequenceFlow) {
-        // Execution listener. Sequenceflow only 'take' makes sense ... but we've supported all three since the beginning
-        if (CollectionUtil.isNotEmpty(sequenceFlow.getExecutionListeners())) {
-            executeExecutionListeners(sequenceFlow, ExecutionListener.EVENTNAME_START);
-            executeExecutionListeners(sequenceFlow, ExecutionListener.EVENTNAME_TAKE);
-            executeExecutionListeners(sequenceFlow, ExecutionListener.EVENTNAME_END);
-        }
-
-        // Firing event that transition is being taken
-        if (
-            Context.getProcessEngineConfiguration() != null &&
-            Context.getProcessEngineConfiguration().getEventDispatcher().isEnabled()
-        ) {
-            FlowElement sourceFlowElement = sequenceFlow.getSourceFlowElement();
-            FlowElement targetFlowElement = sequenceFlow.getTargetFlowElement();
-            Context.getProcessEngineConfiguration()
-                .getEventDispatcher()
-                .dispatchEvent(
-                    ActivitiEventBuilder.createSequenceFlowTakenEvent(
-                        (ExecutionEntity) execution,
-                        ActivitiEventType.SEQUENCEFLOW_TAKEN,
-                        sequenceFlow.getId(),
-                        sourceFlowElement != null ? sourceFlowElement.getId() : null,
-                        sourceFlowElement != null ? (String) sourceFlowElement.getName() : null,
-                        sourceFlowElement != null ? sourceFlowElement.getClass().getName() : null,
-                        sourceFlowElement != null ? ((FlowNode) sourceFlowElement).getBehavior() : null,
-                        targetFlowElement != null ? targetFlowElement.getId() : null,
-                        targetFlowElement != null ? targetFlowElement.getName() : null,
-                        targetFlowElement != null ? targetFlowElement.getClass().getName() : null,
-                        targetFlowElement != null ? ((FlowNode) targetFlowElement).getBehavior() : null
-                    )
-                );
-        }
-
-        FlowElement targetFlowElement = sequenceFlow.getTargetFlowElement();
-        execution.setCurrentFlowElement(targetFlowElement);
-
-        logger.debug(
-            "Sequence flow '{}' encountered. Continuing process by following it using execution {}",
-            sequenceFlow.getId(),
-            execution.getId()
-        );
-        Context.getAgenda().planContinueProcessOperation(execution);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void executeBoundaryEvents(Collection<BoundaryEvent> boundaryEvents, ExecutionEntity execution) {
-        // The parent execution becomes a scope, and a child execution is created for each of the boundary events
-        for (BoundaryEvent boundaryEvent : boundaryEvents) {
-            if (
-                CollectionUtil.isEmpty(boundaryEvent.getEventDefinitions()) ||
-                (boundaryEvent.getEventDefinitions().getFirst() instanceof CompensateEventDefinition)
-            ) {
-                continue;
-            }
-
-            // A Child execution of the current execution is created to represent the boundary event being active
-            ExecutionEntity childExecutionEntity = commandContext
-                .getExecutionEntityManager()
-                .createChildExecution((ExecutionEntity) execution);
-            childExecutionEntity.setParentId(execution.getId());
-            childExecutionEntity.setCurrentFlowElement(boundaryEvent);
-            childExecutionEntity.setScope(false);
-
-            ActivityBehavior boundaryEventBehavior = ((ActivityBehavior) boundaryEvent.getBehavior());
-            logger.debug(
-                "Executing boundary event activityBehavior {} with execution {}",
-                boundaryEventBehavior.getClass(),
-                childExecutionEntity.getId()
-            );
-            boundaryEventBehavior.execute(childExecutionEntity);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

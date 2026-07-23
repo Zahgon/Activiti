@@ -22,8 +22,11 @@ import java.util.List;
 public class SequenceFlow extends FlowElement {
 
     protected String conditionExpression;
+
     protected String sourceRef;
+
     protected String targetRef;
+
     protected String skipExpression;
 
     // Actual flow elements that match the source and target ref
@@ -41,7 +44,8 @@ public class SequenceFlow extends FlowElement {
      */
     protected List<Integer> waypoints = new ArrayList<Integer>();
 
-    public SequenceFlow() {}
+    public SequenceFlow() {
+    }
 
     public SequenceFlow(String sourceRef, String targetRef) {
         this.sourceRef = sourceRef;
@@ -49,76 +53,70 @@ public class SequenceFlow extends FlowElement {
     }
 
     public String getConditionExpression() {
-        return conditionExpression;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setConditionExpression(String conditionExpression) {
-        this.conditionExpression = conditionExpression;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getSourceRef() {
-        return sourceRef;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setSourceRef(String sourceRef) {
-        this.sourceRef = sourceRef;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getTargetRef() {
-        return targetRef;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setTargetRef(String targetRef) {
-        this.targetRef = targetRef;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getSkipExpression() {
-        return skipExpression;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setSkipExpression(String skipExpression) {
-        this.skipExpression = skipExpression;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public FlowElement getSourceFlowElement() {
-        return sourceFlowElement;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setSourceFlowElement(FlowElement sourceFlowElement) {
-        this.sourceFlowElement = sourceFlowElement;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public FlowElement getTargetFlowElement() {
-        return targetFlowElement;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setTargetFlowElement(FlowElement targetFlowElement) {
-        this.targetFlowElement = targetFlowElement;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<Integer> getWaypoints() {
-        return waypoints;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setWaypoints(List<Integer> waypoints) {
-        this.waypoints = waypoints;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String toString() {
-        return sourceRef + " --> " + targetRef;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public SequenceFlow clone() {
-        SequenceFlow clone = new SequenceFlow();
-        clone.setValues(this);
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setValues(SequenceFlow otherFlow) {
-        super.setValues(otherFlow);
-        setConditionExpression(otherFlow.getConditionExpression());
-        setSourceRef(otherFlow.getSourceRef());
-        setTargetRef(otherFlow.getTargetRef());
-        setSkipExpression(otherFlow.getSkipExpression());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

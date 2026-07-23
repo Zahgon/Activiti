@@ -18,32 +18,30 @@ package org.activiti.bpmn.model;
 public class DataGridField extends BaseElement {
 
     protected String name;
+
     protected String value;
 
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setName(String name) {
-        this.name = name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getValue() {
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setValue(String value) {
-        this.value = value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public DataGridField clone() {
-        DataGridField clone = new DataGridField();
-        clone.setValues(this);
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setValues(DataGridField otherField) {
-        setName(otherField.getName());
-        setValue(otherField.getValue());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

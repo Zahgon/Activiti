@@ -18,43 +18,40 @@ package org.activiti.bpmn.model;
 public class DataStore extends BaseElement {
 
     protected String name;
+
     protected String dataState;
+
     protected String itemSubjectRef;
 
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setName(String name) {
-        this.name = name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getDataState() {
-        return dataState;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDataState(String dataState) {
-        this.dataState = dataState;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getItemSubjectRef() {
-        return itemSubjectRef;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setItemSubjectRef(String itemSubjectRef) {
-        this.itemSubjectRef = itemSubjectRef;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public DataStore clone() {
-        DataStore clone = new DataStore();
-        clone.setValues(this);
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setValues(DataStore otherElement) {
-        super.setValues(otherElement);
-        setName(otherElement.getName());
-        setDataState(otherElement.getDataState());
-        setItemSubjectRef(otherElement.getItemSubjectRef());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

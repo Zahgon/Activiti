@@ -21,12 +21,11 @@ import org.activiti.engine.impl.cfg.TransactionPropagation;
  * Configuration settings for the command interceptor chain.
  *
  * Instances of this class are immutable, and thus thread- and share-safe.
- *
-
  */
 public class CommandConfig {
 
     private boolean contextReusePossible;
+
     private TransactionPropagation propagation;
 
     public CommandConfig() {
@@ -50,36 +49,26 @@ public class CommandConfig {
     }
 
     public boolean isContextReusePossible() {
-        return contextReusePossible;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public TransactionPropagation getTransactionPropagation() {
-        return propagation;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CommandConfig setContextReusePossible(boolean contextReusePossible) {
-        CommandConfig config = new CommandConfig(this);
-        config.contextReusePossible = contextReusePossible;
-        return config;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CommandConfig transactionRequired() {
-        CommandConfig config = new CommandConfig(this);
-        config.propagation = TransactionPropagation.REQUIRED;
-        return config;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CommandConfig transactionRequiresNew() {
-        CommandConfig config = new CommandConfig();
-        config.contextReusePossible = false;
-        config.propagation = TransactionPropagation.REQUIRES_NEW;
-        return config;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CommandConfig transactionNotSupported() {
-        CommandConfig config = new CommandConfig();
-        config.contextReusePossible = false;
-        config.propagation = TransactionPropagation.NOT_SUPPORTED;
-        return config;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

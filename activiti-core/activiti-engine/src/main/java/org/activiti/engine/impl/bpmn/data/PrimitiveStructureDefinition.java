@@ -17,8 +17,6 @@ package org.activiti.engine.impl.bpmn.data;
 
 /**
  * Represents a structure based on a primitive class
- *
-
  */
 public class PrimitiveStructureDefinition implements StructureDefinition {
 
@@ -32,14 +30,14 @@ public class PrimitiveStructureDefinition implements StructureDefinition {
     }
 
     public String getId() {
-        return this.id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Class<?> getPrimitiveClass() {
-        return primitiveClass;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public StructureInstance createInstance() {
-        return new PrimitiveStructureInstance(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -23,14 +23,12 @@ import org.springframework.core.io.Resource;
 public class ProcessExtensionResourceFinderDescriptor implements ResourceFinderDescriptor {
 
     private boolean checkResources;
+
     private String locationPrefix;
+
     private List<String> locationSuffixes;
 
-    public ProcessExtensionResourceFinderDescriptor(
-        boolean checkResources,
-        String locationPrefix,
-        String locationSuffix
-    ) {
+    public ProcessExtensionResourceFinderDescriptor(boolean checkResources, String locationPrefix, String locationSuffix) {
         this.checkResources = checkResources;
         this.locationPrefix = locationPrefix;
         locationSuffixes = new ArrayList<>();
@@ -39,29 +37,31 @@ public class ProcessExtensionResourceFinderDescriptor implements ResourceFinderD
 
     @Override
     public List<String> getLocationSuffixes() {
-        return locationSuffixes;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getLocationPrefix() {
-        return locationPrefix;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean shouldLookUpResources() {
-        return checkResources;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getMsgForEmptyResources() {
-        return "No process extensions were found for auto-deployment in the location '" + locationPrefix + "'";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getMsgForResourcesFound(List<String> processExtensionFiles) {
-        return "The following process extension files will be deployed: " + processExtensionFiles;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public void validate(List<Resource> resources) {}
+    public void validate(List<Resource> resources) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

@@ -19,7 +19,6 @@ import org.activiti.engine.impl.agenda.AbstractOperation;
 import org.activiti.engine.impl.interceptor.CommandInvoker;
 
 /**
-
  */
 public class LoggingCommandInvoker extends CommandInvoker {
 
@@ -31,18 +30,6 @@ public class LoggingCommandInvoker extends CommandInvoker {
 
     @Override
     public void executeOperation(Runnable runnable) {
-        DebugInfoOperationExecuted debugInfo = null;
-        if (runnable instanceof AbstractOperation) {
-            debugInfo = new DebugInfoOperationExecuted((AbstractOperation) runnable);
-            debugInfo.setPreExecutionTime(System.currentTimeMillis());
-
-            processExecutionLogger.addDebugInfo(debugInfo, true);
-        }
-
-        super.executeOperation(runnable);
-
-        if (debugInfo != null) {
-            debugInfo.setPostExecutionTime(System.currentTimeMillis());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

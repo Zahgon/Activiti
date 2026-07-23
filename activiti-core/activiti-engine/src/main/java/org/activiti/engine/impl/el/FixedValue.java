@@ -23,12 +23,11 @@ import org.activiti.engine.impl.interceptor.DelegateInterceptor;
 
 /**
  * Expression that always returns the same value when <code>getValue</code> is called. Setting of the value is not supported.
- *
-
  */
 public class FixedValue implements Expression {
 
     private static final long serialVersionUID = 1L;
+
     private Object value;
 
     public FixedValue(Object value) {
@@ -37,25 +36,21 @@ public class FixedValue implements Expression {
 
     @Override
     public Object getValue(VariableScope variableScope) {
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setValue(Object value, VariableScope variableScope) {
-        throw new ActivitiException("Cannot change fixed value");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getExpressionText() {
-        return value.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public Object getValue(
-        ExpressionManager expressionManager,
-        DelegateInterceptor delegateInterceptor,
-        Map<String, Object> availableVariables
-    ) {
-        return value;
+    public Object getValue(ExpressionManager expressionManager, DelegateInterceptor delegateInterceptor, Map<String, Object> availableVariables) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

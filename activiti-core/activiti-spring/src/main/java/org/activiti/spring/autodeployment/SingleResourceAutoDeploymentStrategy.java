@@ -22,8 +22,6 @@ import org.springframework.core.io.Resource;
 
 /**
  * Implementation of {@link AutoDeploymentStrategy} that performs a separate deployment for each resource by name.
- *
-
  */
 public class SingleResourceAutoDeploymentStrategy extends AbstractAutoDeploymentStrategy {
 
@@ -38,28 +36,11 @@ public class SingleResourceAutoDeploymentStrategy extends AbstractAutoDeployment
 
     @Override
     protected String getDeploymentMode() {
-        return DEPLOYMENT_MODE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public void deployResources(
-        final String deploymentNameHint,
-        final Resource[] resources,
-        final RepositoryService repositoryService
-    ) {
-        // Create a separate deployment for each resource using the resource
-        // name
-
-        for (final Resource resource : resources) {
-            final String resourceName = determineResourceName(resource);
-            final DeploymentBuilder deploymentBuilder = repositoryService
-                .createDeployment()
-                .enableDuplicateFiltering()
-                .name(resourceName);
-
-            deploymentBuilder.addInputStream(resourceName, resource);
-
-            loadApplicationUpgradeContext(deploymentBuilder).deploy();
-        }
+    public void deployResources(final String deploymentNameHint, final Resource[] resources, final RepositoryService repositoryService) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

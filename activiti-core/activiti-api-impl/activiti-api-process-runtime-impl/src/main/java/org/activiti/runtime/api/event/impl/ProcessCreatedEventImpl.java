@@ -20,9 +20,7 @@ import org.activiti.api.process.model.events.ProcessRuntimeEvent;
 import org.activiti.api.process.runtime.events.ProcessCreatedEvent;
 import org.activiti.api.runtime.event.impl.RuntimeEventImpl;
 
-public class ProcessCreatedEventImpl
-    extends RuntimeEventImpl<ProcessInstance, ProcessRuntimeEvent.ProcessEvents>
-    implements ProcessCreatedEvent {
+public class ProcessCreatedEventImpl extends RuntimeEventImpl<ProcessInstance, ProcessRuntimeEvent.ProcessEvents> implements ProcessCreatedEvent {
 
     public ProcessCreatedEventImpl(ProcessInstance entity) {
         super(entity);
@@ -30,6 +28,6 @@ public class ProcessCreatedEventImpl
 
     @Override
     public ProcessEvents getEventType() {
-        return ProcessEvents.PROCESS_CREATED;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

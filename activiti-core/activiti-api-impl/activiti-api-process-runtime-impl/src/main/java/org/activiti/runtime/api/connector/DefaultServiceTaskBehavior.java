@@ -27,30 +27,20 @@ import org.springframework.context.ApplicationContext;
 public class DefaultServiceTaskBehavior implements DelegateExecutionFunction {
 
     private final ApplicationContext applicationContext;
+
     private final IntegrationContextBuilder integrationContextBuilder;
+
     private final VariablesPropagator variablesPropagator;
 
-    public DefaultServiceTaskBehavior(
-        ApplicationContext applicationContext,
-        IntegrationContextBuilder integrationContextBuilder,
-        VariablesPropagator variablesPropagator
-    ) {
+    public DefaultServiceTaskBehavior(ApplicationContext applicationContext, IntegrationContextBuilder integrationContextBuilder, VariablesPropagator variablesPropagator) {
         this.applicationContext = applicationContext;
         this.integrationContextBuilder = integrationContextBuilder;
         this.variablesPropagator = variablesPropagator;
     }
 
-    /**
-     * We have two different implementation strategy that can be executed
-     * in according if we have a connector action definition match or not.
-     **/
     @Override
     public DelegateExecutionOutcome apply(DelegateExecution execution) {
-        Connector connector = getConnector(getImplementation(execution));
-        IntegrationContext integrationContext = connector.apply(integrationContextBuilder.from(execution));
-
-        variablesPropagator.propagate(execution, integrationContext.getOutBoundVariables());
-        return DelegateExecutionOutcome.LEAVE_EXECUTION;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private String getImplementation(DelegateExecution execution) {
@@ -66,10 +56,6 @@ public class DefaultServiceTaskBehavior implements DelegateExecutionFunction {
     }
 
     public boolean hasConnectorBean(DelegateExecution execution) {
-        String implementation = getServiceTaskImplementation(execution);
-        return (
-            applicationContext.containsBean(implementation) &&
-            applicationContext.getBean(implementation) instanceof Connector
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

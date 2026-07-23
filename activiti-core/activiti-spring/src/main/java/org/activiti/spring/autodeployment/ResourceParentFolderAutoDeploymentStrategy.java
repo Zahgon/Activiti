@@ -29,8 +29,6 @@ import org.springframework.core.io.Resource;
 /**
  * Implementation of {@link AutoDeploymentStrategy} that performs a separate deployment for each set of {@link Resource}s that share the same parent folder. The namehint is used to prefix the names of
  * deployments. If the parent folder for a {@link Resource} cannot be determined, the resource's name is used.
- *
-
  */
 public class ResourceParentFolderAutoDeploymentStrategy extends AbstractAutoDeploymentStrategy {
 
@@ -41,49 +39,22 @@ public class ResourceParentFolderAutoDeploymentStrategy extends AbstractAutoDepl
 
     private static final String DEPLOYMENT_NAME_PATTERN = "%s.%s";
 
-    public ResourceParentFolderAutoDeploymentStrategy(
-        ApplicationUpgradeContextService applicationUpgradeContextService
-    ) {
+    public ResourceParentFolderAutoDeploymentStrategy(ApplicationUpgradeContextService applicationUpgradeContextService) {
         super(applicationUpgradeContextService);
     }
 
     @Override
     protected String getDeploymentMode() {
-        return DEPLOYMENT_MODE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public void deployResources(
-        final String deploymentNameHint,
-        final Resource[] resources,
-        final RepositoryService repositoryService
-    ) {
-        // Create a deployment for each distinct parent folder using the name
-        // hint
-        // as a prefix
-        final Map<String, Set<Resource>> resourcesMap = createMap(resources);
-
-        for (final Entry<String, Set<Resource>> group : resourcesMap.entrySet()) {
-            final String deploymentName = determineDeploymentName(deploymentNameHint, group.getKey());
-
-            DeploymentBuilder deploymentBuilder = repositoryService
-                .createDeployment()
-                .enableDuplicateFiltering()
-                .name(deploymentName);
-
-            for (final Resource resource : group.getValue()) {
-                final String resourceName = determineResourceName(resource);
-
-                deploymentBuilder.addInputStream(resourceName, resource);
-            }
-
-            loadApplicationUpgradeContext(deploymentBuilder).deploy();
-        }
+    public void deployResources(final String deploymentNameHint, final Resource[] resources, final RepositoryService repositoryService) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Map<String, Set<Resource>> createMap(final Resource[] resources) {
         final Map<String, Set<Resource>> resourcesMap = new HashMap<String, Set<Resource>>();
-
         for (final Resource resource : resources) {
             final String parentFolderName = determineGroupName(resource);
             if (resourcesMap.get(parentFolderName) == null) {
@@ -107,11 +78,7 @@ public class ResourceParentFolderAutoDeploymentStrategy extends AbstractAutoDepl
     }
 
     private boolean resourceParentIsDirectory(final Resource resource) throws IOException {
-        return (
-            resource.getFile() != null &&
-            resource.getFile().getParentFile() != null &&
-            resource.getFile().getParentFile().isDirectory()
-        );
+        return (resource.getFile() != null && resource.getFile().getParentFile() != null && resource.getFile().getParentFile().isDirectory());
     }
 
     private String determineDeploymentName(final String deploymentNameHint, final String groupName) {

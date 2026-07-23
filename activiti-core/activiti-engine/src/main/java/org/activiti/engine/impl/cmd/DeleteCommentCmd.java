@@ -27,13 +27,15 @@ import org.activiti.engine.task.Comment;
 import org.activiti.engine.task.Task;
 
 /**
-
  */
 public class DeleteCommentCmd implements Command<Void>, Serializable {
 
     private static final long serialVersionUID = 1L;
+
     protected String taskId;
+
     protected String processInstanceId;
+
     protected String commentId;
 
     public DeleteCommentCmd(String taskId, String processInstanceId, String commentId) {
@@ -43,34 +45,6 @@ public class DeleteCommentCmd implements Command<Void>, Serializable {
     }
 
     public Void execute(CommandContext commandContext) {
-        CommentEntityManager commentManager = commandContext.getCommentEntityManager();
-
-        if (commentId != null) {
-            // Delete for an individual comment
-            Comment comment = commentManager.findComment(commentId);
-            if (comment == null) {
-                throw new ActivitiObjectNotFoundException(
-                    "Comment with id '" + commentId + "' doesn't exists.",
-                    Comment.class
-                );
-            }
-
-            commentManager.delete((CommentEntity) comment);
-        } else {
-            // Delete all comments on a task of process
-            ArrayList<Comment> comments = new ArrayList<Comment>();
-            if (processInstanceId != null) {
-                comments.addAll(commentManager.findCommentsByProcessInstanceId(processInstanceId));
-            }
-
-            if (taskId != null) {
-                comments.addAll(commentManager.findCommentsByTaskId(taskId));
-            }
-
-            for (Comment comment : comments) {
-                commentManager.delete((CommentEntity) comment);
-            }
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

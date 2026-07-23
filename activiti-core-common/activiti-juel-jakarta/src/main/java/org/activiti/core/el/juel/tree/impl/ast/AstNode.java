@@ -23,15 +23,8 @@ import org.activiti.core.el.juel.tree.ExpressionNode;
 
 public abstract class AstNode implements ExpressionNode {
 
-    /**
-     * evaluate and return the (optionally coerced) result.
-     */
     public final Object getValue(Bindings bindings, ELContext context, Class<?> type) {
-        Object value = eval(bindings, context);
-        if (type != null) {
-            value = bindings.convert(value, type);
-        }
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public abstract void appendStructure(StringBuilder builder, Bindings bindings);
@@ -39,9 +32,7 @@ public abstract class AstNode implements ExpressionNode {
     public abstract Object eval(Bindings bindings, ELContext context);
 
     public final String getStructuralId(Bindings bindings) {
-        StringBuilder builder = new StringBuilder();
-        appendStructure(builder, bindings);
-        return builder.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -84,15 +75,6 @@ public abstract class AstNode implements ExpressionNode {
     }
 
     protected Method findAccessibleMethod(Method method) {
-        Method result = findPublicAccessibleMethod(method);
-        if (result == null && method != null && Modifier.isPublic(method.getModifiers())) {
-            result = method;
-            try {
-                method.setAccessible(true);
-            } catch (SecurityException e) {
-                result = null;
-            }
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

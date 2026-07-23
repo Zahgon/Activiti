@@ -24,31 +24,43 @@ import org.activiti.engine.repository.Deployment;
 import org.activiti.engine.repository.DeploymentQuery;
 
 /**
-
-
  */
-public class DeploymentQueryImpl
-    extends AbstractQuery<DeploymentQuery, Deployment>
-    implements DeploymentQuery, Serializable {
+public class DeploymentQueryImpl extends AbstractQuery<DeploymentQuery, Deployment> implements DeploymentQuery, Serializable {
 
     private static final long serialVersionUID = 1L;
+
     protected String deploymentId;
+
     protected String name;
+
     protected String nameLike;
+
     protected String category;
+
     protected String categoryLike;
+
     protected String categoryNotEquals;
+
     protected String key;
+
     protected String keyLike;
+
     protected String tenantId;
+
     protected String tenantIdLike;
+
     protected boolean withoutTenantId;
+
     protected String processDefinitionKey;
+
     protected String processDefinitionKeyLike;
+
     protected boolean latest;
+
     protected boolean latestVersion;
 
-    public DeploymentQueryImpl() {}
+    public DeploymentQueryImpl() {
+    }
 
     public DeploymentQueryImpl(CommandContext commandContext) {
         super(commandContext);
@@ -59,197 +71,136 @@ public class DeploymentQueryImpl
     }
 
     public DeploymentQueryImpl deploymentId(String deploymentId) {
-        if (deploymentId == null) {
-            throw new ActivitiIllegalArgumentException("Deployment id is null");
-        }
-        this.deploymentId = deploymentId;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public DeploymentQueryImpl deploymentName(String deploymentName) {
-        if (deploymentName == null) {
-            throw new ActivitiIllegalArgumentException("deploymentName is null");
-        }
-        this.name = deploymentName;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public DeploymentQueryImpl deploymentNameLike(String nameLike) {
-        if (nameLike == null) {
-            throw new ActivitiIllegalArgumentException("deploymentNameLike is null");
-        }
-        this.nameLike = nameLike;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public DeploymentQueryImpl deploymentCategory(String deploymentCategory) {
-        if (deploymentCategory == null) {
-            throw new ActivitiIllegalArgumentException("deploymentCategory is null");
-        }
-        this.category = deploymentCategory;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public DeploymentQueryImpl deploymentCategoryLike(String categoryLike) {
-        if (categoryLike == null) {
-            throw new ActivitiIllegalArgumentException("deploymentCategoryLike is null");
-        }
-        this.categoryLike = categoryLike;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public DeploymentQueryImpl deploymentCategoryNotEquals(String deploymentCategoryNotEquals) {
-        if (deploymentCategoryNotEquals == null) {
-            throw new ActivitiIllegalArgumentException("deploymentCategoryExclude is null");
-        }
-        this.categoryNotEquals = deploymentCategoryNotEquals;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public DeploymentQueryImpl deploymentKey(String deploymentKey) {
-        if (deploymentKey == null) {
-            throw new ActivitiIllegalArgumentException("deploymentKey is null");
-        }
-        this.key = deploymentKey;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public DeploymentQueryImpl deploymentKeyLike(String deploymentKeyLike) {
-        if (deploymentKeyLike == null) {
-            throw new ActivitiIllegalArgumentException("deploymentKeyLike is null");
-        }
-        this.keyLike = deploymentKeyLike;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public DeploymentQueryImpl deploymentTenantId(String tenantId) {
-        if (tenantId == null) {
-            throw new ActivitiIllegalArgumentException("deploymentTenantId is null");
-        }
-        this.tenantId = tenantId;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public DeploymentQueryImpl deploymentTenantIdLike(String tenantIdLike) {
-        if (tenantIdLike == null) {
-            throw new ActivitiIllegalArgumentException("deploymentTenantIdLike is null");
-        }
-        this.tenantIdLike = tenantIdLike;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public DeploymentQueryImpl deploymentWithoutTenantId() {
-        this.withoutTenantId = true;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public DeploymentQueryImpl processDefinitionKey(String key) {
-        if (key == null) {
-            throw new ActivitiIllegalArgumentException("key is null");
-        }
-        this.processDefinitionKey = key;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public DeploymentQueryImpl processDefinitionKeyLike(String keyLike) {
-        if (keyLike == null) {
-            throw new ActivitiIllegalArgumentException("keyLike is null");
-        }
-        this.processDefinitionKeyLike = keyLike;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public DeploymentQueryImpl latest() {
-        if (key == null) {
-            throw new ActivitiIllegalArgumentException("latest can only be used together with a deployment key");
-        }
-
-        this.latest = true;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public DeploymentQuery latestVersion() {
-        this.latestVersion = true;
-
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // sorting ////////////////////////////////////////////////////////
-
     public DeploymentQuery orderByDeploymentId() {
-        return orderBy(DeploymentQueryProperty.DEPLOYMENT_ID);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public DeploymentQuery orderByDeploymenTime() {
-        return orderBy(DeploymentQueryProperty.DEPLOY_TIME);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public DeploymentQuery orderByDeploymentName() {
-        return orderBy(DeploymentQueryProperty.DEPLOYMENT_NAME);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public DeploymentQuery orderByTenantId() {
-        return orderBy(DeploymentQueryProperty.DEPLOYMENT_TENANT_ID);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // results ////////////////////////////////////////////////////////
-
     @Override
     public long executeCount(CommandContext commandContext) {
-        checkQueryOk();
-        return commandContext.getDeploymentEntityManager().findDeploymentCountByQueryCriteria(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<Deployment> executeList(CommandContext commandContext, Page page) {
-        checkQueryOk();
-        return commandContext.getDeploymentEntityManager().findDeploymentsByQueryCriteria(this, page);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // getters ////////////////////////////////////////////////////////
-
     public String getDeploymentId() {
-        return deploymentId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getNameLike() {
-        return nameLike;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getCategory() {
-        return category;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getCategoryNotEquals() {
-        return categoryNotEquals;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getTenantId() {
-        return tenantId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getTenantIdLike() {
-        return tenantIdLike;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isWithoutTenantId() {
-        return withoutTenantId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getProcessDefinitionKey() {
-        return processDefinitionKey;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getProcessDefinitionKeyLike() {
-        return processDefinitionKeyLike;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isLatestVersion() {
-        return latestVersion;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -27,67 +27,30 @@ import org.activiti.bpmn.model.MessageEventDefinition;
 import org.activiti.bpmn.model.SignalEventDefinition;
 
 /**
-
  */
 public class CatchEventJsonConverter extends BaseBpmnJsonConverter {
 
-    public static void fillTypes(
-        Map<String, Class<? extends BaseBpmnJsonConverter>> convertersToBpmnMap,
-        Map<Class<? extends BaseElement>, Class<? extends BaseBpmnJsonConverter>> convertersToJsonMap
-    ) {
-        fillJsonTypes(convertersToBpmnMap);
-        fillBpmnTypes(convertersToJsonMap);
+    public static void fillTypes(Map<String, Class<? extends BaseBpmnJsonConverter>> convertersToBpmnMap, Map<Class<? extends BaseElement>, Class<? extends BaseBpmnJsonConverter>> convertersToJsonMap) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static void fillJsonTypes(Map<String, Class<? extends BaseBpmnJsonConverter>> convertersToBpmnMap) {
-        convertersToBpmnMap.put(STENCIL_EVENT_CATCH_TIMER, CatchEventJsonConverter.class);
-        convertersToBpmnMap.put(STENCIL_EVENT_CATCH_MESSAGE, CatchEventJsonConverter.class);
-        convertersToBpmnMap.put(STENCIL_EVENT_CATCH_SIGNAL, CatchEventJsonConverter.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public static void fillBpmnTypes(
-        Map<Class<? extends BaseElement>, Class<? extends BaseBpmnJsonConverter>> convertersToJsonMap
-    ) {
-        convertersToJsonMap.put(IntermediateCatchEvent.class, CatchEventJsonConverter.class);
+    public static void fillBpmnTypes(Map<Class<? extends BaseElement>, Class<? extends BaseBpmnJsonConverter>> convertersToJsonMap) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected String getStencilId(BaseElement baseElement) {
-        IntermediateCatchEvent catchEvent = (IntermediateCatchEvent) baseElement;
-        List<EventDefinition> eventDefinitions = catchEvent.getEventDefinitions();
-        if (eventDefinitions.size() != 1) {
-            // return timer event as default;
-            return STENCIL_EVENT_CATCH_TIMER;
-        }
-
-        EventDefinition eventDefinition = eventDefinitions.getFirst();
-        if (eventDefinition instanceof MessageEventDefinition) {
-            return STENCIL_EVENT_CATCH_MESSAGE;
-        } else if (eventDefinition instanceof SignalEventDefinition) {
-            return STENCIL_EVENT_CATCH_SIGNAL;
-        } else {
-            return STENCIL_EVENT_CATCH_TIMER;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void convertElementToJson(ObjectNode propertiesNode, BaseElement baseElement) {
-        IntermediateCatchEvent catchEvent = (IntermediateCatchEvent) baseElement;
-        addEventProperties(catchEvent, propertiesNode);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    protected FlowElement convertJsonToElement(
-        JsonNode elementNode,
-        JsonNode modelNode,
-        Map<String, JsonNode> shapeMap
-    ) {
-        IntermediateCatchEvent catchEvent = new IntermediateCatchEvent();
-        String stencilId = BpmnJsonConverterUtil.getStencilId(elementNode);
-        if (STENCIL_EVENT_CATCH_TIMER.equals(stencilId)) {
-            convertJsonToTimerDefinition(elementNode, catchEvent);
-        } else if (STENCIL_EVENT_CATCH_MESSAGE.equals(stencilId)) {
-            convertJsonToMessageDefinition(elementNode, catchEvent);
-        } else if (STENCIL_EVENT_CATCH_SIGNAL.equals(stencilId)) {
-            convertJsonToSignalDefinition(elementNode, catchEvent);
-        }
-        return catchEvent;
+    protected FlowElement convertJsonToElement(JsonNode elementNode, JsonNode modelNode, Map<String, JsonNode> shapeMap) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

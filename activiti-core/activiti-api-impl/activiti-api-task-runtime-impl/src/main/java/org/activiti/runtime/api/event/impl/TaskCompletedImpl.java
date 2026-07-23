@@ -20,9 +20,7 @@ import org.activiti.api.task.model.Task;
 import org.activiti.api.task.model.events.TaskRuntimeEvent;
 import org.activiti.api.task.runtime.events.TaskCompletedEvent;
 
-public class TaskCompletedImpl
-    extends RuntimeEventImpl<Task, TaskRuntimeEvent.TaskEvents>
-    implements TaskCompletedEvent {
+public class TaskCompletedImpl extends RuntimeEventImpl<Task, TaskRuntimeEvent.TaskEvents> implements TaskCompletedEvent {
 
     public TaskCompletedImpl(Task entity) {
         super(entity);
@@ -30,6 +28,6 @@ public class TaskCompletedImpl
 
     @Override
     public TaskRuntimeEvent.TaskEvents getEventType() {
-        return TaskRuntimeEvent.TaskEvents.TASK_COMPLETED;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

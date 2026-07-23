@@ -31,6 +31,6 @@ public class CustomMapperJsonNodeELResolver extends JsonNodeELResolver {
 
     @Override
     protected ObjectMapper getObjectMapper() {
-        return Context.getProcessEngineConfiguration().getObjectMapper();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

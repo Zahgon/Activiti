@@ -20,8 +20,6 @@ import org.activiti.engine.impl.persistence.entity.ExecutionEntity;
 
 /**
  * Prints a nicely tree-looking overview of the executions.
- *
-
  */
 public class ExecutionTreeStringBuilder {
 
@@ -34,45 +32,10 @@ public class ExecutionTreeStringBuilder {
     /* See http://stackoverflow.com/questions/4965335/how-to-print-binary-tree-diagram */
     @Override
     public String toString() {
-        StringBuilder strb = new StringBuilder();
-        strb
-            .append(executionEntity.getId())
-            .append(" : ")
-            .append(executionEntity.getActivityId())
-            .append(", parent id ")
-            .append(executionEntity.getParentId())
-            .append("\r\n");
-
-        List<? extends ExecutionEntity> children = executionEntity.getExecutions();
-        if (children != null) {
-            for (ExecutionEntity childExecution : children) {
-                internalToString(childExecution, strb, "", true);
-            }
-        }
-        return strb.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void internalToString(ExecutionEntity execution, StringBuilder strb, String prefix, boolean isTail) {
-        strb
-            .append(prefix)
-            .append(isTail ? "└── " : "├── ")
-            .append(execution.getId())
-            .append(" : ")
-            .append("activityId=" + execution.getActivityId())
-            .append(", parent id ")
-            .append(execution.getParentId())
-            .append(execution.isScope() ? " (scope)" : "")
-            .append(execution.isMultiInstanceRoot() ? " (multi instance root)" : "")
-            .append("\r\n");
-
-        List<? extends ExecutionEntity> children = executionEntity.getExecutions();
-        if (children != null) {
-            for (int i = 0; i < children.size() - 1; i++) {
-                internalToString(children.get(i), strb, prefix + (isTail ? "    " : "│   "), false);
-            }
-            if (children.size() > 0) {
-                internalToString(children.getLast(), strb, prefix + (isTail ? "    " : "│   "), true);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

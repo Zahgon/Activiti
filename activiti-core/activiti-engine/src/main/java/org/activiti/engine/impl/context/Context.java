@@ -25,183 +25,106 @@ import org.activiti.engine.impl.interceptor.CommandContext;
 import org.activiti.engine.impl.persistence.deploy.ProcessDefinitionInfoCacheObject;
 
 /**
-
-
-
  */
 public class Context {
 
-    protected static ThreadLocal<Stack<CommandContext>> commandContextThreadLocal = new ThreadLocal<
-        Stack<CommandContext>
-    >();
-    protected static ThreadLocal<Stack<ProcessEngineConfigurationImpl>> processEngineConfigurationStackThreadLocal =
-        new ThreadLocal<Stack<ProcessEngineConfigurationImpl>>();
-    protected static ThreadLocal<Stack<TransactionContext>> transactionContextThreadLocal = new ThreadLocal<
-        Stack<TransactionContext>
-    >();
-    protected static ThreadLocal<Map<String, ObjectNode>> bpmnOverrideContextThreadLocal = new ThreadLocal<
-        Map<String, ObjectNode>
-    >();
-    protected static ThreadLocal<ProcessDefinitionHelper> processDefinitionHelperThreadLocal = new ThreadLocal<
-        ProcessDefinitionHelper
-    >();
+    protected static ThreadLocal<Stack<CommandContext>> commandContextThreadLocal = new ThreadLocal<Stack<CommandContext>>();
+
+    protected static ThreadLocal<Stack<ProcessEngineConfigurationImpl>> processEngineConfigurationStackThreadLocal = new ThreadLocal<Stack<ProcessEngineConfigurationImpl>>();
+
+    protected static ThreadLocal<Stack<TransactionContext>> transactionContextThreadLocal = new ThreadLocal<Stack<TransactionContext>>();
+
+    protected static ThreadLocal<Map<String, ObjectNode>> bpmnOverrideContextThreadLocal = new ThreadLocal<Map<String, ObjectNode>>();
+
+    protected static ThreadLocal<ProcessDefinitionHelper> processDefinitionHelperThreadLocal = new ThreadLocal<ProcessDefinitionHelper>();
 
     protected static ResourceBundle.Control resourceBundleControl = new ResourceBundleControl();
 
     public static CommandContext getCommandContext() {
-        Stack<CommandContext> stack = getStack(commandContextThreadLocal);
-        if (stack.isEmpty()) {
-            return null;
-        }
-        return stack.peek();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static ActivitiEngineAgenda getAgenda() {
-        return getCommandContext().getAgenda();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static void setCommandContext(CommandContext commandContext) {
-        getStack(commandContextThreadLocal).push(commandContext);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static void removeCommandContext() {
-        getStack(commandContextThreadLocal).pop();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static ProcessEngineConfigurationImpl getProcessEngineConfiguration() {
-        Stack<ProcessEngineConfigurationImpl> stack = getStack(processEngineConfigurationStackThreadLocal);
-        if (stack.isEmpty()) {
-            return null;
-        }
-        return stack.peek();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static void setProcessEngineConfiguration(ProcessEngineConfigurationImpl processEngineConfiguration) {
-        getStack(processEngineConfigurationStackThreadLocal).push(processEngineConfiguration);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static void removeProcessEngineConfiguration() {
-        getStack(processEngineConfigurationStackThreadLocal).pop();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static TransactionContext getTransactionContext() {
-        Stack<TransactionContext> stack = getStack(transactionContextThreadLocal);
-        if (stack.isEmpty()) {
-            return null;
-        }
-        return stack.peek();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static void setTransactionContext(TransactionContext transactionContext) {
-        getStack(transactionContextThreadLocal).push(transactionContext);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static void removeTransactionContext() {
-        getStack(transactionContextThreadLocal).pop();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected static <T> Stack<T> getStack(ThreadLocal<Stack<T>> threadLocal) {
-        Stack<T> stack = threadLocal.get();
-        if (stack == null) {
-            stack = new Stack<T>();
-            threadLocal.set(stack);
-        }
-        return stack;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static ObjectNode getBpmnOverrideElementProperties(String id, String processDefinitionId) {
-        ObjectNode definitionInfoNode = getProcessDefinitionInfoNode(processDefinitionId);
-        ObjectNode elementProperties = null;
-        if (definitionInfoNode != null) {
-            elementProperties = getProcessEngineConfiguration()
-                .getDynamicBpmnService()
-                .getBpmnElementProperties(id, definitionInfoNode);
-        }
-        return elementProperties;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public static ObjectNode getLocalizationElementProperties(
-        String language,
-        String id,
-        String processDefinitionId,
-        boolean useFallback
-    ) {
-        ObjectNode definitionInfoNode = getProcessDefinitionInfoNode(processDefinitionId);
-        ObjectNode localizationProperties = null;
-        if (definitionInfoNode != null) {
-            if (!useFallback) {
-                localizationProperties = getProcessEngineConfiguration()
-                    .getDynamicBpmnService()
-                    .getLocalizationElementProperties(language, id, definitionInfoNode);
-            } else {
-                HashSet<Locale> candidateLocales = new LinkedHashSet<Locale>();
-                candidateLocales.addAll(resourceBundleControl.getCandidateLocales(id, Locale.forLanguageTag(language)));
-                for (Locale locale : candidateLocales) {
-                    localizationProperties = getProcessEngineConfiguration()
-                        .getDynamicBpmnService()
-                        .getLocalizationElementProperties(locale.toLanguageTag(), id, definitionInfoNode);
-
-                    if (localizationProperties != null) {
-                        break;
-                    }
-                }
-            }
-        }
-        return localizationProperties;
+    public static ObjectNode getLocalizationElementProperties(String language, String id, String processDefinitionId, boolean useFallback) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static void removeBpmnOverrideContext() {
-        bpmnOverrideContextThreadLocal.remove();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected static ObjectNode getProcessDefinitionInfoNode(String processDefinitionId) {
-        Map<String, ObjectNode> bpmnOverrideMap = getBpmnOverrideContext();
-        if (!bpmnOverrideMap.containsKey(processDefinitionId)) {
-            ProcessDefinitionInfoCacheObject cacheObject = getProcessEngineConfiguration()
-                .getDeploymentManager()
-                .getProcessDefinitionInfoCache()
-                .get(processDefinitionId);
-
-            addBpmnOverrideElement(processDefinitionId, cacheObject.getInfoNode());
-        }
-
-        return getBpmnOverrideContext().get(processDefinitionId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected static Map<String, ObjectNode> getBpmnOverrideContext() {
-        Map<String, ObjectNode> bpmnOverrideMap = bpmnOverrideContextThreadLocal.get();
-        if (bpmnOverrideMap == null) {
-            bpmnOverrideMap = new HashMap<String, ObjectNode>();
-        }
-        return bpmnOverrideMap;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected static void addBpmnOverrideElement(String id, ObjectNode infoNode) {
-        Map<String, ObjectNode> bpmnOverrideMap = bpmnOverrideContextThreadLocal.get();
-        if (bpmnOverrideMap == null) {
-            bpmnOverrideMap = new HashMap<String, ObjectNode>();
-            bpmnOverrideContextThreadLocal.set(bpmnOverrideMap);
-        }
-        bpmnOverrideMap.put(id, infoNode);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class ResourceBundleControl extends ResourceBundle.Control {
 
         @Override
         public List<Locale> getCandidateLocales(String baseName, Locale locale) {
-            return super.getCandidateLocales(baseName, locale);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     public static ProcessDefinitionHelper getProcessDefinitionHelper() {
-        return processDefinitionHelperThreadLocal.get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static void setProcessDefinitionHelper(ProcessDefinitionHelper processDefinitionHelper) {
-        processDefinitionHelperThreadLocal.set(processDefinitionHelper);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static void removeProcessDefinitionHelper() {
-        processDefinitionHelperThreadLocal.remove();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

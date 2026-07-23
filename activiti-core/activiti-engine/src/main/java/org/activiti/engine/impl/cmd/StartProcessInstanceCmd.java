@@ -31,106 +31,68 @@ import org.activiti.engine.repository.ProcessDefinition;
 import org.activiti.engine.runtime.ProcessInstance;
 
 /**
-
-
  */
 public class StartProcessInstanceCmd<T> implements Command<ProcessInstance>, Serializable {
 
     private static final long serialVersionUID = 1L;
+
     protected String processDefinitionKey;
+
     protected String processDefinitionId;
+
     protected Map<String, Object> variables;
+
     protected Map<String, Object> transientVariables;
+
     protected String businessKey;
+
     protected String tenantId;
+
     protected String processInstanceName;
+
     protected ProcessInstanceHelper processInstanceHelper;
+
     protected String linkedProcessInstanceId;
+
     protected String linkedProcessInstanceType;
 
-    public StartProcessInstanceCmd(
-        String processDefinitionKey,
-        String processDefinitionId,
-        String businessKey,
-        Map<String, Object> variables
-    ) {
+    public StartProcessInstanceCmd(String processDefinitionKey, String processDefinitionId, String businessKey, Map<String, Object> variables) {
         this.processDefinitionKey = processDefinitionKey;
         this.processDefinitionId = processDefinitionId;
         this.businessKey = businessKey;
         this.variables = variables;
     }
 
-    public StartProcessInstanceCmd(
-        String processDefinitionKey,
-        String processDefinitionId,
-        String businessKey,
-        Map<String, Object> variables,
-        String tenantId
-    ) {
+    public StartProcessInstanceCmd(String processDefinitionKey, String processDefinitionId, String businessKey, Map<String, Object> variables, String tenantId) {
         this(processDefinitionKey, processDefinitionId, businessKey, variables);
         this.tenantId = tenantId;
     }
 
     public StartProcessInstanceCmd(ProcessInstanceBuilderImpl processInstanceBuilder) {
-        this(
-            processInstanceBuilder.getProcessDefinitionKey(),
-            processInstanceBuilder.getProcessDefinitionId(),
-            processInstanceBuilder.getBusinessKey(),
-            processInstanceBuilder.getVariables(),
-            processInstanceBuilder.getTenantId()
-        );
+        this(processInstanceBuilder.getProcessDefinitionKey(), processInstanceBuilder.getProcessDefinitionId(), processInstanceBuilder.getBusinessKey(), processInstanceBuilder.getVariables(), processInstanceBuilder.getTenantId());
         this.processInstanceName = processInstanceBuilder.getProcessInstanceName();
         this.transientVariables = processInstanceBuilder.getTransientVariables();
         this.linkedProcessInstanceId = processInstanceBuilder.getLinkedProcessInstanceId();
         this.linkedProcessInstanceType = processInstanceBuilder.getLinkedProcessInstanceType();
-  }
-
-    public ProcessInstance execute(CommandContext commandContext) {
-        DeploymentManager deploymentCache = commandContext.getProcessEngineConfiguration().getDeploymentManager();
-
-        ProcessDefinitionRetriever processRetriever = new ProcessDefinitionRetriever(this.tenantId, deploymentCache);
-        ProcessDefinition processDefinition = processRetriever.getProcessDefinition(
-            this.processDefinitionId,
-            this.processDefinitionKey
-        );
-
-        processInstanceHelper = commandContext.getProcessEngineConfiguration().getProcessInstanceHelper();
-
-        ProcessInstanceCreationOptions options = ProcessInstanceCreationOptions
-            .builder(processDefinition)
-            .businessKey(businessKey)
-            .processInstanceName(processInstanceName)
-            .variables(variables)
-            .transientVariables(transientVariables)
-            .linkedProcessInstanceId(linkedProcessInstanceId)
-            .linkedProcessInstanceType(linkedProcessInstanceType)
-            .build();
-
-        return createAndStartProcessInstance(options);
     }
 
-    protected ProcessInstance createAndStartProcessInstance(
-        ProcessInstanceCreationOptions options
-    ) {
-        return processInstanceHelper.createAndStartProcessInstance(options);
+    public ProcessInstance execute(CommandContext commandContext) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    protected ProcessInstance createAndStartProcessInstance(ProcessInstanceCreationOptions options) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected Map<String, Object> processDataObjects(Collection<ValuedDataObject> dataObjects) {
-        Map<String, Object> variablesMap = new HashMap<String, Object>();
-        // convert data objects to process variables
-        if (dataObjects != null) {
-            for (ValuedDataObject dataObject : dataObjects) {
-                variablesMap.put(dataObject.getName(), dataObject.getValue());
-            }
-        }
-        return variablesMap;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getLinkedProcessInstanceId() {
-        return linkedProcessInstanceId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getLinkedProcessInstanceType() {
-        return linkedProcessInstanceType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

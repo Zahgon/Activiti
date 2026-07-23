@@ -22,7 +22,8 @@ public abstract class TaskCandidateImpl implements TaskCandidate {
 
     private String taskId;
 
-    public TaskCandidateImpl() {}
+    public TaskCandidateImpl() {
+    }
 
     public TaskCandidateImpl(String taskId) {
         this.taskId = taskId;
@@ -30,6 +31,6 @@ public abstract class TaskCandidateImpl implements TaskCandidate {
 
     @Override
     public String getTaskId() {
-        return taskId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

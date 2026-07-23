@@ -19,14 +19,15 @@ import java.io.Serializable;
 import org.activiti.engine.ProcessEngineInfo;
 
 /**
-
  */
 public class ProcessEngineInfoImpl implements Serializable, ProcessEngineInfo {
 
     private static final long serialVersionUID = 1L;
 
     String name;
+
     String resourceUrl;
+
     String exception;
 
     public ProcessEngineInfoImpl(String name, String resourceUrl, String exception) {
@@ -36,14 +37,14 @@ public class ProcessEngineInfoImpl implements Serializable, ProcessEngineInfo {
     }
 
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getResourceUrl() {
-        return resourceUrl;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getException() {
-        return exception;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

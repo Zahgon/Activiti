@@ -26,24 +26,10 @@ public class VariableNameValidator {
     public static String regexPattern = "(?i)[a-z][a-z0-9_]*";
 
     public boolean validate(String name) {
-        if (StringUtils.hasLength(name)) {
-            if (Pattern.compile(regexPattern).matcher(name).matches()) {
-                return true;
-            }
-        }
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Set<String> validateVariables(Map<String, Object> variables) {
-        Set<String> mismatchedVars = new HashSet<>();
-        if (variables != null && !variables.isEmpty()) {
-            for (Map.Entry<String, Object> variable : variables.entrySet()) {
-                if (!validate(variable.getKey())) {
-                    mismatchedVars.add(variable.getKey());
-                }
-            }
-        }
-
-        return mismatchedVars;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

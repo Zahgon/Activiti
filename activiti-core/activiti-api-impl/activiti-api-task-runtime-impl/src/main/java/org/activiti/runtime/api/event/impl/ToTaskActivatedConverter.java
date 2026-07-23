@@ -30,13 +30,7 @@ public class ToTaskActivatedConverter implements EventConverter<TaskActivatedEve
 
     @Override
     public Optional<TaskActivatedEvent> from(ActivitiEntityEvent internalEvent) {
-        TaskActivatedEvent event = null;
-        if (isTaskEvent(internalEvent)) {
-            event = new TaskActivatedImpl(
-                taskConverter.from((org.activiti.engine.task.Task) internalEvent.getEntity())
-            );
-        }
-        return Optional.ofNullable(event);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private boolean isTaskEvent(ActivitiEntityEvent internal) {

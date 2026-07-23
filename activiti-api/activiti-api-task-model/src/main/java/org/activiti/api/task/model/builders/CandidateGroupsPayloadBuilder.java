@@ -22,27 +22,22 @@ import org.activiti.api.task.model.payloads.CandidateGroupsPayload;
 public class CandidateGroupsPayloadBuilder {
 
     private String taskId;
+
     private List<String> candidateGroups = new ArrayList<>();
 
     public CandidateGroupsPayloadBuilder withTaskId(String taskId) {
-        this.taskId = taskId;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CandidateGroupsPayloadBuilder withCandidateGroups(List<String> candidateGroups) {
-        if (candidateGroups == null) {
-            candidateGroups = new ArrayList<>();
-        }
-        this.candidateGroups = candidateGroups;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CandidateGroupsPayloadBuilder withCandidateGroup(String candidateGroup) {
-        this.candidateGroups.add(candidateGroup);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CandidateGroupsPayload build() {
-        return new CandidateGroupsPayload(taskId, candidateGroups);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

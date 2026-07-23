@@ -21,24 +21,22 @@ import org.activiti.api.process.model.payloads.DeleteProcessPayload;
 public class DeleteProcessPayloadBuilder {
 
     private String processInstanceId;
+
     private String reason;
 
     public DeleteProcessPayloadBuilder withProcessInstanceId(String processDefinitionId) {
-        this.processInstanceId = processDefinitionId;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public DeleteProcessPayloadBuilder withReason(String reason) {
-        this.reason = reason;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public DeleteProcessPayloadBuilder withProcessInstance(ProcessInstance processInstance) {
-        this.processInstanceId = processInstance.getId();
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public DeleteProcessPayload build() {
-        return new DeleteProcessPayload(processInstanceId, reason);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

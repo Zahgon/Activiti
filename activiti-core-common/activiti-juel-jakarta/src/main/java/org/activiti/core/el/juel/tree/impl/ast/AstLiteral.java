@@ -18,10 +18,10 @@ package org.activiti.core.el.juel.tree.impl.ast;
 public abstract class AstLiteral extends AstRightValue {
 
     public final int getCardinality() {
-        return 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public final AstNode getChild(int i) {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

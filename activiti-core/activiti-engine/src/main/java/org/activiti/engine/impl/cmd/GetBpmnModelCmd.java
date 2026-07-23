@@ -23,7 +23,6 @@ import org.activiti.engine.impl.interceptor.CommandContext;
 import org.activiti.engine.impl.util.ProcessDefinitionUtil;
 
 /**
-
  */
 public class GetBpmnModelCmd implements Command<BpmnModel>, Serializable {
 
@@ -36,10 +35,6 @@ public class GetBpmnModelCmd implements Command<BpmnModel>, Serializable {
     }
 
     public BpmnModel execute(CommandContext commandContext) {
-        if (processDefinitionId == null) {
-            throw new ActivitiIllegalArgumentException("processDefinitionId is null");
-        }
-
-        return ProcessDefinitionUtil.getBpmnModel(processDefinitionId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

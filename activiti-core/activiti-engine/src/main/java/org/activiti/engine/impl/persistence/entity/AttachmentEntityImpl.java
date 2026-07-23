@@ -22,7 +22,6 @@ import java.util.Map;
 import org.activiti.engine.api.internal.Internal;
 
 /**
-
  */
 @Internal
 @Deprecated
@@ -31,102 +30,109 @@ public class AttachmentEntityImpl extends AbstractEntity implements AttachmentEn
     private static final long serialVersionUID = 1L;
 
     protected String name;
+
     protected String description;
+
     protected String type;
+
     protected String taskId;
+
     protected String processInstanceId;
+
     protected String url;
+
     protected String contentId;
+
     protected ByteArrayEntity content;
+
     protected String userId;
+
     protected Date time;
 
-    public AttachmentEntityImpl() {}
+    public AttachmentEntityImpl() {
+    }
 
     public Object getPersistentState() {
-        Map<String, Object> persistentState = new HashMap<String, Object>();
-        persistentState.put("name", name);
-        persistentState.put("description", description);
-        return persistentState;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setName(String name) {
-        this.name = name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getDescription() {
-        return description;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDescription(String description) {
-        this.description = description;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getType() {
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setType(String type) {
-        this.type = type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getTaskId() {
-        return taskId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setTaskId(String taskId) {
-        this.taskId = taskId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getProcessInstanceId() {
-        return processInstanceId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setProcessInstanceId(String processInstanceId) {
-        this.processInstanceId = processInstanceId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getUrl() {
-        return url;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setUrl(String url) {
-        this.url = url;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getContentId() {
-        return contentId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setContentId(String contentId) {
-        this.contentId = contentId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ByteArrayEntity getContent() {
-        return content;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setContent(ByteArrayEntity content) {
-        this.content = content;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setUserId(String userId) {
-        this.userId = userId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getUserId() {
-        return userId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Date getTime() {
-        return time;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setTime(Date time) {
-        this.time = time;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

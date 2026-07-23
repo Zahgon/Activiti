@@ -24,25 +24,20 @@ import org.springframework.lang.NonNull;
 public class AuthenticationPrincipalGroupsProvider implements PrincipalGroupsProvider {
 
     private final GrantedAuthoritiesResolver grantedAuthoritiesResolver;
+
     private final GrantedAuthoritiesGroupsMapper grantedAuthoritiesGroupsMapper;
 
-    public AuthenticationPrincipalGroupsProvider(
-        @NonNull GrantedAuthoritiesResolver grantedAuthoritiesResolver,
-        @NonNull GrantedAuthoritiesGroupsMapper grantedAuthoritiesGroupsMapper
-    ) {
+    public AuthenticationPrincipalGroupsProvider(@NonNull GrantedAuthoritiesResolver grantedAuthoritiesResolver, @NonNull GrantedAuthoritiesGroupsMapper grantedAuthoritiesGroupsMapper) {
         this.grantedAuthoritiesResolver = grantedAuthoritiesResolver;
         this.grantedAuthoritiesGroupsMapper = grantedAuthoritiesGroupsMapper;
     }
 
     @Override
     public List<String> getGroups(@NonNull Principal principal) {
-        return Optional.of(principal)
-            .map(grantedAuthoritiesResolver::getAuthorities)
-            .map(grantedAuthoritiesGroupsMapper::getGroups)
-            .orElseThrow(this::securityException);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected SecurityException securityException() {
-        return new SecurityException("Invalid principal groups");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -26,11 +26,8 @@ import org.activiti.engine.impl.persistence.entity.data.AbstractDataManager;
 import org.activiti.engine.impl.persistence.entity.data.EventLogEntryDataManager;
 
 /**
-
  */
-public class MybatisEventLogEntryDataManager
-    extends AbstractDataManager<EventLogEntryEntity>
-    implements EventLogEntryDataManager {
+public class MybatisEventLogEntryDataManager extends AbstractDataManager<EventLogEntryEntity> implements EventLogEntryDataManager {
 
     public MybatisEventLogEntryDataManager(ProcessEngineConfigurationImpl processEngineConfiguration) {
         super(processEngineConfiguration);
@@ -38,41 +35,34 @@ public class MybatisEventLogEntryDataManager
 
     @Override
     public Class<? extends EventLogEntryEntity> getManagedEntityClass() {
-        return EventLogEntryEntityImpl.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public EventLogEntryEntity create() {
-        return new EventLogEntryEntityImpl();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("unchecked")
     public List<EventLogEntry> findAllEventLogEntries() {
-        return getDbSqlSession().selectList("selectAllEventLogEntries");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("unchecked")
     public List<EventLogEntry> findEventLogEntries(long startLogNr, long pageSize) {
-        Map<String, Object> params = new HashMap<String, Object>(2);
-        params.put("startLogNr", startLogNr);
-        if (pageSize > 0) {
-            params.put("endLogNr", startLogNr + pageSize + 1);
-        }
-        return getDbSqlSession().selectList("selectEventLogEntries", params);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("unchecked")
     public List<EventLogEntry> findEventLogEntriesByProcessInstanceId(String processInstanceId) {
-        Map<String, Object> params = new HashMap<String, Object>(2);
-        params.put("processInstanceId", processInstanceId);
-        return getDbSqlSession().selectList("selectEventLogEntriesByProcessInstanceId", params);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void deleteEventLogEntry(long logNr) {
-        getDbSqlSession().getSqlSession().delete("deleteEventLogEntry", logNr);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

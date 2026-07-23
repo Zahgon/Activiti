@@ -32,6 +32,6 @@ public class EndpointAutoConfiguration {
     @Bean
     @ConditionalOnAvailableEndpoint
     public ProcessEngineEndpoint processEngineEndpoint(ProcessEngine engine) {
-        return new ProcessEngineEndpoint(engine);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

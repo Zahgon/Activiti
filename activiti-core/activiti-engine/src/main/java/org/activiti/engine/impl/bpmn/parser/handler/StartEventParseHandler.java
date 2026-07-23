@@ -29,56 +29,17 @@ import org.activiti.engine.impl.util.CollectionUtil;
 import org.apache.commons.lang3.StringUtils;
 
 /**
-
-
  */
 public class StartEventParseHandler extends AbstractActivityBpmnParseHandler<StartEvent> {
 
     @Override
     public Class<? extends BaseElement> getHandledType() {
-        return StartEvent.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void executeParse(BpmnParse bpmnParse, StartEvent element) {
-        if (element.getSubProcess() != null && element.getSubProcess() instanceof EventSubProcess) {
-            if (CollectionUtil.isNotEmpty(element.getEventDefinitions())) {
-                EventDefinition eventDefinition = element.getEventDefinitions().getFirst();
-                if (eventDefinition instanceof MessageEventDefinition) {
-                    MessageEventDefinition messageDefinition = (MessageEventDefinition) eventDefinition;
-                    BpmnModel bpmnModel = bpmnParse.getBpmnModel();
-                    String messageRef = messageDefinition.getMessageRef();
-                    if (bpmnModel.containsMessageId(messageRef)) {
-                        Message message = bpmnModel.getMessage(messageRef);
-                        messageDefinition.setMessageRef(message.getName());
-                        messageDefinition.setExtensionElements(message.getExtensionElements());
-                    }
-                    element.setBehavior(
-                        bpmnParse
-                            .getActivityBehaviorFactory()
-                            .createEventSubProcessMessageStartEventActivityBehavior(element, messageDefinition)
-                    );
-                } else if (eventDefinition instanceof ErrorEventDefinition) {
-                    element.setBehavior(
-                        bpmnParse
-                            .getActivityBehaviorFactory()
-                            .createEventSubProcessErrorStartEventActivityBehavior(element)
-                    );
-                }
-            }
-        } else if (CollectionUtil.isEmpty(element.getEventDefinitions())) {
-            element.setBehavior(bpmnParse.getActivityBehaviorFactory().createNoneStartEventActivityBehavior(element));
-        }
-
-        if (
-            element.getSubProcess() == null &&
-            (CollectionUtil.isEmpty(element.getEventDefinitions()) ||
-                bpmnParse.getCurrentProcess().getInitialFlowElement() == null)
-        ) {
-            bpmnParse.getCurrentProcess().setInitialFlowElement(element);
-        }
-
-        checkStartFormKey(bpmnParse.getCurrentProcessDefinition(), element);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void checkStartFormKey(ProcessDefinitionEntity processDefinition, StartEvent startEvent) {

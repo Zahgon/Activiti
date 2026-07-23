@@ -23,16 +23,14 @@ public class ResumeProcessPayloadBuilder {
     private String processInstanceId;
 
     public ResumeProcessPayloadBuilder withProcessInstanceId(String processDefinitionId) {
-        this.processInstanceId = processDefinitionId;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ResumeProcessPayloadBuilder withProcessInstance(ProcessInstance processInstance) {
-        this.processInstanceId = processInstance.getId();
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ResumeProcessPayload build() {
-        return new ResumeProcessPayload(processInstanceId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

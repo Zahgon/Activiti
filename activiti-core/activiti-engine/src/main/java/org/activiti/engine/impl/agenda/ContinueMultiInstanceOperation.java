@@ -36,9 +36,6 @@ import org.slf4j.LoggerFactory;
  * Special operation when executing an instance of a multi-instance.
  * It's similar to the {@link ContinueProcessOperation}, but simpler, as it doesn't need to
  * cater for as many use cases.
- *
-
-
  */
 public class ContinueMultiInstanceOperation extends AbstractOperation {
 
@@ -50,80 +47,18 @@ public class ContinueMultiInstanceOperation extends AbstractOperation {
 
     @Override
     public void run() {
-        FlowElement currentFlowElement = getCurrentFlowElement(execution);
-        if (currentFlowElement instanceof FlowNode) {
-            continueThroughMultiInstanceFlowNode((FlowNode) currentFlowElement);
-        } else {
-            throw new RuntimeException(
-                "Programmatic error: no valid multi instance flow node, type: " + currentFlowElement + ". Halting."
-            );
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void continueThroughMultiInstanceFlowNode(FlowNode flowNode) {
-        if (!flowNode.isAsynchronous()) {
-            executeSynchronous(flowNode);
-        } else {
-            executeAsynchronous(flowNode);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void executeSynchronous(FlowNode flowNode) {
-        // Execution listener
-        if (CollectionUtil.isNotEmpty(flowNode.getExecutionListeners())) {
-            executeExecutionListeners(flowNode, ExecutionListener.EVENTNAME_START);
-        }
-
-        commandContext.getHistoryManager().recordActivityStart(execution);
-
-        // Execute actual behavior
-        ActivityBehavior activityBehavior = (ActivityBehavior) flowNode.getBehavior();
-        if (activityBehavior != null) {
-            logger.debug(
-                "Executing activityBehavior {} on activity '{}' with execution {}",
-                activityBehavior.getClass(),
-                flowNode.getId(),
-                execution.getId()
-            );
-
-            if (
-                Context.getProcessEngineConfiguration() != null &&
-                Context.getProcessEngineConfiguration().getEventDispatcher().isEnabled()
-            ) {
-                Context.getProcessEngineConfiguration()
-                    .getEventDispatcher()
-                    .dispatchEvent(
-                        ActivitiEventBuilder.createActivityEvent(
-                            ActivitiEventType.ACTIVITY_STARTED,
-                            execution,
-                            flowNode
-                        )
-                    );
-            }
-
-            try {
-                activityBehavior.execute(execution);
-            } catch (BpmnError error) {
-                // re-throw business fault so that it can be caught by an Error Intermediate Event or Error Event Sub-Process in the process
-                ErrorPropagation.propagateError(error, execution);
-            } catch (RuntimeException e) {
-                if (LogMDC.isMDCEnabled()) {
-                    LogMDC.putMDCExecution(execution);
-                }
-                throw e;
-            }
-        } else {
-            logger.debug("No activityBehavior on activity '{}' with execution {}", flowNode.getId(), execution.getId());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void executeAsynchronous(FlowNode flowNode) {
-        JobEntity job = commandContext.getJobManager().createAsyncJob(execution, flowNode.isExclusive());
-        Context.getProcessEngineConfiguration()
-            .getEventDispatcher()
-            .dispatchEvent(
-                ActivitiEventBuilder.createActivityEvent(ActivitiEventType.ACTIVITY_STARTED, execution, execution.getCurrentFlowElement())
-            );
-        commandContext.getJobManager().scheduleAsyncJob(job);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

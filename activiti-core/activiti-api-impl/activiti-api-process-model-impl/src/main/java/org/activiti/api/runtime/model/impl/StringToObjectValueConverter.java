@@ -29,10 +29,6 @@ public class StringToObjectValueConverter implements Converter<String, ObjectVal
 
     @Override
     public ObjectValue convert(String source) {
-        try {
-            return objectMapper.readValue(source, ObjectValue.class);
-        } catch (Exception cause) {
-            throw new RuntimeException(cause);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

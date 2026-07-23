@@ -27,49 +27,28 @@ import org.apache.ibatis.type.JdbcType;
 import org.apache.ibatis.type.TypeHandler;
 
 /**
-
  */
 public class IbatisVariableTypeHandler implements TypeHandler<VariableType> {
 
     protected VariableTypes variableTypes;
 
     public VariableType getResult(ResultSet rs, String columnName) throws SQLException {
-        String typeName = rs.getString(columnName);
-        VariableType type = getVariableTypes().getVariableType(typeName);
-        if (type == null && typeName != null) {
-            throw new ActivitiException("unknown variable type name " + typeName);
-        }
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public VariableType getResult(CallableStatement cs, int columnIndex) throws SQLException {
-        String typeName = cs.getString(columnIndex);
-        VariableType type = getVariableTypes().getVariableType(typeName);
-        if (type == null) {
-            throw new ActivitiException("unknown variable type name " + typeName);
-        }
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public void setParameter(PreparedStatement ps, int i, VariableType parameter, JdbcType jdbcType)
-        throws SQLException {
-        String typeName = parameter.getTypeName();
-        ps.setString(i, typeName);
+    public void setParameter(PreparedStatement ps, int i, VariableType parameter, JdbcType jdbcType) throws SQLException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected VariableTypes getVariableTypes() {
-        if (variableTypes == null) {
-            variableTypes = Context.getProcessEngineConfiguration().getVariableTypes();
-        }
-        return variableTypes;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public VariableType getResult(ResultSet resultSet, int columnIndex) throws SQLException {
-        String typeName = resultSet.getString(columnIndex);
-        VariableType type = getVariableTypes().getVariableType(typeName);
-        if (type == null) {
-            throw new ActivitiException("unknown variable type name " + typeName);
-        }
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

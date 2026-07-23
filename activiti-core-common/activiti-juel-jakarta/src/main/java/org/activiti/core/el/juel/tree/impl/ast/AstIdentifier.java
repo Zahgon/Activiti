@@ -33,7 +33,9 @@ import org.activiti.core.el.juel.tree.IdentifierNode;
 public class AstIdentifier extends AstNode implements IdentifierNode {
 
     private final String name;
+
     private final int index;
+
     private final boolean ignoreReturnType;
 
     public AstIdentifier(String name, int index) {
@@ -47,196 +49,73 @@ public class AstIdentifier extends AstNode implements IdentifierNode {
     }
 
     public Class<?> getType(Bindings bindings, ELContext context) {
-        ValueExpression expression = bindings.getVariable(index);
-        if (expression != null) {
-            return expression.getType(context);
-        }
-        context.setPropertyResolved(false);
-        Class<?> result = context.getELResolver().getType(context, null, name);
-        if (!context.isPropertyResolved()) {
-            throw new PropertyNotFoundException(LocalMessages.get("error.identifier.property.notfound", name));
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isLeftValue() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isMethodInvocation() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isLiteralText() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ValueReference getValueReference(Bindings bindings, ELContext context) {
-        ValueExpression expression = bindings.getVariable(index);
-        if (expression != null) {
-            return expression.getValueReference(context);
-        }
-        return new ValueReference(null, name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Object eval(Bindings bindings, ELContext context) {
-        ValueExpression expression = bindings.getVariable(index);
-        if (expression != null) {
-            return expression.getValue(context);
-        }
-        context.setPropertyResolved(false);
-        Object result = context.getELResolver().getValue(context, null, name);
-        if (!context.isPropertyResolved()) {
-            throw new PropertyNotFoundException(LocalMessages.get("error.identifier.property.notfound", name));
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setValue(Bindings bindings, ELContext context, Object value) {
-        ValueExpression expression = bindings.getVariable(index);
-        if (expression != null) {
-            expression.setValue(context, value);
-            return;
-        }
-        context.setPropertyResolved(false);
-        Class<?> type = context.getELResolver().getType(context, null, name);
-        if (context.isPropertyResolved()) {
-            if (type != null && (value != null || type.isPrimitive())) {
-                value = bindings.convert(value, type);
-            }
-            context.setPropertyResolved(false);
-        }
-        context.getELResolver().setValue(context, null, name, value);
-        if (!context.isPropertyResolved()) {
-            throw new PropertyNotFoundException(LocalMessages.get("error.identifier.property.notfound", name));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isReadOnly(Bindings bindings, ELContext context) {
-        ValueExpression expression = bindings.getVariable(index);
-        if (expression != null) {
-            return expression.isReadOnly(context);
-        }
-        context.setPropertyResolved(false);
-        boolean result = context.getELResolver().isReadOnly(context, null, name);
-        if (!context.isPropertyResolved()) {
-            throw new PropertyNotFoundException(LocalMessages.get("error.identifier.property.notfound", name));
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    protected MethodExpression getMethodExpression(
-        Bindings bindings,
-        ELContext context,
-        Class<?> returnType,
-        Class<?>[] paramTypes
-    ) {
-        Object value = eval(bindings, context);
-        if (value == null) {
-            throw new MethodNotFoundException(LocalMessages.get("error.identifier.method.notfound", name));
-        }
-        if (value instanceof Method) {
-            final Method method = findAccessibleMethod((Method) value);
-            if (method == null) {
-                throw new MethodNotFoundException(LocalMessages.get("error.identifier.method.notfound", name));
-            }
-            if (!ignoreReturnType && returnType != null && !returnType.isAssignableFrom(method.getReturnType())) {
-                throw new MethodNotFoundException(
-                    LocalMessages.get("error.identifier.method.returntype", method.getReturnType(), name, returnType)
-                );
-            }
-            if (!Arrays.equals(method.getParameterTypes(), paramTypes)) {
-                throw new MethodNotFoundException(LocalMessages.get("error.identifier.method.notfound", name));
-            }
-            return new MethodExpression() {
-                private static final long serialVersionUID = 1L;
-
-                @Override
-                public boolean isLiteralText() {
-                    return false;
-                }
-
-                @Override
-                public String getExpressionString() {
-                    return null;
-                }
-
-                @Override
-                public int hashCode() {
-                    return 0;
-                }
-
-                @Override
-                public boolean equals(Object obj) {
-                    return obj == this;
-                }
-
-                @Override
-                public Object invoke(ELContext context, Object[] params) {
-                    try {
-                        return method.invoke(null, params);
-                    } catch (IllegalAccessException e) {
-                        throw new ELException(LocalMessages.get("error.identifier.method.access", name));
-                    } catch (IllegalArgumentException e) {
-                        throw new ELException(LocalMessages.get("error.identifier.method.invocation", name, e));
-                    } catch (InvocationTargetException e) {
-                        throw new ELException(
-                            LocalMessages.get("error.identifier.method.invocation", name, e.getCause())
-                        );
-                    }
-                }
-
-                @Override
-                public MethodInfo getMethodInfo(ELContext context) {
-                    return new MethodInfo(method.getName(), method.getReturnType(), method.getParameterTypes());
-                }
-            };
-        } else if (value instanceof MethodExpression) {
-            return (MethodExpression) value;
-        }
-        throw new MethodNotFoundException(
-            LocalMessages.get("error.identifier.method.notamethod", name, value.getClass())
-        );
+    protected MethodExpression getMethodExpression(Bindings bindings, ELContext context, Class<?> returnType, Class<?>[] paramTypes) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public MethodInfo getMethodInfo(Bindings bindings, ELContext context, Class<?> returnType, Class<?>[] paramTypes) {
-        return getMethodExpression(bindings, context, returnType, paramTypes).getMethodInfo(context);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public Object invoke(
-        Bindings bindings,
-        ELContext context,
-        Class<?> returnType,
-        Class<?>[] paramTypes,
-        Object[] params
-    ) {
-        return getMethodExpression(bindings, context, returnType, paramTypes).invoke(context, params);
+    public Object invoke(Bindings bindings, ELContext context, Class<?> returnType, Class<?>[] paramTypes, Object[] params) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void appendStructure(StringBuilder b, Bindings bindings) {
-        b.append(bindings != null && bindings.isVariableBound(index) ? "<var>" : name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getIndex() {
-        return index;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getCardinality() {
-        return 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public AstNode getChild(int i) {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

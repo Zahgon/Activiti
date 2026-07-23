@@ -21,8 +21,11 @@ import org.activiti.bpmn.model.GraphicInfo;
 public class Problem {
 
     protected String errorMessage;
+
     protected String resource;
+
     protected int line;
+
     protected int column;
 
     public Problem(String errorMessage, String localName, int lineNumber, int columnNumber) {
@@ -46,6 +49,6 @@ public class Problem {
     }
 
     public String toString() {
-        return errorMessage + (resource != null ? " | " + resource : "") + " | line " + line + " | column " + column;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

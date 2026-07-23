@@ -33,35 +33,22 @@ public class ScriptExecutionListener implements ExecutionListener {
 
     @Override
     public void notify(DelegateExecution execution) {
-        validateParameters();
-
-        ScriptingEngines scriptingEngines = Context.getProcessEngineConfiguration().getScriptingEngines();
-        Object result = scriptingEngines.evaluate(script.getExpressionText(), language.getExpressionText(), execution);
-
-        if (resultVariable != null) {
-            execution.setVariable(resultVariable.getExpressionText(), result);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void validateParameters() {
-        if (script == null) {
-            throw new IllegalArgumentException("The field 'script' should be set on the ExecutionListener");
-        }
-
-        if (language == null) {
-            throw new IllegalArgumentException("The field 'language' should be set on the ExecutionListener");
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setScript(Expression script) {
-        this.script = script;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setLanguage(Expression language) {
-        this.language = language;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setResultVariable(Expression resultVariable) {
-        this.resultVariable = resultVariable;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

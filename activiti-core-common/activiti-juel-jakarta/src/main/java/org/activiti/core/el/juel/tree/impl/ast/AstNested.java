@@ -28,26 +28,24 @@ public final class AstNested extends AstRightValue {
 
     @Override
     public Object eval(Bindings bindings, ELContext context) {
-        return child.eval(bindings, context);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "(...)";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void appendStructure(StringBuilder b, Bindings bindings) {
-        b.append("(");
-        child.appendStructure(b, bindings);
-        b.append(")");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getCardinality() {
-        return 1;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public AstNode getChild(int i) {
-        return i == 0 ? child : null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

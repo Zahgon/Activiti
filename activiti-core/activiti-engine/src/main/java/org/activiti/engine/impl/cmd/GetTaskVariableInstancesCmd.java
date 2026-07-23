@@ -30,8 +30,11 @@ import org.activiti.engine.task.Task;
 public class GetTaskVariableInstancesCmd implements Command<Map<String, VariableInstance>>, Serializable {
 
     private static final long serialVersionUID = 1L;
+
     protected String taskId;
+
     protected Collection<String> variableNames;
+
     protected boolean isLocal;
 
     public GetTaskVariableInstancesCmd(String taskId, Collection<String> variableNames, boolean isLocal) {
@@ -42,39 +45,6 @@ public class GetTaskVariableInstancesCmd implements Command<Map<String, Variable
 
     @Override
     public Map<String, VariableInstance> execute(CommandContext commandContext) {
-        if (taskId == null) {
-            throw new ActivitiIllegalArgumentException("taskId is null");
-        }
-
-        TaskEntity task = commandContext.getTaskEntityManager().findById(taskId);
-
-        if (task == null) {
-            throw new ActivitiObjectNotFoundException("task " + taskId + " doesn't exist", Task.class);
-        }
-
-        Map<String, VariableInstance> variables = null;
-        if (variableNames == null) {
-            if (isLocal) {
-                variables = task.getVariableInstancesLocal();
-            } else {
-                variables = task.getVariableInstances();
-            }
-        } else {
-            if (isLocal) {
-                variables = task.getVariableInstancesLocal(variableNames, false);
-            } else {
-                variables = task.getVariableInstances(variableNames, false);
-            }
-        }
-
-        if (variables != null) {
-            for (Entry<String, VariableInstance> entry : variables.entrySet()) {
-                if (entry.getValue() != null) {
-                    entry.getValue().getValue();
-                }
-            }
-        }
-
-        return variables;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

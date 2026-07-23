@@ -25,7 +25,6 @@ import org.activiti.engine.impl.persistence.entity.data.AbstractDataManager;
 import org.activiti.engine.impl.persistence.entity.data.ResourceDataManager;
 
 /**
-
  */
 public class MybatisResourceDataManager extends AbstractDataManager<ResourceEntity> implements ResourceDataManager {
 
@@ -35,30 +34,27 @@ public class MybatisResourceDataManager extends AbstractDataManager<ResourceEnti
 
     @Override
     public Class<? extends ResourceEntity> getManagedEntityClass() {
-        return ResourceEntityImpl.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ResourceEntity create() {
-        return new ResourceEntityImpl();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void deleteResourcesByDeploymentId(String deploymentId) {
-        getDbSqlSession().delete("deleteResourcesByDeploymentId", deploymentId, ResourceEntityImpl.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ResourceEntity findResourceByDeploymentIdAndResourceName(String deploymentId, String resourceName) {
-        Map<String, Object> params = new HashMap<String, Object>();
-        params.put("deploymentId", deploymentId);
-        params.put("resourceName", resourceName);
-        return (ResourceEntity) getDbSqlSession().selectOne("selectResourceByDeploymentIdAndResourceName", params);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("unchecked")
     public List<ResourceEntity> findResourcesByDeploymentId(String deploymentId) {
-        return getDbSqlSession().selectList("selectResourcesByDeploymentId", deploymentId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

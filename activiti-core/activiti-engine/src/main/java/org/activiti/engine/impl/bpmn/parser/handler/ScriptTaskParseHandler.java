@@ -23,21 +23,16 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
-
  */
 public class ScriptTaskParseHandler extends AbstractActivityBpmnParseHandler<ScriptTask> {
 
     private static final Logger logger = LoggerFactory.getLogger(ScriptTaskParseHandler.class);
 
     public Class<? extends BaseElement> getHandledType() {
-        return ScriptTask.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void executeParse(BpmnParse bpmnParse, ScriptTask scriptTask) {
-        if (StringUtils.isEmpty(scriptTask.getScript())) {
-            logger.warn("No script provided for scriptTask " + scriptTask.getId());
-        }
-
-        scriptTask.setBehavior(bpmnParse.getActivityBehaviorFactory().createScriptTaskActivityBehavior(scriptTask));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -27,151 +27,76 @@ import org.activiti.engine.impl.persistence.entity.data.DataManager;
 import org.activiti.engine.impl.persistence.entity.data.HistoricVariableInstanceDataManager;
 
 /**
-
-
  */
-public class HistoricVariableInstanceEntityManagerImpl
-    extends AbstractEntityManager<HistoricVariableInstanceEntity>
-    implements HistoricVariableInstanceEntityManager {
+public class HistoricVariableInstanceEntityManagerImpl extends AbstractEntityManager<HistoricVariableInstanceEntity> implements HistoricVariableInstanceEntityManager {
 
     protected HistoricVariableInstanceDataManager historicVariableInstanceDataManager;
 
-    public HistoricVariableInstanceEntityManagerImpl(
-        ProcessEngineConfigurationImpl processEngineConfiguration,
-        HistoricVariableInstanceDataManager historicVariableInstanceDataManager
-    ) {
+    public HistoricVariableInstanceEntityManagerImpl(ProcessEngineConfigurationImpl processEngineConfiguration, HistoricVariableInstanceDataManager historicVariableInstanceDataManager) {
         super(processEngineConfiguration);
         this.historicVariableInstanceDataManager = historicVariableInstanceDataManager;
     }
 
     @Override
     protected DataManager<HistoricVariableInstanceEntity> getDataManager() {
-        return historicVariableInstanceDataManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public HistoricVariableInstanceEntity copyAndInsert(VariableInstanceEntity variableInstance) {
-        HistoricVariableInstanceEntity historicVariableInstance = historicVariableInstanceDataManager.create();
-        historicVariableInstance.setId(variableInstance.getId());
-        historicVariableInstance.setProcessInstanceId(variableInstance.getProcessInstanceId());
-        historicVariableInstance.setExecutionId(variableInstance.getExecutionId());
-        historicVariableInstance.setTaskId(variableInstance.getTaskId());
-        historicVariableInstance.setRevision(variableInstance.getRevision());
-        historicVariableInstance.setName(variableInstance.getName());
-        historicVariableInstance.setVariableType(variableInstance.getType());
-
-        copyVariableValue(historicVariableInstance, variableInstance);
-
-        Date time = getClock().getCurrentTime();
-        historicVariableInstance.setCreateTime(time);
-        historicVariableInstance.setLastUpdatedTime(time);
-
-        insert(historicVariableInstance);
-
-        return historicVariableInstance;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public void copyVariableValue(
-        HistoricVariableInstanceEntity historicVariableInstance,
-        VariableInstanceEntity variableInstance
-    ) {
-        historicVariableInstance.setTextValue(variableInstance.getTextValue());
-        historicVariableInstance.setTextValue2(variableInstance.getTextValue2());
-        historicVariableInstance.setDoubleValue(variableInstance.getDoubleValue());
-        historicVariableInstance.setLongValue(variableInstance.getLongValue());
-
-        historicVariableInstance.setVariableType(variableInstance.getType());
-        if (variableInstance.getByteArrayRef() != null) {
-            historicVariableInstance.setBytes(variableInstance.getBytes());
-        }
-
-        historicVariableInstance.setLastUpdatedTime(getClock().getCurrentTime());
+    public void copyVariableValue(HistoricVariableInstanceEntity historicVariableInstance, VariableInstanceEntity variableInstance) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void delete(HistoricVariableInstanceEntity entity, boolean fireDeleteEvent) {
-        super.delete(entity, fireDeleteEvent);
-
-        if (entity.getByteArrayRef() != null) {
-            entity.getByteArrayRef().delete();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void deleteHistoricVariableInstanceByProcessInstanceId(final String historicProcessInstanceId) {
-        if (getHistoryManager().isHistoryLevelAtLeast(HistoryLevel.ACTIVITY)) {
-            List<HistoricVariableInstanceEntity> historicProcessVariables =
-                historicVariableInstanceDataManager.findHistoricVariableInstancesByProcessInstanceId(
-                    historicProcessInstanceId
-                );
-            for (HistoricVariableInstanceEntity historicProcessVariable : historicProcessVariables) {
-                delete(historicProcessVariable);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public long findHistoricVariableInstanceCountByQueryCriteria(
-        HistoricVariableInstanceQueryImpl historicProcessVariableQuery
-    ) {
-        return historicVariableInstanceDataManager.findHistoricVariableInstanceCountByQueryCriteria(
-            historicProcessVariableQuery
-        );
+    public long findHistoricVariableInstanceCountByQueryCriteria(HistoricVariableInstanceQueryImpl historicProcessVariableQuery) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public List<HistoricVariableInstance> findHistoricVariableInstancesByQueryCriteria(
-        HistoricVariableInstanceQueryImpl historicProcessVariableQuery,
-        Page page
-    ) {
-        return historicVariableInstanceDataManager.findHistoricVariableInstancesByQueryCriteria(
-            historicProcessVariableQuery,
-            page
-        );
+    public List<HistoricVariableInstance> findHistoricVariableInstancesByQueryCriteria(HistoricVariableInstanceQueryImpl historicProcessVariableQuery, Page page) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public HistoricVariableInstanceEntity findHistoricVariableInstanceByVariableInstanceId(String variableInstanceId) {
-        return historicVariableInstanceDataManager.findHistoricVariableInstanceByVariableInstanceId(variableInstanceId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void deleteHistoricVariableInstancesByTaskId(String taskId) {
-        if (getHistoryManager().isHistoryLevelAtLeast(HistoryLevel.ACTIVITY)) {
-            List<HistoricVariableInstanceEntity> historicProcessVariables =
-                historicVariableInstanceDataManager.findHistoricVariableInstancesByTaskId(taskId);
-            for (HistoricVariableInstanceEntity historicProcessVariable : historicProcessVariables) {
-                delete((HistoricVariableInstanceEntity) historicProcessVariable);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public List<HistoricVariableInstance> findHistoricVariableInstancesByNativeQuery(
-        Map<String, Object> parameterMap,
-        int firstResult,
-        int maxResults
-    ) {
-        return historicVariableInstanceDataManager.findHistoricVariableInstancesByNativeQuery(
-            parameterMap,
-            firstResult,
-            maxResults
-        );
+    public List<HistoricVariableInstance> findHistoricVariableInstancesByNativeQuery(Map<String, Object> parameterMap, int firstResult, int maxResults) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long findHistoricVariableInstanceCountByNativeQuery(Map<String, Object> parameterMap) {
-        return historicVariableInstanceDataManager.findHistoricVariableInstanceCountByNativeQuery(parameterMap);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public HistoricVariableInstanceDataManager getHistoricVariableInstanceDataManager() {
-        return historicVariableInstanceDataManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public void setHistoricVariableInstanceDataManager(
-        HistoricVariableInstanceDataManager historicVariableInstanceDataManager
-    ) {
-        this.historicVariableInstanceDataManager = historicVariableInstanceDataManager;
+    public void setHistoricVariableInstanceDataManager(HistoricVariableInstanceDataManager historicVariableInstanceDataManager) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

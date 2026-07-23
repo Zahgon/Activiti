@@ -29,29 +29,18 @@ public class SequenceFlowTakenListenerDelegate implements ActivitiEventListener 
 
     private ToSequenceFlowTakenConverter converter;
 
-    public SequenceFlowTakenListenerDelegate(
-        List<BPMNElementEventListener<BPMNSequenceFlowTakenEvent>> listeners,
-        ToSequenceFlowTakenConverter converter
-    ) {
+    public SequenceFlowTakenListenerDelegate(List<BPMNElementEventListener<BPMNSequenceFlowTakenEvent>> listeners, ToSequenceFlowTakenConverter converter) {
         this.listeners = listeners;
         this.converter = converter;
     }
 
     @Override
     public void onEvent(ActivitiEvent event) {
-        if (event instanceof ActivitiSequenceFlowTakenEvent) {
-            converter
-                .from((ActivitiSequenceFlowTakenEvent) event)
-                .ifPresent(convertedEvent -> {
-                    for (BPMNElementEventListener<BPMNSequenceFlowTakenEvent> listener : listeners) {
-                        listener.onEvent(convertedEvent);
-                    }
-                });
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isFailOnException() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

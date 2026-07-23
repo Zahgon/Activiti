@@ -16,16 +16,19 @@
 package org.activiti.engine.impl.db;
 
 /**
-
  */
 public class ListQueryParameterObject {
 
     protected int maxResults = Integer.MAX_VALUE;
+
     protected int firstResult;
+
     protected Object parameter;
+
     protected String databaseType;
 
-    public ListQueryParameterObject() {}
+    public ListQueryParameterObject() {
+    }
 
     public ListQueryParameterObject(Object parameter, int firstResult, int maxResults) {
         this.parameter = parameter;
@@ -34,54 +37,50 @@ public class ListQueryParameterObject {
     }
 
     public int getFirstResult() {
-        return firstResult;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getFirstRow() {
-        return firstResult + 1;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getLastRow() {
-        if (maxResults == Integer.MAX_VALUE) {
-            return maxResults;
-        }
-        return firstResult + maxResults + 1;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getMaxResults() {
-        return maxResults;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Object getParameter() {
-        return parameter;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setFirstResult(int firstResult) {
-        this.firstResult = firstResult;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setMaxResults(int maxResults) {
-        this.maxResults = maxResults;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setParameter(Object parameter) {
-        this.parameter = parameter;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getOrderBy() {
-        // the default order column
-        return "RES.ID_ asc";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getOrderByColumns() {
-        return getOrderBy();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDatabaseType(String databaseType) {
-        this.databaseType = databaseType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getDatabaseType() {
-        return databaseType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

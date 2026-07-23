@@ -27,12 +27,6 @@ public class EphemeralVariableResolver {
     }
 
     boolean isEphemeralVariable(ActivitiVariableEvent internalEvent) {
-        return (
-            !internalEvent.isTaskVariable() &&
-            processExtensionService.hasEphemeralVariable(
-                internalEvent.getProcessDefinitionId(),
-                internalEvent.getVariableName()
-            )
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

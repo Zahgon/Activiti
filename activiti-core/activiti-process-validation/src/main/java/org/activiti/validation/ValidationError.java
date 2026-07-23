@@ -48,155 +48,103 @@ public class ValidationError {
     protected Map<String, String> params = new HashMap<>();
 
     public String getValidatorSetName() {
-        return validatorSetName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setValidatorSetName(String validatorSetName) {
-        this.validatorSetName = validatorSetName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getProblem() {
-        return problem;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setProblem(String problem) {
-        this.problem = problem;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getDefaultDescription() {
-        return defaultDescription;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDefaultDescription(String defaultDescription) {
-        this.defaultDescription = defaultDescription;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getProcessDefinitionId() {
-        return processDefinitionId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setProcessDefinitionId(String processDefinitionId) {
-        this.processDefinitionId = processDefinitionId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getProcessDefinitionName() {
-        return processDefinitionName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setProcessDefinitionName(String processDefinitionName) {
-        this.processDefinitionName = processDefinitionName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getXmlLineNumber() {
-        return xmlLineNumber;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setXmlLineNumber(int xmlLineNumber) {
-        this.xmlLineNumber = xmlLineNumber;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getXmlColumnNumber() {
-        return xmlColumnNumber;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setXmlColumnNumber(int xmlColumnNumber) {
-        this.xmlColumnNumber = xmlColumnNumber;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getActivityId() {
-        return activityId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setActivityId(String activityId) {
-        this.activityId = activityId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getActivityName() {
-        return activityName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setActivityName(String activityName) {
-        this.activityName = activityName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isWarning() {
-        return isWarning;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setWarning(boolean isWarning) {
-        this.isWarning = isWarning;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getKey() {
-        return key;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setKey(String key) {
-        this.key = key;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Map<String, String> getParams() {
-        return params;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setParams(Map<String, String> params) {
-        this.params = params;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        StringBuilder strb = new StringBuilder();
-        strb.append("[Validation set: '" + validatorSetName + "' | Problem: '" + problem + "'] : ");
-        strb.append(defaultDescription);
-        strb.append(" - [Extra info : ");
-        boolean extraInfoAlreadyPresent = false;
-        if (processDefinitionId != null) {
-            strb.append("processDefinitionId = " + processDefinitionId);
-            extraInfoAlreadyPresent = true;
-        }
-        if (processDefinitionName != null) {
-            if (extraInfoAlreadyPresent) {
-                strb.append(" | ");
-            }
-            strb.append("processDefinitionName = " + processDefinitionName + " | ");
-            extraInfoAlreadyPresent = true;
-        }
-        if (activityId != null) {
-            if (extraInfoAlreadyPresent) {
-                strb.append(" | ");
-            }
-            strb.append("id = " + activityId + " | ");
-            extraInfoAlreadyPresent = true;
-        }
-        if (activityName != null) {
-            if (extraInfoAlreadyPresent) {
-                strb.append(" | ");
-            }
-            strb.append("activityName = " + activityName + " | ");
-            extraInfoAlreadyPresent = true;
-        }
-        if (xmlLineNumber > 0 && xmlColumnNumber > 0) {
-            strb.append(" ( line: " + xmlLineNumber + ", column: " + xmlColumnNumber + ")");
-        }
-        if (key != null) {
-            if (extraInfoAlreadyPresent) {
-                strb.append(" | ");
-            }
-            strb.append(" ( key: " + key + " )");
-            extraInfoAlreadyPresent = true;
-        }
-        if (params != null && !params.isEmpty()) {
-            if (extraInfoAlreadyPresent) {
-                strb.append(" | ");
-            }
-            strb.append(" ( ");
-            for (Map.Entry<String, String> param : params.entrySet()) {
-                strb.append(param.getKey() + " = " + param.getValue() + " | ");
-            }
-            strb.append(")");
-            extraInfoAlreadyPresent = true;
-        }
-        strb.append("]");
-        return strb.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

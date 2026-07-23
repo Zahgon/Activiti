@@ -44,15 +44,10 @@ import org.activiti.engine.impl.persistence.entity.data.impl.cachematcher.Signal
 import org.activiti.engine.impl.persistence.entity.data.impl.cachematcher.SignalEventSubscriptionByProcInstAndEventNameMatcher;
 
 /**
-
  */
-public class MybatisEventSubscriptionDataManager
-    extends AbstractDataManager<EventSubscriptionEntity>
-    implements EventSubscriptionDataManager {
+public class MybatisEventSubscriptionDataManager extends AbstractDataManager<EventSubscriptionEntity> implements EventSubscriptionDataManager {
 
-    private static List<Class<? extends EventSubscriptionEntity>> ENTITY_SUBCLASSES = new ArrayList<
-        Class<? extends EventSubscriptionEntity>
-    >();
+    private static List<Class<? extends EventSubscriptionEntity>> ENTITY_SUBCLASSES = new ArrayList<Class<? extends EventSubscriptionEntity>>();
 
     static {
         ENTITY_SUBCLASSES.add(MessageEventSubscriptionEntityImpl.class);
@@ -60,29 +55,21 @@ public class MybatisEventSubscriptionDataManager
         ENTITY_SUBCLASSES.add(CompensateEventSubscriptionEntityImpl.class);
     }
 
-    protected CachedEntityMatcher<EventSubscriptionEntity> eventSubscriptionsByNameMatcher =
-        new EventSubscriptionsByNameMatcher();
+    protected CachedEntityMatcher<EventSubscriptionEntity> eventSubscriptionsByNameMatcher = new EventSubscriptionsByNameMatcher();
 
-    protected CachedEntityMatcher<EventSubscriptionEntity> eventSubscritionsByExecutionIdMatcher =
-        new EventSubscriptionsByExecutionIdMatcher();
+    protected CachedEntityMatcher<EventSubscriptionEntity> eventSubscritionsByExecutionIdMatcher = new EventSubscriptionsByExecutionIdMatcher();
 
-    protected CachedEntityMatcher<EventSubscriptionEntity> eventSubscriptionsByProcInstTypeAndActivityMatcher =
-        new EventSubscriptionsByProcInstTypeAndActivityMatcher();
+    protected CachedEntityMatcher<EventSubscriptionEntity> eventSubscriptionsByProcInstTypeAndActivityMatcher = new EventSubscriptionsByProcInstTypeAndActivityMatcher();
 
-    protected CachedEntityMatcher<EventSubscriptionEntity> eventSubscriptionsByExecutionAndTypeMatcher =
-        new EventSubscriptionsByExecutionAndTypeMatcher();
+    protected CachedEntityMatcher<EventSubscriptionEntity> eventSubscriptionsByExecutionAndTypeMatcher = new EventSubscriptionsByExecutionAndTypeMatcher();
 
-    protected CachedEntityMatcher<EventSubscriptionEntity> signalEventSubscriptionByNameAndExecutionMatcher =
-        new SignalEventSubscriptionByNameAndExecutionMatcher();
+    protected CachedEntityMatcher<EventSubscriptionEntity> signalEventSubscriptionByNameAndExecutionMatcher = new SignalEventSubscriptionByNameAndExecutionMatcher();
 
-    protected CachedEntityMatcher<EventSubscriptionEntity> signalEventSubscriptionByProcInstAndEventNameMatcher =
-        new SignalEventSubscriptionByProcInstAndEventNameMatcher();
+    protected CachedEntityMatcher<EventSubscriptionEntity> signalEventSubscriptionByProcInstAndEventNameMatcher = new SignalEventSubscriptionByProcInstAndEventNameMatcher();
 
-    protected CachedEntityMatcher<EventSubscriptionEntity> signalEventSubscriptionByEventNameMatcher =
-        new SignalEventSubscriptionByEventNameMatcher();
+    protected CachedEntityMatcher<EventSubscriptionEntity> signalEventSubscriptionByEventNameMatcher = new SignalEventSubscriptionByEventNameMatcher();
 
-    protected CachedEntityMatcher<EventSubscriptionEntity> messageEventSubscriptionsByProcInstAndEventNameMatcher =
-        new MessageEventSubscriptionsByProcInstAndEventNameMatcher();
+    protected CachedEntityMatcher<EventSubscriptionEntity> messageEventSubscriptionsByProcInstAndEventNameMatcher = new MessageEventSubscriptionsByProcInstAndEventNameMatcher();
 
     public MybatisEventSubscriptionDataManager(ProcessEngineConfigurationImpl processEngineConfiguration) {
         super(processEngineConfiguration);
@@ -90,269 +77,127 @@ public class MybatisEventSubscriptionDataManager
 
     @Override
     public Class<? extends EventSubscriptionEntity> getManagedEntityClass() {
-        return EventSubscriptionEntityImpl.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<Class<? extends EventSubscriptionEntity>> getManagedEntitySubClasses() {
-        return ENTITY_SUBCLASSES;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public EventSubscriptionEntity create() {
-        // only allowed to create subclasses
-        throw new UnsupportedOperationException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public CompensateEventSubscriptionEntity createCompensateEventSubscription() {
-        return new CompensateEventSubscriptionEntityImpl();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public MessageEventSubscriptionEntity createMessageEventSubscription() {
-        return new MessageEventSubscriptionEntityImpl();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SignalEventSubscriptionEntity createSignalEventSubscription() {
-        return new SignalEventSubscriptionEntityImpl();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long findEventSubscriptionCountByQueryCriteria(EventSubscriptionQueryImpl eventSubscriptionQueryImpl) {
-        final String query = "selectEventSubscriptionCountByQueryCriteria";
-        return (Long) getDbSqlSession().selectOne(query, eventSubscriptionQueryImpl);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("unchecked")
-    public List<EventSubscriptionEntity> findEventSubscriptionsByQueryCriteria(
-        EventSubscriptionQueryImpl eventSubscriptionQueryImpl,
-        Page page
-    ) {
-        final String query = "selectEventSubscriptionByQueryCriteria";
-        return getDbSqlSession().selectList(query, eventSubscriptionQueryImpl, page);
+    public List<EventSubscriptionEntity> findEventSubscriptionsByQueryCriteria(EventSubscriptionQueryImpl eventSubscriptionQueryImpl, Page page) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public List<MessageEventSubscriptionEntity> findMessageEventSubscriptionsByProcessInstanceAndEventName(
-        final String processInstanceId,
-        final String eventName
-    ) {
-        Map<String, String> params = new HashMap<String, String>();
-        params.put("processInstanceId", processInstanceId);
-        params.put("eventName", eventName);
-        return toMessageEventSubscriptionEntityList(
-            getList(
-                "selectMessageEventSubscriptionsByProcessInstanceAndEventName",
-                params,
-                messageEventSubscriptionsByProcInstAndEventNameMatcher,
-                true
-            )
-        );
+    public List<MessageEventSubscriptionEntity> findMessageEventSubscriptionsByProcessInstanceAndEventName(final String processInstanceId, final String eventName) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public List<SignalEventSubscriptionEntity> findSignalEventSubscriptionsByEventName(
-        final String eventName,
-        final String tenantId
-    ) {
-        final String query = "selectSignalEventSubscriptionsByEventName";
-
-        final Map<String, String> params = new HashMap<String, String>();
-        params.put("eventName", eventName);
-        if (tenantId != null && !tenantId.equals(ProcessEngineConfiguration.NO_TENANT_ID)) {
-            params.put("tenantId", tenantId);
-        }
-
-        List<EventSubscriptionEntity> result = getList(query, params, signalEventSubscriptionByEventNameMatcher, true);
-        return toSignalEventSubscriptionEntityList(result);
+    public List<SignalEventSubscriptionEntity> findSignalEventSubscriptionsByEventName(final String eventName, final String tenantId) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public List<SignalEventSubscriptionEntity> findSignalEventSubscriptionsByProcessInstanceAndEventName(
-        final String processInstanceId,
-        final String eventName
-    ) {
-        final String query = "selectSignalEventSubscriptionsByProcessInstanceAndEventName";
-        Map<String, String> params = new HashMap<String, String>();
-        params.put("processInstanceId", processInstanceId);
-        params.put("eventName", eventName);
-        return toSignalEventSubscriptionEntityList(
-            getList(query, params, signalEventSubscriptionByProcInstAndEventNameMatcher, true)
-        );
+    public List<SignalEventSubscriptionEntity> findSignalEventSubscriptionsByProcessInstanceAndEventName(final String processInstanceId, final String eventName) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public List<SignalEventSubscriptionEntity> findSignalEventSubscriptionsByNameAndExecution(
-        final String name,
-        final String executionId
-    ) {
-        Map<String, String> params = new HashMap<String, String>();
-        params.put("executionId", executionId);
-        params.put("eventName", name);
-        return toSignalEventSubscriptionEntityList(
-            getList(
-                "selectSignalEventSubscriptionsByNameAndExecution",
-                params,
-                signalEventSubscriptionByNameAndExecutionMatcher,
-                true
-            )
-        );
+    public List<SignalEventSubscriptionEntity> findSignalEventSubscriptionsByNameAndExecution(final String name, final String executionId) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<SignalEventSubscriptionEntity> findSignalStartEventSubscriptions() {
-        return toSignalEventSubscriptionEntityList(getList("selectSignalStartEventSubscriptions", null, null, true));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public List<EventSubscriptionEntity> findEventSubscriptionsByExecutionAndType(
-        final String executionId,
-        final String type
-    ) {
-        Map<String, String> params = new HashMap<String, String>();
-        params.put("executionId", executionId);
-        params.put("eventType", type);
-        return getList(
-            "selectEventSubscriptionsByExecutionAndType",
-            params,
-            eventSubscriptionsByExecutionAndTypeMatcher,
-            true
-        );
+    public List<EventSubscriptionEntity> findEventSubscriptionsByExecutionAndType(final String executionId, final String type) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public List<EventSubscriptionEntity> findEventSubscriptionsByProcessInstanceAndActivityId(
-        final String processInstanceId,
-        final String activityId,
-        final String type
-    ) {
-        Map<String, String> params = new HashMap<String, String>();
-        params.put("processInstanceId", processInstanceId);
-        params.put("eventType", type);
-        params.put("activityId", activityId);
-        return getList(
-            "selectEventSubscriptionsByProcessInstanceTypeAndActivity",
-            params,
-            eventSubscriptionsByProcInstTypeAndActivityMatcher,
-            true
-        );
+    public List<EventSubscriptionEntity> findEventSubscriptionsByProcessInstanceAndActivityId(final String processInstanceId, final String activityId, final String type) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<EventSubscriptionEntity> findEventSubscriptionsByExecution(final String executionId) {
-        return getList("selectEventSubscriptionsByExecution", executionId, eventSubscritionsByExecutionIdMatcher, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("unchecked")
-    public List<EventSubscriptionEntity> findEventSubscriptionsByTypeAndProcessDefinitionId(
-        String type,
-        String processDefinitionId,
-        String tenantId
-    ) {
-        final String query = "selectEventSubscriptionsByTypeAndProcessDefinitionId";
-        Map<String, String> params = new HashMap<String, String>();
-        if (type != null) {
-            params.put("eventType", type);
-        }
-        params.put("processDefinitionId", processDefinitionId);
-        if (tenantId != null && !tenantId.equals(ProcessEngineConfiguration.NO_TENANT_ID)) {
-            params.put("tenantId", tenantId);
-        }
-        return getDbSqlSession().selectList(query, params);
+    public List<EventSubscriptionEntity> findEventSubscriptionsByTypeAndProcessDefinitionId(String type, String processDefinitionId, String tenantId) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public List<EventSubscriptionEntity> findEventSubscriptionsByName(
-        final String type,
-        final String eventName,
-        final String tenantId
-    ) {
-        Map<String, String> params = new HashMap<String, String>();
-        params.put("eventType", type);
-        params.put("eventName", eventName);
-        if (tenantId != null && !tenantId.equals(ProcessEngineConfiguration.NO_TENANT_ID)) {
-            params.put("tenantId", tenantId);
-        }
-
-        return getList("selectEventSubscriptionsByName", params, eventSubscriptionsByNameMatcher, true);
+    public List<EventSubscriptionEntity> findEventSubscriptionsByName(final String type, final String eventName, final String tenantId) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("unchecked")
-    public List<EventSubscriptionEntity> findEventSubscriptionsByNameAndExecution(
-        String type,
-        String eventName,
-        String executionId
-    ) {
-        final String query = "selectEventSubscriptionsByNameAndExecution";
-        Map<String, String> params = new HashMap<String, String>();
-        params.put("eventType", type);
-        params.put("eventName", eventName);
-        params.put("executionId", executionId);
-        return getDbSqlSession().selectList(query, params);
+    public List<EventSubscriptionEntity> findEventSubscriptionsByNameAndExecution(String type, String eventName, String executionId) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public MessageEventSubscriptionEntity findMessageStartEventSubscriptionByName(String messageName, String tenantId) {
-        Map<String, String> params = new HashMap<String, String>();
-        params.put("eventName", messageName);
-        if (tenantId != null && !tenantId.equals(ProcessEngineConfiguration.NO_TENANT_ID)) {
-            params.put("tenantId", tenantId);
-        }
-        MessageEventSubscriptionEntity entity = (MessageEventSubscriptionEntity) getDbSqlSession().selectOne(
-            "selectMessageStartEventSubscriptionByName",
-            params
-        );
-        return entity;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<MessageEventSubscriptionEntity> findMessageStartEventSubscriptions() {
-        return toMessageEventSubscriptionEntityList(getList("selectMessageStartEventSubscriptions", null, null, true));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void updateEventSubscriptionTenantId(String oldTenantId, String newTenantId) {
-        Map<String, String> params = new HashMap<String, String>();
-        params.put("oldTenantId", oldTenantId);
-        params.put("newTenantId", newTenantId);
-        getDbSqlSession().update("updateTenantIdOfEventSubscriptions", params);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void deleteEventSubscriptionsForProcessDefinition(String processDefinitionId) {
-        getDbSqlSession().delete(
-            "deleteEventSubscriptionsForProcessDefinition",
-            processDefinitionId,
-            EventSubscriptionEntityImpl.class
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    protected List<SignalEventSubscriptionEntity> toSignalEventSubscriptionEntityList(
-        List<EventSubscriptionEntity> result
-    ) {
-        List<SignalEventSubscriptionEntity> signalEventSubscriptionEntities = new ArrayList<
-            SignalEventSubscriptionEntity
-        >(result.size());
-        for (EventSubscriptionEntity eventSubscriptionEntity : result) {
-            signalEventSubscriptionEntities.add((SignalEventSubscriptionEntity) eventSubscriptionEntity);
-        }
-        return signalEventSubscriptionEntities;
+    protected List<SignalEventSubscriptionEntity> toSignalEventSubscriptionEntityList(List<EventSubscriptionEntity> result) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    protected List<MessageEventSubscriptionEntity> toMessageEventSubscriptionEntityList(
-        List<EventSubscriptionEntity> result
-    ) {
-        List<MessageEventSubscriptionEntity> messageEventSubscriptionEntities = new ArrayList<
-            MessageEventSubscriptionEntity
-        >(result.size());
-        for (EventSubscriptionEntity eventSubscriptionEntity : result) {
-            messageEventSubscriptionEntities.add((MessageEventSubscriptionEntity) eventSubscriptionEntity);
-        }
-        return messageEventSubscriptionEntities;
+    protected List<MessageEventSubscriptionEntity> toMessageEventSubscriptionEntityList(List<EventSubscriptionEntity> result) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

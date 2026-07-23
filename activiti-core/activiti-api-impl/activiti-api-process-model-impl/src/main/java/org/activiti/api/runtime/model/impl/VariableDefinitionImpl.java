@@ -21,135 +21,105 @@ import org.activiti.api.process.model.VariableDefinition;
 public class VariableDefinitionImpl implements VariableDefinition {
 
     private String id;
+
     private String name;
+
     private String description;
+
     private String type;
+
     private boolean required;
+
     private Boolean display;
+
     private String displayName;
+
     private boolean analytics;
 
     @Override
     public String getId() {
-        return id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setId(String id) {
-        this.id = id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setName(String name) {
-        this.name = name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getDescription() {
-        return description;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDescription(String description) {
-        this.description = description;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getType() {
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setType(String type) {
-        this.type = type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isRequired() {
-        return required;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setRequired(boolean required) {
-        this.required = required;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Boolean getDisplay() {
-        return display;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDisplay(Boolean display) {
-        this.display = display;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getDisplayName() {
-        return displayName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDisplayName(String displayName) {
-        this.displayName = displayName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isAnalytics() {
-        return analytics;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setAnalytics(boolean analytics) {
-        this.analytics = analytics;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
-        VariableDefinitionImpl that = (VariableDefinitionImpl) o;
-        return (
-            required == that.required &&
-            Objects.equals(display, that.display) &&
-            Objects.equals(id, that.id) &&
-            Objects.equals(name, that.name) &&
-            Objects.equals(description, that.description) &&
-            Objects.equals(type, that.type) &&
-            Objects.equals(displayName, that.displayName) &&
-            Objects.equals(analytics, that.analytics)
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, name, description, type, required, display, displayName, analytics);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return (
-            "VariableDefinitionImpl{" +
-            "id='" +
-            id +
-            '\'' +
-            ", name='" +
-            name +
-            '\'' +
-            ", description='" +
-            description +
-            '\'' +
-            ", type='" +
-            type +
-            '\'' +
-            ", required=" +
-            required +
-            ", display=" +
-            display +
-            ", displayName='" +
-            displayName +
-            '\'' +
-            ", analytics='" +
-            analytics +
-            '\'' +
-            '}'
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -23,33 +23,31 @@ import org.activiti.bpmn.model.BpmnModel;
 import org.activiti.bpmn.model.ManualTask;
 
 /**
-
  */
 public class ManualTaskXMLConverter extends BaseBpmnXMLConverter {
 
     @Override
     public Class<? extends BaseElement> getBpmnElementType() {
-        return ManualTask.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected String getXMLElementName() {
-        return ELEMENT_TASK_MANUAL;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected BaseElement convertXMLToElement(XMLStreamReader xtr, BpmnModel model) throws Exception {
-        ManualTask manualTask = new ManualTask();
-        BpmnXMLUtil.addXMLLocation(manualTask, xtr);
-        parseChildElements(getXMLElementName(), manualTask, model, xtr);
-        return manualTask;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    protected void writeAdditionalAttributes(BaseElement element, BpmnModel model, XMLStreamWriter xtw)
-        throws Exception {}
+    protected void writeAdditionalAttributes(BaseElement element, BpmnModel model, XMLStreamWriter xtw) throws Exception {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     @Override
-    protected void writeAdditionalChildElements(BaseElement element, BpmnModel model, XMLStreamWriter xtw)
-        throws Exception {}
+    protected void writeAdditionalChildElements(BaseElement element, BpmnModel model, XMLStreamWriter xtw) throws Exception {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

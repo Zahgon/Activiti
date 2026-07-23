@@ -27,7 +27,6 @@ import org.activiti.engine.task.Comment;
 import org.activiti.engine.task.Event;
 
 /**
-
  */
 public class MybatisCommentDataManager extends AbstractDataManager<CommentEntity> implements CommentDataManager {
 
@@ -37,89 +36,73 @@ public class MybatisCommentDataManager extends AbstractDataManager<CommentEntity
 
     @Override
     public Class<? extends CommentEntity> getManagedEntityClass() {
-        return CommentEntityImpl.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public CommentEntity create() {
-        return new CommentEntityImpl();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("unchecked")
     public List<Comment> findCommentsByTaskId(String taskId) {
-        return getDbSqlSession().selectList("selectCommentsByTaskId", taskId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("unchecked")
     public List<Comment> findCommentsByTaskIdAndType(String taskId, String type) {
-        Map<String, Object> params = new HashMap<String, Object>();
-        params.put("taskId", taskId);
-        params.put("type", type);
-        return getDbSqlSession().selectListWithRawParameter(
-            "selectCommentsByTaskIdAndType",
-            params,
-            0,
-            Integer.MAX_VALUE
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("unchecked")
     public List<Comment> findCommentsByType(String type) {
-        return getDbSqlSession().selectList("selectCommentsByType", type);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("unchecked")
     public List<Event> findEventsByTaskId(String taskId) {
-        return getDbSqlSession().selectList("selectEventsByTaskId", taskId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("unchecked")
     public List<Event> findEventsByProcessInstanceId(String processInstanceId) {
-        return getDbSqlSession().selectList("selectEventsByProcessInstanceId", processInstanceId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void deleteCommentsByTaskId(String taskId) {
-        getDbSqlSession().delete("deleteCommentsByTaskId", taskId, CommentEntityImpl.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void deleteCommentsByProcessInstanceId(String processInstanceId) {
-        getDbSqlSession().delete("deleteCommentsByProcessInstanceId", processInstanceId, CommentEntityImpl.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("unchecked")
     public List<Comment> findCommentsByProcessInstanceId(String processInstanceId) {
-        return getDbSqlSession().selectList("selectCommentsByProcessInstanceId", processInstanceId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("unchecked")
     public List<Comment> findCommentsByProcessInstanceId(String processInstanceId, String type) {
-        Map<String, Object> params = new HashMap<String, Object>();
-        params.put("processInstanceId", processInstanceId);
-        params.put("type", type);
-        return getDbSqlSession().selectListWithRawParameter(
-            "selectCommentsByProcessInstanceIdAndType",
-            params,
-            0,
-            Integer.MAX_VALUE
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Comment findComment(String commentId) {
-        return findById(commentId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Event findEvent(String commentId) {
-        return findById(commentId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

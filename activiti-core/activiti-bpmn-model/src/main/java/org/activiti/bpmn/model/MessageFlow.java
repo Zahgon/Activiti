@@ -18,11 +18,15 @@ package org.activiti.bpmn.model;
 public class MessageFlow extends BaseElement {
 
     protected String name;
+
     protected String sourceRef;
+
     protected String targetRef;
+
     protected String messageRef;
 
-    public MessageFlow() {}
+    public MessageFlow() {
+    }
 
     public MessageFlow(String sourceRef, String targetRef) {
         this.sourceRef = sourceRef;
@@ -30,52 +34,46 @@ public class MessageFlow extends BaseElement {
     }
 
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setName(String name) {
-        this.name = name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getSourceRef() {
-        return sourceRef;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setSourceRef(String sourceRef) {
-        this.sourceRef = sourceRef;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getTargetRef() {
-        return targetRef;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setTargetRef(String targetRef) {
-        this.targetRef = targetRef;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getMessageRef() {
-        return messageRef;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setMessageRef(String messageRef) {
-        this.messageRef = messageRef;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String toString() {
-        return sourceRef + " --> " + targetRef;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public MessageFlow clone() {
-        MessageFlow clone = new MessageFlow();
-        clone.setValues(this);
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setValues(MessageFlow otherFlow) {
-        super.setValues(otherFlow);
-        setName(otherFlow.getName());
-        setSourceRef(otherFlow.getSourceRef());
-        setTargetRef(otherFlow.getTargetRef());
-        setMessageRef(otherFlow.getMessageRef());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

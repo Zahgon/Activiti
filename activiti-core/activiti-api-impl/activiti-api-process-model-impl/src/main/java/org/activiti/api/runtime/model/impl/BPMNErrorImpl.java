@@ -21,9 +21,11 @@ import org.activiti.api.process.model.BPMNError;
 public class BPMNErrorImpl extends BPMNActivityImpl implements BPMNError {
 
     private String errorCode;
+
     private String errorId;
 
-    public BPMNErrorImpl() {}
+    public BPMNErrorImpl() {
+    }
 
     public BPMNErrorImpl(String elementId) {
         this.setElementId(elementId);
@@ -36,65 +38,33 @@ public class BPMNErrorImpl extends BPMNActivityImpl implements BPMNError {
     }
 
     public String getErrorCode() {
-        return errorCode;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setErrorCode(String errorCode) {
-        this.errorCode = errorCode;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getErrorId() {
-        return errorId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setErrorId(String errorId) {
-        this.errorId = errorId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(getElementId(), getActivityName(), getActivityType(), getErrorId(), getErrorCode());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) {
-            return true;
-        }
-        if (o == null || getClass() != o.getClass()) {
-            return false;
-        }
-        BPMNErrorImpl that = (BPMNErrorImpl) o;
-
-        return (
-            Objects.equals(getElementId(), that.getElementId()) &&
-            Objects.equals(getActivityName(), that.getActivityName()) &&
-            Objects.equals(getActivityType(), that.getActivityType()) &&
-            Objects.equals(getErrorCode(), that.getErrorCode()) &&
-            Objects.equals(getErrorId(), that.getErrorId())
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return (
-            "BPMNActivityImpl{" +
-            "activityName='" +
-            getActivityName() +
-            '\'' +
-            ", activityType='" +
-            getActivityType() +
-            '\'' +
-            ", elementId='" +
-            getElementId() +
-            '\'' +
-            ", errorId='" +
-            getErrorId() +
-            '\'' +
-            ", errorCode='" +
-            getErrorCode() +
-            '\'' +
-            '}'
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

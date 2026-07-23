@@ -25,53 +25,60 @@ import org.activiti.core.el.juel.tree.Bindings;
 public class AstUnary extends AstRightValue {
 
     public interface Operator {
+
         public Object eval(Bindings bindings, ELContext context, AstNode node);
     }
 
     public abstract static class SimpleOperator implements Operator {
 
         public Object eval(Bindings bindings, ELContext context, AstNode node) {
-            return apply(bindings, node.eval(bindings, context));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         protected abstract Object apply(TypeConverter converter, Object o);
     }
 
     public static final Operator EMPTY = new SimpleOperator() {
+
         @Override
         public Object apply(TypeConverter converter, Object o) {
-            return BooleanOperations.empty(converter, o);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String toString() {
-            return "empty";
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     };
+
     public static final Operator NEG = new SimpleOperator() {
+
         @Override
         public Object apply(TypeConverter converter, Object o) {
-            return NumberOperations.neg(converter, o);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String toString() {
-            return "-";
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     };
+
     public static final Operator NOT = new SimpleOperator() {
+
         @Override
         public Object apply(TypeConverter converter, Object o) {
-            return !converter.convert(o, Boolean.class);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String toString() {
-            return "!";
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     };
 
     private final Operator operator;
+
     private final AstNode child;
 
     public AstUnary(AstNode child, Operator operator) {
@@ -80,31 +87,29 @@ public class AstUnary extends AstRightValue {
     }
 
     public Operator getOperator() {
-        return operator;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Object eval(Bindings bindings, ELContext context) throws ELException {
-        return operator.eval(bindings, context, child);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "'" + operator.toString() + "'";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void appendStructure(StringBuilder b, Bindings bindings) {
-        b.append(operator);
-        b.append(' ');
-        child.appendStructure(b, bindings);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getCardinality() {
-        return 1;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public AstNode getChild(int i) {
-        return i == 0 ? child : null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

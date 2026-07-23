@@ -18,44 +18,43 @@ package org.activiti.bpmn.model;
 public class FieldExtension extends BaseElement {
 
     protected String fieldName;
+
     protected String stringValue;
+
     protected String expression;
 
-    public FieldExtension() {}
+    public FieldExtension() {
+    }
 
     public String getFieldName() {
-        return fieldName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setFieldName(String fieldName) {
-        this.fieldName = fieldName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getStringValue() {
-        return stringValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setStringValue(String stringValue) {
-        this.stringValue = stringValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getExpression() {
-        return expression;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setExpression(String expression) {
-        this.expression = expression;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public FieldExtension clone() {
-        FieldExtension clone = new FieldExtension();
-        clone.setValues(this);
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setValues(FieldExtension otherExtension) {
-        setFieldName(otherExtension.getFieldName());
-        setStringValue(otherExtension.getStringValue());
-        setExpression(otherExtension.getExpression());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

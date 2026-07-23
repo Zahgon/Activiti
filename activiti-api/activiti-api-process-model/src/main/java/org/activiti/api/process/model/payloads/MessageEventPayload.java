@@ -23,9 +23,13 @@ import org.activiti.api.model.shared.Payload;
 public class MessageEventPayload implements Payload {
 
     private String id;
+
     private String name;
+
     private String correlationKey;
+
     private String businessKey;
+
     private Map<String, Object> variables;
 
     public MessageEventPayload() {
@@ -42,59 +46,37 @@ public class MessageEventPayload implements Payload {
 
     @Override
     public String getId() {
-        return id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Map<String, Object> getVariables() {
-        return variables;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getCorrelationKey() {
-        return correlationKey;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getBusinessKey() {
-        return businessKey;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        StringBuilder builder = new StringBuilder();
-        builder.append("MessageEventPayload [id=");
-        builder.append(id);
-        builder.append(", messageName=");
-        builder.append(name);
-        builder.append(", correlationKey=");
-        builder.append(correlationKey);
-        builder.append(", businessKey=");
-        builder.append(businessKey);
-        builder.append(", variables=");
-        builder.append(variables);
-        builder.append("]");
-        return builder.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(businessKey, correlationKey, id, name, variables);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object obj) {
-        if (this == obj) return true;
-        if (obj == null) return false;
-        if (getClass() != obj.getClass()) return false;
-        MessageEventPayload other = (MessageEventPayload) obj;
-        return (
-            Objects.equals(businessKey, other.businessKey) &&
-            Objects.equals(correlationKey, other.correlationKey) &&
-            Objects.equals(id, other.id) &&
-            Objects.equals(name, other.name) &&
-            Objects.equals(variables, other.variables)
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

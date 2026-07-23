@@ -23,7 +23,6 @@ import org.activiti.engine.impl.persistence.entity.data.AbstractDataManager;
 import org.activiti.engine.impl.persistence.entity.data.ByteArrayDataManager;
 
 /**
-
  */
 public class MybatisByteArrayDataManager extends AbstractDataManager<ByteArrayEntity> implements ByteArrayDataManager {
 
@@ -33,22 +32,22 @@ public class MybatisByteArrayDataManager extends AbstractDataManager<ByteArrayEn
 
     @Override
     public ByteArrayEntity create() {
-        return new ByteArrayEntityImpl();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Class<? extends ByteArrayEntity> getManagedEntityClass() {
-        return ByteArrayEntityImpl.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("unchecked")
     public List<ByteArrayEntity> findAll() {
-        return getDbSqlSession().selectList("selectByteArrays");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void deleteByteArrayNoRevisionCheck(String byteArrayEntityId) {
-        getDbSqlSession().delete("deleteByteArrayNoRevisionCheck", byteArrayEntityId, ByteArrayEntityImpl.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

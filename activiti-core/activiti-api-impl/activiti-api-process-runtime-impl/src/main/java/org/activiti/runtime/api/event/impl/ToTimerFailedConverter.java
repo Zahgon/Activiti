@@ -31,14 +31,6 @@ public class ToTimerFailedConverter implements EventConverter<BPMNTimerFailedEve
 
     @Override
     public Optional<BPMNTimerFailedEvent> from(ActivitiEvent internalEvent) {
-        BPMNTimerFailedEventImpl event = null;
-        if (bpmnTimerConverter.isTimerRelatedEvent(internalEvent)) {
-            event = new BPMNTimerFailedEventImpl(
-                bpmnTimerConverter.convertToBPMNTimer((ActivitiEntityEvent) internalEvent)
-            );
-            event.setProcessInstanceId(internalEvent.getProcessInstanceId());
-            event.setProcessDefinitionId(internalEvent.getProcessDefinitionId());
-        }
-        return Optional.ofNullable(event);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -27,10 +27,10 @@ public class FileContent {
     }
 
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public byte[] getContent() {
-        return content;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -18,38 +18,28 @@ package org.activiti.engine.impl.variable;
 import java.util.UUID;
 
 /**
-
  */
 public class UUIDType implements VariableType {
 
     private static final long serialVersionUID = 1L;
 
     public String getTypeName() {
-        return "uuid";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isCachable() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Object getValue(ValueFields valueFields) {
-        String textValue = valueFields.getTextValue();
-        if (textValue == null) return null;
-        return UUID.fromString(textValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setValue(Object value, ValueFields valueFields) {
-        if (value != null) {
-            valueFields.setTextValue(value.toString());
-        } else {
-            valueFields.setTextValue(null);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isAbleToStore(Object value) {
-        if (value == null) {
-            return true;
-        }
-        return UUID.class.isAssignableFrom(value.getClass());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

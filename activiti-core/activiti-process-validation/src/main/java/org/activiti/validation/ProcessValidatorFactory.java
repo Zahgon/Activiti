@@ -18,13 +18,10 @@ package org.activiti.validation;
 import org.activiti.validation.validator.ValidatorSetFactory;
 
 /**
-
  */
 public class ProcessValidatorFactory {
 
     public ProcessValidator createDefaultProcessValidator() {
-        ProcessValidatorImpl processValidator = new ProcessValidatorImpl();
-        processValidator.addValidatorSet(new ValidatorSetFactory().createActivitiExecutableProcessValidatorSet());
-        return processValidator;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

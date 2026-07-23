@@ -18,13 +18,15 @@ package org.activiti.bpmn.model;
 public class Signal extends BaseElement {
 
     public static final String SCOPE_GLOBAL = "global";
+
     public static final String SCOPE_PROCESS_INSTANCE = "processInstance";
 
     protected String name;
 
     protected String scope;
 
-    public Signal() {}
+    public Signal() {
+    }
 
     public Signal(String id, String name) {
         this.id = id;
@@ -32,30 +34,26 @@ public class Signal extends BaseElement {
     }
 
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setName(String name) {
-        this.name = name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getScope() {
-        return scope;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setScope(String scope) {
-        this.scope = scope;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Signal clone() {
-        Signal clone = new Signal();
-        clone.setValues(this);
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setValues(Signal otherElement) {
-        super.setValues(otherElement);
-        setName(otherElement.getName());
-        setScope(otherElement.getScope());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

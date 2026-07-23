@@ -29,35 +29,24 @@ public class AstParameters extends AstRightValue {
 
     @Override
     public Object[] eval(Bindings bindings, ELContext context) {
-        Object[] result = new Object[nodes.size()];
-        for (int i = 0; i < nodes.size(); i++) {
-            result[i] = nodes.get(i).eval(bindings, context);
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "(...)";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void appendStructure(StringBuilder builder, Bindings bindings) {
-        builder.append("(");
-        for (int i = 0; i < nodes.size(); i++) {
-            if (i > 0) {
-                builder.append(", ");
-            }
-            nodes.get(i).appendStructure(builder, bindings);
-        }
-        builder.append(")");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getCardinality() {
-        return nodes.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public AstNode getChild(int i) {
-        return nodes.get(i);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

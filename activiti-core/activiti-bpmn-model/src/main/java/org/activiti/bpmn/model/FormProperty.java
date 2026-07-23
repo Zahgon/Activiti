@@ -21,119 +21,110 @@ import java.util.List;
 public class FormProperty extends BaseElement {
 
     protected String name;
+
     protected String expression;
+
     protected String variable;
+
     protected String type;
+
     protected String defaultExpression;
+
     protected String datePattern;
+
     protected boolean readable = true;
+
     protected boolean writeable = true;
+
     protected boolean required;
+
     protected List<FormValue> formValues = new ArrayList<FormValue>();
 
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setName(String name) {
-        this.name = name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getExpression() {
-        return expression;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setExpression(String expression) {
-        this.expression = expression;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getVariable() {
-        return variable;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setVariable(String variable) {
-        this.variable = variable;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getType() {
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getDefaultExpression() {
-        return defaultExpression;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDefaultExpression(String defaultExpression) {
-        this.defaultExpression = defaultExpression;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setType(String type) {
-        this.type = type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getDatePattern() {
-        return datePattern;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDatePattern(String datePattern) {
-        this.datePattern = datePattern;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isReadable() {
-        return readable;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setReadable(boolean readable) {
-        this.readable = readable;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isWriteable() {
-        return writeable;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setWriteable(boolean writeable) {
-        this.writeable = writeable;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isRequired() {
-        return required;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setRequired(boolean required) {
-        this.required = required;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<FormValue> getFormValues() {
-        return formValues;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setFormValues(List<FormValue> formValues) {
-        this.formValues = formValues;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public FormProperty clone() {
-        FormProperty clone = new FormProperty();
-        clone.setValues(this);
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setValues(FormProperty otherProperty) {
-        super.setValues(otherProperty);
-        setName(otherProperty.getName());
-        setExpression(otherProperty.getExpression());
-        setVariable(otherProperty.getVariable());
-        setType(otherProperty.getType());
-        setDefaultExpression(otherProperty.getDefaultExpression());
-        setDatePattern(otherProperty.getDatePattern());
-        setReadable(otherProperty.isReadable());
-        setWriteable(otherProperty.isWriteable());
-        setRequired(otherProperty.isRequired());
-
-        formValues = new ArrayList<FormValue>();
-        if (otherProperty.getFormValues() != null && !otherProperty.getFormValues().isEmpty()) {
-            for (FormValue formValue : otherProperty.getFormValues()) {
-                formValues.add(formValue.clone());
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

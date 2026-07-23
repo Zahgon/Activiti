@@ -24,25 +24,20 @@ import org.springframework.lang.NonNull;
 public class AuthenticationPrincipalRolesProvider implements PrincipalRolesProvider {
 
     private final GrantedAuthoritiesResolver grantedAuthoritiesResolver;
+
     private final GrantedAuthoritiesRolesMapper grantedAuthoritiesRolesMapper;
 
-    public AuthenticationPrincipalRolesProvider(
-        @NonNull GrantedAuthoritiesResolver grantedAuthoritiesResolver,
-        @NonNull GrantedAuthoritiesRolesMapper grantedAuthoritiesRolesMapper
-    ) {
+    public AuthenticationPrincipalRolesProvider(@NonNull GrantedAuthoritiesResolver grantedAuthoritiesResolver, @NonNull GrantedAuthoritiesRolesMapper grantedAuthoritiesRolesMapper) {
         this.grantedAuthoritiesResolver = grantedAuthoritiesResolver;
         this.grantedAuthoritiesRolesMapper = grantedAuthoritiesRolesMapper;
     }
 
     @Override
     public List<String> getRoles(@NonNull Principal principal) {
-        return Optional.of(principal)
-            .map(grantedAuthoritiesResolver::getAuthorities)
-            .map(grantedAuthoritiesRolesMapper::getRoles)
-            .orElseThrow(this::securityException);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected SecurityException securityException() {
-        return new SecurityException("Invalid principal rolese");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

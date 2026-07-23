@@ -24,8 +24,11 @@ import org.activiti.api.model.shared.Payload;
 public class StartMessagePayload implements Payload {
 
     private final String id;
+
     private String name;
+
     private String businessKey;
+
     private Map<String, Object> variables = new LinkedHashMap<>();
 
     public StartMessagePayload() {
@@ -35,7 +38,6 @@ public class StartMessagePayload implements Payload {
     public StartMessagePayload(String name, String businessKey, Map<String, Object> variables) {
         this();
         Objects.requireNonNull(name, "name must not be null");
-
         this.name = name;
         this.businessKey = businessKey;
         this.variables = variables;
@@ -43,52 +45,33 @@ public class StartMessagePayload implements Payload {
 
     @Override
     public String getId() {
-        return id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getBusinessKey() {
-        return businessKey;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Map<String, Object> getVariables() {
-        return variables;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, name, businessKey, variables);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object obj) {
-        if (this == obj) return true;
-        if (obj == null) return false;
-        if (getClass() != obj.getClass()) return false;
-        StartMessagePayload other = (StartMessagePayload) obj;
-        return (
-            Objects.equals(businessKey, other.businessKey) &&
-            Objects.equals(id, other.id) &&
-            Objects.equals(name, other.name) &&
-            Objects.equals(variables, other.variables)
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        StringBuilder builder = new StringBuilder();
-        builder.append("StartMessagePayload [id=");
-        builder.append(id);
-        builder.append(", name=");
-        builder.append(name);
-        builder.append(", businessKey=");
-        builder.append(businessKey);
-        builder.append(", variables=");
-        builder.append(variables);
-        builder.append("]");
-        return builder.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

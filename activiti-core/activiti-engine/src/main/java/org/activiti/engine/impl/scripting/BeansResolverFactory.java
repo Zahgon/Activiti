@@ -19,25 +19,20 @@ import org.activiti.engine.delegate.VariableScope;
 import org.activiti.engine.impl.cfg.ProcessEngineConfigurationImpl;
 
 /**
-
  */
 public class BeansResolverFactory implements ResolverFactory, Resolver {
 
     protected ProcessEngineConfigurationImpl processEngineConfiguration;
 
-    public Resolver createResolver(
-        ProcessEngineConfigurationImpl processEngineConfiguration,
-        VariableScope variableScope
-    ) {
-        this.processEngineConfiguration = processEngineConfiguration;
-        return this;
+    public Resolver createResolver(ProcessEngineConfigurationImpl processEngineConfiguration, VariableScope variableScope) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean containsKey(Object key) {
-        return processEngineConfiguration.getBeans().containsKey(key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Object get(Object key) {
-        return processEngineConfiguration.getBeans().get(key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

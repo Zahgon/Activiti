@@ -18,12 +18,10 @@ package org.activiti.bpmn.model;
 public class InclusiveGateway extends Gateway {
 
     public InclusiveGateway clone() {
-        InclusiveGateway clone = new InclusiveGateway();
-        clone.setValues(this);
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setValues(InclusiveGateway otherElement) {
-        super.setValues(otherElement);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

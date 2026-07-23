@@ -20,17 +20,14 @@ import org.activiti.bpmn.model.BaseElement;
 import org.activiti.bpmn.model.UserTask;
 
 /**
-
  */
 public class TaskListenerParser extends ActivitiListenerParser {
 
     public String getElementName() {
-        return ELEMENT_TASK_LISTENER;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addListenerToParent(ActivitiListener listener, BaseElement parentElement) {
-        if (parentElement instanceof UserTask) {
-            ((UserTask) parentElement).getTaskListeners().add(listener);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

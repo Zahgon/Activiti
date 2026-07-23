@@ -22,223 +22,163 @@ import org.activiti.api.process.model.ProcessInstance;
 public class ProcessInstanceImpl extends ApplicationElementImpl implements ProcessInstance {
 
     private String id;
+
     private String name;
+
     private String processDefinitionId;
+
     private String processDefinitionKey;
+
     private String initiator;
+
     private Date startDate;
+
     private Date completedDate;
+
     private String businessKey;
+
     private ProcessInstanceStatus status;
+
     private String parentId;
+
     private Integer processDefinitionVersion;
+
     private String processDefinitionName;
+
     private String rootProcessInstanceId;
 
-    public ProcessInstanceImpl() {}
+    public ProcessInstanceImpl() {
+    }
 
     @Override
     public String getId() {
-        return id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Date getStartDate() {
-        return startDate;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Date getCompletedDate() {
-        return completedDate;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getInitiator() {
-        return initiator;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getBusinessKey() {
-        return businessKey;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ProcessInstanceStatus getStatus() {
-        return status;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getProcessDefinitionId() {
-        return processDefinitionId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getProcessDefinitionKey() {
-        return processDefinitionKey;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getParentId() {
-        return parentId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Integer getProcessDefinitionVersion() {
-        return processDefinitionVersion;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getProcessDefinitionName() {
-        return processDefinitionName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getRootProcessInstanceId() {
-        return rootProcessInstanceId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setId(String id) {
-        this.id = id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setName(String name) {
-        this.name = name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setProcessDefinitionId(String processDefinitionId) {
-        this.processDefinitionId = processDefinitionId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setProcessDefinitionKey(String processDefinitionKey) {
-        this.processDefinitionKey = processDefinitionKey;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setInitiator(String initiator) {
-        this.initiator = initiator;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setStartDate(Date startDate) {
-        this.startDate = startDate;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setCompletedDate(Date completedDate) {
-        this.completedDate = completedDate;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setBusinessKey(String businessKey) {
-        this.businessKey = businessKey;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setStatus(ProcessInstanceStatus status) {
-        this.status = status;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setParentId(String parentId) {
-        this.parentId = parentId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setProcessDefinitionVersion(Integer processDefinitionVersion) {
-        this.processDefinitionVersion = processDefinitionVersion;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setProcessDefinitionName(String processDefinitionName) {
-        this.processDefinitionName = processDefinitionName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setRootProcessInstanceId(String rootProcessInstanceId) {
-        this.rootProcessInstanceId = rootProcessInstanceId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) {
-            return true;
-        }
-        if (o == null || getClass() != o.getClass()) {
-            return false;
-        }
-        if (!super.equals(o)) {
-            return false;
-        }
-        ProcessInstanceImpl that = (ProcessInstanceImpl) o;
-        return (
-            Objects.equals(id, that.id) &&
-            Objects.equals(name, that.name) &&
-            Objects.equals(processDefinitionId, that.processDefinitionId) &&
-            Objects.equals(processDefinitionKey, that.processDefinitionKey) &&
-            Objects.equals(initiator, that.initiator) &&
-            Objects.equals(startDate, that.startDate) &&
-            Objects.equals(completedDate, that.completedDate) &&
-            Objects.equals(businessKey, that.businessKey) &&
-            status == that.status &&
-            Objects.equals(parentId, that.parentId) &&
-            Objects.equals(processDefinitionVersion, that.processDefinitionVersion) &&
-            Objects.equals(processDefinitionName, that.processDefinitionName)
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(
-            super.hashCode(),
-            id,
-            name,
-            processDefinitionId,
-            processDefinitionKey,
-            initiator,
-            startDate,
-            completedDate,
-            businessKey,
-            status,
-            parentId,
-            processDefinitionVersion,
-            processDefinitionName
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return (
-            "ProcessInstance{" +
-            "id='" +
-            id +
-            '\'' +
-            ", name='" +
-            name +
-            '\'' +
-            ", processDefinitionId='" +
-            processDefinitionId +
-            '\'' +
-            ", processDefinitionKey='" +
-            processDefinitionKey +
-            '\'' +
-            ", parentId='" +
-            parentId +
-            '\'' +
-            ", initiator='" +
-            initiator +
-            '\'' +
-            ", startDate=" +
-            startDate +
-            ", completedDate=" +
-            completedDate +
-            ", businessKey='" +
-            businessKey +
-            '\'' +
-            ", status=" +
-            status +
-            ", processDefinitionVersion='" +
-            processDefinitionVersion +
-            '\'' +
-            ", processDefinitionName='" +
-            processDefinitionName +
-            '\'' +
-            '}'
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -27,8 +27,11 @@ import org.activiti.engine.runtime.Execution;
 public class GetExecutionVariableInstanceCmd implements Command<VariableInstance>, Serializable {
 
     private static final long serialVersionUID = 1L;
+
     protected String executionId;
+
     protected String variableName;
+
     protected boolean isLocal;
 
     public GetExecutionVariableInstanceCmd(String executionId, String variableName, boolean isLocal) {
@@ -39,35 +42,10 @@ public class GetExecutionVariableInstanceCmd implements Command<VariableInstance
 
     @Override
     public VariableInstance execute(CommandContext commandContext) {
-        if (executionId == null) {
-            throw new ActivitiIllegalArgumentException("executionId is null");
-        }
-        if (variableName == null) {
-            throw new ActivitiIllegalArgumentException("variableName is null");
-        }
-
-        ExecutionEntity execution = commandContext.getExecutionEntityManager().findById(executionId);
-
-        if (execution == null) {
-            throw new ActivitiObjectNotFoundException("execution " + executionId + " doesn't exist", Execution.class);
-        }
-
-        VariableInstance variableEntity = getVariable(execution, commandContext);
-
-        if (variableEntity != null) {
-            variableEntity.getValue();
-        }
-
-        return variableEntity;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected VariableInstance getVariable(ExecutionEntity execution, CommandContext commandContext) {
-        VariableInstance variableEntity = null;
-        if (isLocal) {
-            variableEntity = execution.getVariableInstanceLocal(variableName, false);
-        } else {
-            variableEntity = execution.getVariableInstance(variableName, false);
-        }
-        return variableEntity;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

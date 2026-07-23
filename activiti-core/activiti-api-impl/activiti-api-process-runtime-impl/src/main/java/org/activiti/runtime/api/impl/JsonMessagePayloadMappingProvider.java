@@ -27,16 +27,14 @@ import org.activiti.engine.impl.el.ExpressionManager;
 public class JsonMessagePayloadMappingProvider implements MessagePayloadMappingProvider {
 
     private final Event bpmnEvent;
+
     private final MessageEventDefinition messageEventDefinition;
+
     private final ExpressionManager expressionManager;
+
     private final VariablesCalculator variablesCalculator;
 
-    public JsonMessagePayloadMappingProvider(
-        Event bpmnEvent,
-        MessageEventDefinition messageEventDefinition,
-        ExpressionManager expressionManager,
-        VariablesCalculator variablesCalculator
-    ) {
+    public JsonMessagePayloadMappingProvider(Event bpmnEvent, MessageEventDefinition messageEventDefinition, ExpressionManager expressionManager, VariablesCalculator variablesCalculator) {
         this.bpmnEvent = bpmnEvent;
         this.messageEventDefinition = messageEventDefinition;
         this.expressionManager = expressionManager;
@@ -44,24 +42,22 @@ public class JsonMessagePayloadMappingProvider implements MessagePayloadMappingP
     }
 
     public Optional<Map<String, Object>> getMessagePayload(DelegateExecution execution) {
-        return Optional.of(variablesCalculator.calculateInputVariables(execution)).filter(payload ->
-            !payload.isEmpty()
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Event getBpmnEvent() {
-        return bpmnEvent;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public MessageEventDefinition getMessageEventDefinition() {
-        return messageEventDefinition;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ExpressionManager getExpressionManager() {
-        return expressionManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public VariablesCalculator getVariablesCalculator() {
-        return variablesCalculator;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

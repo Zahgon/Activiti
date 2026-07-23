@@ -20,43 +20,46 @@ import org.activiti.api.process.model.Deployment;
 public class DeploymentImpl implements Deployment {
 
     String id;
+
     String name;
+
     Integer version;
+
     String projectReleaseVersion;
 
     public void setName(String name) {
-        this.name = name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setVersion(Integer version) {
-        this.version = version;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setProjectReleaseVersion(String projectReleaseVersion) {
-        this.projectReleaseVersion = projectReleaseVersion;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Integer getVersion() {
-        return version;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getProjectReleaseVersion() {
-        return projectReleaseVersion;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getId() {
-        return id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setId(String id) {
-        this.id = id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

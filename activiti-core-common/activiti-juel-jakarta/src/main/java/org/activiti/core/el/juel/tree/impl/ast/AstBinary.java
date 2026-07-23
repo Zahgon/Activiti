@@ -24,167 +24,188 @@ import org.activiti.core.el.juel.tree.Bindings;
 public class AstBinary extends AstRightValue {
 
     public interface Operator {
+
         public Object eval(Bindings bindings, ELContext context, AstNode left, AstNode right);
     }
 
     public abstract static class SimpleOperator implements Operator {
 
         public Object eval(Bindings bindings, ELContext context, AstNode left, AstNode right) {
-            return apply(bindings, left.eval(bindings, context), right.eval(bindings, context));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         protected abstract Object apply(TypeConverter converter, Object o1, Object o2);
     }
 
     public static final Operator ADD = new SimpleOperator() {
+
         @Override
         public Object apply(TypeConverter converter, Object o1, Object o2) {
-            return NumberOperations.add(converter, o1, o2);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String toString() {
-            return "+";
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     };
+
     public static final Operator AND = new Operator() {
+
         public Object eval(Bindings bindings, ELContext context, AstNode left, AstNode right) {
-            Boolean l = bindings.convert(left.eval(bindings, context), Boolean.class);
-            return Boolean.TRUE.equals(l)
-                ? bindings.convert(right.eval(bindings, context), Boolean.class)
-                : Boolean.FALSE;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String toString() {
-            return "&&";
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     };
+
     public static final Operator DIV = new SimpleOperator() {
+
         @Override
         public Object apply(TypeConverter converter, Object o1, Object o2) {
-            return NumberOperations.div(converter, o1, o2);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String toString() {
-            return "/";
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     };
+
     public static final Operator EQ = new SimpleOperator() {
+
         @Override
         public Object apply(TypeConverter converter, Object o1, Object o2) {
-            return BooleanOperations.eq(converter, o1, o2);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String toString() {
-            return "==";
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     };
+
     public static final Operator GE = new SimpleOperator() {
+
         @Override
         public Object apply(TypeConverter converter, Object o1, Object o2) {
-            return BooleanOperations.ge(converter, o1, o2);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String toString() {
-            return ">=";
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     };
+
     public static final Operator GT = new SimpleOperator() {
+
         @Override
         public Object apply(TypeConverter converter, Object o1, Object o2) {
-            return BooleanOperations.gt(converter, o1, o2);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String toString() {
-            return ">";
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     };
+
     public static final Operator LE = new SimpleOperator() {
+
         @Override
         public Object apply(TypeConverter converter, Object o1, Object o2) {
-            return BooleanOperations.le(converter, o1, o2);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String toString() {
-            return "<=";
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     };
+
     public static final Operator LT = new SimpleOperator() {
+
         @Override
         public Object apply(TypeConverter converter, Object o1, Object o2) {
-            return BooleanOperations.lt(converter, o1, o2);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String toString() {
-            return "<";
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     };
+
     public static final Operator MOD = new SimpleOperator() {
+
         @Override
         public Object apply(TypeConverter converter, Object o1, Object o2) {
-            return NumberOperations.mod(converter, o1, o2);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String toString() {
-            return "%";
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     };
+
     public static final Operator MUL = new SimpleOperator() {
+
         @Override
         public Object apply(TypeConverter converter, Object o1, Object o2) {
-            return NumberOperations.mul(converter, o1, o2);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String toString() {
-            return "*";
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     };
+
     public static final Operator NE = new SimpleOperator() {
+
         @Override
         public Object apply(TypeConverter converter, Object o1, Object o2) {
-            return BooleanOperations.ne(converter, o1, o2);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String toString() {
-            return "!=";
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     };
+
     public static final Operator OR = new Operator() {
+
         public Object eval(Bindings bindings, ELContext context, AstNode left, AstNode right) {
-            Boolean l = bindings.convert(left.eval(bindings, context), Boolean.class);
-            return Boolean.TRUE.equals(l)
-                ? Boolean.TRUE
-                : bindings.convert(right.eval(bindings, context), Boolean.class);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String toString() {
-            return "||";
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     };
+
     public static final Operator SUB = new SimpleOperator() {
+
         @Override
         public Object apply(TypeConverter converter, Object o1, Object o2) {
-            return NumberOperations.sub(converter, o1, o2);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String toString() {
-            return "-";
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     };
 
     private final Operator operator;
+
     private final AstNode left, right;
 
     public AstBinary(AstNode left, AstNode right, Operator operator) {
@@ -194,33 +215,29 @@ public class AstBinary extends AstRightValue {
     }
 
     public Operator getOperator() {
-        return operator;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Object eval(Bindings bindings, ELContext context) {
-        return operator.eval(bindings, context, left, right);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "'" + operator.toString() + "'";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void appendStructure(StringBuilder b, Bindings bindings) {
-        left.appendStructure(b, bindings);
-        b.append(' ');
-        b.append(operator);
-        b.append(' ');
-        right.appendStructure(b, bindings);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getCardinality() {
-        return 2;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public AstNode getChild(int i) {
-        return i == 0 ? left : i == 1 ? right : null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

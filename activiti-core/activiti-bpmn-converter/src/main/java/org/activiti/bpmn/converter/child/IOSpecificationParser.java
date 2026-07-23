@@ -26,78 +26,18 @@ import org.activiti.bpmn.model.Process;
 import org.apache.commons.lang3.StringUtils;
 
 /**
-
  */
 public class IOSpecificationParser extends BaseChildElementParser {
 
     public String getElementName() {
-        return ELEMENT_IOSPECIFICATION;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void parseChildElement(XMLStreamReader xtr, BaseElement parentElement, BpmnModel model) throws Exception {
-        if (!(parentElement instanceof Activity) && !(parentElement instanceof Process)) return;
-
-        IOSpecification ioSpecification = new IOSpecification();
-        BpmnXMLUtil.addXMLLocation(ioSpecification, xtr);
-        boolean readyWithIOSpecification = false;
-        try {
-            while (!readyWithIOSpecification && xtr.hasNext()) {
-                xtr.next();
-                if (xtr.isStartElement() && ELEMENT_DATA_INPUT.equalsIgnoreCase(xtr.getLocalName())) {
-                    DataSpec dataSpec = new DataSpec();
-                    BpmnXMLUtil.addXMLLocation(dataSpec, xtr);
-                    dataSpec.setId(xtr.getAttributeValue(null, ATTRIBUTE_ID));
-                    dataSpec.setName(xtr.getAttributeValue(null, ATTRIBUTE_NAME));
-                    dataSpec.setItemSubjectRef(
-                        parseItemSubjectRef(xtr.getAttributeValue(null, ATTRIBUTE_ITEM_SUBJECT_REF), model)
-                    );
-                    ioSpecification.getDataInputs().add(dataSpec);
-                } else if (xtr.isStartElement() && ELEMENT_DATA_OUTPUT.equalsIgnoreCase(xtr.getLocalName())) {
-                    DataSpec dataSpec = new DataSpec();
-                    BpmnXMLUtil.addXMLLocation(dataSpec, xtr);
-                    dataSpec.setId(xtr.getAttributeValue(null, ATTRIBUTE_ID));
-                    dataSpec.setName(xtr.getAttributeValue(null, ATTRIBUTE_NAME));
-                    dataSpec.setItemSubjectRef(
-                        parseItemSubjectRef(xtr.getAttributeValue(null, ATTRIBUTE_ITEM_SUBJECT_REF), model)
-                    );
-                    ioSpecification.getDataOutputs().add(dataSpec);
-                } else if (xtr.isStartElement() && ELEMENT_DATA_INPUT_REFS.equalsIgnoreCase(xtr.getLocalName())) {
-                    String dataInputRefs = xtr.getElementText();
-                    if (StringUtils.isNotEmpty(dataInputRefs)) {
-                        ioSpecification.getDataInputRefs().add(dataInputRefs.trim());
-                    }
-                } else if (xtr.isStartElement() && ELEMENT_DATA_OUTPUT_REFS.equalsIgnoreCase(xtr.getLocalName())) {
-                    String dataOutputRefs = xtr.getElementText();
-                    if (StringUtils.isNotEmpty(dataOutputRefs)) {
-                        ioSpecification.getDataOutputRefs().add(dataOutputRefs.trim());
-                    }
-                } else if (xtr.isEndElement() && getElementName().equalsIgnoreCase(xtr.getLocalName())) {
-                    readyWithIOSpecification = true;
-                }
-            }
-        } catch (Exception e) {
-            LOGGER.warn("Error parsing ioSpecification child elements", e);
-        }
-
-        if (parentElement instanceof Process) {
-            ((Process) parentElement).setIoSpecification(ioSpecification);
-        } else {
-            ((Activity) parentElement).setIoSpecification(ioSpecification);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected String parseItemSubjectRef(String itemSubjectRef, BpmnModel model) {
-        String result = null;
-        if (StringUtils.isNotEmpty(itemSubjectRef)) {
-            int indexOfP = itemSubjectRef.indexOf(':');
-            if (indexOfP != -1) {
-                String prefix = itemSubjectRef.substring(0, indexOfP);
-                String resolvedNamespace = model.getNamespace(prefix);
-                result = resolvedNamespace + ":" + itemSubjectRef.substring(indexOfP + 1);
-            } else {
-                result = model.getTargetNamespace() + ":" + itemSubjectRef;
-            }
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

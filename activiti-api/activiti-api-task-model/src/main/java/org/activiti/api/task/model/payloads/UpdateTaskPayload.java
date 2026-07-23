@@ -22,29 +22,28 @@ import org.activiti.api.model.shared.Payload;
 public class UpdateTaskPayload implements Payload {
 
     private String id;
+
     private String taskId;
+
     private String name;
+
     private String description;
+
     private Date dueDate;
+
     private Integer priority;
+
     private String assignee;
+
     private String parentTaskId;
+
     private String formKey;
 
     public UpdateTaskPayload() {
         this.id = UUID.randomUUID().toString();
     }
 
-    public UpdateTaskPayload(
-        String taskId,
-        String name,
-        String description,
-        Date dueDate,
-        Integer priority,
-        String assignee,
-        String parentTaskId,
-        String formKey
-    ) {
+    public UpdateTaskPayload(String taskId, String name, String description, Date dueDate, Integer priority, String assignee, String parentTaskId, String formKey) {
         this();
         this.taskId = taskId;
         this.name = name;
@@ -58,70 +57,70 @@ public class UpdateTaskPayload implements Payload {
 
     @Override
     public String getId() {
-        return id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getTaskId() {
-        return taskId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setTaskId(String taskId) {
-        this.taskId = taskId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setName(String name) {
-        this.name = name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getDescription() {
-        return description;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDescription(String description) {
-        this.description = description;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Date getDueDate() {
-        return dueDate;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDueDate(Date dueDate) {
-        this.dueDate = dueDate;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Integer getPriority() {
-        return priority;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setPriority(Integer priority) {
-        this.priority = priority;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getAssignee() {
-        return assignee;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setAssignee(String assignee) {
-        this.assignee = assignee;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getParentTaskId() {
-        return parentTaskId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setParentTaskId(String parentTaskId) {
-        this.parentTaskId = parentTaskId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getFormKey() {
-        return formKey;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setFormKey(String formKey) {
-        this.formKey = formKey;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

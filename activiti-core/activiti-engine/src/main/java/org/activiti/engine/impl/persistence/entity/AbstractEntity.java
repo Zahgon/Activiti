@@ -19,61 +19,62 @@ import org.activiti.engine.impl.db.HasRevision;
 
 /**
  * Abstract superclass for the common properties of all {@link Entity} implementations.
- *
-
  */
 public abstract class AbstractEntity implements Entity, HasRevision {
 
     protected String id;
+
     protected int revision = 1;
 
     protected boolean isInserted;
+
     protected boolean isUpdated;
+
     protected boolean isDeleted;
 
     @Override
     public String getId() {
-        return id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setId(String id) {
-        this.id = id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getRevisionNext() {
-        return revision + 1;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getRevision() {
-        return revision;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setRevision(int revision) {
-        this.revision = revision;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isInserted() {
-        return isInserted;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setInserted(boolean isInserted) {
-        this.isInserted = isInserted;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isUpdated() {
-        return isUpdated;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setUpdated(boolean isUpdated) {
-        this.isUpdated = isUpdated;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isDeleted() {
-        return isDeleted;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDeleted(boolean isDeleted) {
-        this.isDeleted = isDeleted;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -21,14 +21,13 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
-
-
  */
 public abstract class ResourceActivitiTestCase extends AbstractActivitiTestCase {
 
     private static final Logger logger = LoggerFactory.getLogger(ResourceActivitiTestCase.class);
 
     protected String activitiConfigurationResource;
+
     protected String processEngineName;
 
     public ResourceActivitiTestCase(String activitiConfigurationResource) {
@@ -42,23 +41,15 @@ public abstract class ResourceActivitiTestCase extends AbstractActivitiTestCase 
 
     @Override
     protected void closeDownProcessEngine() {
-        super.closeDownProcessEngine();
-        ProcessEngines.unregister(processEngine);
-        processEngine = null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void initializeProcessEngine() {
-        ProcessEngineConfiguration config = ProcessEngineConfiguration.createProcessEngineConfigurationFromResource(
-            activitiConfigurationResource
-        );
-        if (processEngineName != null) {
-            logger.info("Initializing process engine with name '" + processEngineName + "'");
-            config.setProcessEngineName(processEngineName);
-        }
-        additionalConfiguration(config);
-        processEngine = config.buildProcessEngine();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    protected void additionalConfiguration(ProcessEngineConfiguration processEngineConfiguration) {}
+    protected void additionalConfiguration(ProcessEngineConfiguration processEngineConfiguration) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

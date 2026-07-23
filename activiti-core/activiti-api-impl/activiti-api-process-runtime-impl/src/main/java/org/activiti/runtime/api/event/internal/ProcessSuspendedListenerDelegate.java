@@ -29,29 +29,18 @@ public class ProcessSuspendedListenerDelegate implements ActivitiEventListener {
 
     private ToProcessSuspendedConverter processSuspendedConverter;
 
-    public ProcessSuspendedListenerDelegate(
-        List<ProcessRuntimeEventListener<ProcessSuspendedEvent>> listeners,
-        ToProcessSuspendedConverter processSuspendedConverter
-    ) {
+    public ProcessSuspendedListenerDelegate(List<ProcessRuntimeEventListener<ProcessSuspendedEvent>> listeners, ToProcessSuspendedConverter processSuspendedConverter) {
         this.processRuntimeEventListeners = listeners;
         this.processSuspendedConverter = processSuspendedConverter;
     }
 
     @Override
     public void onEvent(ActivitiEvent event) {
-        if (event instanceof ActivitiEntityEvent) {
-            processSuspendedConverter
-                .from((ActivitiEntityEvent) event)
-                .ifPresent(convertedEvent -> {
-                    for (ProcessRuntimeEventListener<ProcessSuspendedEvent> listener : processRuntimeEventListeners) {
-                        listener.onEvent(convertedEvent);
-                    }
-                });
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isFailOnException() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

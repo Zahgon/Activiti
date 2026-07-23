@@ -23,8 +23,6 @@ import org.activiti.engine.management.TablePage;
 import org.activiti.engine.management.TablePageQuery;
 
 /**
- *
-
  */
 public class TablePageQueryImpl implements TablePageQuery, Command<TablePage>, Serializable {
 
@@ -33,55 +31,49 @@ public class TablePageQueryImpl implements TablePageQuery, Command<TablePage>, S
     transient CommandExecutor commandExecutor;
 
     protected String tableName;
+
     protected String order;
+
     protected int firstResult;
+
     protected int maxResults;
 
-    public TablePageQueryImpl() {}
+    public TablePageQueryImpl() {
+    }
 
     public TablePageQueryImpl(CommandExecutor commandExecutor) {
         this.commandExecutor = commandExecutor;
     }
 
     public TablePageQueryImpl tableName(String tableName) {
-        this.tableName = tableName;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public TablePageQueryImpl orderAsc(String column) {
-        addOrder(column, AbstractQuery.SORTORDER_ASC);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public TablePageQueryImpl orderDesc(String column) {
-        addOrder(column, AbstractQuery.SORTORDER_DESC);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getTableName() {
-        return tableName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void addOrder(String column, String sortOrder) {
-        if (order == null) {
-            order = "";
-        } else {
-            order = order + ", ";
-        }
-        order = order + column + " " + sortOrder;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public TablePage listPage(int firstResult, int maxResults) {
-        this.firstResult = firstResult;
-        this.maxResults = maxResults;
-        return commandExecutor.execute(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public TablePage execute(CommandContext commandContext) {
-        return commandContext.getTableDataManager().getTablePage(this, firstResult, maxResults);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getOrder() {
-        return order;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

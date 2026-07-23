@@ -19,7 +19,6 @@ import org.activiti.engine.cfg.AbstractProcessEngineConfigurator;
 import org.activiti.engine.impl.cfg.ProcessEngineConfigurationImpl;
 
 /**
-
  */
 public class ProcessExecutionLoggerConfigurator extends AbstractProcessEngineConfigurator {
 
@@ -27,22 +26,19 @@ public class ProcessExecutionLoggerConfigurator extends AbstractProcessEngineCon
 
     @Override
     public void beforeInit(ProcessEngineConfigurationImpl processEngineConfiguration) {
-        processExecutionLogger = new ProcessExecutionLogger();
-        processEngineConfiguration.setCommandInvoker(new LoggingCommandInvoker(processExecutionLogger));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void configure(ProcessEngineConfigurationImpl processEngineConfiguration) {
-        processEngineConfiguration
-            .getEventDispatcher()
-            .addEventListener(new DebugInfoEntityEventListener(processExecutionLogger));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessExecutionLogger getProcessExecutionLogger() {
-        return processExecutionLogger;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setProcessExecutionLogger(ProcessExecutionLogger processExecutionLogger) {
-        this.processExecutionLogger = processExecutionLogger;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

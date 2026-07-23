@@ -27,62 +27,18 @@ import org.activiti.bpmn.model.ServiceTask;
 import org.apache.commons.lang3.StringUtils;
 
 /**
-
  */
 public class FieldExtensionParser extends BaseChildElementParser {
 
     public String getElementName() {
-        return ELEMENT_FIELD;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean accepts(BaseElement element) {
-        return (
-            (element instanceof ActivitiListener) ||
-            (element instanceof ServiceTask) ||
-            (element instanceof SendTask) ||
-            (element instanceof MessageEventDefinition)
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void parseChildElement(XMLStreamReader xtr, BaseElement parentElement, BpmnModel model) throws Exception {
-        if (!accepts(parentElement)) return;
-
-        FieldExtension extension = new FieldExtension();
-        BpmnXMLUtil.addXMLLocation(extension, xtr);
-        extension.setFieldName(xtr.getAttributeValue(null, ATTRIBUTE_FIELD_NAME));
-
-        if (StringUtils.isNotEmpty(xtr.getAttributeValue(null, ATTRIBUTE_FIELD_STRING))) {
-            extension.setStringValue(xtr.getAttributeValue(null, ATTRIBUTE_FIELD_STRING));
-        } else if (StringUtils.isNotEmpty(xtr.getAttributeValue(null, ATTRIBUTE_FIELD_EXPRESSION))) {
-            extension.setExpression(xtr.getAttributeValue(null, ATTRIBUTE_FIELD_EXPRESSION));
-        } else {
-            boolean readyWithFieldExtension = false;
-            try {
-                while (readyWithFieldExtension == false && xtr.hasNext()) {
-                    xtr.next();
-                    if (xtr.isStartElement() && ELEMENT_FIELD_STRING.equalsIgnoreCase(xtr.getLocalName())) {
-                        extension.setStringValue(xtr.getElementText().trim());
-                    } else if (
-                        xtr.isStartElement() && ATTRIBUTE_FIELD_EXPRESSION.equalsIgnoreCase(xtr.getLocalName())
-                    ) {
-                        extension.setExpression(xtr.getElementText().trim());
-                    } else if (xtr.isEndElement() && getElementName().equalsIgnoreCase(xtr.getLocalName())) {
-                        readyWithFieldExtension = true;
-                    }
-                }
-            } catch (Exception e) {
-                LOGGER.warn("Error parsing field extension child elements", e);
-            }
-        }
-
-        if (parentElement instanceof ActivitiListener) {
-            ((ActivitiListener) parentElement).getFieldExtensions().add(extension);
-        } else if (parentElement instanceof ServiceTask) {
-            ((ServiceTask) parentElement).getFieldExtensions().add(extension);
-        } else if (parentElement instanceof SendTask) {
-            ((SendTask) parentElement).getFieldExtensions().add(extension);
-        } else if (parentElement instanceof MessageEventDefinition) {
-            ((MessageEventDefinition) parentElement).getFieldExtensions().add(extension);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

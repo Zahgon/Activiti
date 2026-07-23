@@ -22,11 +22,11 @@ import org.activiti.engine.impl.interceptor.CommandContext;
 import org.activiti.engine.impl.persistence.entity.ModelEntity;
 
 /**
-
  */
 public class SaveModelCmd implements Command<Void>, Serializable {
 
     private static final long serialVersionUID = 1L;
+
     protected ModelEntity model;
 
     public SaveModelCmd(ModelEntity model) {
@@ -34,14 +34,6 @@ public class SaveModelCmd implements Command<Void>, Serializable {
     }
 
     public Void execute(CommandContext commandContext) {
-        if (model == null) {
-            throw new ActivitiIllegalArgumentException("model is null");
-        }
-        if (model.getId() == null) {
-            commandContext.getModelEntityManager().insert(model);
-        } else {
-            commandContext.getModelEntityManager().updateModel(model);
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

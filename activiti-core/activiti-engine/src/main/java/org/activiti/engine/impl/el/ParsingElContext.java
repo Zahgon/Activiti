@@ -28,20 +28,18 @@ import jakarta.el.VariableMapper;
  *
  * @see ExpressionManager#createExpression(String)
  * @see ExpressionManager#createMethodExpression(String)
- *
-
  */
 public class ParsingElContext extends ELContext {
 
     public ELResolver getELResolver() {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public FunctionMapper getFunctionMapper() {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public VariableMapper getVariableMapper() {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

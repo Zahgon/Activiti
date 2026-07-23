@@ -18,46 +18,40 @@ package org.activiti.bpmn.model;
 public class Association extends Artifact {
 
     protected AssociationDirection associationDirection = AssociationDirection.NONE;
+
     protected String sourceRef;
+
     protected String targetRef;
 
     public AssociationDirection getAssociationDirection() {
-        return associationDirection;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setAssociationDirection(AssociationDirection associationDirection) {
-        this.associationDirection = associationDirection;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getSourceRef() {
-        return sourceRef;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setSourceRef(String sourceRef) {
-        this.sourceRef = sourceRef;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getTargetRef() {
-        return targetRef;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setTargetRef(String targetRef) {
-        this.targetRef = targetRef;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Association clone() {
-        Association clone = new Association();
-        clone.setValues(this);
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setValues(Association otherElement) {
-        super.setValues(otherElement);
-        setSourceRef(otherElement.getSourceRef());
-        setTargetRef(otherElement.getTargetRef());
-
-        if (otherElement.getAssociationDirection() != null) {
-            setAssociationDirection(otherElement.getAssociationDirection());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -21,14 +21,15 @@ import org.activiti.bpmn.model.Process;
 import org.activiti.engine.repository.ProcessDefinition;
 
 /**
-
  */
 public class ProcessDefinitionCacheEntry implements Serializable {
 
     private static final long serialVersionUID = 6833801933658529070L;
 
     protected ProcessDefinition processDefinition;
+
     protected BpmnModel bpmnModel;
+
     protected Process process;
 
     public ProcessDefinitionCacheEntry(ProcessDefinition processDefinition, BpmnModel bpmnModel, Process process) {
@@ -38,26 +39,26 @@ public class ProcessDefinitionCacheEntry implements Serializable {
     }
 
     public ProcessDefinition getProcessDefinition() {
-        return processDefinition;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setProcessDefinition(ProcessDefinition processDefinition) {
-        this.processDefinition = processDefinition;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public BpmnModel getBpmnModel() {
-        return bpmnModel;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setBpmnModel(BpmnModel bpmnModel) {
-        this.bpmnModel = bpmnModel;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Process getProcess() {
-        return process;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setProcess(Process process) {
-        this.process = process;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

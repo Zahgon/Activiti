@@ -20,10 +20,10 @@ public class CommandExecutorContext {
     private static CommandExecutorFactory shellCommandExecutorFactory;
 
     public static void setShellExecutorContextFactory(CommandExecutorFactory shellCommandExecutorFactory) {
-        CommandExecutorContext.shellCommandExecutorFactory = shellCommandExecutorFactory;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static CommandExecutorFactory getShellCommandExecutorFactory() {
-        return shellCommandExecutorFactory;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

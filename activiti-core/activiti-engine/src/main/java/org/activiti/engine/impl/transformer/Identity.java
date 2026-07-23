@@ -16,28 +16,20 @@
 package org.activiti.engine.impl.transformer;
 
 /**
- *
- *
-
  */
 public class Identity extends AbstractTransformer {
 
     private static Identity instance = new Identity();
 
     public static synchronized Identity getInstance() {
-        if (instance == null) {
-            instance = new Identity();
-        }
-        return instance;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private Identity() {}
+    private Identity() {
+    }
 
-    /**
-     * {@inheritDoc}
-     */
     @Override
     protected Object primTransform(Object anObject) throws Exception {
-        return anObject;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

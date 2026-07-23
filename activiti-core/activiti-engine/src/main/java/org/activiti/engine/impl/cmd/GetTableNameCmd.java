@@ -31,9 +31,6 @@ public class GetTableNameCmd implements Command<String>, Serializable {
     }
 
     public String execute(CommandContext commandContext) {
-        if (entityClass == null) {
-            throw new ActivitiIllegalArgumentException("entityClass is null");
-        }
-        return commandContext.getTableDataManager().getTableName(entityClass, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -21,6 +21,6 @@ public class DefaultThrowMessageJavaDelegate implements ThrowMessageDelegate {
 
     @Override
     public boolean send(DelegateExecution execution, ThrowMessage message) {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

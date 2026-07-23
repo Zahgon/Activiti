@@ -20,41 +20,36 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
-
  */
-public class ProcessDefinitionInfoEntityImpl
-    extends AbstractEntity
-    implements ProcessDefinitionInfoEntity, Serializable {
+public class ProcessDefinitionInfoEntityImpl extends AbstractEntity implements ProcessDefinitionInfoEntity, Serializable {
 
     private static final long serialVersionUID = 1L;
 
     protected String processDefinitionId;
+
     protected String infoJsonId;
 
-    public ProcessDefinitionInfoEntityImpl() {}
+    public ProcessDefinitionInfoEntityImpl() {
+    }
 
     public Object getPersistentState() {
-        Map<String, Object> persistentState = new HashMap<String, Object>();
-        persistentState.put("processDefinitionId", this.processDefinitionId);
-        persistentState.put("infoJsonId", this.infoJsonId);
-        return persistentState;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // getters and setters //////////////////////////////////////////////////////
-
     public String getProcessDefinitionId() {
-        return processDefinitionId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setProcessDefinitionId(String processDefinitionId) {
-        this.processDefinitionId = processDefinitionId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getInfoJsonId() {
-        return infoJsonId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setInfoJsonId(String infoJsonId) {
-        this.infoJsonId = infoJsonId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

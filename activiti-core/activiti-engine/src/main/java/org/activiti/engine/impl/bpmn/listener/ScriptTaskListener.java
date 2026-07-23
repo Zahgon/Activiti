@@ -22,8 +22,6 @@ import org.activiti.engine.impl.context.Context;
 import org.activiti.engine.impl.scripting.ScriptingEngines;
 
 /**
-
-
  */
 public class ScriptTaskListener implements TaskListener {
 
@@ -38,39 +36,26 @@ public class ScriptTaskListener implements TaskListener {
     protected boolean autoStoreVariables;
 
     public void notify(DelegateTask delegateTask) {
-        validateParameters();
-
-        ScriptingEngines scriptingEngines = Context.getProcessEngineConfiguration().getScriptingEngines();
-        Object result = scriptingEngines.evaluate(script.getExpressionText(), language.getExpressionText(), delegateTask, autoStoreVariables);
-
-        if (resultVariable != null) {
-          delegateTask.setVariable(resultVariable.getExpressionText(), result);
-        }
-      }
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     protected void validateParameters() {
-        if (script == null) {
-            throw new IllegalArgumentException("The field 'script' should be set on the TaskListener");
-        }
-
-        if (language == null) {
-            throw new IllegalArgumentException("The field 'language' should be set on the TaskListener");
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setScript(Expression script) {
-        this.script = script;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setLanguage(Expression language) {
-        this.language = language;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setResultVariable(Expression resultVariable) {
-        this.resultVariable = resultVariable;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setAutoStoreVariables(boolean autoStoreVariables) {
-        this.autoStoreVariables = autoStoreVariables;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

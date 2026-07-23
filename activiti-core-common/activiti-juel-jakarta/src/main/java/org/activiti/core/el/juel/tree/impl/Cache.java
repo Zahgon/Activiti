@@ -32,8 +32,11 @@ import org.activiti.core.el.juel.tree.TreeCache;
 public final class Cache implements TreeCache {
 
     private final ConcurrentMap<String, Tree> map;
+
     private final ConcurrentLinkedQueue<String> queue;
+
     private final AtomicInteger size;
+
     private final int capacity;
 
     /**
@@ -65,20 +68,14 @@ public final class Cache implements TreeCache {
     }
 
     public int size() {
-        return size.get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Tree get(String expression) {
-        return map.get(expression);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void put(String expression, Tree tree) {
-        if (map.putIfAbsent(expression, tree) == null) {
-            queue.offer(expression);
-            if (size.incrementAndGet() > capacity) {
-                size.decrementAndGet();
-                map.remove(queue.poll());
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

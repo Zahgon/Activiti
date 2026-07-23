@@ -23,33 +23,31 @@ import org.activiti.bpmn.model.BpmnModel;
 import org.activiti.bpmn.model.ParallelGateway;
 
 /**
-
  */
 public class ParallelGatewayXMLConverter extends BaseBpmnXMLConverter {
 
     @Override
     public Class<? extends BaseElement> getBpmnElementType() {
-        return ParallelGateway.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected String getXMLElementName() {
-        return ELEMENT_GATEWAY_PARALLEL;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected BaseElement convertXMLToElement(XMLStreamReader xtr, BpmnModel model) throws Exception {
-        ParallelGateway gateway = new ParallelGateway();
-        BpmnXMLUtil.addXMLLocation(gateway, xtr);
-        parseChildElements(getXMLElementName(), gateway, model, xtr);
-        return gateway;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    protected void writeAdditionalAttributes(BaseElement element, BpmnModel model, XMLStreamWriter xtw)
-        throws Exception {}
+    protected void writeAdditionalAttributes(BaseElement element, BpmnModel model, XMLStreamWriter xtw) throws Exception {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     @Override
-    protected void writeAdditionalChildElements(BaseElement element, BpmnModel model, XMLStreamWriter xtw)
-        throws Exception {}
+    protected void writeAdditionalChildElements(BaseElement element, BpmnModel model, XMLStreamWriter xtw) throws Exception {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

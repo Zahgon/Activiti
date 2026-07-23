@@ -20,7 +20,6 @@ import org.activiti.engine.impl.interceptor.Command;
 import org.activiti.engine.impl.interceptor.CommandConfig;
 
 /**
-
  */
 public class TotalExecutionTimeCommandInterceptor extends AbstractCommandInterceptor {
 
@@ -31,27 +30,6 @@ public class TotalExecutionTimeCommandInterceptor extends AbstractCommandInterce
     }
 
     public <T> T execute(CommandConfig config, Command<T> command) {
-        ProfileSession currentProfileSession = activitiProfiler.getCurrentProfileSession();
-
-        if (currentProfileSession != null) {
-            String className = command.getClass().getName();
-            CommandExecutionResult commandExecutionResult = new CommandExecutionResult();
-            currentProfileSession.setCurrentCommandExecution(commandExecutionResult);
-
-            commandExecutionResult.setCommandFqn(className);
-
-            long start = System.currentTimeMillis();
-            T result = next.execute(config, command);
-            long end = System.currentTimeMillis();
-            long totalTime = end - start;
-            commandExecutionResult.setTotalTimeInMs(totalTime);
-
-            currentProfileSession.addCommandExecution(className, commandExecutionResult);
-            currentProfileSession.clearCurrentCommandExecution();
-
-            return result;
-        } else {
-            return next.execute(config, command);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

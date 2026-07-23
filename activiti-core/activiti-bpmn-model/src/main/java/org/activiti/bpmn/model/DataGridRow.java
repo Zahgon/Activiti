@@ -21,38 +21,30 @@ import java.util.List;
 public class DataGridRow {
 
     protected int index;
+
     protected List<DataGridField> fields = new ArrayList<DataGridField>();
 
     public int getIndex() {
-        return index;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setIndex(int index) {
-        this.index = index;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<DataGridField> getFields() {
-        return fields;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setFields(List<DataGridField> fields) {
-        this.fields = fields;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public DataGridRow clone() {
-        DataGridRow clone = new DataGridRow();
-        clone.setValues(this);
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setValues(DataGridRow otherRow) {
-        setIndex(otherRow.getIndex());
-
-        fields = new ArrayList<DataGridField>();
-        if (otherRow.getFields() != null && !otherRow.getFields().isEmpty()) {
-            for (DataGridField field : otherRow.getFields()) {
-                fields.add(field.clone());
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

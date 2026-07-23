@@ -29,25 +29,11 @@ public class BigDecimalVariableType extends VariableType {
 
     @Override
     public Object parseFromValue(Object value) throws ActivitiException {
-        if (value instanceof BigDecimal) {
-            return value;
-        }
-        try {
-            if (value instanceof String) {
-                return new BigDecimal((String) value);
-            }
-            return BigDecimal.valueOf(((Number) value).doubleValue());
-        } catch (ClassCastException | NumberFormatException e) {
-            throw new ActivitiException("Error parsing bigdecimal value from " + value + ": " + e.getMessage(), e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void validate(Object var, List<ActivitiException> errors) {
-        if (!Number.class.isAssignableFrom(var.getClass())) {
-            String message = String.format(VALIDATION_ERROR_FORMAT, var.getClass());
-            errors.add(new ActivitiException(message));
-            logger.error(message);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

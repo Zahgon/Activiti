@@ -18,7 +18,9 @@ package org.activiti.api.runtime.shared.query;
 public class Pageable {
 
     private int startIndex;
+
     private int maxItems;
+
     private Order order;
 
     private Pageable(int startIndex, int maxItems, Order order) {
@@ -28,22 +30,22 @@ public class Pageable {
     }
 
     public static Pageable of(int startIndex, int maxItems) {
-        return new Pageable(startIndex, maxItems, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Pageable of(int startIndex, int maxItems, Order order) {
-        return new Pageable(startIndex, maxItems, order);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getStartIndex() {
-        return startIndex;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getMaxItems() {
-        return maxItems;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Order getOrder() {
-        return order;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

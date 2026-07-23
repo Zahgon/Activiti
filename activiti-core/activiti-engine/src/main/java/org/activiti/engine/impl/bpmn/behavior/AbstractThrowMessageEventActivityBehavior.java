@@ -31,70 +31,43 @@ public abstract class AbstractThrowMessageEventActivityBehavior extends FlowNode
     private static final long serialVersionUID = 1L;
 
     private final MessageEventDefinition messageEventDefinition;
+
     private final ThrowMessageDelegate delegate;
+
     private final MessageExecutionContext messageExecutionContext;
 
-    public AbstractThrowMessageEventActivityBehavior(
-        MessageEventDefinition messageEventDefinition,
-        ThrowMessageDelegate delegate,
-        MessageExecutionContext messageExecutionContext
-    ) {
+    public AbstractThrowMessageEventActivityBehavior(MessageEventDefinition messageEventDefinition, ThrowMessageDelegate delegate, MessageExecutionContext messageExecutionContext) {
         this.messageEventDefinition = messageEventDefinition;
         this.delegate = delegate;
         this.messageExecutionContext = messageExecutionContext;
     }
 
     protected boolean send(DelegateExecution execution, ThrowMessage message) {
-        DelegateInvocation invocation = new ThrowMessageDelegateInvocation(delegate, execution, message);
-
-        Context.getProcessEngineConfiguration().getDelegateInterceptor().handleInvocation(invocation);
-
-        return (boolean) invocation.getInvocationResult();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void execute(DelegateExecution execution) {
-        ThrowMessage throwMessage = getThrowMessage(execution);
-
-        boolean isSent = send(execution, throwMessage);
-
-        if (isSent) {
-            dispatchEvent(execution, throwMessage);
-        }
-
-        super.execute(execution);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public MessageEventDefinition getMessageEventDefinition() {
-        return messageEventDefinition;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected ThrowMessage getThrowMessage(DelegateExecution execution) {
-        return messageExecutionContext.createThrowMessage(execution);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void dispatchEvent(DelegateExecution execution, ThrowMessage throwMessage) {
-        Optional.ofNullable(Context.getCommandContext())
-            .filter(commandContext -> commandContext.getProcessEngineConfiguration().getEventDispatcher().isEnabled())
-            .ifPresent(commandContext -> {
-                String messageName = throwMessage.getName();
-                String correlationKey = throwMessage.getCorrelationKey().orElse(null);
-                Object payload = throwMessage.getPayload().orElse(null);
-
-                commandContext
-                    .getProcessEngineConfiguration()
-                    .getEventDispatcher()
-                    .dispatchEvent(
-                        ActivitiEventBuilder.createMessageSentEvent(execution, messageName, correlationKey, payload)
-                    );
-            });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ThrowMessageDelegate getDelegate() {
-        return delegate;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public MessageExecutionContext getMessageExecutionContext() {
-        return messageExecutionContext;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

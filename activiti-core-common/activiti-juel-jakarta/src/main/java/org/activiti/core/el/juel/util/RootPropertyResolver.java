@@ -37,6 +37,7 @@ import java.util.Map;
 public class RootPropertyResolver extends ELResolver {
 
     private final Map<String, Object> map = Collections.synchronizedMap(new HashMap<String, Object>());
+
     private final boolean readOnly;
 
     /**
@@ -66,94 +67,52 @@ public class RootPropertyResolver extends ELResolver {
 
     @Override
     public Class<?> getCommonPropertyType(ELContext context, Object base) {
-        return isResolvable(context) ? String.class : null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Iterator<FeatureDescriptor> getFeatureDescriptors(ELContext context, Object base) {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Class<?> getType(ELContext context, Object base, Object property) {
-        return resolve(context, base, property) ? Object.class : null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Object getValue(ELContext context, Object base, Object property) {
-        if (resolve(context, base, property)) {
-            if (!isProperty((String) property)) {
-                throw new PropertyNotFoundException("Cannot find property " + property);
-            }
-            return getProperty((String) property);
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isReadOnly(ELContext context, Object base, Object property) {
-        return resolve(context, base, property) ? readOnly : false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public void setValue(ELContext context, Object base, Object property, Object value)
-        throws PropertyNotWritableException {
-        if (resolve(context, base, property)) {
-            if (readOnly) {
-                throw new PropertyNotWritableException("Resolver is read only!");
-            }
-            setProperty((String) property, value);
-        }
+    public void setValue(ELContext context, Object base, Object property, Object value) throws PropertyNotWritableException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Object invoke(ELContext context, Object base, Object method, Class<?>[] paramTypes, Object[] params) {
-        if (resolve(context, base, method)) {
-            throw new NullPointerException("Cannot invoke method " + method + " on null");
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Get property value
-     *
-     * @param property
-     *            property name
-     * @return value associated with the given property
-     */
     public Object getProperty(String property) {
-        return map.get(property);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Set property value
-     *
-     * @param property
-     *            property name
-     * @param value
-     *            property value
-     */
     public void setProperty(String property, Object value) {
-        map.put(property, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Test property
-     *
-     * @param property
-     *            property name
-     * @return <code>true</code> if the given property is associated with a value
-     */
     public boolean isProperty(String property) {
-        return map.containsKey(property);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Get properties
-     *
-     * @return all property names (in no particular order)
-     */
     public Iterable<String> properties() {
-        return map.keySet();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -34,22 +34,20 @@ public class AstDot extends AstProperty {
 
     @Override
     protected String getProperty(Bindings bindings, ELContext context) throws ELException {
-        return property;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return ". " + property;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void appendStructure(StringBuilder b, Bindings bindings) {
-        getChild(0).appendStructure(b, bindings);
-        b.append(".");
-        b.append(property);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getCardinality() {
-        return 1;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

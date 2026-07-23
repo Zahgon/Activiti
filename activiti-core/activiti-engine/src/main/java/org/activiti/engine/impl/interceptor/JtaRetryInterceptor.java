@@ -24,8 +24,6 @@ import org.slf4j.LoggerFactory;
 
 /**
  * We cannot perform a retry if we are called in an existing transaction. In that case, the transaction will be marked "rollback-only" after the first ActivitiOptimisticLockingException.
- *
-
  */
 public class JtaRetryInterceptor extends RetryInterceptor {
 
@@ -39,22 +37,10 @@ public class JtaRetryInterceptor extends RetryInterceptor {
 
     @Override
     public <T> T execute(CommandConfig config, Command<T> command) {
-        if (calledInsideTransaction()) {
-            log.trace("Called inside transaction, skipping the retry interceptor.");
-            return next.execute(config, command);
-        } else {
-            return super.execute(config, command);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected boolean calledInsideTransaction() {
-        try {
-            return transactionManager.getStatus() != Status.STATUS_NO_TRANSACTION;
-        } catch (SystemException e) {
-            throw new ActivitiException(
-                "Could not determine the current status of the transaction manager: " + e.getMessage(),
-                e
-            );
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

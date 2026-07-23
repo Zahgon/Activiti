@@ -24,30 +24,53 @@ import org.activiti.api.task.model.Task;
 public class TaskImpl extends ApplicationElementImpl implements Task {
 
     private String id;
+
     private String name;
+
     private Task.TaskStatus status;
+
     private String owner;
+
     private String assignee;
+
     private String description;
+
     private Date createdDate;
+
     private Date claimedDate;
+
     private Date dueDate;
+
     private int priority;
+
     private String processDefinitionId;
+
     private String processInstanceId;
+
     private String taskProcessRootProcessInstanceId;
+
     private String parentTaskId;
+
     private String formKey;
+
     private Date completedDate;
+
     private Long duration;
+
     private Integer processDefinitionVersion;
+
     private String businessKey;
+
     private String taskDefinitionKey;
+
     private List<String> candidateUsers;
+
     private List<String> candidateGroups;
+
     private String completedBy;
 
-    public TaskImpl() {}
+    public TaskImpl() {
+    }
 
     public TaskImpl(String id, String name, Task.TaskStatus status) {
         this.id = id;
@@ -56,335 +79,229 @@ public class TaskImpl extends ApplicationElementImpl implements Task {
     }
 
     public void setId(String id) {
-        this.id = id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getId() {
-        return id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getOwner() {
-        return owner;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setOwner(String owner) {
-        this.owner = owner;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getAssignee() {
-        return assignee;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setAssignee(String assignee) {
-        this.assignee = assignee;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<String> getCandidateUsers() {
-        return candidateUsers;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setCandidateUsers(List<String> candidateUsers) {
-        this.candidateUsers = candidateUsers;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<String> getCandidateGroups() {
-        return candidateGroups;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setCandidateGroups(List<String> candidateGroups) {
-        this.candidateGroups = candidateGroups;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setName(String name) {
-        this.name = name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getDescription() {
-        return description;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDescription(String description) {
-        this.description = description;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Date getCreatedDate() {
-        return createdDate;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setCreatedDate(Date createdDate) {
-        this.createdDate = createdDate;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Date getClaimedDate() {
-        return claimedDate;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setClaimedDate(Date claimedDate) {
-        this.claimedDate = claimedDate;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Date getDueDate() {
-        return dueDate;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDueDate(Date dueDate) {
-        this.dueDate = dueDate;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getPriority() {
-        return priority;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setPriority(int priority) {
-        this.priority = priority;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getProcessDefinitionId() {
-        return processDefinitionId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setProcessDefinitionId(String processDefinitionId) {
-        this.processDefinitionId = processDefinitionId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getProcessInstanceId() {
-        return processInstanceId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setProcessInstanceId(String processInstanceId) {
-        this.processInstanceId = processInstanceId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getTaskProcessRootProcessInstanceId() {
-        return taskProcessRootProcessInstanceId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setTaskProcessRootProcessInstanceId(String taskProcessRootProcessInstanceId) {
-        this.taskProcessRootProcessInstanceId = taskProcessRootProcessInstanceId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public TaskStatus getStatus() {
-        return status;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getParentTaskId() {
-        return parentTaskId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setParentTaskId(String parentTaskId) {
-        this.parentTaskId = parentTaskId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setStatus(TaskStatus status) {
-        this.status = status;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getFormKey() {
-        return formKey;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setFormKey(String formKey) {
-        this.formKey = formKey;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Date getCompletedDate() {
-        return completedDate;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setCompletedDate(Date completedDate) {
-        this.completedDate = completedDate;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Long getDuration() {
-        return duration;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDuration(Long duration) {
-        this.duration = duration;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Integer getProcessDefinitionVersion() {
-        return processDefinitionVersion;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setProcessDefinitionVersion(Integer processDefinitionVersion) {
-        this.processDefinitionVersion = processDefinitionVersion;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getBusinessKey() {
-        return businessKey;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isStandalone() {
-        return getProcessInstanceId() == null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setBusinessKey(String businessKey) {
-        this.businessKey = businessKey;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getTaskDefinitionKey() {
-        return taskDefinitionKey;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setTaskDefinitionKey(String taskDefinitionKey) {
-        this.taskDefinitionKey = taskDefinitionKey;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getCompletedBy() {
-        return this.completedBy;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setCompletedBy(String completedBy) {
-        this.completedBy = completedBy;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) {
-            return true;
-        }
-        if (o == null || getClass() != o.getClass()) {
-            return false;
-        }
-        if (!super.equals(o)) {
-            return false;
-        }
-        TaskImpl task = (TaskImpl) o;
-        return (
-            priority == task.priority &&
-            Objects.equals(id, task.id) &&
-            Objects.equals(name, task.name) &&
-            status == task.status &&
-            Objects.equals(owner, task.owner) &&
-            Objects.equals(assignee, task.assignee) &&
-            Objects.equals(description, task.description) &&
-            Objects.equals(createdDate, task.createdDate) &&
-            Objects.equals(claimedDate, task.claimedDate) &&
-            Objects.equals(dueDate, task.dueDate) &&
-            Objects.equals(processDefinitionId, task.processDefinitionId) &&
-            Objects.equals(processInstanceId, task.processInstanceId) &&
-            Objects.equals(taskProcessRootProcessInstanceId, task.taskProcessRootProcessInstanceId) &&
-            Objects.equals(parentTaskId, task.parentTaskId) &&
-            Objects.equals(formKey, task.formKey) &&
-            Objects.equals(completedDate, task.completedDate) &&
-            Objects.equals(duration, task.duration) &&
-            Objects.equals(processDefinitionVersion, task.processDefinitionVersion) &&
-            Objects.equals(businessKey, task.businessKey) &&
-            Objects.equals(taskDefinitionKey, task.taskDefinitionKey) &&
-            Objects.equals(completedBy, task.completedBy)
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(
-            super.hashCode(),
-            id,
-            name,
-            status,
-            owner,
-            assignee,
-            description,
-            createdDate,
-            claimedDate,
-            dueDate,
-            priority,
-            processDefinitionId,
-            processInstanceId,
-            taskProcessRootProcessInstanceId,
-            parentTaskId,
-            formKey,
-            completedDate,
-            duration,
-            processDefinitionVersion,
-            businessKey,
-            taskDefinitionKey,
-            completedBy
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return (
-            "TaskImpl{" +
-            "id='" +
-            id +
-            '\'' +
-            ", owner='" +
-            owner +
-            '\'' +
-            ", assignee='" +
-            assignee +
-            '\'' +
-            ", name='" +
-            name +
-            '\'' +
-            ", description='" +
-            description +
-            '\'' +
-            ", createdDate=" +
-            createdDate +
-            ", claimedDate=" +
-            claimedDate +
-            ", dueDate=" +
-            dueDate +
-            ", priority=" +
-            priority +
-            ", processDefinitionId='" +
-            processDefinitionId +
-            '\'' +
-            ", processInstanceId='" +
-            processInstanceId +
-            '\'' +
-            ", taskProcessRootProcessInstanceId='" +
-            taskProcessRootProcessInstanceId +
-            '\'' +
-            ", parentTaskId='" +
-            parentTaskId +
-            '\'' +
-            ", formKey='" +
-            formKey +
-            '\'' +
-            ", status=" +
-            status +
-            ", processDefinitionVersion=" +
-            processDefinitionVersion +
-            ", businessKey=" +
-            businessKey +
-            ", taskDefinitionKey=" +
-            taskDefinitionKey +
-            ", completedBy=" +
-            completedBy +
-            '}'
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

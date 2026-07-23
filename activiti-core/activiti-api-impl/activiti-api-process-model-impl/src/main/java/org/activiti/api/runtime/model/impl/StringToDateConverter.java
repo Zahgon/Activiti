@@ -30,10 +30,6 @@ public class StringToDateConverter implements Converter<String, Date> {
 
     @Override
     public Date convert(String source) {
-        if (source.endsWith("Z")) {
-            return Date.from(Instant.parse(source));
-        } else {
-            return Date.from(OffsetDateTime.parse(source).toInstant());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

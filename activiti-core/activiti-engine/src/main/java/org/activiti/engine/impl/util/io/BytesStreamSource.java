@@ -19,7 +19,6 @@ import java.io.ByteArrayInputStream;
 import java.io.InputStream;
 
 /**
-
  */
 public class BytesStreamSource implements StreamSource {
 
@@ -30,6 +29,6 @@ public class BytesStreamSource implements StreamSource {
     }
 
     public InputStream getInputStream() {
-        return new ByteArrayInputStream(bytes);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

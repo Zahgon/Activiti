@@ -21,6 +21,7 @@ import org.activiti.api.model.shared.Payload;
 public class ReleaseTaskPayload implements Payload {
 
     private String id;
+
     private String taskId;
 
     public ReleaseTaskPayload() {
@@ -29,7 +30,7 @@ public class ReleaseTaskPayload implements Payload {
 
     @Override
     public String getId() {
-        return id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ReleaseTaskPayload(String taskId) {
@@ -38,10 +39,10 @@ public class ReleaseTaskPayload implements Payload {
     }
 
     public String getTaskId() {
-        return taskId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setTaskId(String taskId) {
-        this.taskId = taskId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

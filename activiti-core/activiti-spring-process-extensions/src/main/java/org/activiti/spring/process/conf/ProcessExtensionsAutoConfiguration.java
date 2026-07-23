@@ -52,84 +52,51 @@ public class ProcessExtensionsAutoConfiguration {
     @Bean
     @ConditionalOnMissingBean
     public DeploymentResourceLoader<ProcessExtensionModel> deploymentResourceLoader() {
-        return new DeploymentResourceLoader<>();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Bean
     @ConditionalOnMissingBean
-    public ProcessExtensionResourceReader processExtensionResourceReader(
-        ObjectMapper objectMapper,
-        Map<String, VariableType> variableTypeMap
-    ) {
-        return new ProcessExtensionResourceReader(objectMapper, variableTypeMap);
+    public ProcessExtensionResourceReader processExtensionResourceReader(ObjectMapper objectMapper, Map<String, VariableType> variableTypeMap) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Bean
     @ConditionalOnMissingBean
-    public ProcessExtensionRepository processExtensionsRepository(
-        ProcessExtensionResourceReader processExtensionResourceReader,
-        DeploymentResourceLoader<ProcessExtensionModel> deploymentResourceLoader,
-        @Lazy RepositoryService repositoryService
-    ) {
-        var delegate = new ProcessExtensionRepositoryImpl(
-            deploymentResourceLoader,
-            processExtensionResourceReader,
-            repositoryService
-        );
-
-        return new CacheableProcessExtensionRepository(delegate);
+    public ProcessExtensionRepository processExtensionsRepository(ProcessExtensionResourceReader processExtensionResourceReader, DeploymentResourceLoader<ProcessExtensionModel> deploymentResourceLoader, @Lazy RepositoryService repositoryService) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Bean
     @ConditionalOnMissingBean
     public ProcessExtensionService processExtensionService(ProcessExtensionRepository processExtensionsRepository) {
-        return new ProcessExtensionService(processExtensionsRepository);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Bean
-    InitializingBean initRepositoryServiceForDeploymentResourceLoader(
-        RepositoryService repositoryService,
-        DeploymentResourceLoader deploymentResourceLoader
-    ) {
-        return () -> deploymentResourceLoader.setRepositoryService(repositoryService);
+    InitializingBean initRepositoryServiceForDeploymentResourceLoader(RepositoryService repositoryService, DeploymentResourceLoader deploymentResourceLoader) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Bean
     @ConditionalOnMissingBean(name = "variableTypeMap")
-    public Map<String, VariableType> variableTypeMap(
-        ObjectMapper objectMapper,
-        DateFormatterProvider dateFormatterProvider
-    ) {
-        Map<String, VariableType> variableTypeMap = new HashMap<>();
-        variableTypeMap.put("boolean", new JavaObjectVariableType(Boolean.class));
-        variableTypeMap.put("string", new JavaObjectVariableType(String.class));
-        variableTypeMap.put("integer", new JavaObjectVariableType(Integer.class));
-        variableTypeMap.put("bigdecimal", new BigDecimalVariableType());
-        variableTypeMap.put("json", new JsonObjectVariableType(objectMapper));
-        variableTypeMap.put("file", new JsonObjectVariableType(objectMapper));
-        variableTypeMap.put("folder", new JsonObjectVariableType(objectMapper));
-        variableTypeMap.put("content", new JsonObjectVariableType(objectMapper));
-        variableTypeMap.put("date", new DateVariableType(Date.class, dateFormatterProvider));
-        variableTypeMap.put("datetime", new DateVariableType(Date.class, dateFormatterProvider));
-        variableTypeMap.put("array", new JsonObjectVariableType(objectMapper));
-        return variableTypeMap;
+    public Map<String, VariableType> variableTypeMap(ObjectMapper objectMapper, DateFormatterProvider dateFormatterProvider) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Bean
     public VariableValidationService variableValidationService(Map<String, VariableType> variableTypeMap) {
-        return new VariableValidationService(variableTypeMap);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Bean
     public VariableParsingService variableParsingService(Map<String, VariableType> variableTypeMap) {
-        return new VariableParsingService(variableTypeMap);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Bean
     @ConditionalOnMissingBean
-    public CachingProcessExtensionService cachingProcessExtensionService(
-        ProcessExtensionService processExtensionService
-    ) {
-        return new CachingProcessExtensionService(processExtensionService);
+    public CachingProcessExtensionService cachingProcessExtensionService(ProcessExtensionService processExtensionService) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

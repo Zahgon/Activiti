@@ -19,29 +19,28 @@ import java.io.Serializable;
 
 /**
  * Stores the position of a waypoint of a diagram edge.
- *
-
  */
 public class DiagramEdgeWaypoint implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
     private Double x;
+
     private Double y;
 
     public Double getX() {
-        return x;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setX(Double x) {
-        this.x = x;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Double getY() {
-        return y;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setY(Double y) {
-        this.y = y;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

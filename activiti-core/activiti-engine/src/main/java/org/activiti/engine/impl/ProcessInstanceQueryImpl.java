@@ -34,67 +34,98 @@ import org.activiti.engine.runtime.ProcessInstance;
 import org.activiti.engine.runtime.ProcessInstanceQuery;
 
 /**
-
-
-
-
-
-
  */
-public class ProcessInstanceQueryImpl
-    extends AbstractVariableQueryImpl<ProcessInstanceQuery, ProcessInstance>
-    implements ProcessInstanceQuery, Serializable {
+public class ProcessInstanceQueryImpl extends AbstractVariableQueryImpl<ProcessInstanceQuery, ProcessInstance> implements ProcessInstanceQuery, Serializable {
 
     private static final long serialVersionUID = 1L;
+
     protected String executionId;
+
     protected String businessKey;
+
     protected boolean includeChildExecutionsWithBusinessKeyQuery;
+
     protected String processDefinitionId;
+
     protected Set<String> processDefinitionIds;
+
     protected String processDefinitionCategory;
+
     protected String processDefinitionName;
+
     protected Integer processDefinitionVersion;
+
     protected Set<String> processInstanceIds;
+
     protected String processDefinitionKey;
+
     protected Set<String> processDefinitionKeys;
+
     protected String deploymentId;
+
     protected List<String> deploymentIds;
+
     protected String superProcessInstanceId;
+
     protected String subProcessInstanceId;
+
     protected boolean excludeSubprocesses;
+
     protected String involvedUser;
+
     protected SuspensionState suspensionState;
+
     protected boolean includeProcessVariables;
+
     protected Integer processInstanceVariablesLimit;
+
     protected boolean withJobException;
+
     protected String name;
+
     protected String nameLike;
+
     protected String nameLikeIgnoreCase;
+
     protected String locale;
+
     protected boolean withLocalizationFallback;
 
     protected String tenantId;
+
     protected String tenantIdLike;
+
     protected boolean withoutTenantId;
 
     protected List<ProcessInstanceQueryImpl> orQueryObjects = new ArrayList<ProcessInstanceQueryImpl>();
+
     protected ProcessInstanceQueryImpl currentOrQueryObject = null;
+
     protected boolean inOrStatement = false;
 
     protected Date startedBefore;
+
     protected Date startedAfter;
+
     protected String startedBy;
 
     // Unused, see dynamic query
     protected String activityId;
+
     protected List<EventSubscriptionQueryValue> eventSubscriptions;
+
     protected boolean onlyChildExecutions;
+
     protected boolean onlyProcessInstanceExecutions;
+
     protected boolean onlySubProcessExecutions;
+
     protected String rootProcessInstanceId;
+
     protected List<String> involvedGroups;
 
-    public ProcessInstanceQueryImpl() {}
+    public ProcessInstanceQueryImpl() {
+    }
 
     public ProcessInstanceQueryImpl(CommandContext commandContext) {
         super(commandContext);
@@ -105,786 +136,442 @@ public class ProcessInstanceQueryImpl
     }
 
     public ProcessInstanceQueryImpl processInstanceId(String processInstanceId) {
-        if (processInstanceId == null) {
-            throw new ActivitiIllegalArgumentException("Process instance id is null");
-        }
-        if (inOrStatement) {
-            this.currentOrQueryObject.executionId = processInstanceId;
-        } else {
-            this.executionId = processInstanceId;
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessInstanceQuery processInstanceIds(Set<String> processInstanceIds) {
-        if (processInstanceIds == null) {
-            throw new ActivitiIllegalArgumentException("Set of process instance ids is null");
-        }
-        if (processInstanceIds.isEmpty()) {
-            throw new ActivitiIllegalArgumentException("Set of process instance ids is empty");
-        }
-
-        if (inOrStatement) {
-            this.currentOrQueryObject.processInstanceIds = processInstanceIds;
-        } else {
-            this.processInstanceIds = processInstanceIds;
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessInstanceQuery processInstanceBusinessKey(String businessKey) {
-        if (businessKey == null) {
-            throw new ActivitiIllegalArgumentException("Business key is null");
-        }
-        if (inOrStatement) {
-            this.currentOrQueryObject.businessKey = businessKey;
-        } else {
-            this.businessKey = businessKey;
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessInstanceQuery processInstanceBusinessKey(String businessKey, String processDefinitionKey) {
-        if (businessKey == null) {
-            throw new ActivitiIllegalArgumentException("Business key is null");
-        }
-        if (inOrStatement) {
-            throw new ActivitiIllegalArgumentException("This method is not supported in an OR statement");
-        }
-
-        this.businessKey = businessKey;
-        this.processDefinitionKey = processDefinitionKey;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessInstanceQuery processInstanceTenantId(String tenantId) {
-        if (tenantId == null) {
-            throw new ActivitiIllegalArgumentException("process instance tenant id is null");
-        }
-        if (inOrStatement) {
-            this.currentOrQueryObject.tenantId = tenantId;
-        } else {
-            this.tenantId = tenantId;
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessInstanceQuery processInstanceTenantIdLike(String tenantIdLike) {
-        if (tenantIdLike == null) {
-            throw new ActivitiIllegalArgumentException("process instance tenant id is null");
-        }
-        if (inOrStatement) {
-            this.currentOrQueryObject.tenantIdLike = tenantIdLike;
-        } else {
-            this.tenantIdLike = tenantIdLike;
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessInstanceQuery processInstanceWithoutTenantId() {
-        if (inOrStatement) {
-            this.currentOrQueryObject.withoutTenantId = true;
-        } else {
-            this.withoutTenantId = true;
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ProcessInstanceQuery processDefinitionCategory(String processDefinitionCategory) {
-        if (processDefinitionCategory == null) {
-            throw new ActivitiIllegalArgumentException("Process definition category is null");
-        }
-
-        if (inOrStatement) {
-            this.currentOrQueryObject.processDefinitionCategory = processDefinitionCategory;
-        } else {
-            this.processDefinitionCategory = processDefinitionCategory;
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ProcessInstanceQuery processDefinitionName(String processDefinitionName) {
-        if (processDefinitionName == null) {
-            throw new ActivitiIllegalArgumentException("Process definition name is null");
-        }
-
-        if (inOrStatement) {
-            this.currentOrQueryObject.processDefinitionName = processDefinitionName;
-        } else {
-            this.processDefinitionName = processDefinitionName;
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ProcessInstanceQuery processDefinitionVersion(Integer processDefinitionVersion) {
-        if (processDefinitionVersion == null) {
-            throw new ActivitiIllegalArgumentException("Process definition version is null");
-        }
-
-        if (inOrStatement) {
-            this.currentOrQueryObject.processDefinitionVersion = processDefinitionVersion;
-        } else {
-            this.processDefinitionVersion = processDefinitionVersion;
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessInstanceQueryImpl processDefinitionId(String processDefinitionId) {
-        if (processDefinitionId == null) {
-            throw new ActivitiIllegalArgumentException("Process definition id is null");
-        }
-
-        if (inOrStatement) {
-            this.currentOrQueryObject.processDefinitionId = processDefinitionId;
-        } else {
-            this.processDefinitionId = processDefinitionId;
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ProcessInstanceQuery processDefinitionIds(Set<String> processDefinitionIds) {
-        if (processDefinitionIds == null) {
-            throw new ActivitiIllegalArgumentException("Set of process definition ids is null");
-        }
-        if (processDefinitionIds.isEmpty()) {
-            throw new ActivitiIllegalArgumentException("Set of process definition ids is empty");
-        }
-
-        if (inOrStatement) {
-            this.currentOrQueryObject.processDefinitionIds = processDefinitionIds;
-        } else {
-            this.processDefinitionIds = processDefinitionIds;
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessInstanceQueryImpl processDefinitionKey(String processDefinitionKey) {
-        if (processDefinitionKey == null) {
-            throw new ActivitiIllegalArgumentException("Process definition key is null");
-        }
-
-        if (inOrStatement) {
-            this.currentOrQueryObject.processDefinitionKey = processDefinitionKey;
-        } else {
-            this.processDefinitionKey = processDefinitionKey;
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ProcessInstanceQuery processDefinitionKeys(Set<String> processDefinitionKeys) {
-        if (processDefinitionKeys == null) {
-            throw new ActivitiIllegalArgumentException("Set of process definition keys is null");
-        }
-        if (processDefinitionKeys.isEmpty()) {
-            throw new ActivitiIllegalArgumentException("Set of process definition keys is empty");
-        }
-
-        if (inOrStatement) {
-            this.currentOrQueryObject.processDefinitionKeys = processDefinitionKeys;
-        } else {
-            this.processDefinitionKeys = processDefinitionKeys;
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessInstanceQueryImpl deploymentId(String deploymentId) {
-        if (inOrStatement) {
-            this.currentOrQueryObject.deploymentId = deploymentId;
-        } else {
-            this.deploymentId = deploymentId;
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessInstanceQueryImpl deploymentIdIn(List<String> deploymentIds) {
-        if (inOrStatement) {
-            this.currentOrQueryObject.deploymentIds = deploymentIds;
-        } else {
-            this.deploymentIds = deploymentIds;
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessInstanceQuery superProcessInstanceId(String superProcessInstanceId) {
-        if (inOrStatement) {
-            this.currentOrQueryObject.superProcessInstanceId = superProcessInstanceId;
-        } else {
-            this.superProcessInstanceId = superProcessInstanceId;
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessInstanceQuery subProcessInstanceId(String subProcessInstanceId) {
-        if (inOrStatement) {
-            this.currentOrQueryObject.subProcessInstanceId = subProcessInstanceId;
-        } else {
-            this.subProcessInstanceId = subProcessInstanceId;
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessInstanceQuery excludeSubprocesses(boolean excludeSubprocesses) {
-        if (inOrStatement) {
-            this.currentOrQueryObject.excludeSubprocesses = excludeSubprocesses;
-        } else {
-            this.excludeSubprocesses = excludeSubprocesses;
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessInstanceQuery involvedUser(String involvedUser) {
-        if (involvedUser == null) {
-            throw new ActivitiIllegalArgumentException("Involved user is null");
-        }
-
-        if (inOrStatement) {
-            this.currentOrQueryObject.involvedUser = involvedUser;
-        } else {
-            this.involvedUser = involvedUser;
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessInstanceQuery active() {
-        if (inOrStatement) {
-            this.currentOrQueryObject.suspensionState = SuspensionState.ACTIVE;
-        } else {
-            this.suspensionState = SuspensionState.ACTIVE;
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessInstanceQuery suspended() {
-        if (inOrStatement) {
-            this.currentOrQueryObject.suspensionState = SuspensionState.SUSPENDED;
-        } else {
-            this.suspensionState = SuspensionState.SUSPENDED;
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessInstanceQuery includeProcessVariables() {
-        this.includeProcessVariables = true;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessInstanceQuery limitProcessInstanceVariables(Integer processInstanceVariablesLimit) {
-        this.processInstanceVariablesLimit = processInstanceVariablesLimit;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Integer getProcessInstanceVariablesLimit() {
-        return processInstanceVariablesLimit;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessInstanceQuery withJobException() {
-        this.withJobException = true;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ProcessInstanceQuery processInstanceName(String name) {
-        if (inOrStatement) {
-            this.currentOrQueryObject.name = name;
-        } else {
-            this.name = name;
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ProcessInstanceQuery processInstanceNameLike(String nameLike) {
-        if (inOrStatement) {
-            this.currentOrQueryObject.nameLike = nameLike;
-        } else {
-            this.nameLike = nameLike;
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessInstanceQuery processInstanceNameLikeIgnoreCase(String nameLikeIgnoreCase) {
-        if (inOrStatement) {
-            this.currentOrQueryObject.nameLikeIgnoreCase = nameLikeIgnoreCase.toLowerCase();
-        } else {
-            this.nameLikeIgnoreCase = nameLikeIgnoreCase.toLowerCase();
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessInstanceQuery or() {
-        if (inOrStatement) {
-            throw new ActivitiException("the query is already in an or statement");
-        }
-
-        inOrStatement = true;
-        currentOrQueryObject = new ProcessInstanceQueryImpl();
-        orQueryObjects.add(currentOrQueryObject);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessInstanceQuery endOr() {
-        if (!inOrStatement) {
-            throw new ActivitiException("endOr() can only be called after calling or()");
-        }
-
-        inOrStatement = false;
-        currentOrQueryObject = null;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ProcessInstanceQuery variableValueEquals(String variableName, Object variableValue) {
-        if (inOrStatement) {
-            currentOrQueryObject.variableValueEquals(variableName, variableValue, false);
-            return this;
-        } else {
-            return variableValueEquals(variableName, variableValue, false);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ProcessInstanceQuery variableValueNotEquals(String variableName, Object variableValue) {
-        if (inOrStatement) {
-            currentOrQueryObject.variableValueNotEquals(variableName, variableValue, false);
-            return this;
-        } else {
-            return variableValueNotEquals(variableName, variableValue, false);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ProcessInstanceQuery variableValueEquals(Object variableValue) {
-        if (inOrStatement) {
-            currentOrQueryObject.variableValueEquals(variableValue, false);
-            return this;
-        } else {
-            return variableValueEquals(variableValue, false);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ProcessInstanceQuery variableValueEqualsIgnoreCase(String name, String value) {
-        if (inOrStatement) {
-            currentOrQueryObject.variableValueEqualsIgnoreCase(name, value, false);
-            return this;
-        } else {
-            return variableValueEqualsIgnoreCase(name, value, false);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ProcessInstanceQuery variableValueNotEqualsIgnoreCase(String name, String value) {
-        if (inOrStatement) {
-            currentOrQueryObject.variableValueNotEqualsIgnoreCase(name, value, false);
-            return this;
-        } else {
-            return variableValueNotEqualsIgnoreCase(name, value, false);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ProcessInstanceQuery variableValueGreaterThan(String name, Object value) {
-        if (inOrStatement) {
-            currentOrQueryObject.variableValueGreaterThan(name, value, false);
-            return this;
-        } else {
-            return variableValueGreaterThan(name, value, false);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ProcessInstanceQuery variableValueGreaterThanOrEqual(String name, Object value) {
-        if (inOrStatement) {
-            currentOrQueryObject.variableValueGreaterThanOrEqual(name, value, false);
-            return this;
-        } else {
-            return variableValueGreaterThanOrEqual(name, value, false);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ProcessInstanceQuery variableValueLessThan(String name, Object value) {
-        if (inOrStatement) {
-            currentOrQueryObject.variableValueLessThan(name, value, false);
-            return this;
-        } else {
-            return variableValueLessThan(name, value, false);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ProcessInstanceQuery variableValueLessThanOrEqual(String name, Object value) {
-        if (inOrStatement) {
-            currentOrQueryObject.variableValueLessThanOrEqual(name, value, false);
-            return this;
-        } else {
-            return variableValueLessThanOrEqual(name, value, false);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ProcessInstanceQuery variableValueLike(String name, String value) {
-        if (inOrStatement) {
-            currentOrQueryObject.variableValueLike(name, value, false);
-            return this;
-        } else {
-            return variableValueLike(name, value, false);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ProcessInstanceQuery variableValueLikeIgnoreCase(String name, String value) {
-        if (inOrStatement) {
-            currentOrQueryObject.variableValueLikeIgnoreCase(name, value, false);
-            return this;
-        } else {
-            return variableValueLikeIgnoreCase(name, value, false);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessInstanceQuery locale(String locale) {
-        this.locale = locale;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessInstanceQuery withLocalizationFallback() {
-        withLocalizationFallback = true;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessInstanceQuery startedBefore(Date beforeTime) {
-        if (inOrStatement) {
-            this.currentOrQueryObject.startedBefore = beforeTime;
-        } else {
-            this.startedBefore = beforeTime;
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessInstanceQuery startedAfter(Date afterTime) {
-        if (inOrStatement) {
-            this.currentOrQueryObject.startedAfter = afterTime;
-        } else {
-            this.startedAfter = afterTime;
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessInstanceQuery startedBy(String userId) {
-        if (inOrStatement) {
-            this.currentOrQueryObject.startedBy = userId;
-        } else {
-            this.startedBy = userId;
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessInstanceQuery orderByProcessInstanceId() {
-        this.orderProperty = ProcessInstanceQueryProperty.PROCESS_INSTANCE_ID;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessInstanceQuery orderByProcessDefinitionId() {
-        this.orderProperty = ProcessInstanceQueryProperty.PROCESS_DEFINITION_ID;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessInstanceQuery orderByProcessDefinitionKey() {
-        this.orderProperty = ProcessInstanceQueryProperty.PROCESS_DEFINITION_KEY;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessInstanceQuery orderByTenantId() {
-        this.orderProperty = ProcessInstanceQueryProperty.TENANT_ID;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getMssqlOrDB2OrderBy() {
-        String specialOrderBy = super.getOrderBy();
-        if (specialOrderBy != null && specialOrderBy.length() > 0) {
-            specialOrderBy = specialOrderBy.replace("RES.", "TEMPRES_");
-            specialOrderBy = specialOrderBy.replace("ProcessDefinitionKey", "TEMPP_KEY_");
-            specialOrderBy = specialOrderBy.replace("ProcessDefinitionId", "TEMPP_ID_");
-        }
-        return specialOrderBy;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // results /////////////////////////////////////////////////////////////////
-
     public long executeCount(CommandContext commandContext) {
-        checkQueryOk();
-        ensureVariablesInitialized();
-        return commandContext.getExecutionEntityManager().findProcessInstanceCountByQueryCriteria(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<ProcessInstance> executeList(CommandContext commandContext, Page page) {
-        checkQueryOk();
-        ensureVariablesInitialized();
-        List<ProcessInstance> processInstances = null;
-        if (includeProcessVariables) {
-            processInstances = commandContext
-                .getExecutionEntityManager()
-                .findProcessInstanceAndVariablesByQueryCriteria(this);
-        } else {
-            processInstances = commandContext.getExecutionEntityManager().findProcessInstanceByQueryCriteria(this);
-        }
-
-        if (Context.getProcessEngineConfiguration().getPerformanceSettings().isEnableLocalization()) {
-            for (ProcessInstance processInstance : processInstances) {
-                localize(processInstance);
-            }
-        }
-
-        return processInstances;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void ensureVariablesInitialized() {
-        super.ensureVariablesInitialized();
-
-        for (ProcessInstanceQueryImpl orQueryObject : orQueryObjects) {
-            orQueryObject.ensureVariablesInitialized();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void localize(ProcessInstance processInstance) {
-        ExecutionEntity processInstanceExecution = (ExecutionEntity) processInstance;
-        processInstanceExecution.setLocalizedName(null);
-        processInstanceExecution.setLocalizedDescription(null);
-
-        if (locale != null) {
-            String processDefinitionId = processInstanceExecution.getProcessDefinitionId();
-            if (processDefinitionId != null) {
-                ObjectNode languageNode = Context.getLocalizationElementProperties(
-                    locale,
-                    processInstanceExecution.getProcessDefinitionKey(),
-                    processDefinitionId,
-                    withLocalizationFallback
-                );
-                if (languageNode != null) {
-                    JsonNode languageNameNode = languageNode.get(DynamicBpmnConstants.LOCALIZATION_NAME);
-                    if (languageNameNode != null && languageNameNode.isNull() == false) {
-                        processInstanceExecution.setLocalizedName(languageNameNode.asText());
-                    }
-
-                    JsonNode languageDescriptionNode = languageNode.get(DynamicBpmnConstants.LOCALIZATION_DESCRIPTION);
-                    if (languageDescriptionNode != null && languageDescriptionNode.isNull() == false) {
-                        processInstanceExecution.setLocalizedDescription(languageDescriptionNode.asText());
-                    }
-                }
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // getters /////////////////////////////////////////////////////////////////
-
     public boolean getOnlyProcessInstances() {
-        return true; // See dynamic query in runtime.mapping.xml
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getProcessInstanceId() {
-        return executionId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getRootProcessInstanceId() {
-        return rootProcessInstanceId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Set<String> getProcessInstanceIds() {
-        return processInstanceIds;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getBusinessKey() {
-        return businessKey;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isIncludeChildExecutionsWithBusinessKeyQuery() {
-        return includeChildExecutionsWithBusinessKeyQuery;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getProcessDefinitionId() {
-        return processDefinitionId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Set<String> getProcessDefinitionIds() {
-        return processDefinitionIds;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getProcessDefinitionCategory() {
-        return processDefinitionCategory;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getProcessDefinitionName() {
-        return processDefinitionName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Integer getProcessDefinitionVersion() {
-        return processDefinitionVersion;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getProcessDefinitionKey() {
-        return processDefinitionKey;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Set<String> getProcessDefinitionKeys() {
-        return processDefinitionKeys;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getActivityId() {
-        return null; // Unused, see dynamic query
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getSuperProcessInstanceId() {
-        return superProcessInstanceId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getSubProcessInstanceId() {
-        return subProcessInstanceId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isExcludeSubprocesses() {
-        return excludeSubprocesses;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getInvolvedUser() {
-        return involvedUser;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public SuspensionState getSuspensionState() {
-        return suspensionState;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setSuspensionState(SuspensionState suspensionState) {
-        this.suspensionState = suspensionState;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<EventSubscriptionQueryValue> getEventSubscriptions() {
-        return eventSubscriptions;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setEventSubscriptions(List<EventSubscriptionQueryValue> eventSubscriptions) {
-        this.eventSubscriptions = eventSubscriptions;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getTenantId() {
-        return tenantId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getTenantIdLike() {
-        return tenantIdLike;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isWithoutTenantId() {
-        return withoutTenantId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getNameLike() {
-        return nameLike;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setName(String name) {
-        this.name = name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setNameLike(String nameLike) {
-        this.nameLike = nameLike;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getExecutionId() {
-        return executionId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getDeploymentId() {
-        return deploymentId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<String> getDeploymentIds() {
-        return deploymentIds;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isIncludeProcessVariables() {
-        return includeProcessVariables;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean iswithException() {
-        return withJobException;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getNameLikeIgnoreCase() {
-        return nameLikeIgnoreCase;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<ProcessInstanceQueryImpl> getOrQueryObjects() {
-        return orQueryObjects;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Methods needed for ibatis because of re-use of query-xml for executions. ExecutionQuery contains a parentId property.
      */
-
     public String getParentId() {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isOnlyChildExecutions() {
-        return onlyChildExecutions;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isOnlyProcessInstanceExecutions() {
-        return onlyProcessInstanceExecutions;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isOnlySubProcessExecutions() {
-        return onlySubProcessExecutions;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Date getStartedBefore() {
-        return startedBefore;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setStartedBefore(Date startedBefore) {
-        this.startedBefore = startedBefore;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Date getStartedAfter() {
-        return startedAfter;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setStartedAfter(Date startedAfter) {
-        this.startedAfter = startedAfter;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getStartedBy() {
-        return startedBy;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setStartedBy(String startedBy) {
-        this.startedBy = startedBy;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<String> getInvolvedGroups() {
-        return involvedGroups;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessInstanceQuery involvedGroupsIn(List<String> involvedGroups) {
-        if (involvedGroups == null || involvedGroups.isEmpty()) {
-            throw new ActivitiIllegalArgumentException("Involved groups list is null or empty.");
-        }
-
-        if (inOrStatement) {
-            this.currentOrQueryObject.involvedGroups = involvedGroups;
-        } else {
-            this.involvedGroups = involvedGroups;
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

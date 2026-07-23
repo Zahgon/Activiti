@@ -28,12 +28,13 @@ import org.activiti.engine.impl.persistence.entity.ExecutionEntity;
 import org.activiti.engine.runtime.Execution;
 
 /**
-
  */
 public class ExecuteActivityForAdhocSubProcessCmd implements Command<Execution>, Serializable {
 
     private static final long serialVersionUID = 1L;
+
     protected String executionId;
+
     protected String activityId;
 
     public ExecuteActivityForAdhocSubProcessCmd(String executionId, String activityId) {
@@ -42,49 +43,6 @@ public class ExecuteActivityForAdhocSubProcessCmd implements Command<Execution>,
     }
 
     public Execution execute(CommandContext commandContext) {
-        ExecutionEntity execution = commandContext.getExecutionEntityManager().findById(executionId);
-        if (execution == null) {
-            throw new ActivitiObjectNotFoundException(
-                "No execution found for id '" + executionId + "'",
-                ExecutionEntity.class
-            );
-        }
-
-        if (!(execution.getCurrentFlowElement() instanceof AdhocSubProcess)) {
-            throw new ActivitiException(
-                "The current flow element of the requested execution is not an ad-hoc sub process"
-            );
-        }
-
-        FlowNode foundNode = null;
-        AdhocSubProcess adhocSubProcess = (AdhocSubProcess) execution.getCurrentFlowElement();
-
-        // if sequential ordering, only one child execution can be active
-        if (adhocSubProcess.hasSequentialOrdering()) {
-            if (execution.getExecutions().size() > 0) {
-                throw new ActivitiException("Sequential ad-hoc sub process already has an active execution");
-            }
-        }
-
-        for (FlowElement flowElement : adhocSubProcess.getFlowElements()) {
-            if (activityId.equals(flowElement.getId()) && flowElement instanceof FlowNode) {
-                FlowNode flowNode = (FlowNode) flowElement;
-                if (flowNode.getIncomingFlows().size() == 0) {
-                    foundNode = flowNode;
-                }
-            }
-        }
-
-        if (foundNode == null) {
-            throw new ActivitiException("The requested activity with id " + activityId + " can not be enabled");
-        }
-
-        ExecutionEntity activityExecution = Context.getCommandContext()
-            .getExecutionEntityManager()
-            .createChildExecution(execution);
-        activityExecution.setCurrentFlowElement(foundNode);
-        Context.getAgenda().planContinueProcessOperation(activityExecution);
-
-        return activityExecution;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -24,12 +24,11 @@ import org.activiti.engine.task.TaskInfo;
 
 /**
  * Class handling invocations of {@link TaskListener TaskListeners}
- *
-
  */
 public class TaskListenerInvocation extends DelegateInvocation {
 
     protected final TaskListener executionListenerInstance;
+
     protected final DelegateTask delegateTask;
 
     public TaskListenerInvocation(TaskListener executionListenerInstance, DelegateTask delegateTask) {
@@ -38,16 +37,10 @@ public class TaskListenerInvocation extends DelegateInvocation {
     }
 
     protected void invoke() {
-        TaskComparatorImpl taskComparator = new TaskComparatorImpl();
-        taskComparator.setOriginalTask((TaskInfo)delegateTask);
-
-        executionListenerInstance.notify(delegateTask);
-
-        TaskUpdater taskUpdater = new TaskUpdater(Context.getCommandContext(), false);
-        taskUpdater.updateTask(taskComparator.getOriginalTask(), (TaskInfo) delegateTask);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Object getTarget() {
-        return executionListenerInstance;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

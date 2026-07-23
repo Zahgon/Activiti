@@ -39,19 +39,17 @@ public class ApplicationDeployedEventProducer extends AbstractActivitiSmartLifeC
     private static final String APPLICATION_DEPLOYMENT_NAME = "SpringAutoDeployment";
 
     private RepositoryService repositoryService;
+
     private APIDeploymentConverter deploymentConverter;
+
     private List<ProcessRuntimeEventListener<ApplicationDeployedEvent>> listeners;
+
     private ApplicationEventPublisher eventPublisher;
 
     @Value("${activiti.deploy.after-rollback:false}")
     private boolean afterRollback;
 
-    public ApplicationDeployedEventProducer(
-        RepositoryService repositoryService,
-        APIDeploymentConverter deploymentConverter,
-        List<ProcessRuntimeEventListener<ApplicationDeployedEvent>> listeners,
-        ApplicationEventPublisher eventPublisher
-    ) {
+    public ApplicationDeployedEventProducer(RepositoryService repositoryService, APIDeploymentConverter deploymentConverter, List<ProcessRuntimeEventListener<ApplicationDeployedEvent>> listeners, ApplicationEventPublisher eventPublisher) {
         this.repositoryService = repositoryService;
         this.deploymentConverter = deploymentConverter;
         this.listeners = listeners;
@@ -60,32 +58,12 @@ public class ApplicationDeployedEventProducer extends AbstractActivitiSmartLifeC
 
     @Override
     public void doStart() {
-        List<ApplicationDeployedEvent> applicationDeployedEvents = getApplicationDeployedEvents();
-
-        if (!applicationDeployedEvents.isEmpty()) {
-            ApplicationDeployedEvent applicationDeployedEvent = applicationDeployedEvents.getFirst();
-            for (ProcessRuntimeEventListener<ApplicationDeployedEvent> listener : listeners) {
-                listener.onEvent(applicationDeployedEvent);
-            }
-
-            eventPublisher.publishEvent(new ApplicationDeployedEvents(List.of(applicationDeployedEvent)));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private List<ApplicationDeployedEvent> getApplicationDeployedEvents() {
         ApplicationEvents eventType = getEventType();
-        return deploymentConverter
-            .from(
-                repositoryService
-                    .createDeploymentQuery()
-                    .deploymentName(APPLICATION_DEPLOYMENT_NAME)
-                    .latestVersion()
-                    .list()
-            )
-            .stream()
-            .map(this::withProjectVersion1Based)
-            .map(deployment -> new ApplicationDeployedEventImpl(deployment, eventType))
-            .collect(Collectors.toList());
+        return deploymentConverter.from(repositoryService.createDeploymentQuery().deploymentName(APPLICATION_DEPLOYMENT_NAME).latestVersion().list()).stream().map(this::withProjectVersion1Based).map(deployment -> new ApplicationDeployedEventImpl(deployment, eventType)).collect(Collectors.toList());
     }
 
     private Deployment withProjectVersion1Based(Deployment deployment) {
@@ -116,11 +94,11 @@ public class ApplicationDeployedEventProducer extends AbstractActivitiSmartLifeC
     }
 
     public void setAfterRollback(boolean afterRollback) {
-        this.afterRollback = afterRollback;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void doStop() {
-        //nothing
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

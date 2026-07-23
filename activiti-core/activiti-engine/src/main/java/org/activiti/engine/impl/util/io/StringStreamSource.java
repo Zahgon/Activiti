@@ -21,11 +21,11 @@ import java.io.UnsupportedEncodingException;
 import org.activiti.engine.ActivitiException;
 
 /**
-
  */
 public class StringStreamSource implements StreamSource {
 
     String string;
+
     String byteArrayEncoding = "utf-8";
 
     public StringStreamSource(String string) {
@@ -38,16 +38,10 @@ public class StringStreamSource implements StreamSource {
     }
 
     public InputStream getInputStream() {
-        try {
-            return new ByteArrayInputStream(
-                byteArrayEncoding == null ? string.getBytes() : string.getBytes(byteArrayEncoding)
-            );
-        } catch (UnsupportedEncodingException e) {
-            throw new ActivitiException("Unsupported enconding for string", e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String toString() {
-        return "String";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

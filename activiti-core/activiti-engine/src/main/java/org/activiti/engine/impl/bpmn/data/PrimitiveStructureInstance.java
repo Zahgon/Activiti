@@ -17,8 +17,6 @@ package org.activiti.engine.impl.bpmn.data;
 
 /**
  * An instance of {@link PrimitiveStructureDefinition}
- *
-
  */
 public class PrimitiveStructureInstance implements StructureInstance {
 
@@ -36,20 +34,14 @@ public class PrimitiveStructureInstance implements StructureInstance {
     }
 
     public Object getPrimitive() {
-        return this.primitive;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Object[] toArray() {
-        return new Object[] { this.primitive };
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void loadFrom(Object[] array) {
-        for (int i = 0; i < array.length; i++) {
-            Object object = array[i];
-            if (this.definition.getPrimitiveClass().isInstance(object)) {
-                this.primitive = object;
-                return;
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

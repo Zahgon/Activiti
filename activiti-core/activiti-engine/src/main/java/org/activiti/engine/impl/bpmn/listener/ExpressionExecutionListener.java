@@ -21,8 +21,6 @@ import org.activiti.engine.delegate.Expression;
 
 /**
  * An {@link ExecutionListener} that evaluates a {@link Expression} when notified.
- *
-
  */
 public class ExpressionExecutionListener implements ExecutionListener {
 
@@ -33,14 +31,10 @@ public class ExpressionExecutionListener implements ExecutionListener {
     }
 
     public void notify(DelegateExecution execution) {
-        // Return value of expression is ignored
-        expression.getValue(execution);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * returns the expression text for this execution listener. Comes in handy if you want to check which listeners you already have.
-     */
     public String getExpressionText() {
-        return expression.getExpressionText();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

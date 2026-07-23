@@ -24,8 +24,6 @@ import org.activiti.engine.impl.variable.JPAEntityVariableType;
 
 /**
  * List that initialises binary variable values if command-context is active.
- *
-
  */
 public class VariableInitializingList extends ArrayList<VariableInstanceEntity> {
 
@@ -33,46 +31,25 @@ public class VariableInitializingList extends ArrayList<VariableInstanceEntity> 
 
     @Override
     public void add(int index, VariableInstanceEntity e) {
-        super.add(index, e);
-        initializeVariable(e);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean add(VariableInstanceEntity e) {
-        initializeVariable(e);
-        return super.add(e);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean addAll(Collection<? extends VariableInstanceEntity> c) {
-        for (VariableInstanceEntity e : c) {
-            initializeVariable(e);
-        }
-        return super.addAll(c);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean addAll(int index, Collection<? extends VariableInstanceEntity> c) {
-        for (VariableInstanceEntity e : c) {
-            initializeVariable(e);
-        }
-        return super.addAll(index, c);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * If the passed {@link VariableInstanceEntity} is a binary variable and the command-context is active, the variable value is fetched to ensure the byte-array is populated.
-     */
     protected void initializeVariable(VariableInstanceEntity e) {
-        if (Context.getCommandContext() != null && e != null && e.getType() != null) {
-            e.getValue();
-
-            // make sure JPA entities are cached for later retrieval
-            if (
-                JPAEntityVariableType.TYPE_NAME.equals(e.getType().getTypeName()) ||
-                JPAEntityListVariableType.TYPE_NAME.equals(e.getType().getTypeName())
-            ) {
-                ((CacheableVariable) e.getType()).setForceCacheable(true);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

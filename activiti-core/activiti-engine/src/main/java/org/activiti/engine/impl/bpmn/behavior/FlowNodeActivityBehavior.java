@@ -25,8 +25,6 @@ import org.activiti.engine.impl.persistence.entity.ExecutionEntity;
  * Superclass for all 'connectable' BPMN 2.0 process elements: tasks, gateways and events. This means that any subclass can be the source or target of a sequenceflow.
  *
  * Corresponds with the notion of the 'flownode' in BPMN 2.0.
- *
-
  */
 public abstract class FlowNodeActivityBehavior implements TriggerableActivityBehavior {
 
@@ -34,32 +32,23 @@ public abstract class FlowNodeActivityBehavior implements TriggerableActivityBeh
 
     protected BpmnActivityBehavior bpmnActivityBehavior = new BpmnActivityBehavior();
 
-    /**
-     * Default behaviour: just leave the activity with no extra functionality.
-     */
     public void execute(DelegateExecution execution) {
-        leave(execution);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Default way of leaving a BPMN 2.0 activity: evaluate the conditions on the outgoing sequence flow and take those that evaluate to true.
-     */
     public void leave(DelegateExecution execution) {
-        bpmnActivityBehavior.performDefaultOutgoingBehavior((ExecutionEntity) execution);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void leaveIgnoreConditions(DelegateExecution execution) {
-        bpmnActivityBehavior.performIgnoreConditionsOutgoingBehavior((ExecutionEntity) execution);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void trigger(DelegateExecution execution, String signalName, Object signalData) {
-        // concrete activity behaviours that do accept signals should override this method;
-        throw new ActivitiException("this activity isn't waiting for a trigger");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected String parseActivityType(FlowNode flowNode) {
-        String elementType = flowNode.getClass().getSimpleName();
-        elementType = elementType.substring(0, 1).toLowerCase() + elementType.substring(1);
-        return elementType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

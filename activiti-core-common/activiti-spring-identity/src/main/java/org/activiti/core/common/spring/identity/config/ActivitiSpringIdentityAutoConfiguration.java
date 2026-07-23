@@ -28,6 +28,6 @@ public class ActivitiSpringIdentityAutoConfiguration {
     @Bean
     @ConditionalOnMissingBean
     public UserGroupManager userGroupManager(UserDetailsService userDetailsService) {
-        return new ActivitiUserGroupManagerImpl(userDetailsService);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

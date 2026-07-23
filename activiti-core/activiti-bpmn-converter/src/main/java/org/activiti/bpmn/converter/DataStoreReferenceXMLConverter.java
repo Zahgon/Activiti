@@ -24,48 +24,30 @@ import org.activiti.bpmn.model.DataStoreReference;
 import org.apache.commons.lang3.StringUtils;
 
 /**
-
  */
 public class DataStoreReferenceXMLConverter extends BaseBpmnXMLConverter {
 
     public Class<? extends BaseElement> getBpmnElementType() {
-        return DataStoreReference.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected String getXMLElementName() {
-        return ELEMENT_DATA_STORE_REFERENCE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected BaseElement convertXMLToElement(XMLStreamReader xtr, BpmnModel model) throws Exception {
-        DataStoreReference dataStoreRef = new DataStoreReference();
-        BpmnXMLUtil.addXMLLocation(dataStoreRef, xtr);
-        parseChildElements(getXMLElementName(), dataStoreRef, model, xtr);
-        return dataStoreRef;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    protected void writeAdditionalAttributes(BaseElement element, BpmnModel model, XMLStreamWriter xtw)
-        throws Exception {
-        DataStoreReference dataStoreRef = (DataStoreReference) element;
-        if (StringUtils.isNotEmpty(dataStoreRef.getDataStoreRef())) {
-            xtw.writeAttribute(ATTRIBUTE_DATA_STORE_REF, dataStoreRef.getDataStoreRef());
-        }
-
-        if (StringUtils.isNotEmpty(dataStoreRef.getItemSubjectRef())) {
-            xtw.writeAttribute(ATTRIBUTE_ITEM_SUBJECT_REF, dataStoreRef.getItemSubjectRef());
-        }
+    protected void writeAdditionalAttributes(BaseElement element, BpmnModel model, XMLStreamWriter xtw) throws Exception {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    protected void writeAdditionalChildElements(BaseElement element, BpmnModel model, XMLStreamWriter xtw)
-        throws Exception {
-        DataStoreReference dataStoreRef = (DataStoreReference) element;
-        if (StringUtils.isNotEmpty(dataStoreRef.getDataState())) {
-            xtw.writeStartElement(ELEMENT_DATA_STATE);
-            xtw.writeCharacters(dataStoreRef.getDataState());
-            xtw.writeEndElement();
-        }
+    protected void writeAdditionalChildElements(BaseElement element, BpmnModel model, XMLStreamWriter xtw) throws Exception {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

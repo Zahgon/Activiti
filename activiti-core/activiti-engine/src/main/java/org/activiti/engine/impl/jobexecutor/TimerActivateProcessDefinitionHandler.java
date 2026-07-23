@@ -22,28 +22,16 @@ import org.activiti.engine.impl.persistence.entity.JobEntity;
 import org.activiti.engine.impl.util.json.JSONObject;
 
 /**
-
  */
 public class TimerActivateProcessDefinitionHandler extends TimerChangeProcessDefinitionSuspensionStateJobHandler {
 
     public static final String TYPE = "activate-processdefinition";
 
     public String getType() {
-        return TYPE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void execute(JobEntity job, String configuration, ExecutionEntity execution, CommandContext commandContext) {
-        JSONObject cfgJson = new JSONObject(configuration);
-        String processDefinitionId = job.getProcessDefinitionId();
-        boolean activateProcessInstances = getIncludeProcessInstances(cfgJson);
-
-        ActivateProcessDefinitionCmd activateProcessDefinitionCmd = new ActivateProcessDefinitionCmd(
-            processDefinitionId,
-            null,
-            activateProcessInstances,
-            null,
-            job.getTenantId()
-        );
-        activateProcessDefinitionCmd.execute(commandContext);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

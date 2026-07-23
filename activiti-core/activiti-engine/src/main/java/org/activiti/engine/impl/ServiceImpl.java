@@ -19,14 +19,13 @@ import org.activiti.engine.impl.cfg.ProcessEngineConfigurationImpl;
 import org.activiti.engine.impl.interceptor.CommandExecutor;
 
 /**
-
-
  */
 public class ServiceImpl {
 
     protected ProcessEngineConfigurationImpl processEngineConfiguration;
 
-    public ServiceImpl() {}
+    public ServiceImpl() {
+    }
 
     public ServiceImpl(ProcessEngineConfigurationImpl processEngineConfiguration) {
         this.processEngineConfiguration = processEngineConfiguration;
@@ -35,10 +34,10 @@ public class ServiceImpl {
     protected CommandExecutor commandExecutor;
 
     public CommandExecutor getCommandExecutor() {
-        return commandExecutor;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setCommandExecutor(CommandExecutor commandExecutor) {
-        this.commandExecutor = commandExecutor;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

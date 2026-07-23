@@ -21,32 +21,25 @@ import org.activiti.engine.impl.cfg.multitenant.TenantInfoHolder;
 
 /**
  * Extends the default {@link AcquireAsyncJobsDueRunnable} by setting the 'tenant' context before executing.
- *
-
  */
 public class TenantAwareAcquireAsyncJobsDueRunnable extends AcquireAsyncJobsDueRunnable {
 
     protected TenantInfoHolder tenantInfoHolder;
+
     protected String tenantId;
 
-    public TenantAwareAcquireAsyncJobsDueRunnable(
-        AsyncExecutor asyncExecutor,
-        TenantInfoHolder tenantInfoHolder,
-        String tenantId
-    ) {
+    public TenantAwareAcquireAsyncJobsDueRunnable(AsyncExecutor asyncExecutor, TenantInfoHolder tenantInfoHolder, String tenantId) {
         super(asyncExecutor);
         this.tenantInfoHolder = tenantInfoHolder;
         this.tenantId = tenantId;
     }
 
     protected ExecutorPerTenantAsyncExecutor getTenantAwareAsyncExecutor() {
-        return (ExecutorPerTenantAsyncExecutor) asyncExecutor;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public synchronized void run() {
-        tenantInfoHolder.setCurrentTenantId(tenantId);
-        super.run();
-        tenantInfoHolder.clearCurrentTenantId();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

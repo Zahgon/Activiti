@@ -27,6 +27,6 @@ public class ProcessCandidateStarterUserAddedEvents {
     }
 
     public List<ProcessCandidateStarterUserAddedEvent> getEvents() {
-        return events;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

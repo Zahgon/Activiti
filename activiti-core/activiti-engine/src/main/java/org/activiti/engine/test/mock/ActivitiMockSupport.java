@@ -16,7 +16,6 @@
 package org.activiti.engine.test.mock;
 
 import static java.util.Collections.unmodifiableList;
-
 import java.util.List;
 import org.activiti.engine.ProcessEngine;
 import org.activiti.engine.impl.ProcessEngineImpl;
@@ -26,7 +25,6 @@ import org.activiti.engine.impl.test.NoOpServiceTask;
 import org.activiti.engine.test.TestActivityBehaviorFactory;
 
 /**
-
  */
 public class ActivitiMockSupport {
 
@@ -37,49 +35,46 @@ public class ActivitiMockSupport {
     }
 
     public ActivitiMockSupport(ProcessEngine processEngine) {
-        ProcessEngineConfigurationImpl processEngineConfiguration =
-            ((ProcessEngineImpl) processEngine).getProcessEngineConfiguration();
-        ActivityBehaviorFactory existingActivityBehaviorFactory =
-            processEngineConfiguration.getActivityBehaviorFactory();
+        ProcessEngineConfigurationImpl processEngineConfiguration = ((ProcessEngineImpl) processEngine).getProcessEngineConfiguration();
+        ActivityBehaviorFactory existingActivityBehaviorFactory = processEngineConfiguration.getActivityBehaviorFactory();
         this.testActivityBehaviorFactory = new TestActivityBehaviorFactory(existingActivityBehaviorFactory);
-
         processEngineConfiguration.setActivityBehaviorFactory(testActivityBehaviorFactory);
         processEngineConfiguration.getBpmnParser().setActivityBehaviorFactory(testActivityBehaviorFactory);
     }
 
     public static boolean isMockSupportPossible(ProcessEngine processEngine) {
-        return processEngine instanceof ProcessEngineImpl;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void mockServiceTaskWithClassDelegate(String originalClassFqn, Class<?> mockedClass) {
-        testActivityBehaviorFactory.addClassDelegateMock(originalClassFqn, mockedClass);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void mockServiceTaskWithClassDelegate(String originalClassFqn, String mockedClassFqn) {
-        testActivityBehaviorFactory.addClassDelegateMock(originalClassFqn, mockedClassFqn);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setAllServiceTasksNoOp() {
-        testActivityBehaviorFactory.setAllServiceTasksNoOp();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addNoOpServiceTaskById(String id) {
-        testActivityBehaviorFactory.addNoOpServiceTaskById(id);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addNoOpServiceTaskByClassName(String className) {
-        testActivityBehaviorFactory.addNoOpServiceTaskByClassName(className);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getNrOfNoOpServiceTaskExecutions() {
-        return NoOpServiceTask.CALL_COUNT.get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<String> getExecutedNoOpServiceTaskDelegateClassNames() {
-        return unmodifiableList(NoOpServiceTask.NAMES);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void reset() {
-        testActivityBehaviorFactory.reset();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

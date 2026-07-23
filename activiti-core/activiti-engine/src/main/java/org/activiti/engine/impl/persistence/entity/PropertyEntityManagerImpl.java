@@ -21,28 +21,23 @@ import org.activiti.engine.impl.persistence.entity.data.DataManager;
 import org.activiti.engine.impl.persistence.entity.data.PropertyDataManager;
 
 /**
-
-
  */
 public class PropertyEntityManagerImpl extends AbstractEntityManager<PropertyEntity> implements PropertyEntityManager {
 
     protected PropertyDataManager propertyDataManager;
 
-    public PropertyEntityManagerImpl(
-        ProcessEngineConfigurationImpl processEngineConfiguration,
-        PropertyDataManager propertyDataManager
-    ) {
+    public PropertyEntityManagerImpl(ProcessEngineConfigurationImpl processEngineConfiguration, PropertyDataManager propertyDataManager) {
         super(processEngineConfiguration);
         this.propertyDataManager = propertyDataManager;
     }
 
     @Override
     protected DataManager<PropertyEntity> getDataManager() {
-        return propertyDataManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<PropertyEntity> findAll() {
-        return propertyDataManager.findAll();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -21,14 +21,15 @@ import org.activiti.engine.impl.variable.VariableType;
 
 /**
  * Implementation of {@link ActivitiVariableEvent}.
- *
-
  */
 public class ActivitiVariableEventImpl extends ActivitiEventImpl implements ActivitiVariableEvent {
 
     protected String variableName;
+
     protected Object variableValue;
+
     protected VariableType variableType;
+
     protected String taskId;
 
     public ActivitiVariableEventImpl(ActivitiEventType type) {
@@ -37,41 +38,41 @@ public class ActivitiVariableEventImpl extends ActivitiEventImpl implements Acti
 
     @Override
     public String getVariableName() {
-        return variableName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setVariableName(String variableName) {
-        this.variableName = variableName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Object getVariableValue() {
-        return variableValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setVariableValue(Object variableValue) {
-        this.variableValue = variableValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public VariableType getVariableType() {
-        return variableType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setVariableType(VariableType variableType) {
-        this.variableType = variableType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getTaskId() {
-        return taskId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setTaskId(String taskId) {
-        this.taskId = taskId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isTaskVariable() {
-        return taskId != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -29,201 +29,207 @@ public class ProcessDefinitionEntityImpl extends AbstractEntity implements Proce
     private static final long serialVersionUID = 1L;
 
     protected String name;
+
     protected String description;
+
     protected String key;
+
     protected int version;
+
     protected String category;
+
     protected String deploymentId;
+
     protected String resourceName;
+
     protected String tenantId = ProcessEngineConfiguration.NO_TENANT_ID;
+
     protected Integer historyLevel;
+
     protected String diagramResourceName;
+
     protected boolean isGraphicalNotationDefined;
+
     protected Map<String, Object> variables;
+
     protected boolean hasStartFormKey;
+
     protected int suspensionState = SuspensionState.ACTIVE.getStateCode();
+
     protected boolean isIdentityLinksInitialized;
+
     protected List<IdentityLinkEntity> definitionIdentityLinkEntities = new ArrayList<IdentityLinkEntity>();
+
     protected IOSpecification ioSpecification;
+
     protected Integer appVersion;
 
     // Backwards compatibility
     protected String engineVersion;
 
     public Object getPersistentState() {
-        Map<String, Object> persistentState = new HashMap<String, Object>();
-        persistentState.put("suspensionState", this.suspensionState);
-        persistentState.put("category", this.category);
-        return persistentState;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // getters and setters
     // //////////////////////////////////////////////////////
-
     public List<IdentityLinkEntity> getIdentityLinks() {
-        if (!isIdentityLinksInitialized) {
-            definitionIdentityLinkEntities = Context.getCommandContext()
-                .getIdentityLinkEntityManager()
-                .findIdentityLinksByProcessDefinitionId(id);
-            isIdentityLinksInitialized = true;
-        }
-
-        return definitionIdentityLinkEntities;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getKey() {
-        return key;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setKey(String key) {
-        this.key = key;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setName(String name) {
-        this.name = name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDescription(String description) {
-        this.description = description;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getDescription() {
-        return description;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getDeploymentId() {
-        return deploymentId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDeploymentId(String deploymentId) {
-        this.deploymentId = deploymentId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getVersion() {
-        return version;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setVersion(int version) {
-        this.version = version;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getResourceName() {
-        return resourceName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setResourceName(String resourceName) {
-        this.resourceName = resourceName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getTenantId() {
-        return tenantId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setTenantId(String tenantId) {
-        this.tenantId = tenantId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Integer getHistoryLevel() {
-        return historyLevel;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setHistoryLevel(Integer historyLevel) {
-        this.historyLevel = historyLevel;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Map<String, Object> getVariables() {
-        return variables;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setVariables(Map<String, Object> variables) {
-        this.variables = variables;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getCategory() {
-        return category;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setCategory(String category) {
-        this.category = category;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getDiagramResourceName() {
-        return diagramResourceName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDiagramResourceName(String diagramResourceName) {
-        this.diagramResourceName = diagramResourceName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean hasStartFormKey() {
-        return hasStartFormKey;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean getHasStartFormKey() {
-        return hasStartFormKey;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setStartFormKey(boolean hasStartFormKey) {
-        this.hasStartFormKey = hasStartFormKey;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setHasStartFormKey(boolean hasStartFormKey) {
-        this.hasStartFormKey = hasStartFormKey;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isGraphicalNotationDefined() {
-        return isGraphicalNotationDefined;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean hasGraphicalNotation() {
-        return isGraphicalNotationDefined;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setGraphicalNotationDefined(boolean isGraphicalNotationDefined) {
-        this.isGraphicalNotationDefined = isGraphicalNotationDefined;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getSuspensionState() {
-        return suspensionState;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setSuspensionState(int suspensionState) {
-        this.suspensionState = suspensionState;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isSuspended() {
-        return suspensionState == SuspensionState.SUSPENDED.getStateCode();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getEngineVersion() {
-        return engineVersion;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setEngineVersion(String engineVersion) {
-        this.engineVersion = engineVersion;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public IOSpecification getIoSpecification() {
-        return ioSpecification;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setIoSpecification(IOSpecification ioSpecification) {
-        this.ioSpecification = ioSpecification;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String toString() {
-        return "ProcessDefinitionEntity[" + id + "]";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setAppVersion(Integer appVersion) {
-        this.appVersion = appVersion;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Integer getAppVersion() {
-        return this.appVersion;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

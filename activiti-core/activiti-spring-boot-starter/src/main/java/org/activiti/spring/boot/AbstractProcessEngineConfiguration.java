@@ -28,41 +28,38 @@ import org.activiti.spring.SpringProcessEngineConfiguration;
 
 /**
  * Provides sane definitions for the various beans required to be productive with Activiti in Spring.
- *
  */
 public abstract class AbstractProcessEngineConfiguration {
 
     public ProcessEngineFactoryBean springProcessEngineBean(SpringProcessEngineConfiguration configuration) {
-        ProcessEngineFactoryBean processEngineFactoryBean = new ProcessEngineFactoryBean();
-        processEngineFactoryBean.setProcessEngineConfiguration(configuration);
-        return processEngineFactoryBean;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public RuntimeService runtimeServiceBean(ProcessEngine processEngine) {
-        return processEngine.getRuntimeService();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public RepositoryService repositoryServiceBean(ProcessEngine processEngine) {
-        return processEngine.getRepositoryService();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public TaskService taskServiceBean(ProcessEngine processEngine) {
-        return processEngine.getTaskService();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public HistoryService historyServiceBean(ProcessEngine processEngine) {
-        return processEngine.getHistoryService();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ManagementService managementServiceBeanBean(ProcessEngine processEngine) {
-        return processEngine.getManagementService();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public IntegrationContextManager integrationContextManagerBean(ProcessEngine processEngine) {
-        return processEngine.getProcessEngineConfiguration().getIntegrationContextManager();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public IntegrationContextService integrationContextServiceBean(ProcessEngine processEngine) {
-        return processEngine.getProcessEngineConfiguration().getIntegrationContextService();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

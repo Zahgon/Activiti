@@ -25,6 +25,7 @@ import org.activiti.validation.validator.ValidatorSet;
 public class ProcessValidatorImpl implements ProcessValidator {
 
     protected List<ValidatorSet> validatorSets;
+
     protected ValidationErrorDecorator validationErrorDecorator;
 
     public ProcessValidatorImpl() {
@@ -33,36 +34,18 @@ public class ProcessValidatorImpl implements ProcessValidator {
 
     @Override
     public List<ValidationError> validate(BpmnModel bpmnModel) {
-        List<ValidationError> allErrors = new ArrayList<ValidationError>();
-
-        for (ValidatorSet validatorSet : validatorSets) {
-            for (Validator validator : validatorSet.getValidators()) {
-                List<ValidationError> validatorErrors = new ArrayList<ValidationError>();
-                validator.validate(bpmnModel, validatorErrors);
-                if (!validatorErrors.isEmpty()) {
-                    for (ValidationError error : validatorErrors) {
-                        error.setValidatorSetName(validatorSet.getName());
-                        validationErrorDecorator.decorate(error);
-                    }
-                    allErrors.addAll(validatorErrors);
-                }
-            }
-        }
-        return allErrors;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<ValidatorSet> getValidatorSets() {
-        return validatorSets;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setValidatorSets(List<ValidatorSet> validatorSets) {
-        this.validatorSets = validatorSets;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addValidatorSet(ValidatorSet validatorSet) {
-        if (validatorSets == null) {
-            validatorSets = new ArrayList<ValidatorSet>();
-        }
-        validatorSets.add(validatorSet);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

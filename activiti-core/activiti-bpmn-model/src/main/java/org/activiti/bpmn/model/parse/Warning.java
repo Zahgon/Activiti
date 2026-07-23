@@ -20,8 +20,11 @@ import org.activiti.bpmn.model.BaseElement;
 public class Warning {
 
     protected String warningMessage;
+
     protected String resource;
+
     protected int line;
+
     protected int column;
 
     public Warning(String warningMessage, String localName, int lineNumber, int columnNumber) {
@@ -39,6 +42,6 @@ public class Warning {
     }
 
     public String toString() {
-        return warningMessage + (resource != null ? " | " + resource : "") + " | line " + line + " | column " + column;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

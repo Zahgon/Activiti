@@ -19,12 +19,8 @@ import java.text.MessageFormat;
 import org.activiti.bpmn.model.Signal;
 
 /**
-
-
  */
-public class SignalEventSubscriptionEntityImpl
-    extends EventSubscriptionEntityImpl
-    implements SignalEventSubscriptionEntity {
+public class SignalEventSubscriptionEntityImpl extends EventSubscriptionEntityImpl implements SignalEventSubscriptionEntity {
 
     private static final long serialVersionUID = 1L;
 
@@ -37,28 +33,18 @@ public class SignalEventSubscriptionEntityImpl
 
     @Override
     public void setConfiguration(String configuration) {
-        if (configuration != null && configuration.contains("{\"scope\":")) {
-            this.configuration = configuration;
-        } else {
-            this.configuration = MessageFormat.format(CONFIGURATION_TEMPLATE, configuration);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isProcessInstanceScoped() {
-        String scope = extractScopeFormConfiguration();
-        return (scope != null) && (Signal.SCOPE_PROCESS_INSTANCE.equals(scope));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isGlobalScoped() {
-        String scope = extractScopeFormConfiguration();
-        return (scope == null) || (Signal.SCOPE_GLOBAL.equals(scope));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected String extractScopeFormConfiguration() {
-        if (this.configuration == null) {
-            return null;
-        } else {
-            return this.configuration.substring(10, this.configuration.length() - 2); // 10 --> length of {"scope": and -2 for removing"}
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -24,9 +24,7 @@ import org.activiti.api.runtime.shared.security.SecurityManager;
 import org.activiti.core.common.spring.security.policies.conf.SecurityPoliciesProperties;
 import org.springframework.beans.factory.annotation.Value;
 
-public class ProcessSecurityPoliciesManagerImpl
-    extends BaseSecurityPoliciesManagerImpl
-    implements ProcessSecurityPoliciesManager {
+public class ProcessSecurityPoliciesManagerImpl extends BaseSecurityPoliciesManagerImpl implements ProcessSecurityPoliciesManager {
 
     private final SecurityPoliciesRestrictionApplier<GetProcessDefinitionsPayload> processDefinitionRestrictionApplier;
 
@@ -35,25 +33,19 @@ public class ProcessSecurityPoliciesManagerImpl
     @Value("${spring.application.name:application}")
     private String applicationName;
 
-    public ProcessSecurityPoliciesManagerImpl(
-        SecurityManager securityManager,
-        SecurityPoliciesProperties securityPoliciesProperties,
-        SecurityPoliciesRestrictionApplier<GetProcessDefinitionsPayload> processDefinitionRestrictionApplier,
-        SecurityPoliciesRestrictionApplier<GetProcessInstancesPayload> processInstanceRestrictionApplier
-    ) {
+    public ProcessSecurityPoliciesManagerImpl(SecurityManager securityManager, SecurityPoliciesProperties securityPoliciesProperties, SecurityPoliciesRestrictionApplier<GetProcessDefinitionsPayload> processDefinitionRestrictionApplier, SecurityPoliciesRestrictionApplier<GetProcessInstancesPayload> processInstanceRestrictionApplier) {
         super(securityManager, securityPoliciesProperties);
         this.processDefinitionRestrictionApplier = processDefinitionRestrictionApplier;
         this.processInstanceRestrictionApplier = processInstanceRestrictionApplier;
     }
 
     public GetProcessDefinitionsPayload restrictProcessDefQuery(SecurityPolicyAccess securityPolicyAccess) {
-        return restrictQuery(processDefinitionRestrictionApplier, securityPolicyAccess);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Set<String> definitionKeysAllowedForApplicationPolicy(SecurityPolicyAccess securityPolicyAccess) {
         Map<String, Set<String>> restrictions = getAllowedKeys(securityPolicyAccess);
         Set<String> keys = new HashSet<>();
-
         for (String appName : restrictions.keySet()) {
             //only take policies for this app
             //or if we don't know our own appName (just being defensive) then include everything
@@ -66,53 +58,36 @@ public class ProcessSecurityPoliciesManagerImpl
     }
 
     public GetProcessInstancesPayload restrictProcessInstQuery(SecurityPolicyAccess securityPolicyAccess) {
-        return restrictQuery(processInstanceRestrictionApplier, securityPolicyAccess);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private <T> T restrictQuery(
-        SecurityPoliciesRestrictionApplier<T> restrictionApplier,
-        SecurityPolicyAccess securityPolicyAccess
-    ) {
+    private <T> T restrictQuery(SecurityPoliciesRestrictionApplier<T> restrictionApplier, SecurityPolicyAccess securityPolicyAccess) {
         if (!arePoliciesDefined()) {
             return restrictionApplier.allowAll();
         }
-
         Set<String> keys = definitionKeysAllowedForApplicationPolicy(securityPolicyAccess);
-
         if (keys != null && !keys.isEmpty()) {
             if (keys.contains(getSecurityPoliciesProperties().getWildcard())) {
                 return restrictionApplier.allowAll();
             }
-
             return restrictionApplier.restrictToKeys(keys);
         }
-
         //policies are in place but if we've got here then none for this user
         if (!getSecurityPoliciesProperties().getPolicies().isEmpty()) {
             return restrictionApplier.denyAll();
         }
-
         return restrictionApplier.allowAll();
     }
 
     public boolean canWrite(String processDefinitionKey) {
-        return hasPermission(processDefinitionKey, SecurityPolicyAccess.WRITE, applicationName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean canRead(String processDefinitionKey) {
-        return (
-            hasPermission(processDefinitionKey, SecurityPolicyAccess.READ, applicationName) ||
-            hasPermission(processDefinitionKey, SecurityPolicyAccess.WRITE, applicationName)
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected boolean anEntryInSetStartsKey(Set<String> keys, String processDefinitionKey) {
-        for (String key : keys) {
-            //override the base class with exact matching as startsWith is only preferable for audit where id might be used that would start with key
-            if (processDefinitionKey.equalsIgnoreCase(key)) {
-                return true;
-            }
-        }
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

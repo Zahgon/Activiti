@@ -25,17 +25,10 @@ import org.activiti.bpmn.model.DataAssociation;
 public class DataInputAssociationParser extends BaseChildElementParser {
 
     public String getElementName() {
-        return ELEMENT_INPUT_ASSOCIATION;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void parseChildElement(XMLStreamReader xtr, BaseElement parentElement, BpmnModel model) throws Exception {
-        if (!(parentElement instanceof Activity)) {
-            return;
-        }
-        DataAssociation dataAssociation = new DataAssociation();
-        BpmnXMLUtil.addXMLLocation(dataAssociation, xtr);
-        DataAssociationParser.parseDataAssociation(dataAssociation, getElementName(), xtr);
-
-        ((Activity) parentElement).getDataInputAssociations().add(dataAssociation);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

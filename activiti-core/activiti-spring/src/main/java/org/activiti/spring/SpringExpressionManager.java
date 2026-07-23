@@ -23,8 +23,6 @@ import org.springframework.context.ApplicationContext;
 
 /**
  * {@link ExpressionManager} that exposes the full application-context or a limited set of beans in expressions.
- *
-
  */
 public class SpringExpressionManager extends ExpressionManager {
 
@@ -43,12 +41,6 @@ public class SpringExpressionManager extends ExpressionManager {
 
     @Override
     protected void addBeansResolver(CompositeELResolver elResolver) {
-        if (beans != null) {
-            // Only expose limited set of beans in expressions
-            elResolver.add(new ReadOnlyMapELResolver(beans));
-        } else {
-            // Expose full application-context in expressions
-            elResolver.add(new ApplicationContextElResolver(applicationContext));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

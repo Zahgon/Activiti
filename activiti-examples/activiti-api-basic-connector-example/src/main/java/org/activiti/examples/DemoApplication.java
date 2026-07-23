@@ -62,87 +62,46 @@ public class DemoApplication {
     }
 
     public static void main(String[] args) {
-        SpringApplication.run(DemoApplication.class, args);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Bean
     public CommandLineRunner commandLineRunner() {
-        return args -> {
-            securityUtil.logInAs("reviewer");
-
-            listAvailableProcesses();
-            ProcessInstance processInstance = startProcess();
-            listProcessVariables(processInstance);
-            completeAvailableTasks();
-            listAllCreatedVariables();
-            listCompletedProcesses();
-        };
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void listCompletedProcesses() {
         logger.info(">>> Completed process Instances: ");
-        processCompletedEvents.forEach(processCompletedEvent ->
-            logger.info("\t> Process instance : " + processCompletedEvent.getEntity())
-        );
+        processCompletedEvents.forEach(processCompletedEvent -> logger.info("\t> Process instance : " + processCompletedEvent.getEntity()));
     }
 
     private void listAllCreatedVariables() {
         logger.info(">>> All created variables:");
-        variableCreatedEvents.forEach(variableCreatedEvent ->
-            logger.info(
-                "\t> name:`" +
-                variableCreatedEvent.getEntity().getName() +
-                "`, value: `" +
-                variableCreatedEvent.getEntity().getValue() +
-                "`, processInstanceId: `" +
-                variableCreatedEvent.getEntity().getProcessInstanceId() +
-                "`, taskId: `" +
-                variableCreatedEvent.getEntity().getTaskId() +
-                "`"
-            )
-        );
+        variableCreatedEvents.forEach(variableCreatedEvent -> logger.info("\t> name:`" + variableCreatedEvent.getEntity().getName() + "`, value: `" + variableCreatedEvent.getEntity().getValue() + "`, processInstanceId: `" + variableCreatedEvent.getEntity().getProcessInstanceId() + "`, taskId: `" + variableCreatedEvent.getEntity().getTaskId() + "`"));
     }
 
     private void completeAvailableTasks() {
         Page<Task> tasks = taskRuntime.tasks(Pageable.of(0, 20));
-        tasks
-            .getContent()
-            .forEach(task -> {
-                logger.info(">>> Performing task -> " + task);
-                listTaskVariables(task);
-                taskRuntime.complete(
-                    TaskPayloadBuilder.complete().withTaskId(task.getId()).withVariable("rating", 5).build()
-                );
-            });
+        tasks.getContent().forEach(task -> {
+            logger.info(">>> Performing task -> " + task);
+            listTaskVariables(task);
+            taskRuntime.complete(TaskPayloadBuilder.complete().withTaskId(task.getId()).withVariable("rating", 5).build());
+        });
     }
 
     private void listTaskVariables(Task task) {
         logger.info(">>> Task variables:");
-        taskRuntime
-            .variables(TaskPayloadBuilder.variables().withTaskId(task.getId()).build())
-            .forEach(variableInstance ->
-                logger.info("\t> " + variableInstance.getName() + " -> " + variableInstance.getValue())
-            );
+        taskRuntime.variables(TaskPayloadBuilder.variables().withTaskId(task.getId()).build()).forEach(variableInstance -> logger.info("\t> " + variableInstance.getName() + " -> " + variableInstance.getValue()));
     }
 
     private void listProcessVariables(ProcessInstance processInstance) {
         logger.info(">>> Process variables:");
-        List<VariableInstance> variables = processRuntime.variables(
-            ProcessPayloadBuilder.variables().withProcessInstance(processInstance).build()
-        );
-        variables.forEach(variableInstance ->
-            logger.info("\t> " + variableInstance.getName() + " -> " + variableInstance.getValue())
-        );
+        List<VariableInstance> variables = processRuntime.variables(ProcessPayloadBuilder.variables().withProcessInstance(processInstance).build());
+        variables.forEach(variableInstance -> logger.info("\t> " + variableInstance.getName() + " -> " + variableInstance.getValue()));
     }
 
     private ProcessInstance startProcess() {
-        ProcessInstance processInstance = processRuntime.start(
-            ProcessPayloadBuilder.start()
-                .withProcessDefinitionKey("RankMovieId")
-                .withName("myProcess")
-                .withVariable("movieToRank", "Lord of the rings")
-                .build()
-        );
+        ProcessInstance processInstance = processRuntime.start(ProcessPayloadBuilder.start().withProcessDefinitionKey("RankMovieId").withName("myProcess").withVariable("movieToRank", "Lord of the rings").build());
         logger.info(">>> Created Process Instance: " + processInstance);
         return processInstance;
     }
@@ -157,33 +116,30 @@ public class DemoApplication {
 
     @Bean("Movies.getMovieDesc")
     public Connector getMovieDesc() {
-        return getConnector();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Bean("MoviesWithUUIDs.getMovieDesc")
     public Connector getMovieDescUUIDs() {
-        return getConnector();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Connector getConnector() {
         return integrationContext -> {
             Map<String, Object> inBoundVariables = integrationContext.getInBoundVariables();
             logger.info(">>inbound: " + inBoundVariables);
-            integrationContext.addOutBoundVariable(
-                "movieDescription",
-                "The Lord of the Rings is an epic high fantasy novel written by English author and scholar J. R. R. Tolkien"
-            );
+            integrationContext.addOutBoundVariable("movieDescription", "The Lord of the Rings is an epic high fantasy novel written by English author and scholar J. R. R. Tolkien");
             return integrationContext;
         };
     }
 
     @Bean
     public VariableEventListener<VariableCreatedEvent> variableCreatedEventListener() {
-        return variableCreatedEvent -> variableCreatedEvents.add(variableCreatedEvent);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Bean
     public ProcessRuntimeEventListener<ProcessCompletedEvent> processCompletedEventListener() {
-        return processCompletedEvent -> processCompletedEvents.add(processCompletedEvent);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

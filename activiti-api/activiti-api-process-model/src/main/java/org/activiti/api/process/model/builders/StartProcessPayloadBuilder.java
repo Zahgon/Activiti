@@ -22,60 +22,52 @@ import org.activiti.api.process.model.payloads.StartProcessPayload;
 public class StartProcessPayloadBuilder {
 
     private String processDefinitionId;
+
     private String processDefinitionKey;
+
     private String name;
+
     private String businessKey;
+
     private Map<String, Object> variables = new HashMap<>();
+
     private String linkedProcessInstanceId;
+
     private String linkedProcessInstanceType;
 
     public StartProcessPayloadBuilder withVariables(Map<String, Object> variables) {
-        this.variables = variables;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public StartProcessPayloadBuilder withVariable(String name, Object value) {
-        if (this.variables == null) {
-            this.variables = new HashMap<>();
-        }
-        this.variables.put(name, value);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public StartProcessPayloadBuilder withBusinessKey(String businessKey) {
-        this.businessKey = businessKey;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public StartProcessPayloadBuilder withProcessDefinitionId(String processDefinitionId) {
-        this.processDefinitionId = processDefinitionId;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public StartProcessPayloadBuilder withName(String name) {
-        this.name = name;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public StartProcessPayloadBuilder withProcessDefinitionKey(String processDefinitionKey) {
-        this.processDefinitionKey = processDefinitionKey;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public StartProcessPayloadBuilder withLinkedProcessInstanceId(String linkedProcessInstanceId) {
-        this.linkedProcessInstanceId = linkedProcessInstanceId;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public StartProcessPayloadBuilder withLinkedProcessInstanceType(String linkedProcessInstanceType) {
-        this.linkedProcessInstanceType = linkedProcessInstanceType;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public StartProcessPayload build() {
-        StartProcessPayload startProcessPayload = new StartProcessPayload(processDefinitionId, processDefinitionKey, name, businessKey, variables);
-        startProcessPayload.setLinkedProcessInstanceId(linkedProcessInstanceId);
-        startProcessPayload.setLinkedProcessInstanceType(linkedProcessInstanceType);
-        return startProcessPayload;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

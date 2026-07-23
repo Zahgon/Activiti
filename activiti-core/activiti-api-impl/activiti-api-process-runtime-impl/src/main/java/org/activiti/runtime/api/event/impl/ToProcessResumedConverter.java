@@ -16,7 +16,6 @@
 package org.activiti.runtime.api.event.impl;
 
 import static org.activiti.runtime.api.event.impl.ActivitiEntityEventHelper.isProcessInstanceEntity;
-
 import java.util.Optional;
 import org.activiti.api.process.runtime.events.ProcessResumedEvent;
 import org.activiti.engine.delegate.event.ActivitiEntityEvent;
@@ -33,14 +32,6 @@ public class ToProcessResumedConverter implements EventConverter<ProcessResumedE
 
     @Override
     public Optional<ProcessResumedEvent> from(ActivitiEntityEvent internalEvent) {
-        Object entity = internalEvent.getEntity();
-
-        ProcessResumedEventImpl event = null;
-        if (isProcessInstanceEntity(entity)) {
-            event = new ProcessResumedEventImpl(
-                processInstanceConverter.from(((ExecutionEntity) entity).getProcessInstance())
-            );
-        }
-        return Optional.ofNullable(event);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

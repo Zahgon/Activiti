@@ -18,41 +18,44 @@ package org.activiti.bpmn.model;
 public class AdhocSubProcess extends SubProcess {
 
     public static final String ORDERING_PARALLEL = "Parallel";
+
     public static final String ORDERING_SEQUENTIALL = "Sequential";
 
     protected String completionCondition;
+
     protected String ordering = ORDERING_PARALLEL;
+
     protected boolean cancelRemainingInstances = true;
 
     public String getCompletionCondition() {
-        return completionCondition;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setCompletionCondition(String completionCondition) {
-        this.completionCondition = completionCondition;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getOrdering() {
-        return ordering;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setOrdering(String ordering) {
-        this.ordering = ordering;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean hasParallelOrdering() {
-        return !ORDERING_SEQUENTIALL.equals(ordering);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean hasSequentialOrdering() {
-        return ORDERING_SEQUENTIALL.equals(ordering);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isCancelRemainingInstances() {
-        return cancelRemainingInstances;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setCancelRemainingInstances(boolean cancelRemainingInstances) {
-        this.cancelRemainingInstances = cancelRemainingInstances;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

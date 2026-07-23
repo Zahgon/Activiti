@@ -21,7 +21,6 @@ import org.activiti.engine.impl.interceptor.CommandContext;
 import org.activiti.engine.runtime.Job;
 
 /**
-
  */
 public class ResetExpiredJobsCmd implements Command<Void> {
 
@@ -33,15 +32,6 @@ public class ResetExpiredJobsCmd implements Command<Void> {
 
     @Override
     public Void execute(CommandContext commandContext) {
-        boolean messageQueueMode = commandContext.getProcessEngineConfiguration().isAsyncExecutorIsMessageQueueMode();
-        for (String jobId : jobIds) {
-            if (!messageQueueMode) {
-                Job job = commandContext.getJobEntityManager().findById(jobId);
-                commandContext.getJobManager().unacquire(job);
-            } else {
-                commandContext.getJobEntityManager().resetExpiredJob(jobId);
-            }
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

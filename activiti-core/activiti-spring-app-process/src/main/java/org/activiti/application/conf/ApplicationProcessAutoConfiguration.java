@@ -28,11 +28,11 @@ public class ApplicationProcessAutoConfiguration {
 
     @Bean
     public ApplicationEntryDiscovery processEntryDiscovery() {
-        return new ProcessEntryDiscovery();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Bean
     public ApplicationEntryDeployer processEntryDeployer(RepositoryService repositoryService) {
-        return new ProcessEntryDeployer(repositoryService);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

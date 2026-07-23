@@ -51,99 +51,41 @@ public class DemoApplication implements CommandLineRunner {
     private SecurityUtil securityUtil;
 
     public static void main(String[] args) {
-        SpringApplication.run(DemoApplication.class, args);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void run(String... args) {
-        securityUtil.logInAs("system");
-
-        Page<ProcessDefinition> processDefinitionPage = processRuntime.processDefinitions(Pageable.of(0, 10));
-        logger.info("> Available Process definitions: " + processDefinitionPage.getTotalItems());
-        for (ProcessDefinition pd : processDefinitionPage.getContent()) {
-            logger.info("\t > Process definition: " + pd);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Scheduled(initialDelay = 1000, fixedDelay = 1000)
     public void processText() {
-        securityUtil.logInAs("system");
-
-        String content = pickRandomString();
-
-        SimpleDateFormat formatter = new SimpleDateFormat("dd-MM-yy HH:mm:ss");
-
-        logger.info("> Processing content: " + content + " at " + formatter.format(new Date()));
-
-        ProcessInstance processInstance = processRuntime.start(
-            ProcessPayloadBuilder.start()
-                .withProcessDefinitionKey("categorizeProcess")
-                .withName("Processing Content: " + content)
-                .withVariable("content", content)
-                .build()
-        );
-        logger.info(">>> Created Process Instance: " + processInstance);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Bean
     public Connector processTextConnector() {
-        return integrationContext -> {
-            Map<String, Object> inBoundVariables = integrationContext.getInBoundVariables();
-            String contentToProcess = (String) inBoundVariables.get("content");
-            // Logic Here to decide if content is approved or not
-            if (contentToProcess.contains("activiti")) {
-                logger.info("> Approving content: " + contentToProcess);
-                integrationContext.addOutBoundVariable("approved", true);
-            } else {
-                logger.info("> Discarding content: " + contentToProcess);
-                integrationContext.addOutBoundVariable("approved", false);
-            }
-            return integrationContext;
-        };
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Bean
     public Connector tagTextConnector() {
-        return integrationContext -> {
-            String contentToTag = (String) integrationContext.getInBoundVariables().get("content");
-            contentToTag += " :) ";
-            integrationContext.addOutBoundVariable("content", contentToTag);
-            logger.info("Final Content: " + contentToTag);
-            return integrationContext;
-        };
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Bean
     public Connector discardTextConnector() {
-        return integrationContext -> {
-            String contentToDiscard = (String) integrationContext.getInBoundVariables().get("content");
-            contentToDiscard += " :( ";
-            integrationContext.addOutBoundVariable("content", contentToDiscard);
-            logger.info("Final Content: " + contentToDiscard);
-            return integrationContext;
-        };
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Bean
     public ProcessRuntimeEventListener<ProcessCompletedEvent> processCompletedListener() {
-        return processCompleted ->
-            logger.info(
-                ">>> Process Completed: '" +
-                processCompleted.getEntity().getName() +
-                "' We can send a notification to the initiator: " +
-                processCompleted.getEntity().getInitiator()
-            );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private String pickRandomString() {
-        String[] texts = {
-            "hello from london",
-            "Hi there from activiti!",
-            "all good news over here.",
-            "I've tweeted about activiti today.",
-            "other boring projects.",
-            "activiti cloud - Cloud Native Java BPM",
-        };
+        String[] texts = { "hello from london", "Hi there from activiti!", "all good news over here.", "I've tweeted about activiti today.", "other boring projects.", "activiti cloud - Cloud Native Java BPM" };
         return texts[new Random().nextInt(texts.length)];
     }
 }

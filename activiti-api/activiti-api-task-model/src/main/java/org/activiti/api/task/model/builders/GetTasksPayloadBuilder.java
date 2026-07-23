@@ -22,39 +22,34 @@ import org.activiti.api.task.model.payloads.GetTasksPayload;
 public class GetTasksPayloadBuilder {
 
     private String assignee;
+
     private List<String> groups;
+
     private String processInstanceId;
+
     private String parentTaskId;
 
     public GetTasksPayloadBuilder withAssignee(String assignee) {
-        this.assignee = assignee;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public GetTasksPayloadBuilder withGroups(List<String> groups) {
-        this.groups = groups;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public GetTasksPayloadBuilder withProcessInstanceId(String processInstanceId) {
-        this.processInstanceId = processInstanceId;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public GetTasksPayloadBuilder withParentTaskId(String parentTaskId) {
-        this.parentTaskId = parentTaskId;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public GetTasksPayloadBuilder withGroup(String group) {
-        if (this.groups == null) {
-            this.groups = new ArrayList<>();
-        }
-        this.groups.add(group);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public GetTasksPayload build() {
-        return new GetTasksPayload(assignee, groups, processInstanceId, parentTaskId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -16,17 +16,16 @@
 package org.activiti.runtime.api.event.impl;
 
 import static org.activiti.engine.task.IdentityLinkType.CANDIDATE;
-
 import org.activiti.engine.task.IdentityLink;
 
 public class TaskCandidateEventConverterHelper {
 
     public boolean isTaskCandidateUserLink(IdentityLink identityLink) {
-        return isTaskCandidateLink(identityLink) && identityLink.getUserId() != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isTaskCandidateGroupLink(IdentityLink identityLink) {
-        return isTaskCandidateLink(identityLink) && identityLink.getGroupId() != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private boolean isTaskCandidateLink(IdentityLink identityLink) {

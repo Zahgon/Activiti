@@ -18,12 +18,10 @@ package org.activiti.bpmn.model;
 public class BooleanDataObject extends ValuedDataObject {
 
     public void setValue(Object value) {
-        this.value = Boolean.valueOf(value.toString());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public BooleanDataObject clone() {
-        BooleanDataObject clone = new BooleanDataObject();
-        clone.setValues(this);
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -22,23 +22,16 @@ import org.activiti.engine.query.QueryProperty;
 
 /**
  * Contains the possible properties which can be used in a {@link HistoricVariableInstanceQuery}.
- *
-
  */
 public class HistoricVariableInstanceQueryProperty implements QueryProperty {
 
     private static final long serialVersionUID = 1L;
 
-    private static final Map<String, HistoricVariableInstanceQueryProperty> properties = new HashMap<
-        String,
-        HistoricVariableInstanceQueryProperty
-    >();
+    private static final Map<String, HistoricVariableInstanceQueryProperty> properties = new HashMap<String, HistoricVariableInstanceQueryProperty>();
 
-    public static final HistoricVariableInstanceQueryProperty PROCESS_INSTANCE_ID =
-        new HistoricVariableInstanceQueryProperty("PROC_INST_ID_");
-    public static final HistoricVariableInstanceQueryProperty VARIABLE_NAME = new HistoricVariableInstanceQueryProperty(
-        "NAME_"
-    );
+    public static final HistoricVariableInstanceQueryProperty PROCESS_INSTANCE_ID = new HistoricVariableInstanceQueryProperty("PROC_INST_ID_");
+
+    public static final HistoricVariableInstanceQueryProperty VARIABLE_NAME = new HistoricVariableInstanceQueryProperty("NAME_");
 
     private String name;
 
@@ -48,10 +41,10 @@ public class HistoricVariableInstanceQueryProperty implements QueryProperty {
     }
 
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static HistoricVariableInstanceQueryProperty findByName(String propertyName) {
-        return properties.get(propertyName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

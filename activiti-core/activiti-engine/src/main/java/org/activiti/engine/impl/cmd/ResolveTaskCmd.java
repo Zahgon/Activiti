@@ -21,14 +21,13 @@ import org.activiti.engine.impl.persistence.entity.TaskEntity;
 import org.activiti.engine.task.DelegationState;
 
 /**
-
-
  */
 public class ResolveTaskCmd extends NeedsActiveTaskCmd<Void> {
 
     private static final long serialVersionUID = 1L;
 
     protected Map<String, Object> variables;
+
     protected Map<String, Object> transientVariables;
 
     public ResolveTaskCmd(String taskId, Map<String, Object> variables) {
@@ -42,21 +41,11 @@ public class ResolveTaskCmd extends NeedsActiveTaskCmd<Void> {
     }
 
     protected Void execute(CommandContext commandContext, TaskEntity task) {
-        if (variables != null) {
-            task.setVariables(variables);
-        }
-        if (transientVariables != null) {
-            task.setTransientVariables(transientVariables);
-        }
-
-        task.setDelegationState(DelegationState.RESOLVED);
-        commandContext.getTaskEntityManager().changeTaskAssignee(task, task.getOwner());
-
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected String getSuspendedTaskException() {
-        return "Cannot resolve a suspended task";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

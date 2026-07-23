@@ -21,22 +21,11 @@ import org.activiti.engine.impl.persistence.CachedEntityMatcherAdapter;
 import org.activiti.engine.impl.persistence.entity.ExecutionEntity;
 
 /**
-
  */
-public class ExecutionsByParentExecutionIdAndActivityIdEntityMatcher
-    extends CachedEntityMatcherAdapter<ExecutionEntity> {
+public class ExecutionsByParentExecutionIdAndActivityIdEntityMatcher extends CachedEntityMatcherAdapter<ExecutionEntity> {
 
     @Override
     public boolean isRetained(ExecutionEntity executionEntity, Object parameter) {
-        Map<String, Object> paramMap = (Map<String, Object>) parameter;
-        String parentExecutionId = (String) paramMap.get("parentExecutionId");
-        Collection<String> activityIds = (Collection<String>) paramMap.get("activityIds");
-
-        return (
-            executionEntity.getParentId() != null &&
-            executionEntity.getParentId().equals(parentExecutionId) &&
-            executionEntity.getActivityId() != null &&
-            activityIds.contains(executionEntity.getActivityId())
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

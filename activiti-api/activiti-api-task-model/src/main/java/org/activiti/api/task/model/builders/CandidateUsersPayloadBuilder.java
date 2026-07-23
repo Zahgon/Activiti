@@ -22,27 +22,22 @@ import org.activiti.api.task.model.payloads.CandidateUsersPayload;
 public class CandidateUsersPayloadBuilder {
 
     private String taskId;
+
     private List<String> candidateUsers = new ArrayList<>();
 
     public CandidateUsersPayloadBuilder withTaskId(String taskId) {
-        this.taskId = taskId;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CandidateUsersPayloadBuilder withCandidateUsers(List<String> candidateUsers) {
-        if (candidateUsers == null) {
-            candidateUsers = new ArrayList<>();
-        }
-        this.candidateUsers = candidateUsers;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CandidateUsersPayloadBuilder withCandidateUser(String candidateUser) {
-        this.candidateUsers.add(candidateUser);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CandidateUsersPayload build() {
-        return new CandidateUsersPayload(taskId, candidateUsers);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

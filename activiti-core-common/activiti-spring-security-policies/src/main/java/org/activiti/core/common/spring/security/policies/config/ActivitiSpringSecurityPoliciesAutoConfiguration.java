@@ -35,29 +35,19 @@ public class ActivitiSpringSecurityPoliciesAutoConfiguration {
 
     @Bean
     @ConditionalOnMissingBean
-    public ProcessSecurityPoliciesManager processSecurityPoliciesManager(
-        SecurityManager securityManager,
-        SecurityPoliciesProperties securityPoliciesProperties,
-        SecurityPoliciesRestrictionApplier<GetProcessDefinitionsPayload> processDefinitionRestrictionApplier,
-        SecurityPoliciesRestrictionApplier<GetProcessInstancesPayload> processInstanceRestrictionApplier
-    ) {
-        return new ProcessSecurityPoliciesManagerImpl(
-            securityManager,
-            securityPoliciesProperties,
-            processDefinitionRestrictionApplier,
-            processInstanceRestrictionApplier
-        );
+    public ProcessSecurityPoliciesManager processSecurityPoliciesManager(SecurityManager securityManager, SecurityPoliciesProperties securityPoliciesProperties, SecurityPoliciesRestrictionApplier<GetProcessDefinitionsPayload> processDefinitionRestrictionApplier, SecurityPoliciesRestrictionApplier<GetProcessInstancesPayload> processInstanceRestrictionApplier) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Bean
     @ConditionalOnMissingBean(name = "processInstanceRestrictionApplier")
     public SecurityPoliciesRestrictionApplier<GetProcessInstancesPayload> processInstanceRestrictionApplier() {
-        return new SecurityPoliciesProcessInstanceRestrictionApplier();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Bean
     @ConditionalOnMissingBean(name = "processDefinitionRestrictionApplier")
     public SecurityPoliciesRestrictionApplier<GetProcessDefinitionsPayload> processDefinitionRestrictionApplier() {
-        return new SecurityPoliciesProcessDefinitionRestrictionApplier();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

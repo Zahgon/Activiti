@@ -20,6 +20,7 @@ public class HistoricFormPropertyEntityImpl extends HistoricDetailEntityImpl {
     private static final long serialVersionUID = 1L;
 
     protected String propertyId;
+
     protected String propertyValue;
 
     public HistoricFormPropertyEntityImpl() {
@@ -27,18 +28,18 @@ public class HistoricFormPropertyEntityImpl extends HistoricDetailEntityImpl {
     }
 
     public String getPropertyId() {
-        return propertyId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setPropertyId(String propertyId) {
-        this.propertyId = propertyId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getPropertyValue() {
-        return propertyValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setPropertyValue(String propertyValue) {
-        this.propertyValue = propertyValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -29,11 +29,8 @@ import org.activiti.engine.impl.persistence.entity.data.VariableInstanceDataMana
 import org.activiti.engine.impl.persistence.entity.data.impl.cachematcher.VariableByExecutionIdMatcher;
 
 /**
-
  */
-public class MybatisVariableInstanceDataManager
-    extends AbstractDataManager<VariableInstanceEntity>
-    implements VariableInstanceDataManager {
+public class MybatisVariableInstanceDataManager extends AbstractDataManager<VariableInstanceEntity> implements VariableInstanceDataManager {
 
     protected CachedEntityMatcher<VariableInstanceEntity> variableInstanceEntity = new VariableByExecutionIdMatcher();
 
@@ -43,73 +40,56 @@ public class MybatisVariableInstanceDataManager
 
     @Override
     public Class<? extends VariableInstanceEntity> getManagedEntityClass() {
-        return VariableInstanceEntityImpl.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public VariableInstanceEntity create() {
-        VariableInstanceEntityImpl variableInstanceEntity = new VariableInstanceEntityImpl();
-        variableInstanceEntity.setRevision(0); // For backwards compatibility, variables / HistoricVariableUpdate assumes revision 0 for the first time
-        return variableInstanceEntity;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("unchecked")
     public List<VariableInstanceEntity> findVariableInstancesByTaskId(String taskId) {
-        return getDbSqlSession().selectList("selectVariablesByTaskId", taskId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("unchecked")
     public List<VariableInstanceEntity> findVariableInstancesByTaskIds(Set<String> taskIds) {
-        return getDbSqlSession().selectList("selectVariablesByTaskIds", taskIds);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<VariableInstanceEntity> findVariableInstancesByExecutionId(final String executionId) {
-        return getList("selectVariablesByExecutionId", executionId, variableInstanceEntity, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("unchecked")
     public List<VariableInstanceEntity> findVariableInstancesByExecutionIds(Set<String> executionIds) {
-        return getDbSqlSession().selectList("selectVariablesByExecutionIds", executionIds);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public VariableInstanceEntity findVariableInstanceByExecutionAndName(String executionId, String variableName) {
-        Map<String, String> params = new HashMap<String, String>(2);
-        params.put("executionId", executionId);
-        params.put("name", variableName);
-        return (VariableInstanceEntity) getDbSqlSession().selectOne("selectVariableInstanceByExecutionAndName", params);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("unchecked")
-    public List<VariableInstanceEntity> findVariableInstancesByExecutionAndNames(
-        String executionId,
-        Collection<String> names
-    ) {
-        Map<String, Object> params = new HashMap<String, Object>(2);
-        params.put("executionId", executionId);
-        params.put("names", names);
-        return getDbSqlSession().selectList("selectVariableInstancesByExecutionAndNames", params);
+    public List<VariableInstanceEntity> findVariableInstancesByExecutionAndNames(String executionId, Collection<String> names) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public VariableInstanceEntity findVariableInstanceByTaskAndName(String taskId, String variableName) {
-        Map<String, String> params = new HashMap<String, String>(2);
-        params.put("taskId", taskId);
-        params.put("name", variableName);
-        return (VariableInstanceEntity) getDbSqlSession().selectOne("selectVariableInstanceByTaskAndName", params);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("unchecked")
     public List<VariableInstanceEntity> findVariableInstancesByTaskAndNames(String taskId, Collection<String> names) {
-        Map<String, Object> params = new HashMap<String, Object>(2);
-        params.put("taskId", taskId);
-        params.put("names", names);
-        return getDbSqlSession().selectList("selectVariableInstancesByTaskAndNames", params);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -22,12 +22,11 @@ import org.activiti.engine.delegate.event.ActivitiEntityEvent;
 import org.activiti.engine.task.IdentityLink;
 import org.activiti.runtime.api.model.impl.APIProcessCandidateStarterUserConverter;
 
-public class ToAPIProcessCandidateStarterUserRemovedEventConverter
-    implements EventConverter<ProcessCandidateStarterUserRemovedEvent, ActivitiEntityEvent> {
+public class ToAPIProcessCandidateStarterUserRemovedEventConverter implements EventConverter<ProcessCandidateStarterUserRemovedEvent, ActivitiEntityEvent> {
 
     private APIProcessCandidateStarterUserConverter converter;
-    private ProcessCandidateStarterEventConverterHelper processCandidateStarterEventConverterHelper =
-        new ProcessCandidateStarterEventConverterHelper();
+
+    private ProcessCandidateStarterEventConverterHelper processCandidateStarterEventConverterHelper = new ProcessCandidateStarterEventConverterHelper();
 
     public ToAPIProcessCandidateStarterUserRemovedEventConverter(APIProcessCandidateStarterUserConverter converter) {
         this.converter = converter;
@@ -35,13 +34,6 @@ public class ToAPIProcessCandidateStarterUserRemovedEventConverter
 
     @Override
     public Optional<ProcessCandidateStarterUserRemovedEvent> from(ActivitiEntityEvent internalEvent) {
-        ProcessCandidateStarterUserRemovedEventImpl event = null;
-        if (internalEvent.getEntity() instanceof IdentityLink) {
-            IdentityLink identityLink = (IdentityLink) internalEvent.getEntity();
-            if (processCandidateStarterEventConverterHelper.isProcessCandidateStarterUserLink(identityLink)) {
-                event = new ProcessCandidateStarterUserRemovedEventImpl(converter.from(identityLink));
-            }
-        }
-        return Optional.ofNullable(event);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

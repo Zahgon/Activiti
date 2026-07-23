@@ -21,49 +21,40 @@ import java.util.List;
 public class Interface extends BaseElement {
 
     protected String name;
+
     protected String implementationRef;
+
     protected List<Operation> operations = new ArrayList<Operation>();
 
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setName(String name) {
-        this.name = name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getImplementationRef() {
-        return implementationRef;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setImplementationRef(String implementationRef) {
-        this.implementationRef = implementationRef;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<Operation> getOperations() {
-        return operations;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setOperations(List<Operation> operations) {
-        this.operations = operations;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Interface clone() {
-        Interface clone = new Interface();
-        clone.setValues(this);
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setValues(Interface otherElement) {
-        super.setValues(otherElement);
-        setName(otherElement.getName());
-        setImplementationRef(otherElement.getImplementationRef());
-
-        operations = new ArrayList<Operation>();
-        if (otherElement.getOperations() != null && !otherElement.getOperations().isEmpty()) {
-            for (Operation operation : otherElement.getOperations()) {
-                operations.add(operation.clone());
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

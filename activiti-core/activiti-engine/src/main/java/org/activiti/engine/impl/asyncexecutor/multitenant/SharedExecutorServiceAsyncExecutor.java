@@ -33,8 +33,6 @@ import org.slf4j.LoggerFactory;
  *
  * For each tenant, there will be acquire threads, but only one {@link ExecutorService} will be used
  * once the jobs are acquired.
- *
-
  */
 public class SharedExecutorServiceAsyncExecutor extends DefaultAsyncJobExecutor implements TenantAwareAsyncExecutor {
 
@@ -43,80 +41,35 @@ public class SharedExecutorServiceAsyncExecutor extends DefaultAsyncJobExecutor 
     protected TenantInfoHolder tenantInfoHolder;
 
     protected Map<String, Thread> timerJobAcquisitionThreads = new HashMap<String, Thread>();
-    protected Map<String, TenantAwareAcquireTimerJobsRunnable> timerJobAcquisitionRunnables = new HashMap<
-        String,
-        TenantAwareAcquireTimerJobsRunnable
-    >();
+
+    protected Map<String, TenantAwareAcquireTimerJobsRunnable> timerJobAcquisitionRunnables = new HashMap<String, TenantAwareAcquireTimerJobsRunnable>();
 
     protected Map<String, Thread> asyncJobAcquisitionThreads = new HashMap<String, Thread>();
-    protected Map<String, TenantAwareAcquireAsyncJobsDueRunnable> asyncJobAcquisitionRunnables = new HashMap<
-        String,
-        TenantAwareAcquireAsyncJobsDueRunnable
-    >();
+
+    protected Map<String, TenantAwareAcquireAsyncJobsDueRunnable> asyncJobAcquisitionRunnables = new HashMap<String, TenantAwareAcquireAsyncJobsDueRunnable>();
 
     protected Map<String, Thread> resetExpiredJobsThreads = new HashMap<String, Thread>();
-    protected Map<String, TenantAwareResetExpiredJobsRunnable> resetExpiredJobsRunnables = new HashMap<
-        String,
-        TenantAwareResetExpiredJobsRunnable
-    >();
+
+    protected Map<String, TenantAwareResetExpiredJobsRunnable> resetExpiredJobsRunnables = new HashMap<String, TenantAwareResetExpiredJobsRunnable>();
 
     public SharedExecutorServiceAsyncExecutor(TenantInfoHolder tenantInfoHolder) {
         this.tenantInfoHolder = tenantInfoHolder;
+        setExecuteAsyncRunnableFactory(new ExecuteAsyncRunnableFactory() {
 
-        setExecuteAsyncRunnableFactory(
-            new ExecuteAsyncRunnableFactory() {
-                @Override
-                public Runnable createExecuteAsyncRunnable(
-                    Job job,
-                    ProcessEngineConfigurationImpl processEngineConfiguration
-                ) {
-                    // Here, the runnable will be created by for example the acquire thread, which has already set the current id.
-                    // But it will be executed later on, by the executorService and thus we need to set it explicitely again then
-
-                    return new TenantAwareExecuteAsyncRunnable(
-                        job,
-                        processEngineConfiguration,
-                        SharedExecutorServiceAsyncExecutor.this.tenantInfoHolder,
-                        SharedExecutorServiceAsyncExecutor.this.tenantInfoHolder.getCurrentTenantId()
-                    );
-                }
+            @Override
+            public Runnable createExecuteAsyncRunnable(Job job, ProcessEngineConfigurationImpl processEngineConfiguration) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-        );
+        });
     }
 
     @Override
     public Set<String> getTenantIds() {
-        return timerJobAcquisitionRunnables.keySet();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addTenantAsyncExecutor(String tenantId, boolean startExecutor) {
-        TenantAwareAcquireTimerJobsRunnable timerRunnable = new TenantAwareAcquireTimerJobsRunnable(
-            this,
-            tenantInfoHolder,
-            tenantId
-        );
-        timerJobAcquisitionRunnables.put(tenantId, timerRunnable);
-        timerJobAcquisitionThreads.put(tenantId, new Thread(timerRunnable));
-
-        TenantAwareAcquireAsyncJobsDueRunnable asyncJobsRunnable = new TenantAwareAcquireAsyncJobsDueRunnable(
-            this,
-            tenantInfoHolder,
-            tenantId
-        );
-        asyncJobAcquisitionRunnables.put(tenantId, asyncJobsRunnable);
-        asyncJobAcquisitionThreads.put(tenantId, new Thread(asyncJobsRunnable));
-
-        TenantAwareResetExpiredJobsRunnable resetExpiredJobsRunnable = new TenantAwareResetExpiredJobsRunnable(
-            this,
-            tenantInfoHolder,
-            tenantId
-        );
-        resetExpiredJobsRunnables.put(tenantId, resetExpiredJobsRunnable);
-        resetExpiredJobsThreads.put(tenantId, new Thread(resetExpiredJobsRunnable));
-
-        if (startExecutor) {
-            startThreadsForTenant(tenantId);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void startThreadsForTenant(String tenantId) {
@@ -127,64 +80,32 @@ public class SharedExecutorServiceAsyncExecutor extends DefaultAsyncJobExecutor 
 
     @Override
     public void removeTenantAsyncExecutor(String tenantId) {
-        stopThreadsForTenant(tenantId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void start() {
-        if (isActive) {
-            return;
-        }
-
-        isActive = true;
-
-        initAsyncJobExecutionThreadPool();
-
-        for (String tenantId : timerJobAcquisitionRunnables.keySet()) {
-            startThreadsForTenant(tenantId);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void startTimerJobAcquisitionForTenant(String tenantId) {
-        timerJobAcquisitionThreads.get(tenantId).start();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void startAsyncJobAcquisitionForTenant(String tenantId) {
-        asyncJobAcquisitionThreads.get(tenantId).start();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void startResetExpiredJobsForTenant(String tenantId) {
-        resetExpiredJobsThreads.get(tenantId).start();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void stopJobAcquisitionThread() {
-        for (String tenantId : timerJobAcquisitionRunnables.keySet()) {
-            stopThreadsForTenant(tenantId);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void stopThreadsForTenant(String tenantId) {
-        timerJobAcquisitionRunnables.get(tenantId).stop();
-        asyncJobAcquisitionRunnables.get(tenantId).stop();
-        resetExpiredJobsRunnables.get(tenantId).stop();
-
-        try {
-            timerJobAcquisitionThreads.get(tenantId).join();
-        } catch (InterruptedException e) {
-            logger.warn("Interrupted while waiting for the timer job acquisition thread to terminate", e);
-        }
-
-        try {
-            asyncJobAcquisitionThreads.get(tenantId).join();
-        } catch (InterruptedException e) {
-            logger.warn("Interrupted while waiting for the timer job acquisition thread to terminate", e);
-        }
-
-        try {
-            resetExpiredJobsThreads.get(tenantId).join();
-        } catch (InterruptedException e) {
-            logger.warn("Interrupted while waiting for the reset expired jobs thread to terminate", e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

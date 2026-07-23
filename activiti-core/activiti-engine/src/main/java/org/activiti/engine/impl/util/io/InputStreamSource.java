@@ -22,8 +22,6 @@ import java.io.InputStream;
 import org.activiti.engine.ActivitiException;
 
 /**
-
-
  */
 public class InputStreamSource implements StreamSource {
 
@@ -32,8 +30,8 @@ public class InputStreamSource implements StreamSource {
     // Once for the schema validation and once for the parsing itself.
     // So we keep the content of the inputstream in memory so we can
     // re-read it.
-
     protected BufferedInputStream inputStream;
+
     protected byte[] bytes;
 
     public InputStreamSource(InputStream inputStream) {
@@ -41,36 +39,14 @@ public class InputStreamSource implements StreamSource {
     }
 
     public InputStream getInputStream() {
-        if (bytes == null) {
-            try {
-                bytes = getBytesFromInputStream(inputStream);
-            } catch (IOException e) {
-                throw new ActivitiException("Could not read from inputstream", e);
-            }
-        }
-        return new BufferedInputStream(new ByteArrayInputStream(bytes));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String toString() {
-        return "InputStream";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public byte[] getBytesFromInputStream(InputStream inStream) throws IOException {
-        long length = inStream.available();
-        byte[] bytes = new byte[(int) length];
-
-        int offset = 0;
-        int numRead = 0;
-        while (offset < bytes.length && (numRead = inStream.read(bytes, offset, bytes.length - offset)) >= 0) {
-            offset += numRead;
-        }
-
-        if (offset < bytes.length) {
-            throw new ActivitiException("Could not completely read inputstream ");
-        }
-
-        // Close the input stream and return bytes
-        inStream.close();
-        return bytes;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

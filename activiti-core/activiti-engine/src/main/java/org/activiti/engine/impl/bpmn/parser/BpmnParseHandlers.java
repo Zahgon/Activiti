@@ -26,7 +26,6 @@ import org.activiti.engine.parse.BpmnParseHandler;
 import org.slf4j.Logger;
 
 /**
-
  */
 public class BpmnParseHandlers {
 
@@ -39,46 +38,18 @@ public class BpmnParseHandlers {
     }
 
     public List<BpmnParseHandler> getHandlersFor(Class<? extends BaseElement> clazz) {
-        return parseHandlers.get(clazz);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addHandlers(List<BpmnParseHandler> bpmnParseHandlers) {
-        for (BpmnParseHandler bpmnParseHandler : bpmnParseHandlers) {
-            addHandler(bpmnParseHandler);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addHandler(BpmnParseHandler bpmnParseHandler) {
-        for (Class<? extends BaseElement> type : bpmnParseHandler.getHandledTypes()) {
-            List<BpmnParseHandler> handlers = parseHandlers.get(type);
-            if (handlers == null) {
-                handlers = new ArrayList<BpmnParseHandler>();
-                parseHandlers.put(type, handlers);
-            }
-            handlers.add(bpmnParseHandler);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void parseElement(BpmnParse bpmnParse, BaseElement element) {
-        if (element instanceof DataObject) {
-            // ignore DataObject elements because they are processed on Process
-            // and Sub process level
-            return;
-        }
-
-        if (element instanceof FlowElement) {
-            bpmnParse.setCurrentFlowElement((FlowElement) element);
-        }
-
-        // Execute parse handlers
-        List<BpmnParseHandler> handlers = parseHandlers.get(element.getClass());
-
-        if (handlers == null) {
-            LOGGER.warn("Could not find matching parse handler for + " + element.getId() + " this is likely a bug.");
-        } else {
-            for (BpmnParseHandler handler : handlers) {
-                handler.parse(bpmnParse, element);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

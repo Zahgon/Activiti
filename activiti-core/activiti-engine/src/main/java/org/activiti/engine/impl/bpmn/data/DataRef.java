@@ -17,8 +17,6 @@ package org.activiti.engine.impl.bpmn.data;
 
 /**
  * Implementation of the BPMN 2.0 'dataInputRef' and 'dataOutputRef'
- *
-
  */
 public class DataRef {
 
@@ -29,6 +27,6 @@ public class DataRef {
     }
 
     public String getIdRef() {
-        return this.idRef;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

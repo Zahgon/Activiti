@@ -75,6 +75,7 @@ import org.springframework.transaction.annotation.Transactional;
 public class ProcessRuntimeImpl implements ProcessRuntime {
 
     private static final String EVERYONE_GROUP = "*";
+
     private static final String NO_USER_STARTABLE_PROCESSES = "noUserStartableProcesses";
 
     private final RepositoryService repositoryService;
@@ -101,20 +102,7 @@ public class ProcessRuntimeImpl implements ProcessRuntime {
 
     private final SecurityManager securityManager;
 
-    public ProcessRuntimeImpl(
-        RepositoryService repositoryService,
-        APIProcessDefinitionConverter processDefinitionConverter,
-        RuntimeService runtimeService,
-        TaskService taskService,
-        ProcessSecurityPoliciesManager securityPoliciesManager,
-        APIProcessInstanceConverter processInstanceConverter,
-        APIVariableInstanceConverter variableInstanceConverter,
-        APIDeploymentConverter deploymentConverter,
-        ProcessRuntimeConfiguration configuration,
-        ApplicationEventPublisher eventPublisher,
-        ProcessVariablesPayloadValidator processVariablesValidator,
-        SecurityManager securityManager
-    ) {
+    public ProcessRuntimeImpl(RepositoryService repositoryService, APIProcessDefinitionConverter processDefinitionConverter, RuntimeService runtimeService, TaskService taskService, ProcessSecurityPoliciesManager securityPoliciesManager, APIProcessInstanceConverter processInstanceConverter, APIVariableInstanceConverter variableInstanceConverter, APIDeploymentConverter deploymentConverter, ProcessRuntimeConfiguration configuration, ApplicationEventPublisher eventPublisher, ProcessVariablesPayloadValidator processVariablesValidator, SecurityManager securityManager) {
         this.repositoryService = repositoryService;
         this.processDefinitionConverter = processDefinitionConverter;
         this.runtimeService = runtimeService;
@@ -131,550 +119,197 @@ public class ProcessRuntimeImpl implements ProcessRuntime {
 
     @Override
     public ProcessDefinition processDefinition(String processDefinitionId) {
-        ProcessDefinitionQuery processDefinitionQuery =
-            createProcessDefinitionQueryWithAccessCheck().processDefinitionIdOrKey(processDefinitionId);
-
-        org.activiti.engine.repository.ProcessDefinition processDefinition = findLatestProcessDefinition(
-            processDefinitionQuery
-        ).orElseThrow(() ->
-            new ActivitiObjectNotFoundException(
-                "Unable to find process definition for the given id or key:'" + processDefinitionId + "'"
-            )
-        );
-
-        checkProcessDefinitionBelongsToLatestDeployment(processDefinition);
-
-        if (!securityPoliciesManager.canRead(processDefinition.getKey())) {
-            throw new ActivitiObjectNotFoundException(
-                "Unable to find process definition for the given id or key:'" + processDefinitionId + "'"
-            );
-        }
-
-        return processDefinitionConverter.from(processDefinition);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private ProcessDefinitionQuery createProcessDefinitionQueryWithAccessCheck() {
-        return repositoryService
-            .createProcessDefinitionQuery()
-            .startableByUser(securityManager.getAuthenticatedUserId())
-            .startableByGroups(getCurrentUserGroupsIncludingEveryOneGroup());
+        return repositoryService.createProcessDefinitionQuery().startableByUser(securityManager.getAuthenticatedUserId()).startableByGroups(getCurrentUserGroupsIncludingEveryOneGroup());
     }
 
     private ProcessDefinitionQuery createProcessDefinitionQueryIncludingNoUserStartableProcesses() {
-        return repositoryService
-            .createProcessDefinitionQuery();
+        return repositoryService.createProcessDefinitionQuery();
     }
 
-    private Optional<org.activiti.engine.repository.ProcessDefinition> findLatestProcessDefinition(
-        ProcessDefinitionQuery processDefinitionQuery
-    ) {
-        return processDefinitionQuery
-            .latestVersion()
-            .deploymentIds(latestDeploymentIds())
-            .orderByProcessDefinitionAppVersion()
-            .desc()
-            .list()
-            .stream()
-            .findFirst();
+    private Optional<org.activiti.engine.repository.ProcessDefinition> findLatestProcessDefinition(ProcessDefinitionQuery processDefinitionQuery) {
+        return processDefinitionQuery.latestVersion().deploymentIds(latestDeploymentIds()).orderByProcessDefinitionAppVersion().desc().list().stream().findFirst();
     }
 
     private Set<String> latestDeploymentIds() {
-        return repositoryService
-            .createDeploymentQuery()
-            .latestVersion()
-            .list()
-            .stream()
-            .map(org.activiti.engine.repository.Deployment::getId)
-            .collect(Collectors.toSet());
+        return repositoryService.createDeploymentQuery().latestVersion().list().stream().map(org.activiti.engine.repository.Deployment::getId).collect(Collectors.toSet());
     }
 
-    private void checkProcessDefinitionBelongsToLatestDeployment(
-        org.activiti.engine.repository.ProcessDefinition processDefinition
-    ) {
+    private void checkProcessDefinitionBelongsToLatestDeployment(org.activiti.engine.repository.ProcessDefinition processDefinition) {
         Integer appVersion = processDefinition.getAppVersion();
-
         if (appVersion != null && !selectLatestDeployment().getVersion().equals(appVersion)) {
-            throw new UnprocessableEntityException(
-                "Process definition with the given id:'" +
-                processDefinition.getId() +
-                "' belongs to a different application version."
-            );
+            throw new UnprocessableEntityException("Process definition with the given id:'" + processDefinition.getId() + "' belongs to a different application version.");
         }
     }
 
     @Override
     public Page<ProcessDefinition> processDefinitions(Pageable pageable) {
-        return processDefinitions(pageable, ProcessPayloadBuilder.processDefinitions().build(), List.of());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Page<ProcessDefinition> processDefinitions(Pageable pageable, List<String> include) {
-        return processDefinitions(pageable, ProcessPayloadBuilder.processDefinitions().build(), include);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public Page<ProcessDefinition> processDefinitions(
-        Pageable pageable,
-        GetProcessDefinitionsPayload getProcessDefinitionsPayload
-    ) {
-        return processDefinitions(pageable, getProcessDefinitionsPayload, List.of());
+    public Page<ProcessDefinition> processDefinitions(Pageable pageable, GetProcessDefinitionsPayload getProcessDefinitionsPayload) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public Page<ProcessDefinition> processDefinitions(
-        Pageable pageable,
-        GetProcessDefinitionsPayload getProcessDefinitionsPayload,
-        List<String> include
-    ) {
-        if (getProcessDefinitionsPayload == null) {
-            throw new IllegalStateException("payload cannot be null");
-        }
-        GetProcessDefinitionsPayload securityKeysInPayload = securityPoliciesManager.restrictProcessDefQuery(
-            SecurityPolicyAccess.READ
-        );
-        // If the security policies keys are not empty it means that I will need to use them to filter results,
-        //   else ignore and use the user provided ones.
-        if (!securityKeysInPayload.getProcessDefinitionKeys().isEmpty()) {
-            getProcessDefinitionsPayload.setProcessDefinitionKeys(securityKeysInPayload.getProcessDefinitionKeys());
-        }
-
-        ProcessDefinitionQuery processDefinitionQuery;
-
-
-        if (include.contains(NO_USER_STARTABLE_PROCESSES)){
-            processDefinitionQuery = createProcessDefinitionQueryIncludingNoUserStartableProcesses()
-                .latestVersion()
-                .deploymentIds(latestDeploymentIds());
-        } else {
-            processDefinitionQuery = createProcessDefinitionQueryWithAccessCheck()
-                .latestVersion()
-                .deploymentIds(latestDeploymentIds());
-        }
-
-
-        if (getProcessDefinitionsPayload.hasDefinitionKeys()) {
-            processDefinitionQuery.processDefinitionKeys(getProcessDefinitionsPayload.getProcessDefinitionKeys());
-        }
-
-        return new PageImpl<>(
-            processDefinitionConverter.from(
-                processDefinitionQuery.listPage(pageable.getStartIndex(), pageable.getMaxItems())
-            ),
-            Math.toIntExact(processDefinitionQuery.count())
-        );
+    public Page<ProcessDefinition> processDefinitions(Pageable pageable, GetProcessDefinitionsPayload getProcessDefinitionsPayload, List<String> include) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ProcessInstance processInstance(String processInstanceId) {
-        org.activiti.engine.runtime.ProcessInstance internalProcessInstance = internalProcessInstance(
-            processInstanceId
-        );
-
-        if (!canReadProcessInstance(internalProcessInstance)) {
-            throw new ActivitiObjectNotFoundException(
-                "You cannot read the process instance with Id:'" +
-                processInstanceId +
-                "' due to security policies violation"
-            );
-        }
-        return processInstanceConverter.from(internalProcessInstance);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Page<ProcessInstance> processInstances(Pageable pageable) {
-        return processInstances(pageable, ProcessPayloadBuilder.processInstances().build());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public Page<ProcessInstance> processInstances(
-        Pageable pageable,
-        GetProcessInstancesPayload getProcessInstancesPayload
-    ) {
-        if (getProcessInstancesPayload == null) {
-            throw new IllegalStateException("payload cannot be null");
-        }
-        GetProcessInstancesPayload securityKeysInPayload = securityPoliciesManager.restrictProcessInstQuery(
-            SecurityPolicyAccess.READ
-        );
-
-        org.activiti.engine.runtime.ProcessInstanceQuery internalQuery = runtimeService.createProcessInstanceQuery();
-
-        String currentUserId = securityManager.getAuthenticatedUserId();
-        internalQuery.involvedUser(currentUserId);
-
-        if (!securityKeysInPayload.getProcessDefinitionKeys().isEmpty()) {
-            getProcessInstancesPayload.setProcessDefinitionKeys(securityKeysInPayload.getProcessDefinitionKeys());
-        }
-        if (
-            getProcessInstancesPayload.getProcessDefinitionKeys() != null &&
-            !getProcessInstancesPayload.getProcessDefinitionKeys().isEmpty()
-        ) {
-            internalQuery.processDefinitionKeys(getProcessInstancesPayload.getProcessDefinitionKeys());
-        }
-        if (
-            getProcessInstancesPayload.getBusinessKey() != null &&
-            !getProcessInstancesPayload.getBusinessKey().isEmpty()
-        ) {
-            internalQuery.processInstanceBusinessKey(getProcessInstancesPayload.getBusinessKey());
-        }
-
-        if (getProcessInstancesPayload.isSuspendedOnly()) {
-            internalQuery.suspended();
-        }
-
-        if (getProcessInstancesPayload.isActiveOnly()) {
-            internalQuery.active();
-        }
-
-        if (getProcessInstancesPayload.getParentProcessInstanceId() != null) {
-            internalQuery.superProcessInstanceId(getProcessInstancesPayload.getParentProcessInstanceId());
-        }
-
-        return new PageImpl<>(
-            processInstanceConverter.from(internalQuery.listPage(pageable.getStartIndex(), pageable.getMaxItems())),
-            Math.toIntExact(internalQuery.count())
-        );
+    public Page<ProcessInstance> processInstances(Pageable pageable, GetProcessInstancesPayload getProcessInstancesPayload) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ProcessRuntimeConfiguration configuration() {
-        return configuration;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ProcessInstance start(StartProcessPayload startProcessPayload) {
-        return processInstanceConverter.from(this.createProcessInstanceBuilder(startProcessPayload).start());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ProcessInstance startCreatedProcess(String processInstanceId, StartProcessPayload startProcessPayload) {
-        org.activiti.engine.runtime.ProcessInstance internalProcessInstance = internalProcessInstance(
-            processInstanceId
-        );
-
-        if (internalProcessInstance == null) {
-            throw new NotFoundException("Unable to find process instance for the given id:'" + processInstanceId + "'");
-        }
-
-        if (!canWriteProcessInstance(internalProcessInstance)) {
-            throw new ActivitiObjectNotFoundException(
-                "You cannot start the process instance with Id:'" +
-                processInstanceId +
-                "' due to security policies violation"
-            );
-        }
-        processVariablesValidator.checkStartProcessPayloadVariables(
-            startProcessPayload,
-            internalProcessInstance.getProcessDefinitionId()
-        );
-        return processInstanceConverter.from(
-            runtimeService.startCreatedProcessInstance(internalProcessInstance, startProcessPayload.getVariables())
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ProcessInstance create(CreateProcessInstancePayload createProcessInstancePayload) {
-        return processInstanceConverter.from(createProcessInstanceBuilder(createProcessInstancePayload).create());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private ProcessInstanceBuilder createProcessInstanceBuilder(StartProcessPayload startProcessPayload) {
-        ProcessDefinition processDefinition = getProcessDefinitionAndCheckUserHasRights(
-            startProcessPayload.getProcessDefinitionId(),
-            startProcessPayload.getProcessDefinitionKey()
-        );
-
+        ProcessDefinition processDefinition = getProcessDefinitionAndCheckUserHasRights(startProcessPayload.getProcessDefinitionId(), startProcessPayload.getProcessDefinitionKey());
         processVariablesValidator.checkStartProcessPayloadVariables(startProcessPayload, processDefinition.getId());
-
-        return runtimeService
-            .createProcessInstanceBuilder()
-            .processDefinitionId(processDefinition.getId())
-            .processDefinitionKey(processDefinition.getKey())
-            .businessKey(startProcessPayload.getBusinessKey())
-            .variables(startProcessPayload.getVariables())
-            .linkedProcessInstanceId(startProcessPayload.getLinkedProcessInstanceId())
-            .linkedProcessInstanceType(startProcessPayload.getLinkedProcessInstanceType())
-            .name(startProcessPayload.getName());
+        return runtimeService.createProcessInstanceBuilder().processDefinitionId(processDefinition.getId()).processDefinitionKey(processDefinition.getKey()).businessKey(startProcessPayload.getBusinessKey()).variables(startProcessPayload.getVariables()).linkedProcessInstanceId(startProcessPayload.getLinkedProcessInstanceId()).linkedProcessInstanceType(startProcessPayload.getLinkedProcessInstanceType()).name(startProcessPayload.getName());
     }
 
     private ProcessInstanceBuilder createProcessInstanceBuilder(CreateProcessInstancePayload createProcessPayload) {
-        ProcessDefinition processDefinition = getProcessDefinitionAndCheckUserHasRights(
-            createProcessPayload.getProcessDefinitionId(),
-            createProcessPayload.getProcessDefinitionKey()
-        );
-
-        return runtimeService
-            .createProcessInstanceBuilder()
-            .processDefinitionId(processDefinition.getId())
-            .processDefinitionKey(processDefinition.getKey())
-            .businessKey(createProcessPayload.getBusinessKey())
-            .name(createProcessPayload.getName());
+        ProcessDefinition processDefinition = getProcessDefinitionAndCheckUserHasRights(createProcessPayload.getProcessDefinitionId(), createProcessPayload.getProcessDefinitionKey());
+        return runtimeService.createProcessInstanceBuilder().processDefinitionId(processDefinition.getId()).processDefinitionKey(processDefinition.getKey()).businessKey(createProcessPayload.getBusinessKey()).name(createProcessPayload.getName());
     }
 
     @Override
     public ProcessInstance suspend(SuspendProcessPayload suspendProcessPayload) {
-        org.activiti.engine.runtime.ProcessInstance internalProcessInstance = internalProcessInstance(
-            suspendProcessPayload.getProcessInstanceId()
-        );
-
-        checkUserCanWritePermissionOnProcessInstance(internalProcessInstance);
-
-        runtimeService.suspendProcessInstanceById(suspendProcessPayload.getProcessInstanceId());
-        return processInstanceConverter.from(
-            runtimeService
-                .createProcessInstanceQuery()
-                .processInstanceId(suspendProcessPayload.getProcessInstanceId())
-                .singleResult()
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ProcessInstance resume(ResumeProcessPayload resumeProcessPayload) {
-        org.activiti.engine.runtime.ProcessInstance internalProcessInstance = internalProcessInstance(
-            resumeProcessPayload.getProcessInstanceId()
-        );
-
-        checkUserCanWritePermissionOnProcessInstance(internalProcessInstance);
-
-        runtimeService.activateProcessInstanceById(resumeProcessPayload.getProcessInstanceId());
-        return processInstanceConverter.from(
-            runtimeService
-                .createProcessInstanceQuery()
-                .processInstanceId(resumeProcessPayload.getProcessInstanceId())
-                .singleResult()
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ProcessInstance delete(DeleteProcessPayload deleteProcessPayload) {
-        org.activiti.engine.runtime.ProcessInstance internalProcessInstance = internalProcessInstance(
-            deleteProcessPayload.getProcessInstanceId()
-        );
-
-        checkUserCanWritePermissionOnProcessInstance(internalProcessInstance);
-
-        runtimeService.deleteProcessInstance(
-            deleteProcessPayload.getProcessInstanceId(),
-            deleteProcessPayload.getReason()
-        );
-
-        ProcessInstanceImpl processInstance = (ProcessInstanceImpl) processInstanceConverter.from(
-            internalProcessInstance
-        );
-        processInstance.setStatus(ProcessInstance.ProcessInstanceStatus.CANCELLED);
-        return processInstance;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<VariableInstance> variables(GetVariablesPayload getVariablesPayload) {
-        //Process Instance will check security policies on read
-        processInstance(getVariablesPayload.getProcessInstanceId());
-
-        Map<String, org.activiti.engine.impl.persistence.entity.VariableInstance> variables;
-        variables = runtimeService.getVariableInstances(getVariablesPayload.getProcessInstanceId());
-
-        return variableInstanceConverter.from(variables.values());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void removeVariables(RemoveProcessVariablesPayload removeProcessVariablesPayload) {
-        org.activiti.engine.runtime.ProcessInstance internalProcessInstance = internalProcessInstance(
-            removeProcessVariablesPayload.getProcessInstanceId()
-        );
-
-        checkUserCanWritePermissionOnProcessInstance(internalProcessInstance);
-
-        runtimeService.removeVariables(
-            removeProcessVariablesPayload.getProcessInstanceId(),
-            removeProcessVariablesPayload.getVariableNames()
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setVariables(SetProcessVariablesPayload setProcessVariablesPayload) {
-        org.activiti.engine.runtime.ProcessInstance internalProcessInstance = internalProcessInstance(
-            setProcessVariablesPayload.getProcessInstanceId()
-        );
-
-        checkUserCanWritePermissionOnProcessInstance(internalProcessInstance);
-
-        processVariablesValidator.checkPayloadVariables(
-            setProcessVariablesPayload,
-            internalProcessInstance.getProcessDefinitionId()
-        );
-
-        runtimeService.setVariables(
-            setProcessVariablesPayload.getProcessInstanceId(),
-            setProcessVariablesPayload.getVariables()
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Transactional
     public void signal(SignalPayload signalPayload) {
-        //@TODO: define security policies for signalling
-
-        processVariablesValidator.checkSignalPayloadVariables(signalPayload, null);
-
-        eventPublisher.publishEvent(signalPayload);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ProcessDefinitionMeta processDefinitionMeta(String processDefinitionKey) {
-        //Process Definition will check security policies on read
-        processDefinition(processDefinitionKey);
-        return new ProcessDefinitionMetaImpl(processDefinitionKey);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ProcessInstanceMeta processInstanceMeta(String processInstanceId) {
-        //Process Instance will check security policies on read
-        processInstance(processInstanceId);
-        ProcessInstanceMetaImpl processInstanceMeta = new ProcessInstanceMetaImpl(processInstanceId);
-        processInstanceMeta.setActiveActivitiesIds(runtimeService.getActiveActivityIds(processInstanceId));
-        return processInstanceMeta;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ProcessInstance update(UpdateProcessPayload updateProcessPayload) {
-        org.activiti.engine.runtime.ProcessInstance internalProcessInstance = internalProcessInstance(
-            updateProcessPayload.getProcessInstanceId()
-        );
-
-        checkUserCanWritePermissionOnProcessInstance(internalProcessInstance);
-
-        if (updateProcessPayload.getBusinessKey() != null) {
-            runtimeService.updateBusinessKey(
-                updateProcessPayload.getProcessInstanceId(),
-                updateProcessPayload.getBusinessKey()
-            );
-        }
-        if (updateProcessPayload.getName() != null) {
-            runtimeService.setProcessInstanceName(
-                updateProcessPayload.getProcessInstanceId(),
-                updateProcessPayload.getName()
-            );
-        }
-        ProcessInstance updatedProcessInstance = processInstanceConverter.from(
-            runtimeService
-                .createProcessInstanceQuery()
-                .processInstanceId(updateProcessPayload.getProcessInstanceId())
-                .singleResult()
-        );
-
-        return updatedProcessInstance;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Transactional
     public void receive(ReceiveMessagePayload messagePayload) {
-        processVariablesValidator.checkReceiveMessagePayloadVariables(messagePayload, null);
-
-        eventPublisher.publishEvent(messagePayload);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ProcessInstance start(StartMessagePayload messagePayload) {
-        String messageName = messagePayload.getName();
-        String businessKey = messagePayload.getBusinessKey();
-        Map<String, Object> variables = messagePayload.getVariables();
-
-        processVariablesValidator.checkStartMessagePayloadVariables(messagePayload, null);
-
-        ProcessInstance processInstance = processInstanceConverter.from(
-            runtimeService.startProcessInstanceByMessage(messageName, businessKey, variables)
-        );
-        return processInstance;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void checkUserCanWritePermissionOnProcessDefinition(String processDefinitionKey) {
         if (!securityPoliciesManager.canWrite(processDefinitionKey)) {
-            throw new ActivitiForbiddenException(
-                "Operation not permitted for " + processDefinitionKey + " due security policy violation"
-            );
+            throw new ActivitiForbiddenException("Operation not permitted for " + processDefinitionKey + " due security policy violation");
         }
     }
 
-    private void checkUserCanWritePermissionOnProcessInstance(
-        org.activiti.engine.runtime.ProcessInstance processInstance
-    ) {
+    private void checkUserCanWritePermissionOnProcessInstance(org.activiti.engine.runtime.ProcessInstance processInstance) {
         if (!canWriteProcessInstance(processInstance)) {
-            throw new ActivitiForbiddenException(
-                "Operation not permitted for on process instance " +
-                processInstance.getProcessInstanceId() +
-                " due security policy violation"
-            );
+            throw new ActivitiForbiddenException("Operation not permitted for on process instance " + processInstance.getProcessInstanceId() + " due security policy violation");
         }
     }
 
-    protected ProcessDefinition getProcessDefinitionAndCheckUserHasRights(
-        String processDefinitionId,
-        String processDefinitionKey
-    ) {
-        String checkId = processDefinitionKey != null ? processDefinitionKey : processDefinitionId;
-
-        ProcessDefinition processDefinition = processDefinition(checkId);
-
-        if (processDefinition == null) {
-            throw new IllegalStateException(
-                "At least Process Definition Id or Key needs to be provided to start a process"
-            );
-        }
-
-        checkUserCanWritePermissionOnProcessDefinition(processDefinition.getKey());
-
-        return processDefinition;
+    protected ProcessDefinition getProcessDefinitionAndCheckUserHasRights(String processDefinitionId, String processDefinitionKey) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Deployment selectLatestDeployment() {
-        return deploymentConverter.from(
-            repositoryService
-                .createDeploymentQuery()
-                .deploymentName("SpringAutoDeployment")
-                .latestVersion()
-                .singleResult()
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public org.activiti.engine.runtime.ProcessInstance internalProcessInstance(String processInstanceId) {
-        org.activiti.engine.runtime.ProcessInstance internalProcessInstance = runtimeService
-            .createProcessInstanceQuery()
-            .processInstanceId(processInstanceId)
-            .singleResult();
-
-        if (internalProcessInstance == null) {
-            throw new NotFoundException("Unable to find process instance for the given id:'" + processInstanceId + "'");
-        }
-        return internalProcessInstance;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private boolean canReadProcessInstance(org.activiti.engine.runtime.ProcessInstance processInstance) {
-        return (
-            securityPoliciesManager.canRead(processInstance.getProcessDefinitionKey()) &&
-            (securityManager.getAuthenticatedUserId().equals(processInstance.getStartUserId()) ||
-                isATaskAssigneeOrACandidate(processInstance.getProcessInstanceId()))
-        );
+        return (securityPoliciesManager.canRead(processInstance.getProcessDefinitionKey()) && (securityManager.getAuthenticatedUserId().equals(processInstance.getStartUserId()) || isATaskAssigneeOrACandidate(processInstance.getProcessInstanceId())));
     }
 
     private boolean canWriteProcessInstance(org.activiti.engine.runtime.ProcessInstance processInstance) {
-        return (
-            securityPoliciesManager.canWrite(processInstance.getProcessDefinitionKey()) &&
-            securityManager.getAuthenticatedUserId().equals(processInstance.getStartUserId())
-        );
+        return (securityPoliciesManager.canWrite(processInstance.getProcessDefinitionKey()) && securityManager.getAuthenticatedUserId().equals(processInstance.getStartUserId()));
     }
 
     private boolean isATaskAssigneeOrACandidate(String processInstanceId) {
         String authenticatedUserId = securityManager.getAuthenticatedUserId();
         TaskQuery taskQuery = taskService.createTaskQuery().processInstanceId(processInstanceId);
-        taskQuery
-            .or()
-            .taskCandidateOrAssigned(
-                securityManager.getAuthenticatedUserId(),
-                securityManager.getAuthenticatedUserGroups()
-            )
-            .taskOwner(authenticatedUserId)
-            .endOr();
-
+        taskQuery.or().taskCandidateOrAssigned(securityManager.getAuthenticatedUserId(), securityManager.getAuthenticatedUserGroups()).taskOwner(authenticatedUserId).endOr();
         return taskQuery.count() > 0;
     }
 

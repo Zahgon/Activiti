@@ -36,100 +36,51 @@ import org.springframework.context.ApplicationEventPublisher;
 public class ProcessCandidateStartersEventProducer extends AbstractActivitiSmartLifeCycle {
 
     private RepositoryService repositoryService;
+
     private List<ProcessRuntimeEventListener<ProcessCandidateStarterUserAddedEvent>> candidateStarterUserListeners;
+
     private List<ProcessRuntimeEventListener<ProcessCandidateStarterGroupAddedEvent>> candidateStarterGroupListeners;
-    private ProcessCandidateStarterEventConverterHelper processCandidateStarterEventConverterHelper =
-        new ProcessCandidateStarterEventConverterHelper();
+
+    private ProcessCandidateStarterEventConverterHelper processCandidateStarterEventConverterHelper = new ProcessCandidateStarterEventConverterHelper();
+
     private ApplicationEventPublisher eventPublisher;
 
-    public ProcessCandidateStartersEventProducer(
-        RepositoryService repositoryService,
-        List<ProcessRuntimeEventListener<ProcessCandidateStarterUserAddedEvent>> candidateStarterUserListeners,
-        List<ProcessRuntimeEventListener<ProcessCandidateStarterGroupAddedEvent>> candidateStarterGroupListeners,
-        ApplicationEventPublisher eventPublisher
-    ) {
+    public ProcessCandidateStartersEventProducer(RepositoryService repositoryService, List<ProcessRuntimeEventListener<ProcessCandidateStarterUserAddedEvent>> candidateStarterUserListeners, List<ProcessRuntimeEventListener<ProcessCandidateStarterGroupAddedEvent>> candidateStarterGroupListeners, ApplicationEventPublisher eventPublisher) {
         this.repositoryService = repositoryService;
-        this.candidateStarterUserListeners = Optional.ofNullable(candidateStarterUserListeners).orElseGet(() ->
-            List.of()
-        );
-        this.candidateStarterGroupListeners = Optional.ofNullable(candidateStarterGroupListeners).orElseGet(() ->
-            List.of()
-        );
+        this.candidateStarterUserListeners = Optional.ofNullable(candidateStarterUserListeners).orElseGet(() -> List.of());
+        this.candidateStarterGroupListeners = Optional.ofNullable(candidateStarterGroupListeners).orElseGet(() -> List.of());
         this.eventPublisher = eventPublisher;
     }
 
     @Override
     public void doStart() {
-        List<ProcessDefinition> processDefinitions = repositoryService
-            .createProcessDefinitionQuery()
-            .latestVersion()
-            .list();
-        List<ProcessCandidateStarterUserAddedEvent> candidateStarterUserAddedEvents = new ArrayList<>();
-        List<ProcessCandidateStarterGroupAddedEvent> candidateStarterGroupAddedEvents = new ArrayList<>();
-        for (ProcessDefinition processDefinition : processDefinitions) {
-            List<IdentityLink> identityLinks = repositoryService.getIdentityLinksForProcessDefinition(
-                processDefinition.getId()
-            );
-            for (IdentityLink identityLink : identityLinks) {
-                if (processCandidateStarterEventConverterHelper.isProcessCandidateStarterUserLink(identityLink)) {
-                    ProcessCandidateStarterUserAddedEvent processCandidateStarterUserAddedEvent =
-                        createCandidateStarterUserEvent(identityLink);
-                    candidateStarterUserAddedEvents.add(processCandidateStarterUserAddedEvent);
-                    notifyCandidateStarterUserAddedListeners(processCandidateStarterUserAddedEvent);
-                } else if (
-                    processCandidateStarterEventConverterHelper.isProcessCandidateStarterGroupLink(identityLink)
-                ) {
-                    ProcessCandidateStarterGroupAddedEvent processCandidateStarterGroupAddedEvent =
-                        createCandidateStarterGroupEvent(identityLink);
-                    candidateStarterGroupAddedEvents.add(processCandidateStarterGroupAddedEvent);
-                    notifyCandidateStarterGroupAddedListeners(processCandidateStarterGroupAddedEvent);
-                }
-            }
-        }
-
-        publishCandidateStarterEvents(candidateStarterUserAddedEvents, candidateStarterGroupAddedEvents);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private void notifyCandidateStarterUserAddedListeners(
-        ProcessCandidateStarterUserAddedEvent processCandidateStarterUserAddedEvent
-    ) {
-        for (ProcessRuntimeEventListener<
-            ProcessCandidateStarterUserAddedEvent
-        > listener : candidateStarterUserListeners) {
+    private void notifyCandidateStarterUserAddedListeners(ProcessCandidateStarterUserAddedEvent processCandidateStarterUserAddedEvent) {
+        for (ProcessRuntimeEventListener<ProcessCandidateStarterUserAddedEvent> listener : candidateStarterUserListeners) {
             listener.onEvent(processCandidateStarterUserAddedEvent);
         }
     }
 
-    private void notifyCandidateStarterGroupAddedListeners(
-        ProcessCandidateStarterGroupAddedEvent processCandidateStarterGroupAddedEvent
-    ) {
-        for (ProcessRuntimeEventListener<
-            ProcessCandidateStarterGroupAddedEvent
-        > listener : candidateStarterGroupListeners) {
+    private void notifyCandidateStarterGroupAddedListeners(ProcessCandidateStarterGroupAddedEvent processCandidateStarterGroupAddedEvent) {
+        for (ProcessRuntimeEventListener<ProcessCandidateStarterGroupAddedEvent> listener : candidateStarterGroupListeners) {
             listener.onEvent(processCandidateStarterGroupAddedEvent);
         }
     }
 
     private ProcessCandidateStarterUserAddedEvent createCandidateStarterUserEvent(IdentityLink identityLink) {
-        return new ProcessCandidateStarterUserAddedEventImpl(
-            new ProcessCandidateStarterUserImpl(identityLink.getProcessDefinitionId(), identityLink.getUserId())
-        );
+        return new ProcessCandidateStarterUserAddedEventImpl(new ProcessCandidateStarterUserImpl(identityLink.getProcessDefinitionId(), identityLink.getUserId()));
     }
 
     private ProcessCandidateStarterGroupAddedEvent createCandidateStarterGroupEvent(IdentityLink identityLink) {
-        return new ProcessCandidateStarterGroupAddedEventImpl(
-            new ProcessCandidateStarterGroupImpl(identityLink.getProcessDefinitionId(), identityLink.getGroupId())
-        );
+        return new ProcessCandidateStarterGroupAddedEventImpl(new ProcessCandidateStarterGroupImpl(identityLink.getProcessDefinitionId(), identityLink.getGroupId()));
     }
 
-    private void publishCandidateStarterEvents(
-        List<ProcessCandidateStarterUserAddedEvent> candidateStarterUserAddedEvents,
-        List<ProcessCandidateStarterGroupAddedEvent> candidateStarterGroupAddedEvents
-    ) {
+    private void publishCandidateStarterEvents(List<ProcessCandidateStarterUserAddedEvent> candidateStarterUserAddedEvents, List<ProcessCandidateStarterGroupAddedEvent> candidateStarterGroupAddedEvents) {
         if (!candidateStarterUserAddedEvents.isEmpty()) {
             eventPublisher.publishEvent(new ProcessCandidateStarterUserAddedEvents(candidateStarterUserAddedEvents));
         }
-
         if (!candidateStarterGroupAddedEvents.isEmpty()) {
             eventPublisher.publishEvent(new ProcessCandidateStarterGroupAddedEvents(candidateStarterGroupAddedEvents));
         }
@@ -137,6 +88,6 @@ public class ProcessCandidateStartersEventProducer extends AbstractActivitiSmart
 
     @Override
     public void doStop() {
-        // nothing
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

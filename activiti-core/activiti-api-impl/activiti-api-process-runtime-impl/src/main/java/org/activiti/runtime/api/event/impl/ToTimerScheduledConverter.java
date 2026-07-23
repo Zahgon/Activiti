@@ -31,14 +31,6 @@ public class ToTimerScheduledConverter implements EventConverter<BPMNTimerSchedu
 
     @Override
     public Optional<BPMNTimerScheduledEvent> from(ActivitiEvent internalEvent) {
-        BPMNTimerScheduledEventImpl event = null;
-        if (bpmnTimerConverter.isTimerRelatedEvent(internalEvent)) {
-            event = new BPMNTimerScheduledEventImpl(
-                bpmnTimerConverter.convertToBPMNTimer((ActivitiEntityEvent) internalEvent)
-            );
-            event.setProcessInstanceId(internalEvent.getProcessInstanceId());
-            event.setProcessDefinitionId(internalEvent.getProcessDefinitionId());
-        }
-        return Optional.ofNullable(event);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

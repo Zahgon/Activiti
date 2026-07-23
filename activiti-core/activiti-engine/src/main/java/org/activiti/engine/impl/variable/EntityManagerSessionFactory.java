@@ -22,42 +22,36 @@ import org.activiti.engine.impl.interceptor.Session;
 import org.activiti.engine.impl.interceptor.SessionFactory;
 
 /**
-
  */
 public class EntityManagerSessionFactory implements SessionFactory {
 
     protected EntityManagerFactory entityManagerFactory;
+
     protected boolean handleTransactions;
+
     protected boolean closeEntityManager;
 
-    public EntityManagerSessionFactory(
-        Object entityManagerFactory,
-        boolean handleTransactions,
-        boolean closeEntityManager
-    ) {
+    public EntityManagerSessionFactory(Object entityManagerFactory, boolean handleTransactions, boolean closeEntityManager) {
         if (entityManagerFactory == null) {
             throw new ActivitiIllegalArgumentException("entityManagerFactory is null");
         }
         if (!(entityManagerFactory instanceof EntityManagerFactory)) {
-            throw new ActivitiIllegalArgumentException(
-                "EntityManagerFactory must implement 'jakarta.persistence.EntityManagerFactory'"
-            );
+            throw new ActivitiIllegalArgumentException("EntityManagerFactory must implement 'jakarta.persistence.EntityManagerFactory'");
         }
-
         this.entityManagerFactory = (EntityManagerFactory) entityManagerFactory;
         this.handleTransactions = handleTransactions;
         this.closeEntityManager = closeEntityManager;
     }
 
     public Class<?> getSessionType() {
-        return EntityManagerSession.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Session openSession(CommandContext commandContext) {
-        return new EntityManagerSessionImpl(entityManagerFactory, handleTransactions, closeEntityManager);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public EntityManagerFactory getEntityManagerFactory() {
-        return entityManagerFactory;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

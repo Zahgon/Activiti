@@ -23,14 +23,11 @@ import org.activiti.engine.delegate.event.ActivitiExceptionEvent;
 
 /**
  * Base class for all {@link ActivitiEvent} implementations, represents an exception occurred, related to an entity.
- *
-
  */
-public class ActivitiEntityExceptionEventImpl
-    extends ActivitiEventImpl
-    implements ActivitiEntityEvent, ActivitiExceptionEvent {
+public class ActivitiEntityExceptionEventImpl extends ActivitiEventImpl implements ActivitiEntityEvent, ActivitiExceptionEvent {
 
     protected Object entity;
+
     protected Throwable cause;
 
     public ActivitiEntityExceptionEventImpl(Object entity, ActivitiEventType type, Throwable cause) {
@@ -44,11 +41,11 @@ public class ActivitiEntityExceptionEventImpl
 
     @Override
     public Object getEntity() {
-        return entity;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Throwable getCause() {
-        return cause;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -16,9 +16,8 @@
 package org.activiti.bpmn.model;
 
 public enum AssociationDirection {
-    NONE("None"),
-    ONE("One"),
-    BOTH("Both");
+
+    NONE("None"), ONE("One"), BOTH("Both");
 
     String value;
 
@@ -27,6 +26,6 @@ public enum AssociationDirection {
     }
 
     public String getValue() {
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

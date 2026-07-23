@@ -16,7 +16,6 @@
 package org.activiti.engine.impl.variable;
 
 /**
-
  */
 public class StringType implements VariableType {
 
@@ -27,29 +26,22 @@ public class StringType implements VariableType {
     }
 
     public String getTypeName() {
-        return "string";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isCachable() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Object getValue(ValueFields valueFields) {
-        return valueFields.getTextValue();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setValue(Object value, ValueFields valueFields) {
-        valueFields.setTextValue((String) value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isAbleToStore(Object value) {
-        if (value == null) {
-            return true;
-        }
-        if (String.class.isAssignableFrom(value.getClass())) {
-            String stringValue = (String) value;
-            return stringValue.length() <= maxLength;
-        }
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -31,8 +31,11 @@ public class ProcessVariablesMapDeserializer extends JsonDeserializer<ProcessVar
     private static final Logger logger = LoggerFactory.getLogger(ProcessVariablesMapDeserializer.class);
 
     private static final String VALUE = "value";
+
     private static final String TYPE = "type";
+
     private static final ObjectMapper objectMapper = new ObjectMapper();
+
     private final ConversionService conversionService;
 
     public ProcessVariablesMapDeserializer(ConversionService conversionService) {
@@ -40,45 +43,7 @@ public class ProcessVariablesMapDeserializer extends JsonDeserializer<ProcessVar
     }
 
     @Override
-    public ProcessVariablesMap<String, Object> deserialize(JsonParser jp, DeserializationContext ctxt)
-        throws IOException, JsonProcessingException {
-        ProcessVariablesMap<String, Object> map = new ProcessVariablesMap<>();
-
-        ObjectMapper codec = (ObjectMapper) jp.getCodec();
-        JsonNode node = codec.readTree(jp);
-        node
-            .fields()
-            .forEachRemaining(entry -> {
-                String name = entry.getKey();
-                JsonNode entryValue = entry.getValue();
-
-                if (!entryValue.isNull()) {
-                    if (entryValue.get(TYPE) != null && entryValue.get(VALUE) != null) {
-                        String type = entryValue.get(TYPE).textValue();
-                        String value = entryValue.get(VALUE).asText();
-
-                        Class<?> clazz = ProcessVariablesMapTypeRegistry.forType(type);
-                        Object result = conversionService.convert(value, clazz);
-
-                        if (ObjectValue.class.isInstance(result)) {
-                            result = ObjectValue.class.cast(result).getObject();
-                        }
-
-                        map.put(name, result);
-                    } else {
-                        Object value = null;
-                        try {
-                            value = objectMapper.treeToValue(entryValue, Object.class);
-                        } catch (JsonProcessingException e) {
-                            logger.error("Unexpected Json Processing Exception: ", e);
-                        }
-                        map.put(name, value);
-                    }
-                } else {
-                    map.put(name, null);
-                }
-            });
-
-        return map;
+    public ProcessVariablesMap<String, Object> deserialize(JsonParser jp, DeserializationContext ctxt) throws IOException, JsonProcessingException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

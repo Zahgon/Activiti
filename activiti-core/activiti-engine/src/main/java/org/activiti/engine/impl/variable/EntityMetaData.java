@@ -20,57 +20,50 @@ import java.lang.reflect.Method;
 
 /**
  * Class containing meta-data about Entity-classes.
- *
-
  */
 public class EntityMetaData {
 
     private boolean isJPAEntity;
+
     private Class<?> entityClass;
+
     private Method idMethod;
+
     private Field idField;
 
     public boolean isJPAEntity() {
-        return isJPAEntity;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setJPAEntity(boolean isJPAEntity) {
-        this.isJPAEntity = isJPAEntity;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Class<?> getEntityClass() {
-        return entityClass;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setEntityClass(Class<?> entityClass) {
-        this.entityClass = entityClass;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Method getIdMethod() {
-        return idMethod;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setIdMethod(Method idMethod) {
-        this.idMethod = idMethod;
-        idMethod.setAccessible(true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Field getIdField() {
-        return idField;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setIdField(Field idField) {
-        this.idField = idField;
-        idField.setAccessible(true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Class<?> getIdType() {
-        Class<?> idType = null;
-        if (idField != null) {
-            idType = idField.getType();
-        } else if (idMethod != null) {
-            idType = idMethod.getReturnType();
-        }
-        return idType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

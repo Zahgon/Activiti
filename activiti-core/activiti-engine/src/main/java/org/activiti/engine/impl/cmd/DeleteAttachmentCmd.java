@@ -24,12 +24,11 @@ import org.activiti.engine.impl.persistence.entity.AttachmentEntity;
 import org.activiti.engine.impl.persistence.entity.ExecutionEntity;
 
 /**
-
-
  */
 public class DeleteAttachmentCmd implements Command<Object>, Serializable {
 
     private static final long serialVersionUID = 1L;
+
     protected String attachmentId;
 
     public DeleteAttachmentCmd(String attachmentId) {
@@ -37,57 +36,10 @@ public class DeleteAttachmentCmd implements Command<Object>, Serializable {
     }
 
     public Object execute(CommandContext commandContext) {
-        AttachmentEntity attachment = commandContext.getAttachmentEntityManager().findById(attachmentId);
-
-        String processInstanceId = attachment.getProcessInstanceId();
-        String processDefinitionId = null;
-        if (attachment.getProcessInstanceId() != null) {
-            ExecutionEntity process = commandContext.getExecutionEntityManager().findById(processInstanceId);
-            if (process != null) {
-                processDefinitionId = process.getProcessDefinitionId();
-            }
-        }
-        executeInternal(commandContext, attachment, processInstanceId, processDefinitionId);
-
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    protected void executeInternal(
-        CommandContext commandContext,
-        AttachmentEntity attachment,
-        String processInstanceId,
-        String processDefinitionId
-    ) {
-        commandContext.getAttachmentEntityManager().delete(attachment, false);
-
-        if (attachment.getContentId() != null) {
-            commandContext.getByteArrayEntityManager().deleteByteArrayById(attachment.getContentId());
-        }
-
-        if (attachment.getTaskId() != null) {
-            commandContext
-                .getHistoryManager()
-                .createAttachmentComment(
-                    attachment.getTaskId(),
-                    attachment.getProcessInstanceId(),
-                    attachment.getName(),
-                    false
-                );
-        }
-
-        if (commandContext.getProcessEngineConfiguration().getEventDispatcher().isEnabled()) {
-            commandContext
-                .getProcessEngineConfiguration()
-                .getEventDispatcher()
-                .dispatchEvent(
-                    ActivitiEventBuilder.createEntityEvent(
-                        ActivitiEventType.ENTITY_DELETED,
-                        attachment,
-                        processInstanceId,
-                        processInstanceId,
-                        processDefinitionId
-                    )
-                );
-        }
+    protected void executeInternal(CommandContext commandContext, AttachmentEntity attachment, String processInstanceId, String processDefinitionId) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

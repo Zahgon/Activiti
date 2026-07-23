@@ -21,17 +21,14 @@ import org.activiti.bpmn.model.BpmnModel;
 import org.activiti.bpmn.model.ScriptTask;
 
 /**
-
  */
 public class ScriptTextParser extends BaseChildElementParser {
 
     public String getElementName() {
-        return ATTRIBUTE_TASK_SCRIPT_TEXT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void parseChildElement(XMLStreamReader xtr, BaseElement parentElement, BpmnModel model) throws Exception {
-        if (!(parentElement instanceof ScriptTask)) return;
-
-        ((ScriptTask) parentElement).setScript(xtr.getElementText());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

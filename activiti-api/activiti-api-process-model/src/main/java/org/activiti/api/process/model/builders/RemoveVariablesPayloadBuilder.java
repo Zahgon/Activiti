@@ -23,32 +23,26 @@ import org.activiti.api.process.model.payloads.RemoveProcessVariablesPayload;
 public class RemoveVariablesPayloadBuilder {
 
     private String processInstanceId;
+
     private List<String> variableNames = new ArrayList<>();
 
     public RemoveVariablesPayloadBuilder withProcessInstanceId(String processDefinitionId) {
-        this.processInstanceId = processDefinitionId;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public RemoveVariablesPayloadBuilder withProcessInstance(ProcessInstance processInstance) {
-        this.processInstanceId = processInstance.getId();
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public RemoveVariablesPayloadBuilder withVariableNames(String variableName) {
-        if (variableNames == null) {
-            variableNames = new ArrayList<>();
-        }
-        variableNames.add(variableName);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public RemoveVariablesPayloadBuilder withVariableNames(List<String> variableNames) {
-        this.variableNames = variableNames;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public RemoveProcessVariablesPayload build() {
-        return new RemoveProcessVariablesPayload(processInstanceId, variableNames);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

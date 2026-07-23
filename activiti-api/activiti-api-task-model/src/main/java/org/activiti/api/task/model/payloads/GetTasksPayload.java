@@ -22,9 +22,13 @@ import org.activiti.api.model.shared.Payload;
 public class GetTasksPayload implements Payload {
 
     private String id;
+
     private String assigneeId;
+
     private List<String> groups;
+
     private String processInstanceId;
+
     private String parentTaskId;
 
     public GetTasksPayload() {
@@ -41,42 +45,42 @@ public class GetTasksPayload implements Payload {
 
     @Override
     public String getId() {
-        return id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getAssigneeId() {
-        return assigneeId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setAssigneeId(String assigneeId) {
-        this.assigneeId = assigneeId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<String> getGroups() {
-        return groups;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setGroups(List<String> groups) {
-        this.groups = groups;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getProcessInstanceId() {
-        return processInstanceId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setProcessInstanceId(String processInstanceId) {
-        this.processInstanceId = processInstanceId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getParentTaskId() {
-        return parentTaskId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setParentTaskId(String parentTaskId) {
-        this.parentTaskId = parentTaskId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isStandalone() {
-        return getProcessInstanceId() == null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

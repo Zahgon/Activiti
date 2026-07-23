@@ -28,71 +28,51 @@ import org.activiti.engine.impl.el.FixedValue;
 import org.apache.commons.lang3.StringUtils;
 
 /**
-
  */
 public abstract class AbstractBehaviorFactory {
 
     protected ExpressionManager expressionManager;
-    private ThrowMessageDelegateFactory throwMessageDelegateFactory = new ThrowMessageDelegateFactory() {};
-    private MessagePayloadMappingProviderFactory messagePayloadMappingProviderFactory =
-        new BpmnMessagePayloadMappingProviderFactory();
+
+    private ThrowMessageDelegateFactory throwMessageDelegateFactory = new ThrowMessageDelegateFactory() {
+    };
+
+    private MessagePayloadMappingProviderFactory messagePayloadMappingProviderFactory = new BpmnMessagePayloadMappingProviderFactory();
+
     private MessageExecutionContextFactory messageExecutionContextFactory = new DefaultMessageExecutionContextFactory();
 
     public List<FieldDeclaration> createFieldDeclarations(List<FieldExtension> fieldList) {
-        List<FieldDeclaration> fieldDeclarations = new ArrayList<FieldDeclaration>();
-
-        for (FieldExtension fieldExtension : fieldList) {
-            FieldDeclaration fieldDeclaration = null;
-            if (StringUtils.isNotEmpty(fieldExtension.getExpression())) {
-                fieldDeclaration = new FieldDeclaration(
-                    fieldExtension.getFieldName(),
-                    Expression.class.getName(),
-                    expressionManager.createExpression(fieldExtension.getExpression())
-                );
-            } else {
-                fieldDeclaration = new FieldDeclaration(
-                    fieldExtension.getFieldName(),
-                    Expression.class.getName(),
-                    new FixedValue(fieldExtension.getStringValue())
-                );
-            }
-
-            fieldDeclarations.add(fieldDeclaration);
-        }
-        return fieldDeclarations;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ExpressionManager getExpressionManager() {
-        return expressionManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setExpressionManager(ExpressionManager expressionManager) {
-        this.expressionManager = expressionManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ThrowMessageDelegateFactory getThrowMessageDelegateFactory() {
-        return throwMessageDelegateFactory;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setThrowMessageDelegateFactory(ThrowMessageDelegateFactory throwMessageDelegateFactory) {
-        this.throwMessageDelegateFactory = throwMessageDelegateFactory;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public MessagePayloadMappingProviderFactory getMessagePayloadMappingProviderFactory() {
-        return messagePayloadMappingProviderFactory;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public void setMessagePayloadMappingProviderFactory(
-        MessagePayloadMappingProviderFactory messagePayloadMappingProviderFactory
-    ) {
-        this.messagePayloadMappingProviderFactory = messagePayloadMappingProviderFactory;
+    public void setMessagePayloadMappingProviderFactory(MessagePayloadMappingProviderFactory messagePayloadMappingProviderFactory) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public MessageExecutionContextFactory getMessageExecutionContextFactory() {
-        return messageExecutionContextFactory;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setMessageExecutionContextFactory(MessageExecutionContextFactory messageExecutionContextFactory) {
-        this.messageExecutionContextFactory = messageExecutionContextFactory;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

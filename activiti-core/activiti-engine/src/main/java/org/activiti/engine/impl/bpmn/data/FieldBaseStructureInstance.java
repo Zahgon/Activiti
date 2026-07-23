@@ -20,8 +20,6 @@ import java.util.Map;
 
 /**
  * An instance of {@link FieldBaseStructureDefinition}
- *
-
  */
 public class FieldBaseStructureInstance implements StructureInstance {
 
@@ -35,38 +33,26 @@ public class FieldBaseStructureInstance implements StructureInstance {
     }
 
     public Object getFieldValue(String fieldName) {
-        return this.fieldValues.get(fieldName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setFieldValue(String fieldName, Object value) {
-        this.fieldValues.put(fieldName, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getFieldSize() {
-        return this.structureDefinition.getFieldSize();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getFieldNameAt(int index) {
-        return this.structureDefinition.getFieldNameAt(index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Object[] toArray() {
-        int fieldSize = this.getFieldSize();
-        Object[] arguments = new Object[fieldSize];
-        for (int i = 0; i < fieldSize; i++) {
-            String fieldName = this.getFieldNameAt(i);
-            Object argument = this.getFieldValue(fieldName);
-            arguments[i] = argument;
-        }
-        return arguments;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void loadFrom(Object[] array) {
-        int fieldSize = this.getFieldSize();
-        for (int i = 0; i < fieldSize; i++) {
-            String fieldName = this.getFieldNameAt(i);
-            Object fieldValue = array[i];
-            this.setFieldValue(fieldName, fieldValue);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

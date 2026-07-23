@@ -25,7 +25,6 @@ import org.activiti.engine.impl.util.ProcessDefinitionUtil;
 import org.activiti.engine.repository.ProcessDefinition;
 
 /**
-
  */
 public abstract class NeedsActiveProcessDefinitionCmd<T> implements Command<T>, Serializable {
 
@@ -38,28 +37,7 @@ public abstract class NeedsActiveProcessDefinitionCmd<T> implements Command<T>, 
     }
 
     public T execute(CommandContext commandContext) {
-        ProcessDefinitionEntity processDefinition = ProcessDefinitionUtil.getProcessDefinitionFromDatabase(
-            processDefinitionId
-        );
-
-        if (processDefinition == null) {
-            throw new ActivitiObjectNotFoundException(
-                "No process definition found for id = '" + processDefinitionId + "'",
-                ProcessDefinition.class
-            );
-        }
-
-        if (processDefinition.isSuspended()) {
-            throw new ActivitiException(
-                "Cannot execute operation because process definition '" +
-                processDefinition.getName() +
-                "' (id=" +
-                processDefinition.getId() +
-                ") is suspended"
-            );
-        }
-
-        return execute(commandContext, processDefinition);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**

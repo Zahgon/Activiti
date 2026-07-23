@@ -28,27 +28,18 @@ public class TimerCancelledListenerDelegate implements ActivitiEventListener {
 
     private ToTimerCancelledConverter converter;
 
-    public TimerCancelledListenerDelegate(
-        List<BPMNElementEventListener<BPMNTimerCancelledEvent>> processRuntimeEventListeners,
-        ToTimerCancelledConverter converter
-    ) {
+    public TimerCancelledListenerDelegate(List<BPMNElementEventListener<BPMNTimerCancelledEvent>> processRuntimeEventListeners, ToTimerCancelledConverter converter) {
         this.processRuntimeEventListeners = processRuntimeEventListeners;
         this.converter = converter;
     }
 
     @Override
     public void onEvent(ActivitiEvent event) {
-        converter
-            .from(event)
-            .ifPresent(convertedEvent -> {
-                for (BPMNElementEventListener<BPMNTimerCancelledEvent> listener : processRuntimeEventListeners) {
-                    listener.onEvent(convertedEvent);
-                }
-            });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isFailOnException() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

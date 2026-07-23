@@ -30,10 +30,6 @@ public class ListToStringConverter implements Converter<List<Object>, String> {
 
     @Override
     public String convert(List<Object> source) {
-        try {
-            return objectMapper.writeValueAsString(source);
-        } catch (Exception cause) {
-            throw new RuntimeException(cause);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

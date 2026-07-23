@@ -16,7 +16,6 @@
 package org.activiti.spring.resources;
 
 import static org.activiti.spring.resources.DeploymentResourceLoader.DEPLOYMENT_RESOURCES_CACHE_NAME;
-
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.ArrayList;
@@ -35,28 +34,10 @@ public class DeploymentResourceLoader<T> {
 
     @Cacheable(key = "#deploymentId")
     public List<T> loadResourcesForDeployment(String deploymentId, ResourceReader<T> resourceLoaderDescriptor) {
-        List<T> resources;
-
-        List<String> resourceNames = repositoryService.getDeploymentResourceNames(deploymentId);
-
-        if (resourceNames != null && !resourceNames.isEmpty()) {
-            List<String> selectedResources = resourceNames
-                .stream()
-                .filter(resourceLoaderDescriptor.getResourceNameSelector())
-                .collect(Collectors.toList());
-
-            resources = loadResources(deploymentId, resourceLoaderDescriptor, selectedResources);
-        } else {
-            resources = new ArrayList<>();
-        }
-        return resources;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private List<T> loadResources(
-        String deploymentId,
-        ResourceReader<T> resourceReader,
-        List<String> selectedResources
-    ) {
+    private List<T> loadResources(String deploymentId, ResourceReader<T> resourceReader, List<String> selectedResources) {
         List<T> resources = new ArrayList<>();
         for (String name : selectedResources) {
             try (InputStream resourceAsStream = repositoryService.getResourceAsStream(deploymentId, name)) {
@@ -72,6 +53,6 @@ public class DeploymentResourceLoader<T> {
     }
 
     public void setRepositoryService(RepositoryService repositoryService) {
-        this.repositoryService = repositoryService;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

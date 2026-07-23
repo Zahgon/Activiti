@@ -23,14 +23,13 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
-
-
  */
 public class DefaultActivitiEngineAgenda implements ActivitiEngineAgenda {
 
     private static final Logger logger = LoggerFactory.getLogger(DefaultActivitiEngineAgenda.class);
 
     protected LinkedList<Runnable> operations = new LinkedList<Runnable>();
+
     protected CommandContext commandContext;
 
     public DefaultActivitiEngineAgenda(CommandContext commandContext) {
@@ -39,73 +38,61 @@ public class DefaultActivitiEngineAgenda implements ActivitiEngineAgenda {
 
     @Override
     public boolean isEmpty() {
-        return operations.isEmpty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Runnable getNextOperation() {
-        return operations.poll();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Generic method to plan a {@link Runnable}.
-     */
     @Override
     public void planOperation(Runnable operation) {
-        operations.add(operation);
-
-        if (operation instanceof AbstractOperation) {
-            ExecutionEntity execution = ((AbstractOperation) operation).getExecution();
-            if (execution != null) {
-                commandContext.addInvolvedExecution(execution);
-            }
-        }
-
-        logger.debug("Operation {} added to agenda", operation.getClass());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void planContinueProcessOperation(ExecutionEntity execution) {
-        planOperation(new ContinueProcessOperation(commandContext, execution));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void planContinueProcessSynchronousOperation(ExecutionEntity execution) {
-        planOperation(new ContinueProcessOperation(commandContext, execution, true, false));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void planContinueProcessInCompensation(ExecutionEntity execution) {
-        planOperation(new ContinueProcessOperation(commandContext, execution, false, true));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void planContinueMultiInstanceOperation(ExecutionEntity execution) {
-        planOperation(new ContinueMultiInstanceOperation(commandContext, execution));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void planTakeOutgoingSequenceFlowsOperation(ExecutionEntity execution, boolean evaluateConditions) {
-        planOperation(new TakeOutgoingSequenceFlowsOperation(commandContext, execution, evaluateConditions));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void planEndExecutionOperation(ExecutionEntity execution) {
-        planOperation(new EndExecutionOperation(commandContext, execution));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void planTriggerExecutionOperation(ExecutionEntity execution) {
-        planOperation(new TriggerExecutionOperation(commandContext, execution));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void planDestroyScopeOperation(ExecutionEntity execution) {
-        planOperation(new DestroyScopeOperation(commandContext, execution));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void planExecuteInactiveBehaviorsOperation() {
-        planOperation(new ExecuteInactiveBehaviorsOperation(commandContext));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

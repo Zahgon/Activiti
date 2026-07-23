@@ -22,7 +22,8 @@ public class TaskCandidateUserImpl extends TaskCandidateImpl implements TaskCand
 
     private String userId;
 
-    public TaskCandidateUserImpl() {}
+    public TaskCandidateUserImpl() {
+    }
 
     public TaskCandidateUserImpl(String userId, String taskId) {
         super(taskId);
@@ -31,23 +32,16 @@ public class TaskCandidateUserImpl extends TaskCandidateImpl implements TaskCand
 
     @Override
     public String getUserId() {
-        return userId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) {
-            return true;
-        }
-        if (o == null || getClass() != o.getClass()) {
-            return false;
-        }
-        TaskCandidateUserImpl that = (TaskCandidateUserImpl) o;
-        return Objects.equals(userId, that.userId) && Objects.equals(getTaskId(), that.getTaskId());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(userId, getTaskId());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

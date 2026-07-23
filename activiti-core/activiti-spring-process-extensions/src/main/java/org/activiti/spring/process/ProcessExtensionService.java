@@ -32,29 +32,22 @@ public class ProcessExtensionService {
     }
 
     public boolean hasExtensionsFor(@NonNull ProcessDefinition processDefinition) {
-        return hasExtensionsFor(processDefinition.getId());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean hasExtensionsFor(@NonNull String processDefinitionId) {
-        return processExtensionRepository.getExtensionsForId(processDefinitionId).isPresent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Extension getExtensionsFor(@NonNull ProcessDefinition processDefinition) {
-        return getExtensionsForId(processDefinition.getId());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Extension getExtensionsForId(@NonNull String processDefinitionId) {
-        return processExtensionRepository.getExtensionsForId(processDefinitionId).orElse(EMPTY_EXTENSION);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean hasEphemeralVariable(String processDefinitionId, @NonNull String variableName) {
-        if (processDefinitionId == null) {
-            return false;
-        }
-        Extension extension = this.getExtensionsForId(processDefinitionId);
-        return Optional.ofNullable(extension)
-            .map(ext -> ext.getPropertyByName(variableName))
-            .map(VariableDefinition::isEphemeral)
-            .orElse(false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

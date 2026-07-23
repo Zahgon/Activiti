@@ -29,20 +29,16 @@ import org.activiti.engine.impl.persistence.entity.ExecutionEntity;
 import org.activiti.engine.impl.persistence.entity.MessageEventSubscriptionEntity;
 
 /**
-
  */
 public class BoundaryMessageEventActivityBehavior extends BoundaryEventActivityBehavior {
 
     private static final long serialVersionUID = 1L;
 
     private final MessageEventDefinition messageEventDefinition;
+
     private final MessageExecutionContext messageExecutionContext;
 
-    public BoundaryMessageEventActivityBehavior(
-        MessageEventDefinition messageEventDefinition,
-        boolean interrupting,
-        MessageExecutionContext messageExecutionContext
-    ) {
+    public BoundaryMessageEventActivityBehavior(MessageEventDefinition messageEventDefinition, boolean interrupting, MessageExecutionContext messageExecutionContext) {
         super(interrupting);
         this.messageEventDefinition = messageEventDefinition;
         this.messageExecutionContext = messageExecutionContext;
@@ -50,56 +46,19 @@ public class BoundaryMessageEventActivityBehavior extends BoundaryEventActivityB
 
     @Override
     public void execute(DelegateExecution execution) {
-        CommandContext commandContext = Context.getCommandContext();
-        ExecutionEntity executionEntity = (ExecutionEntity) execution;
-
-        MessageEventSubscriptionEntity messageEvent = messageExecutionContext.createMessageEventSubscription(
-            commandContext,
-            executionEntity
-        );
-        if (commandContext.getProcessEngineConfiguration().getEventDispatcher().isEnabled()) {
-            commandContext
-                .getProcessEngineConfiguration()
-                .getEventDispatcher()
-                .dispatchEvent(
-                    ActivitiEventBuilder.createMessageWaitingEvent(
-                        executionEntity,
-                        messageEvent.getEventName(),
-                        messageEvent.getConfiguration()
-                    )
-                );
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void trigger(DelegateExecution execution, String triggerName, Object triggerData) {
-        ExecutionEntity executionEntity = (ExecutionEntity) execution;
-        BoundaryEvent boundaryEvent = (BoundaryEvent) execution.getCurrentFlowElement();
-        // Should we use triggerName and triggerData, because message name expression can change?
-        String messageName = messageExecutionContext.getMessageName(execution);
-
-        if (boundaryEvent.isCancelActivity()) {
-            EventSubscriptionEntityManager eventSubscriptionEntityManager =
-                Context.getCommandContext().getEventSubscriptionEntityManager();
-            List<EventSubscriptionEntity> eventSubscriptions = executionEntity.getEventSubscriptions();
-            for (EventSubscriptionEntity eventSubscription : eventSubscriptions) {
-                if (
-                    eventSubscription instanceof MessageEventSubscriptionEntity &&
-                    eventSubscription.getEventName().equals(messageName)
-                ) {
-                    eventSubscriptionEntityManager.delete(eventSubscription);
-                }
-            }
-        }
-
-        super.trigger(executionEntity, triggerName, triggerData);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public MessageEventDefinition getMessageEventDefinition() {
-        return messageEventDefinition;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public MessageExecutionContext getMessageExecutionContext() {
-        return messageExecutionContext;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

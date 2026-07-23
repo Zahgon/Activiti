@@ -34,28 +34,25 @@ public class AstBracket extends AstProperty {
 
     @Override
     protected Object getProperty(Bindings bindings, ELContext context) throws ELException {
-        return property.eval(bindings, context);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "[...]";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void appendStructure(StringBuilder b, Bindings bindings) {
-        getChild(0).appendStructure(b, bindings);
-        b.append("[");
-        getChild(1).appendStructure(b, bindings);
-        b.append("]");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getCardinality() {
-        return 2;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public AstNode getChild(int i) {
-        return i == 1 ? property : super.getChild(i);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

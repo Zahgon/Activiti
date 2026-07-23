@@ -29,30 +29,30 @@ public class SpringProcessDefinitionCache implements DeploymentCache<ProcessDefi
 
     @Override
     public ProcessDefinitionCacheEntry get(String id) {
-        return delegate.get(id, ProcessDefinitionCacheEntry.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void add(String id, ProcessDefinitionCacheEntry object) {
-        delegate.putIfAbsent(id, object);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void remove(String id) {
-        delegate.evictIfPresent(id);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void clear() {
-        delegate.clear();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean contains(String id) {
-        return delegate.get(id) != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Cache getDelegate() {
-        return delegate;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

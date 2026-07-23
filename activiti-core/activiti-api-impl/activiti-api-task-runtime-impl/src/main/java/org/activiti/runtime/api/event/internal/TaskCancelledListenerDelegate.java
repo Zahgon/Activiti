@@ -30,29 +30,18 @@ public class TaskCancelledListenerDelegate implements ActivitiEventListener {
 
     private final ToTaskCancelledConverter toTaskCancelledConverter;
 
-    public TaskCancelledListenerDelegate(
-        List<TaskRuntimeEventListener<TaskCancelledEvent>> listeners,
-        ToTaskCancelledConverter toTaskCancelledConverter
-    ) {
+    public TaskCancelledListenerDelegate(List<TaskRuntimeEventListener<TaskCancelledEvent>> listeners, ToTaskCancelledConverter toTaskCancelledConverter) {
         this.listeners = listeners;
         this.toTaskCancelledConverter = toTaskCancelledConverter;
     }
 
     @Override
     public void onEvent(ActivitiEvent event) {
-        if (event instanceof ActivitiEntityEvent) {
-            toTaskCancelledConverter
-                .from((ActivitiEntityEvent) event)
-                .ifPresent(convertedEvent -> {
-                    for (TaskRuntimeEventListener<TaskCancelledEvent> listener : listeners) {
-                        listener.onEvent(convertedEvent);
-                    }
-                });
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isFailOnException() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -31,15 +31,17 @@ import org.springframework.messaging.support.MessageBuilder;
  * flow into Spring Integration. Spring Integration flows
  * may ultimately return a reply message and that will signal the
  * execution.
- *
  */
 public class ActivitiInboundGateway extends MessagingGatewaySupport {
 
     private String executionId = "executionId";
+
     private String processInstanceId = "processInstanceId";
+
     private String processDefinitionId = "processDefinitionId";
 
     private final ProcessVariableHeaderMapper headerMapper;
+
     private ProcessEngine processEngine;
 
     private Set<String> sync = new ConcurrentSkipListSet<String>();
@@ -52,37 +54,14 @@ public class ActivitiInboundGateway extends MessagingGatewaySupport {
     }
 
     protected void initializeDefaultPreservedHeaders() {
-        this.sync.add(executionId);
-        this.sync.add(processDefinitionId);
-        this.sync.add(processInstanceId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void execute(IntegrationActivityBehavior receiveTaskActivityBehavior, DelegateExecution execution) {
-        Map<String, Object> stringObjectMap = new HashMap<String, Object>();
-        stringObjectMap.put(executionId, execution.getId());
-
-        stringObjectMap.put(processInstanceId, execution.getProcessInstanceId());
-        stringObjectMap.put(processDefinitionId, execution.getProcessDefinitionId());
-        stringObjectMap.putAll(headerMapper.toHeaders(execution.getVariables()));
-        MessageBuilder<?> mb = MessageBuilder.withPayload(execution).copyHeaders(stringObjectMap);
-        Message<?> reply = sendAndReceiveMessage(mb.build());
-        if (null != reply) {
-            Map<String, Object> vars = new HashMap<String, Object>();
-            headerMapper.fromHeaders(reply.getHeaders(), vars);
-
-            for (String k : vars.keySet()) {
-                processEngine.getRuntimeService().setVariable(execution.getId(), k, vars.get(k));
-            }
-            receiveTaskActivityBehavior.leave(execution);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public void signal(
-        IntegrationActivityBehavior receiveTaskActivityBehavior,
-        DelegateExecution execution,
-        String signalName,
-        Object data
-    ) {
-        receiveTaskActivityBehavior.leave(execution);
+    public void signal(IntegrationActivityBehavior receiveTaskActivityBehavior, DelegateExecution execution, String signalName, Object data) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

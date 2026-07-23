@@ -29,29 +29,18 @@ public class ProcessStartedListenerDelegate implements ActivitiEventListener {
 
     private ToAPIProcessStartedEventConverter processInstanceStartedEventConverter;
 
-    public ProcessStartedListenerDelegate(
-        List<ProcessRuntimeEventListener<ProcessStartedEvent>> listeners,
-        ToAPIProcessStartedEventConverter processInstanceStartedEventConverter
-    ) {
+    public ProcessStartedListenerDelegate(List<ProcessRuntimeEventListener<ProcessStartedEvent>> listeners, ToAPIProcessStartedEventConverter processInstanceStartedEventConverter) {
         this.listeners = listeners;
         this.processInstanceStartedEventConverter = processInstanceStartedEventConverter;
     }
 
     @Override
     public void onEvent(ActivitiEvent event) {
-        if (event instanceof ActivitiProcessStartedEvent) {
-            processInstanceStartedEventConverter
-                .from((ActivitiProcessStartedEvent) event)
-                .ifPresent(convertedEvent -> {
-                    for (ProcessRuntimeEventListener<ProcessStartedEvent> listener : listeners) {
-                        listener.onEvent(convertedEvent);
-                    }
-                });
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isFailOnException() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

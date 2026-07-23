@@ -38,90 +38,80 @@ import org.springframework.core.task.TaskExecutor;
 
 /**
  * Provides sane definitions for the various beans required to be productive with Activiti in Spring.
- *
  */
 public abstract class AbstractProcessEngineAutoConfiguration extends AbstractProcessEngineConfiguration {
 
     @Bean
     public SpringAsyncExecutor springAsyncExecutor(TaskExecutor applicationTaskExecutor) {
-        return new SpringAsyncExecutor(applicationTaskExecutor, springRejectedJobsHandler());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Bean
     public SpringRejectedJobsHandler springRejectedJobsHandler() {
-        return new SpringCallerRunsRejectedJobsHandler();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected Set<Class<?>> getCustomMybatisMapperClasses(List<String> customMyBatisMappers) {
-        Set<Class<?>> mybatisMappers = new HashSet<>();
-        for (String customMybatisMapperClassName : customMyBatisMappers) {
-            try {
-                Class customMybatisClass = Class.forName(customMybatisMapperClassName);
-                mybatisMappers.add(customMybatisClass);
-            } catch (ClassNotFoundException e) {
-                throw new IllegalArgumentException("Class " + customMybatisMapperClassName + " has not been found.", e);
-            }
-        }
-        return mybatisMappers;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Bean
     public ProcessEngineFactoryBean processEngine(SpringProcessEngineConfiguration configuration) {
-        return super.springProcessEngineBean(configuration);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Bean
     @ConditionalOnMissingBean
     @Override
     public RuntimeService runtimeServiceBean(ProcessEngine processEngine) {
-        return super.runtimeServiceBean(processEngine);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Bean
     @ConditionalOnMissingBean
     @Override
     public RepositoryService repositoryServiceBean(ProcessEngine processEngine) {
-        return super.repositoryServiceBean(processEngine);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Bean
     @ConditionalOnMissingBean
     @Override
     public TaskService taskServiceBean(ProcessEngine processEngine) {
-        return super.taskServiceBean(processEngine);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Bean
     @ConditionalOnMissingBean
     @Override
     public HistoryService historyServiceBean(ProcessEngine processEngine) {
-        return super.historyServiceBean(processEngine);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Bean
     @ConditionalOnMissingBean
     @Override
     public ManagementService managementServiceBeanBean(ProcessEngine processEngine) {
-        return super.managementServiceBeanBean(processEngine);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Bean
     @ConditionalOnMissingBean
     public TaskExecutor taskExecutor() {
-        return new SimpleAsyncTaskExecutor();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Bean
     @ConditionalOnMissingBean
     @Override
     public IntegrationContextManager integrationContextManagerBean(ProcessEngine processEngine) {
-        return super.integrationContextManagerBean(processEngine);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Bean
     @ConditionalOnMissingBean
     @Override
     public IntegrationContextService integrationContextServiceBean(ProcessEngine processEngine) {
-        return super.integrationContextServiceBean(processEngine);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

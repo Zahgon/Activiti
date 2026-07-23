@@ -27,8 +27,6 @@ import org.springframework.transaction.support.TransactionCallback;
 import org.springframework.transaction.support.TransactionTemplate;
 
 /**
-
-
  */
 public class SpringTransactionInterceptor extends AbstractCommandInterceptor {
 
@@ -41,24 +39,11 @@ public class SpringTransactionInterceptor extends AbstractCommandInterceptor {
     }
 
     public <T> T execute(final CommandConfig config, final Command<T> command) {
-        LOGGER.debug("Running command with propagation {}", config.getTransactionPropagation());
-
-        TransactionTemplate transactionTemplate = new TransactionTemplate(transactionManager);
-        transactionTemplate.setPropagationBehavior(getPropagation(config));
-
-        T result = transactionTemplate.execute(
-            new TransactionCallback<T>() {
-                public T doInTransaction(TransactionStatus status) {
-                    return next.execute(config, command);
-                }
-            }
-        );
-
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private int getPropagation(CommandConfig config) {
-        switch (config.getTransactionPropagation()) {
+        switch(config.getTransactionPropagation()) {
             case NOT_SUPPORTED:
                 return TransactionTemplate.PROPAGATION_NOT_SUPPORTED;
             case REQUIRED:
@@ -66,9 +51,7 @@ public class SpringTransactionInterceptor extends AbstractCommandInterceptor {
             case REQUIRES_NEW:
                 return TransactionTemplate.PROPAGATION_REQUIRES_NEW;
             default:
-                throw new ActivitiIllegalArgumentException(
-                    "Unsupported transaction propagation: " + config.getTransactionPropagation()
-                );
+                throw new ActivitiIllegalArgumentException("Unsupported transaction propagation: " + config.getTransactionPropagation());
         }
     }
 }

@@ -25,44 +25,10 @@ import org.apache.commons.lang3.StringUtils;
 public class MultiInstanceExport implements BpmnXMLConstants {
 
     public static void writeMultiInstance(Activity activity, XMLStreamWriter xtw) throws Exception {
-        if (activity == null || activity.getLoopCharacteristics() == null) {
-            return;
-        }
-
-        MultiInstanceLoopCharacteristics multiInstanceObject = activity.getLoopCharacteristics();
-
-        xtw.writeStartElement(BPMN2_PREFIX, ELEMENT_MULTIINSTANCE, BPMN2_NAMESPACE);
-
-        BpmnXMLUtil.writeDefaultAttribute(
-            ATTRIBUTE_MULTIINSTANCE_SEQUENTIAL,
-            String.valueOf(multiInstanceObject.isSequential()).toLowerCase(),
-            xtw
-        );
-
-        writeAttributeIfNotEmpty(ATTRIBUTE_MULTIINSTANCE_COLLECTION, multiInstanceObject.getInputDataItem(), xtw);
-        writeAttributeIfNotEmpty(ATTRIBUTE_MULTIINSTANCE_VARIABLE, multiInstanceObject.getElementVariable(), xtw);
-        writeAttributeIfNotEmpty(
-            ATTRIBUTE_MULTIINSTANCE_INDEX_VARIABLE,
-            multiInstanceObject.getElementIndexVariable(),
-            xtw
-        );
-
-        writeElementIfNotEmpty(ELEMENT_MULTIINSTANCE_CARDINALITY, multiInstanceObject.getLoopCardinality(), xtw);
-        writeElementIfNotEmpty(ELEMENT_MULTI_INSTANCE_DATA_OUTPUT, multiInstanceObject.getLoopDataOutputRef(), xtw);
-
-        if (StringUtils.isNotEmpty(multiInstanceObject.getOutputDataItem())) {
-            xtw.writeStartElement(BPMN2_PREFIX, ELEMENT_MULTI_INSTANCE_OUTPUT_DATA_ITEM, BPMN2_NAMESPACE);
-            xtw.writeAttribute(ATTRIBUTE_NAME, multiInstanceObject.getOutputDataItem());
-            xtw.writeEndElement();
-        }
-
-        writeElementIfNotEmpty(ELEMENT_MULTIINSTANCE_CONDITION, multiInstanceObject.getCompletionCondition(), xtw);
-
-        xtw.writeEndElement();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private static void writeAttributeIfNotEmpty(String attributeName, String value, XMLStreamWriter xtw)
-        throws Exception {
+    private static void writeAttributeIfNotEmpty(String attributeName, String value, XMLStreamWriter xtw) throws Exception {
         if (StringUtils.isNotEmpty(value)) {
             BpmnXMLUtil.writeQualifiedAttribute(attributeName, value, xtw);
         }

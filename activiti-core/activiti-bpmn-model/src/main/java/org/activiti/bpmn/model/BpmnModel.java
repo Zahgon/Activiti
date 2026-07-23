@@ -25,565 +25,390 @@ import org.apache.commons.lang3.StringUtils;
 
 public class BpmnModel {
 
-    protected Map<String, List<ExtensionAttribute>> definitionsAttributes = new LinkedHashMap<
-        String,
-        List<ExtensionAttribute>
-    >();
+    protected Map<String, List<ExtensionAttribute>> definitionsAttributes = new LinkedHashMap<String, List<ExtensionAttribute>>();
+
     protected List<Process> processes = new ArrayList<Process>();
+
     protected Map<String, GraphicInfo> locationMap = new LinkedHashMap<String, GraphicInfo>();
+
     protected Map<String, GraphicInfo> labelLocationMap = new LinkedHashMap<String, GraphicInfo>();
+
     protected Map<String, List<GraphicInfo>> flowLocationMap = new LinkedHashMap<String, List<GraphicInfo>>();
+
     protected List<Signal> signals = new ArrayList<Signal>();
+
     protected Map<String, MessageFlow> messageFlowMap = new LinkedHashMap<String, MessageFlow>();
+
     protected Map<String, Message> messageMap = new LinkedHashMap<String, Message>();
+
     protected Map<String, Error> errorMap = new LinkedHashMap<String, Error>();
+
     protected Map<String, ItemDefinition> itemDefinitionMap = new LinkedHashMap<String, ItemDefinition>();
+
     protected Map<String, DataStore> dataStoreMap = new LinkedHashMap<String, DataStore>();
+
     protected List<Pool> pools = new ArrayList<Pool>();
+
     protected List<Import> imports = new ArrayList<Import>();
+
     protected List<Interface> interfaces = new ArrayList<Interface>();
+
     protected List<Artifact> globalArtifacts = new ArrayList<Artifact>();
+
     protected List<Resource> resources = new ArrayList<Resource>();
+
     protected Map<String, String> namespaceMap = new LinkedHashMap<String, String>();
+
     protected String targetNamespace;
+
     protected String sourceSystemId;
+
     protected List<String> userTaskFormTypes;
+
     protected List<String> startEventFormTypes;
+
     protected int nextFlowIdCounter = 1;
+
     protected Object eventSupport;
 
     public Map<String, List<ExtensionAttribute>> getDefinitionsAttributes() {
-        return definitionsAttributes;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getDefinitionsAttributeValue(String namespace, String name) {
-        List<ExtensionAttribute> attributes = getDefinitionsAttributes().get(name);
-        if (attributes != null && !attributes.isEmpty()) {
-            for (ExtensionAttribute attribute : attributes) {
-                if (namespace.equals(attribute.getNamespace())) return attribute.getValue();
-            }
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addDefinitionsAttribute(ExtensionAttribute attribute) {
-        if (attribute != null && StringUtils.isNotEmpty(attribute.getName())) {
-            List<ExtensionAttribute> attributeList = null;
-            if (!this.definitionsAttributes.containsKey(attribute.getName())) {
-                attributeList = new ArrayList<ExtensionAttribute>();
-                this.definitionsAttributes.put(attribute.getName(), attributeList);
-            }
-            this.definitionsAttributes.get(attribute.getName()).add(attribute);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDefinitionsAttributes(Map<String, List<ExtensionAttribute>> attributes) {
-        this.definitionsAttributes = attributes;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Process getMainProcess() {
-        if (!getPools().isEmpty()) {
-            return getProcess(getPools().getFirst().getId());
-        } else {
-            return getProcess(null);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Process getProcess(String poolRef) {
-        for (Process process : processes) {
-            boolean foundPool = false;
-            for (Pool pool : pools) {
-                if (
-                    StringUtils.isNotEmpty(pool.getProcessRef()) &&
-                    pool.getProcessRef().equalsIgnoreCase(process.getId())
-                ) {
-                    if (poolRef != null) {
-                        if (pool.getId().equalsIgnoreCase(poolRef)) {
-                            foundPool = true;
-                        }
-                    } else {
-                        foundPool = true;
-                    }
-                }
-            }
-
-            if (poolRef == null && !foundPool) {
-                return process;
-            } else if (poolRef != null && foundPool) {
-                return process;
-            }
-        }
-
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Process getProcessById(String id) {
-        for (Process process : processes) {
-            if (process.getId().equals(id)) {
-                return process;
-            }
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<Process> getProcesses() {
-        return processes;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addProcess(Process process) {
-        processes.add(process);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Pool getPool(String id) {
-        Pool foundPool = null;
-        if (StringUtils.isNotEmpty(id)) {
-            for (Pool pool : pools) {
-                if (id.equals(pool.getId())) {
-                    foundPool = pool;
-                    break;
-                }
-            }
-        }
-        return foundPool;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Lane getLane(String id) {
-        Lane foundLane = null;
-        if (StringUtils.isNotEmpty(id)) {
-            for (Process process : processes) {
-                for (Lane lane : process.getLanes()) {
-                    if (id.equals(lane.getId())) {
-                        foundLane = lane;
-                        break;
-                    }
-                }
-                if (foundLane != null) {
-                    break;
-                }
-            }
-        }
-        return foundLane;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public FlowElement getFlowElement(String id) {
-        FlowElement foundFlowElement = null;
-        for (Process process : processes) {
-            foundFlowElement = process.getFlowElement(id);
-            if (foundFlowElement != null) {
-                break;
-            }
-        }
-
-        if (foundFlowElement == null) {
-            for (Process process : processes) {
-                for (FlowElement flowElement : process.findFlowElementsOfType(SubProcess.class)) {
-                    foundFlowElement = getFlowElementInSubProcess(id, (SubProcess) flowElement);
-                    if (foundFlowElement != null) {
-                        break;
-                    }
-                }
-                if (foundFlowElement != null) {
-                    break;
-                }
-            }
-        }
-
-        return foundFlowElement;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected FlowElement getFlowElementInSubProcess(String id, SubProcess subProcess) {
-        FlowElement foundFlowElement = subProcess.getFlowElement(id);
-        if (foundFlowElement == null) {
-            for (FlowElement flowElement : subProcess.getFlowElements()) {
-                if (flowElement instanceof SubProcess) {
-                    foundFlowElement = getFlowElementInSubProcess(id, (SubProcess) flowElement);
-                    if (foundFlowElement != null) {
-                        break;
-                    }
-                }
-            }
-        }
-        return foundFlowElement;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Artifact getArtifact(String id) {
-        Artifact foundArtifact = null;
-        for (Process process : processes) {
-            foundArtifact = process.getArtifact(id);
-            if (foundArtifact != null) {
-                break;
-            }
-        }
-
-        if (foundArtifact == null) {
-            for (Process process : processes) {
-                for (FlowElement flowElement : process.findFlowElementsOfType(SubProcess.class)) {
-                    foundArtifact = getArtifactInSubProcess(id, (SubProcess) flowElement);
-                    if (foundArtifact != null) {
-                        break;
-                    }
-                }
-                if (foundArtifact != null) {
-                    break;
-                }
-            }
-        }
-
-        return foundArtifact;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected Artifact getArtifactInSubProcess(String id, SubProcess subProcess) {
-        Artifact foundArtifact = subProcess.getArtifact(id);
-        if (foundArtifact == null) {
-            for (FlowElement flowElement : subProcess.getFlowElements()) {
-                if (flowElement instanceof SubProcess) {
-                    foundArtifact = getArtifactInSubProcess(id, (SubProcess) flowElement);
-                    if (foundArtifact != null) {
-                        break;
-                    }
-                }
-            }
-        }
-        return foundArtifact;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addGraphicInfo(String key, GraphicInfo graphicInfo) {
-        locationMap.put(key, graphicInfo);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public GraphicInfo getGraphicInfo(String key) {
-        return locationMap.get(key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void removeGraphicInfo(String key) {
-        locationMap.remove(key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<GraphicInfo> getFlowLocationGraphicInfo(String key) {
-        return flowLocationMap.get(key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void removeFlowGraphicInfoList(String key) {
-        flowLocationMap.remove(key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Map<String, GraphicInfo> getLocationMap() {
-        return locationMap;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean hasDiagramInterchangeInfo() {
-        return !locationMap.isEmpty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Map<String, List<GraphicInfo>> getFlowLocationMap() {
-        return flowLocationMap;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public GraphicInfo getLabelGraphicInfo(String key) {
-        return labelLocationMap.get(key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addLabelGraphicInfo(String key, GraphicInfo graphicInfo) {
-        labelLocationMap.put(key, graphicInfo);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void removeLabelGraphicInfo(String key) {
-        labelLocationMap.remove(key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Map<String, GraphicInfo> getLabelLocationMap() {
-        return labelLocationMap;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addFlowGraphicInfoList(String key, List<GraphicInfo> graphicInfoList) {
-        flowLocationMap.put(key, graphicInfoList);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Collection<Resource> getResources() {
-        return resources;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setResources(Collection<Resource> resourceList) {
-        if (resourceList != null) {
-            resources.clear();
-            resources.addAll(resourceList);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addResource(Resource resource) {
-        if (resource != null) {
-            resources.add(resource);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean containsResourceId(String resourceId) {
-        return getResource(resourceId) != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Resource getResource(String id) {
-        for (Resource resource : resources) {
-            if (id.equals(resource.getId())) {
-                return resource;
-            }
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Collection<Signal> getSignals() {
-        return signals;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setSignals(Collection<Signal> signalList) {
-        if (signalList != null) {
-            signals.clear();
-            signals.addAll(signalList);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addSignal(Signal signal) {
-        if (signal != null) {
-            signals.add(signal);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean containsSignalId(String signalId) {
-        return getSignal(signalId) != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Signal getSignal(String id) {
-        for (Signal signal : signals) {
-            if (id.equals(signal.getId())) {
-                return signal;
-            }
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Map<String, MessageFlow> getMessageFlows() {
-        return messageFlowMap;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setMessageFlows(Map<String, MessageFlow> messageFlows) {
-        this.messageFlowMap = messageFlows;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addMessageFlow(MessageFlow messageFlow) {
-        if (messageFlow != null && StringUtils.isNotEmpty(messageFlow.getId())) {
-            messageFlowMap.put(messageFlow.getId(), messageFlow);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public MessageFlow getMessageFlow(String id) {
-        return messageFlowMap.get(id);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean containsMessageFlowId(String messageFlowId) {
-        return messageFlowMap.containsKey(messageFlowId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Collection<Message> getMessages() {
-        return messageMap.values();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setMessages(Collection<Message> messageList) {
-        if (messageList != null) {
-            messageMap.clear();
-            for (Message message : messageList) {
-                addMessage(message);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addMessage(Message message) {
-        if (message != null && StringUtils.isNotEmpty(message.getId())) {
-            messageMap.put(message.getId(), message);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Message getMessage(String id) {
-        Message result = messageMap.get(id);
-        if (result == null) {
-            int indexOfNS = id.indexOf(":");
-            if (indexOfNS > 0) {
-                String idNamespace = id.substring(0, indexOfNS);
-                if (idNamespace.equalsIgnoreCase(this.getTargetNamespace())) {
-                    id = id.substring(indexOfNS + 1);
-                }
-                result = messageMap.get(id);
-            }
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean containsMessageId(String messageId) {
-        return messageMap.containsKey(messageId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Map<String, Error> getErrors() {
-        return errorMap;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setErrors(Map<String, Error> errorMap) {
-        this.errorMap = errorMap;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addError(String errorRef, String errorName, String errorCode) {
-        if (StringUtils.isNotEmpty(errorRef)) {
-            errorMap.put(errorRef, new Error(errorRef, errorName, errorCode));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean containsErrorRef(String errorRef) {
-        return errorMap.containsKey(errorRef);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getErrorCode(String errorRef) {
-        if (errorRef == null) {
-            return null;
-        }
-        Error error = errorMap.get(errorRef);
-        return error != null ? error.getErrorCode() : null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Map<String, ItemDefinition> getItemDefinitions() {
-        return itemDefinitionMap;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setItemDefinitions(Map<String, ItemDefinition> itemDefinitionMap) {
-        this.itemDefinitionMap = itemDefinitionMap;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addItemDefinition(String id, ItemDefinition item) {
-        if (StringUtils.isNotEmpty(id)) {
-            itemDefinitionMap.put(id, item);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean containsItemDefinitionId(String id) {
-        return itemDefinitionMap.containsKey(id);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Map<String, DataStore> getDataStores() {
-        return dataStoreMap;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDataStores(Map<String, DataStore> dataStoreMap) {
-        this.dataStoreMap = dataStoreMap;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public DataStore getDataStore(String id) {
-        DataStore dataStore = null;
-        if (dataStoreMap.containsKey(id)) {
-            dataStore = dataStoreMap.get(id);
-        }
-        return dataStore;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addDataStore(String id, DataStore dataStore) {
-        if (StringUtils.isNotEmpty(id)) {
-            dataStoreMap.put(id, dataStore);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean containsDataStore(String id) {
-        return dataStoreMap.containsKey(id);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<Pool> getPools() {
-        return pools;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setPools(List<Pool> pools) {
-        this.pools = pools;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<Import> getImports() {
-        return imports;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setImports(List<Import> imports) {
-        this.imports = imports;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<Interface> getInterfaces() {
-        return interfaces;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setInterfaces(List<Interface> interfaces) {
-        this.interfaces = interfaces;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<Artifact> getGlobalArtifacts() {
-        return globalArtifacts;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setGlobalArtifacts(List<Artifact> globalArtifacts) {
-        this.globalArtifacts = globalArtifacts;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addNamespace(String prefix, String uri) {
-        namespaceMap.put(prefix, uri);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean containsNamespacePrefix(String prefix) {
-        return namespaceMap.containsKey(prefix);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getNamespace(String prefix) {
-        return namespaceMap.get(prefix);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Map<String, String> getNamespaces() {
-        return namespaceMap;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getTargetNamespace() {
-        return targetNamespace;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setTargetNamespace(String targetNamespace) {
-        this.targetNamespace = targetNamespace;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getSourceSystemId() {
-        return sourceSystemId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setSourceSystemId(String sourceSystemId) {
-        this.sourceSystemId = sourceSystemId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<String> getUserTaskFormTypes() {
-        return userTaskFormTypes;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setUserTaskFormTypes(List<String> userTaskFormTypes) {
-        this.userTaskFormTypes = userTaskFormTypes;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<String> getStartEventFormTypes() {
-        return startEventFormTypes;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setStartEventFormTypes(List<String> startEventFormTypes) {
-        this.startEventFormTypes = startEventFormTypes;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @JsonIgnore
     public Object getEventSupport() {
-        return eventSupport;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setEventSupport(Object eventSupport) {
-        this.eventSupport = eventSupport;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getStartFormKey(String processId) {
-        FlowElement initialFlowElement = getProcessById(processId).getInitialFlowElement();
-        if (initialFlowElement instanceof StartEvent) {
-            StartEvent startEvent = (StartEvent) initialFlowElement;
-            return startEvent.getFormKey();
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

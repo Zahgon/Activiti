@@ -22,13 +22,11 @@ import org.activiti.engine.impl.interceptor.CommandInterceptor;
 
 /**
  * Command executor that passes commands to the first interceptor in the chain. If no {@link CommandConfig} is passed, the default configuration will be used.
- *
-
-
  */
 public class CommandExecutorImpl implements CommandExecutor {
 
     protected CommandConfig defaultConfig;
+
     protected CommandInterceptor first;
 
     public CommandExecutorImpl(CommandConfig defaultConfig, CommandInterceptor first) {
@@ -37,25 +35,25 @@ public class CommandExecutorImpl implements CommandExecutor {
     }
 
     public CommandInterceptor getFirst() {
-        return first;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setFirst(CommandInterceptor commandInterceptor) {
-        this.first = commandInterceptor;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public CommandConfig getDefaultConfig() {
-        return defaultConfig;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T> T execute(Command<T> command) {
-        return execute(defaultConfig, command);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T> T execute(CommandConfig config, Command<T> command) {
-        return first.execute(config, command);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

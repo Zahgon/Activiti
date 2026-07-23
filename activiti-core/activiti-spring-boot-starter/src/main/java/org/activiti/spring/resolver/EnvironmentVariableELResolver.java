@@ -21,39 +21,31 @@ import jakarta.el.ELResolver;
 public class EnvironmentVariableELResolver extends ELResolver {
 
     private static final String VAR_PREFIX = "vars";
+
     public static final String VAR_PREFIX_WITH_DOT = VAR_PREFIX + ".";
 
     @Override
     public Object getValue(ELContext context, Object base, Object property) {
-        if (base == null && VAR_PREFIX.equals(property)) {
-            context.setPropertyResolved(true);
-            return new EnvVar();
-        }
-        if (base instanceof EnvVar && property != null) {
-            String env = System.getenv(VAR_PREFIX_WITH_DOT + property);
-            context.setPropertyResolved(true);
-            return env;
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Class<?> getType(ELContext elContext, Object o, Object o1) {
-        return String.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setValue(ELContext elContext, Object o, Object o1, Object o2) {
-        throw new UnsupportedOperationException("Environment variables are read-only");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isReadOnly(ELContext elContext, Object o, Object o1) {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Class<?> getCommonPropertyType(ELContext elContext, Object o) {
-        return String.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

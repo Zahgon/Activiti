@@ -31,8 +31,6 @@ import org.activiti.engine.impl.persistence.entity.data.impl.cachematcher.JobsBy
 import org.activiti.engine.runtime.Job;
 
 /**
-
-
  */
 public class MybatisJobDataManager extends AbstractDataManager<JobEntity> implements JobDataManager {
 
@@ -44,80 +42,65 @@ public class MybatisJobDataManager extends AbstractDataManager<JobEntity> implem
 
     @Override
     public Class<? extends JobEntity> getManagedEntityClass() {
-        return JobEntityImpl.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public JobEntity create() {
-        return new JobEntityImpl();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("unchecked")
     public List<JobEntity> findJobsToExecute(Page page) {
-        return getDbSqlSession().selectList("selectJobsToExecute", null, page);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<JobEntity> findJobsByExecutionId(final String executionId) {
-        return getList("selectJobsByExecutionId", executionId, jobsByExecutionIdMatcher, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<JobEntity> findJobsByProcessDefinitionId(final String processDefinitionId) {
-        Map<String, String> params = new HashMap<String, String>(1);
-        params.put("processDefinitionId", processDefinitionId);
-        return getDbSqlSession().selectList("selectJobByProcessDefinitionId", params);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public List<JobEntity> findJobsByTypeAndProcessDefinitionId(
-        final String jobHandlerType,
-        final String processDefinitionId
-    ) {
-        Map<String, String> params = new HashMap<String, String>(2);
-        params.put("handlerType", jobHandlerType);
-        params.put("processDefinitionId", processDefinitionId);
-        return getDbSqlSession().selectList("selectJobByTypeAndProcessDefinitionId", params);
+    public List<JobEntity> findJobsByTypeAndProcessDefinitionId(final String jobHandlerType, final String processDefinitionId) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("unchecked")
     public List<JobEntity> findJobsByProcessInstanceId(final String processInstanceId) {
-        return getDbSqlSession().selectList("selectJobsByProcessInstanceId", processInstanceId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("unchecked")
     public List<JobEntity> findExpiredJobs(Page page) {
-        Date now = getClock().getCurrentTime();
-        return getDbSqlSession().selectList("selectExpiredJobs", now, page);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("unchecked")
     public List<Job> findJobsByQueryCriteria(JobQueryImpl jobQuery, Page page) {
-        final String query = "selectJobByQueryCriteria";
-        return getDbSqlSession().selectList(query, jobQuery, page);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long findJobCountByQueryCriteria(JobQueryImpl jobQuery) {
-        return (Long) getDbSqlSession().selectOne("selectJobCountByQueryCriteria", jobQuery);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void updateJobTenantIdForDeployment(String deploymentId, String newTenantId) {
-        HashMap<String, Object> params = new HashMap<String, Object>();
-        params.put("deploymentId", deploymentId);
-        params.put("tenantId", newTenantId);
-        getDbSqlSession().update("updateJobTenantIdForDeployment", params);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void resetExpiredJob(String jobId) {
-        Map<String, Object> params = new HashMap<String, Object>(2);
-        params.put("id", jobId);
-        getDbSqlSession().update("resetExpiredJob", params);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -21,53 +21,50 @@ import java.util.List;
 public class MessageEventDefinition extends EventDefinition {
 
     protected String messageRef;
+
     protected String messageExpression;
+
     protected String correlationKey;
+
     protected List<FieldExtension> fieldExtensions = new ArrayList<FieldExtension>();
 
     public List<FieldExtension> getFieldExtensions() {
-        return fieldExtensions;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setFieldExtensions(List<FieldExtension> fieldExtensions) {
-        this.fieldExtensions = fieldExtensions;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getMessageRef() {
-        return messageRef;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setMessageRef(String messageRef) {
-        this.messageRef = messageRef;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getMessageExpression() {
-        return messageExpression;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setMessageExpression(String messageExpression) {
-        this.messageExpression = messageExpression;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getCorrelationKey() {
-        return correlationKey;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setCorrelationKey(String correlationKey) {
-        this.correlationKey = correlationKey;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public MessageEventDefinition clone() {
-        MessageEventDefinition clone = new MessageEventDefinition();
-        clone.setValues(this);
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setValues(MessageEventDefinition otherDefinition) {
-        super.setValues(otherDefinition);
-        setMessageRef(otherDefinition.getMessageRef());
-        setMessageExpression(otherDefinition.getMessageExpression());
-        setFieldExtensions(otherDefinition.getFieldExtensions());
-        setCorrelationKey(otherDefinition.getCorrelationKey());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

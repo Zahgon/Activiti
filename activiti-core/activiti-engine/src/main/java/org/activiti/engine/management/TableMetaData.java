@@ -20,8 +20,6 @@ import java.util.List;
 
 /**
  * Structure containing meta data (column names, column types, etc.) about a certain database table.
- *
-
  */
 public class TableMetaData {
 
@@ -31,38 +29,38 @@ public class TableMetaData {
 
     protected List<String> columnTypes = new ArrayList<String>();
 
-    public TableMetaData() {}
+    public TableMetaData() {
+    }
 
     public TableMetaData(String tableName) {
         this.tableName = tableName;
     }
 
     public void addColumnMetaData(String columnName, String columnType) {
-        columnNames.add(columnName);
-        columnTypes.add(columnType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getTableName() {
-        return tableName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setTableName(String tableName) {
-        this.tableName = tableName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<String> getColumnNames() {
-        return columnNames;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setColumnNames(List<String> columnNames) {
-        this.columnNames = columnNames;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<String> getColumnTypes() {
-        return columnTypes;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setColumnTypes(List<String> columnTypes) {
-        this.columnTypes = columnTypes;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

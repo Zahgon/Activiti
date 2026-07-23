@@ -21,118 +21,106 @@ import java.util.Map;
 import org.activiti.engine.ProcessEngineConfiguration;
 
 /**
-
-
  */
-public class HistoricActivityInstanceEntityImpl
-    extends HistoricScopeInstanceEntityImpl
-    implements HistoricActivityInstanceEntity {
+public class HistoricActivityInstanceEntityImpl extends HistoricScopeInstanceEntityImpl implements HistoricActivityInstanceEntity {
 
     private static final long serialVersionUID = 1L;
 
     protected String activityId;
+
     protected String activityName;
+
     protected String activityType;
+
     protected String executionId;
+
     protected String assignee;
+
     protected String taskId;
+
     protected String calledProcessInstanceId;
+
     protected String tenantId = ProcessEngineConfiguration.NO_TENANT_ID;
 
-    public HistoricActivityInstanceEntityImpl() {}
+    public HistoricActivityInstanceEntityImpl() {
+    }
 
     public Object getPersistentState() {
-        Map<String, Object> persistentState = (Map<String, Object>) new HashMap<String, Object>();
-        persistentState.put("endTime", endTime);
-        persistentState.put("durationInMillis", durationInMillis);
-        persistentState.put("deleteReason", deleteReason);
-        persistentState.put("executionId", executionId);
-        persistentState.put("assignee", assignee);
-        return persistentState;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // getters and setters //////////////////////////////////////////////////////
-
     public String getActivityId() {
-        return activityId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setActivityId(String activityId) {
-        this.activityId = activityId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getActivityName() {
-        return activityName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setActivityName(String activityName) {
-        this.activityName = activityName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getActivityType() {
-        return activityType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setActivityType(String activityType) {
-        this.activityType = activityType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getExecutionId() {
-        return executionId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setExecutionId(String executionId) {
-        this.executionId = executionId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getAssignee() {
-        return assignee;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setAssignee(String assignee) {
-        this.assignee = assignee;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getTaskId() {
-        return taskId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setTaskId(String taskId) {
-        this.taskId = taskId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getCalledProcessInstanceId() {
-        return calledProcessInstanceId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setCalledProcessInstanceId(String calledProcessInstanceId) {
-        this.calledProcessInstanceId = calledProcessInstanceId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getTenantId() {
-        return tenantId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setTenantId(String tenantId) {
-        this.tenantId = tenantId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Date getTime() {
-        return getStartTime();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // common methods //////////////////////////////////////////////////////////
-
     @Override
     public String toString() {
-        return (
-            "HistoricActivityInstanceEntity[id=" +
-            id +
-            ", activityId=" +
-            activityId +
-            ", activityName=" +
-            activityName +
-            "]"
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

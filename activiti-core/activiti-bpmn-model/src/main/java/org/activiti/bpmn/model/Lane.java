@@ -22,48 +22,41 @@ import java.util.List;
 public class Lane extends BaseElement {
 
     protected String name;
+
     protected Process parentProcess;
+
     protected List<String> flowReferences = new ArrayList<String>();
 
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setName(String name) {
-        this.name = name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @JsonBackReference
     public Process getParentProcess() {
-        return parentProcess;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setParentProcess(Process parentProcess) {
-        this.parentProcess = parentProcess;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<String> getFlowReferences() {
-        return flowReferences;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setFlowReferences(List<String> flowReferences) {
-        this.flowReferences = flowReferences;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Lane clone() {
-        Lane clone = new Lane();
-        clone.setValues(this);
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setValues(Lane otherElement) {
-        super.setValues(otherElement);
-        setName(otherElement.getName());
-        setParentProcess(otherElement.getParentProcess());
-
-        flowReferences = new ArrayList<String>();
-        if (otherElement.getFlowReferences() != null && !otherElement.getFlowReferences().isEmpty()) {
-            flowReferences.addAll(otherElement.getFlowReferences());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

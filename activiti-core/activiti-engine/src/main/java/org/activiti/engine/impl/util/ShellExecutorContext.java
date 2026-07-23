@@ -19,27 +19,24 @@ import java.util.List;
 import org.activiti.engine.cfg.security.ExecutorContext;
 
 /**
-
  */
 public class ShellExecutorContext implements ExecutorContext {
 
     private Boolean waitFlag;
+
     private final Boolean cleanEnvBoolan;
+
     private final Boolean redirectErrorFlag;
+
     private final String directoryStr;
+
     private final String resultVariableStr;
+
     private final String errorCodeVariableStr;
+
     private List<String> argList;
 
-    public ShellExecutorContext(
-        Boolean waitFlag,
-        Boolean cleanEnvBoolean,
-        Boolean redirectErrorFlag,
-        String directoryStr,
-        String resultVariableStr,
-        String errorCodeVariableStr,
-        List<String> argList
-    ) {
+    public ShellExecutorContext(Boolean waitFlag, Boolean cleanEnvBoolean, Boolean redirectErrorFlag, String directoryStr, String resultVariableStr, String errorCodeVariableStr, List<String> argList) {
         this.waitFlag = waitFlag;
         this.cleanEnvBoolan = cleanEnvBoolean;
         this.redirectErrorFlag = redirectErrorFlag;
@@ -50,38 +47,38 @@ public class ShellExecutorContext implements ExecutorContext {
     }
 
     public Boolean getWaitFlag() {
-        return waitFlag;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setWaitFlag(Boolean waitFlag) {
-        this.waitFlag = waitFlag;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Boolean getCleanEnvBoolan() {
-        return cleanEnvBoolan;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Boolean getRedirectErrorFlag() {
-        return redirectErrorFlag;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getDirectoryStr() {
-        return directoryStr;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getResultVariableStr() {
-        return resultVariableStr;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getErrorCodeVariableStr() {
-        return errorCodeVariableStr;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<String> getArgList() {
-        return argList;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setArgList(List<String> argList) {
-        this.argList = argList;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

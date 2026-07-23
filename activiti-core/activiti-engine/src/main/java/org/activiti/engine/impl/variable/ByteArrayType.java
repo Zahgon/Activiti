@@ -16,32 +16,28 @@
 package org.activiti.engine.impl.variable;
 
 /**
-
  */
 public class ByteArrayType implements VariableType {
 
     private static final long serialVersionUID = 1L;
 
     public String getTypeName() {
-        return "bytes";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isCachable() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Object getValue(ValueFields valueFields) {
-        return valueFields.getBytes();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setValue(Object value, ValueFields valueFields) {
-        valueFields.setBytes((byte[]) value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isAbleToStore(Object value) {
-        if (value == null) {
-            return true;
-        }
-        return byte[].class.isAssignableFrom(value.getClass());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

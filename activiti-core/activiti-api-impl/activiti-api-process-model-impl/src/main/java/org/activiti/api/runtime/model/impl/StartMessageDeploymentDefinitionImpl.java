@@ -31,62 +31,38 @@ public class StartMessageDeploymentDefinitionImpl implements StartMessageDeploym
         this.processDefinition = builder.processDefinition;
     }
 
-    StartMessageDeploymentDefinitionImpl() {}
+    StartMessageDeploymentDefinitionImpl() {
+    }
 
     public ProcessDefinition getProcessDefinition() {
-        return processDefinition;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public StartMessageSubscription getMessageSubscription() {
-        return messageSubscription;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(messageSubscription, processDefinition);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null) {
-            return false;
-        }
-        if (getClass() != obj.getClass()) {
-            return false;
-        }
-        StartMessageDeploymentDefinitionImpl other = (StartMessageDeploymentDefinitionImpl) obj;
-        return (
-            Objects.equals(messageSubscription, other.messageSubscription) &&
-            Objects.equals(processDefinition, other.processDefinition)
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        StringBuilder builder2 = new StringBuilder();
-        builder2
-            .append("StartMessageDeploymentDefinitionImpl [messageSubscription=")
-            .append(messageSubscription)
-            .append(", processDefinition=")
-            .append(processDefinition)
-            .append("]");
-        return builder2.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a builder to build {@link StartMessageDeploymentDefinitionImpl} and initialize it with the given object.
-     * @param startMessageEventSubscriptionImpl to initialize the builder with
-     * @return created builder
-     */
     public static Builder builderFrom(StartMessageDeploymentDefinitionImpl startMessageEventSubscriptionImpl) {
-        return new Builder(startMessageEventSubscriptionImpl);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -95,41 +71,27 @@ public class StartMessageDeploymentDefinitionImpl implements StartMessageDeploym
     public static final class Builder {
 
         private StartMessageSubscription messageSubscription;
+
         private ProcessDefinition processDefinition;
 
-        public Builder() {}
+        public Builder() {
+        }
 
         private Builder(StartMessageDeploymentDefinitionImpl startMessageEventSubscriptionImpl) {
             this.messageSubscription = startMessageEventSubscriptionImpl.messageSubscription;
             this.processDefinition = startMessageEventSubscriptionImpl.processDefinition;
         }
 
-        /**
-         * Builder method for messageEventSubscription parameter.
-         * @param messageEventSubscription field to set
-         * @return builder
-         */
         public Builder withMessageSubscription(StartMessageSubscription messageEventSubscription) {
-            this.messageSubscription = messageEventSubscription;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Builder method for processDefinition parameter.
-         * @param processDefinition field to set
-         * @return builder
-         */
         public Builder withProcessDefinition(ProcessDefinition processDefinition) {
-            this.processDefinition = processDefinition;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Builder method of the builder.
-         * @return built class
-         */
         public StartMessageDeploymentDefinitionImpl build() {
-            return new StartMessageDeploymentDefinitionImpl(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

@@ -20,15 +20,14 @@ import org.activiti.bpmn.model.CallActivity;
 import org.activiti.engine.impl.bpmn.parser.BpmnParse;
 
 /**
-
  */
 public class CallActivityParseHandler extends AbstractActivityBpmnParseHandler<CallActivity> {
 
     public Class<? extends BaseElement> getHandledType() {
-        return CallActivity.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void executeParse(BpmnParse bpmnParse, CallActivity callActivity) {
-        callActivity.setBehavior(bpmnParse.getActivityBehaviorFactory().createCallActivityBehavior(callActivity));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

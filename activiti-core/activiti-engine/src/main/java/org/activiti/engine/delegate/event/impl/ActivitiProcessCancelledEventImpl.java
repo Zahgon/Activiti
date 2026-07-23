@@ -21,12 +21,8 @@ import org.activiti.engine.runtime.ProcessInstance;
 
 /**
  * An {@link org.activiti.engine.delegate.event.ActivitiCancelledEvent} implementation.
- *
-
  */
-public class ActivitiProcessCancelledEventImpl
-    extends ActivitiEntityEventImpl
-    implements ActivitiProcessCancelledEvent {
+public class ActivitiProcessCancelledEventImpl extends ActivitiEntityEventImpl implements ActivitiProcessCancelledEvent {
 
     protected Object cause;
 
@@ -35,10 +31,10 @@ public class ActivitiProcessCancelledEventImpl
     }
 
     public void setCause(Object cause) {
-        this.cause = cause;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Object getCause() {
-        return cause;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

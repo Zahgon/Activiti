@@ -22,18 +22,10 @@ import org.activiti.engine.delegate.event.ActivitiEvent;
 import org.activiti.engine.delegate.event.ActivitiVariableEvent;
 
 public interface EventConverter<ApiEventTypeT extends RuntimeEvent<?, ?>, InternalApiTypeT extends ActivitiEvent> {
+
     Optional<ApiEventTypeT> from(InternalApiTypeT internalEvent);
 
-    default VariableInstanceImpl<Object> createVariableInstance(
-        ActivitiVariableEvent internalEvent,
-        boolean isEphemeral
-    ) {
-        return new VariableInstanceImpl<>(
-            internalEvent.getVariableName(),
-            internalEvent.getVariableType().getTypeName(),
-            isEphemeral ? null : internalEvent.getVariableValue(),
-            internalEvent.getProcessInstanceId(),
-            internalEvent.getTaskId()
-        );
+    default VariableInstanceImpl<Object> createVariableInstance(ActivitiVariableEvent internalEvent, boolean isEphemeral) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

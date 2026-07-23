@@ -26,32 +26,45 @@ import org.activiti.engine.runtime.DeadLetterJobQuery;
 import org.activiti.engine.runtime.Job;
 
 /**
-
-
  */
-public class DeadLetterJobQueryImpl
-    extends AbstractQuery<DeadLetterJobQuery, Job>
-    implements DeadLetterJobQuery, Serializable {
+public class DeadLetterJobQueryImpl extends AbstractQuery<DeadLetterJobQuery, Job> implements DeadLetterJobQuery, Serializable {
 
     private static final long serialVersionUID = 1L;
+
     protected String id;
+
     protected String processInstanceId;
+
     protected String executionId;
+
     protected String processDefinitionId;
+
     protected boolean executable;
+
     protected boolean onlyTimers;
+
     protected boolean onlyMessages;
+
     protected Date duedateHigherThan;
+
     protected Date duedateLowerThan;
+
     protected Date duedateHigherThanOrEqual;
+
     protected Date duedateLowerThanOrEqual;
+
     protected boolean withException;
+
     protected String exceptionMessage;
+
     protected String tenantId;
+
     protected String tenantIdLike;
+
     protected boolean withoutTenantId;
 
-    public DeadLetterJobQueryImpl() {}
+    public DeadLetterJobQueryImpl() {
+    }
 
     public DeadLetterJobQueryImpl(CommandContext commandContext) {
         super(commandContext);
@@ -62,245 +75,181 @@ public class DeadLetterJobQueryImpl
     }
 
     public DeadLetterJobQueryImpl jobId(String jobId) {
-        if (jobId == null) {
-            throw new ActivitiIllegalArgumentException("Provided job id is null");
-        }
-        this.id = jobId;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public DeadLetterJobQueryImpl processInstanceId(String processInstanceId) {
-        if (processInstanceId == null) {
-            throw new ActivitiIllegalArgumentException("Provided process instance id is null");
-        }
-        this.processInstanceId = processInstanceId;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public DeadLetterJobQueryImpl processDefinitionId(String processDefinitionId) {
-        if (processDefinitionId == null) {
-            throw new ActivitiIllegalArgumentException("Provided process definition id is null");
-        }
-        this.processDefinitionId = processDefinitionId;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public DeadLetterJobQueryImpl executionId(String executionId) {
-        if (executionId == null) {
-            throw new ActivitiIllegalArgumentException("Provided execution id is null");
-        }
-        this.executionId = executionId;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public DeadLetterJobQueryImpl executable() {
-        executable = true;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public DeadLetterJobQueryImpl timers() {
-        if (onlyMessages) {
-            throw new ActivitiIllegalArgumentException(
-                "Cannot combine onlyTimers() with onlyMessages() in the same query"
-            );
-        }
-        this.onlyTimers = true;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public DeadLetterJobQueryImpl messages() {
-        if (onlyTimers) {
-            throw new ActivitiIllegalArgumentException(
-                "Cannot combine onlyTimers() with onlyMessages() in the same query"
-            );
-        }
-        this.onlyMessages = true;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public DeadLetterJobQueryImpl duedateHigherThan(Date date) {
-        if (date == null) {
-            throw new ActivitiIllegalArgumentException("Provided date is null");
-        }
-        this.duedateHigherThan = date;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public DeadLetterJobQueryImpl duedateLowerThan(Date date) {
-        if (date == null) {
-            throw new ActivitiIllegalArgumentException("Provided date is null");
-        }
-        this.duedateLowerThan = date;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public DeadLetterJobQueryImpl duedateHigherThen(Date date) {
-        return duedateHigherThan(date);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public DeadLetterJobQueryImpl duedateHigherThenOrEquals(Date date) {
-        if (date == null) {
-            throw new ActivitiIllegalArgumentException("Provided date is null");
-        }
-        this.duedateHigherThanOrEqual = date;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public DeadLetterJobQueryImpl duedateLowerThen(Date date) {
-        return duedateLowerThan(date);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public DeadLetterJobQueryImpl duedateLowerThenOrEquals(Date date) {
-        if (date == null) {
-            throw new ActivitiIllegalArgumentException("Provided date is null");
-        }
-        this.duedateLowerThanOrEqual = date;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public DeadLetterJobQueryImpl withException() {
-        this.withException = true;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public DeadLetterJobQueryImpl exceptionMessage(String exceptionMessage) {
-        if (exceptionMessage == null) {
-            throw new ActivitiIllegalArgumentException("Provided exception message is null");
-        }
-        this.exceptionMessage = exceptionMessage;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public DeadLetterJobQueryImpl jobTenantId(String tenantId) {
-        if (tenantId == null) {
-            throw new ActivitiIllegalArgumentException("job is null");
-        }
-        this.tenantId = tenantId;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public DeadLetterJobQueryImpl jobTenantIdLike(String tenantIdLike) {
-        if (tenantIdLike == null) {
-            throw new ActivitiIllegalArgumentException("job is null");
-        }
-        this.tenantIdLike = tenantIdLike;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public DeadLetterJobQueryImpl jobWithoutTenantId() {
-        this.withoutTenantId = true;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // sorting //////////////////////////////////////////
-
     public DeadLetterJobQuery orderByJobDuedate() {
-        return orderBy(JobQueryProperty.DUEDATE);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public DeadLetterJobQuery orderByExecutionId() {
-        return orderBy(JobQueryProperty.EXECUTION_ID);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public DeadLetterJobQuery orderByJobId() {
-        return orderBy(JobQueryProperty.JOB_ID);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public DeadLetterJobQuery orderByProcessInstanceId() {
-        return orderBy(JobQueryProperty.PROCESS_INSTANCE_ID);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public DeadLetterJobQuery orderByJobRetries() {
-        return orderBy(JobQueryProperty.RETRIES);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public DeadLetterJobQuery orderByTenantId() {
-        return orderBy(JobQueryProperty.TENANT_ID);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // results //////////////////////////////////////////
-
     public long executeCount(CommandContext commandContext) {
-        checkQueryOk();
-        return commandContext.getDeadLetterJobEntityManager().findJobCountByQueryCriteria(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<Job> executeList(CommandContext commandContext, Page page) {
-        checkQueryOk();
-        return commandContext.getDeadLetterJobEntityManager().findJobsByQueryCriteria(this, page);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // getters //////////////////////////////////////////
-
     public String getProcessInstanceId() {
-        return processInstanceId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getExecutionId() {
-        return executionId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean getExecutable() {
-        return executable;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Date getNow() {
-        return Context.getProcessEngineConfiguration().getClock().getCurrentTime();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isWithException() {
-        return withException;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getExceptionMessage() {
-        return exceptionMessage;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getTenantId() {
-        return tenantId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getTenantIdLike() {
-        return tenantIdLike;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isWithoutTenantId() {
-        return withoutTenantId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static long getSerialversionuid() {
-        return serialVersionUID;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getId() {
-        return id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getProcessDefinitionId() {
-        return processDefinitionId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isOnlyTimers() {
-        return onlyTimers;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isOnlyMessages() {
-        return onlyMessages;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Date getDuedateHigherThan() {
-        return duedateHigherThan;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Date getDuedateLowerThan() {
-        return duedateLowerThan;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Date getDuedateHigherThanOrEqual() {
-        return duedateHigherThanOrEqual;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Date getDuedateLowerThanOrEqual() {
-        return duedateLowerThanOrEqual;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

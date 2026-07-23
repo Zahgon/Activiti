@@ -18,12 +18,10 @@ package org.activiti.bpmn.model;
 public class ComplexGateway extends Gateway {
 
     public ComplexGateway clone() {
-        ComplexGateway clone = new ComplexGateway();
-        clone.setValues(this);
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setValues(ComplexGateway otherElement) {
-        super.setValues(otherElement);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

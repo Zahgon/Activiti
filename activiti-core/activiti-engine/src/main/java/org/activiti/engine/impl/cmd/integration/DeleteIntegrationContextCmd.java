@@ -29,7 +29,6 @@ public class DeleteIntegrationContextCmd implements Command<IntegrationContextEn
 
     @Override
     public IntegrationContextEntity execute(CommandContext commandContext) {
-        commandContext.getProcessEngineConfiguration().getIntegrationContextManager().delete(integrationContext);
-        return integrationContext;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

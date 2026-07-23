@@ -32,59 +32,22 @@ public class DateFormatterProvider {
     }
 
     public ZoneId getZoneId() {
-        return zoneId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getDateFormatPattern() {
-        return dateFormatPattern;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDateFormatPattern(String dateFormatPattern) {
-        this.dateFormatPattern = dateFormatPattern;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Date parse(String value) throws DateTimeException {
-        DateTimeFormatter dateTimeFormatter = new DateTimeFormatterBuilder()
-            .appendPattern(getDateFormatPattern())
-            .toFormatter()
-            .withZone(getZoneId());
-
-        try {
-            ZonedDateTime zonedDateTime = dateTimeFormatter.parse(value, ZonedDateTime::from);
-            return Date.from(zonedDateTime.toInstant());
-        } catch (DateTimeException e) {
-            LocalDate localDate = dateTimeFormatter.parse(String.valueOf(value), LocalDate::from);
-            return Date.from(localDate.atStartOfDay().atZone(getZoneId()).toInstant());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Date toDate(Object value) {
-        if (value instanceof String) {
-            return parse((String) value);
-        }
-
-        if (value instanceof Date) {
-            return (Date) value;
-        }
-
-        if (value instanceof Long) {
-            return new Date((long) value);
-        }
-
-        if (value instanceof LocalDate) {
-            return Date.from(((LocalDate) value).atStartOfDay(getZoneId()).toInstant());
-        }
-
-        if (value instanceof LocalDateTime) {
-            return Date.from(((LocalDateTime) value).atZone(getZoneId()).toInstant());
-        }
-
-        if (value instanceof ZonedDateTime) {
-            return Date.from(((ZonedDateTime) value).toInstant());
-        }
-
-        throw new DateTimeException(
-            MessageFormat.format("Error while parsing date. Type: {0}, value: {1}", value.getClass().getName(), value)
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

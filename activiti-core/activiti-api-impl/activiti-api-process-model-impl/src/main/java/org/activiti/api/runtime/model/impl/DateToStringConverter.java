@@ -23,6 +23,6 @@ public class DateToStringConverter implements Converter<Date, String> {
 
     @Override
     public String convert(Date source) {
-        return source.toInstant().toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

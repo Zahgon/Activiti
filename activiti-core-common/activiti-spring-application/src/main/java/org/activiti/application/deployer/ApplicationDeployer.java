@@ -31,11 +31,6 @@ public class ApplicationDeployer {
     }
 
     public void deploy() {
-        List<ApplicationContent> applications = applicationLoader.loadApplications();
-        for (ApplicationContent application : applications) {
-            for (ApplicationEntryDeployer deployer : deployers) {
-                deployer.deployEntries(application);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

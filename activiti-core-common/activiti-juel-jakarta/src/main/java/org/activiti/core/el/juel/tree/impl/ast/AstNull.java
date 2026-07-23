@@ -22,16 +22,16 @@ public final class AstNull extends AstLiteral {
 
     @Override
     public Object eval(Bindings bindings, ELContext context) {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "null";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void appendStructure(StringBuilder b, Bindings bindings) {
-        b.append("null");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

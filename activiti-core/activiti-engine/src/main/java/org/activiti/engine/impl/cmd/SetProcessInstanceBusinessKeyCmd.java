@@ -26,63 +26,31 @@ import org.activiti.engine.runtime.ProcessInstance;
 
 /**
  * {@link Command} that changes the business key of an existing process instance.
- *
-
  */
 public class SetProcessInstanceBusinessKeyCmd implements Command<Void>, Serializable {
 
     private static final long serialVersionUID = 1L;
 
     private final String processInstanceId;
+
     private final String businessKey;
 
     public SetProcessInstanceBusinessKeyCmd(String processInstanceId, String businessKey) {
         if (processInstanceId == null || processInstanceId.length() < 1) {
-            throw new ActivitiIllegalArgumentException(
-                "The process instance id is mandatory, but '" + processInstanceId + "' has been provided."
-            );
+            throw new ActivitiIllegalArgumentException("The process instance id is mandatory, but '" + processInstanceId + "' has been provided.");
         }
         if (businessKey == null) {
             throw new ActivitiIllegalArgumentException("The business key is mandatory, but 'null' has been provided.");
         }
-
         this.processInstanceId = processInstanceId;
         this.businessKey = businessKey;
     }
 
     public Void execute(CommandContext commandContext) {
-        ExecutionEntityManager executionManager = commandContext.getExecutionEntityManager();
-        ExecutionEntity processInstance = executionManager.findById(processInstanceId);
-        if (processInstance == null) {
-            throw new ActivitiObjectNotFoundException(
-                "No process instance found for id = '" + processInstanceId + "'.",
-                ProcessInstance.class
-            );
-        } else if (!processInstance.isProcessInstanceType()) {
-            throw new ActivitiIllegalArgumentException(
-                "A process instance id is required, but the provided id " +
-                "'" +
-                processInstanceId +
-                "' " +
-                "points to a child execution of process instance " +
-                "'" +
-                processInstance.getProcessInstanceId() +
-                "'. " +
-                "Please invoke the " +
-                getClass().getSimpleName() +
-                " with a root execution id."
-            );
-        }
-
-        executeInternal(commandContext, executionManager, processInstance);
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    protected void executeInternal(
-        CommandContext commandContext,
-        ExecutionEntityManager executionManager,
-        ExecutionEntity processInstance
-    ) {
-        executionManager.updateProcessInstanceBusinessKey(processInstance, businessKey);
+    protected void executeInternal(CommandContext commandContext, ExecutionEntityManager executionManager, ExecutionEntity processInstance) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

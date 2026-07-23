@@ -30,13 +30,11 @@ import org.activiti.engine.impl.interceptor.DelegateInterceptor;
 
 /**
  * Expression implementation backed by a JUEL {@link ValueExpression}.
- *
-
-
  */
 public class JuelExpression implements Expression {
 
     private String expressionText;
+
     private ValueExpression valueExpression;
 
     public JuelExpression(ValueExpression valueExpression, String expressionText) {
@@ -46,46 +44,27 @@ public class JuelExpression implements Expression {
 
     @Override
     public Object getValue(VariableScope variableScope) {
-        ELContext elContext = Context.getProcessEngineConfiguration()
-            .getExpressionManager()
-            .getElContext(variableScope);
-        return getValueFromContext(elContext, Context.getProcessEngineConfiguration().getDelegateInterceptor());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setValue(Object value, VariableScope variableScope) {
-        ELContext elContext = Context.getProcessEngineConfiguration()
-            .getExpressionManager()
-            .getElContext(variableScope);
-        try {
-            ExpressionSetInvocation invocation = new ExpressionSetInvocation(valueExpression, elContext, value);
-            Context.getProcessEngineConfiguration().getDelegateInterceptor().handleInvocation(invocation);
-        } catch (Exception e) {
-            throw new ActivitiException("Error while evaluating expression: " + expressionText, e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        if (valueExpression != null) {
-            return valueExpression.getExpressionString();
-        }
-        return super.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getExpressionText() {
-        return expressionText;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public Object getValue(
-        ExpressionManager expressionManager,
-        DelegateInterceptor delegateInterceptor,
-        Map<String, Object> availableVariables
-    ) {
-        ELContext elContext = expressionManager.getElContext(availableVariables);
-        return getValueFromContext(elContext, delegateInterceptor);
+    public Object getValue(ExpressionManager expressionManager, DelegateInterceptor delegateInterceptor, Map<String, Object> availableVariables) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Object getValueFromContext(ELContext elContext, DelegateInterceptor delegateInterceptor) {

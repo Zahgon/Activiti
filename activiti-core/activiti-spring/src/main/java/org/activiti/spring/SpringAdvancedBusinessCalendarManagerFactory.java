@@ -40,7 +40,6 @@ import org.activiti.engine.runtime.Clock;
  *  &lt;/bean&gt;
  * </pre>
  *
-
  * @see AdvancedCycleBusinessCalendar
  */
 public class SpringAdvancedBusinessCalendarManagerFactory {
@@ -50,39 +49,22 @@ public class SpringAdvancedBusinessCalendarManagerFactory {
     private Clock clock;
 
     public Integer getDefaultScheduleVersion() {
-        return defaultScheduleVersion;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDefaultScheduleVersion(Integer defaultScheduleVersion) {
-        this.defaultScheduleVersion = defaultScheduleVersion;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Clock getClock() {
-        if (clock == null) {
-            clock = new DefaultClockImpl();
-        }
-        return clock;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setClock(Clock clock) {
-        this.clock = clock;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public BusinessCalendarManager getBusinessCalendarManager() {
-        MapBusinessCalendarManager mapBusinessCalendarManager = new MapBusinessCalendarManager();
-        mapBusinessCalendarManager.addBusinessCalendar(
-            DurationBusinessCalendar.NAME,
-            new DurationBusinessCalendar(getClock())
-        );
-        mapBusinessCalendarManager.addBusinessCalendar(
-            DueDateBusinessCalendar.NAME,
-            new DueDateBusinessCalendar(getClock())
-        );
-        mapBusinessCalendarManager.addBusinessCalendar(
-            AdvancedCycleBusinessCalendar.NAME,
-            new AdvancedCycleBusinessCalendar(getClock(), defaultScheduleVersion)
-        );
-
-        return mapBusinessCalendarManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -26,15 +26,12 @@ import org.apache.ibatis.type.TypeReference;
 
 /**
  * MyBatis TypeHandler for {@link ByteArrayRef}.
- *
-
  */
 public class ByteArrayRefTypeHandler extends TypeReference<ByteArrayRef> implements TypeHandler<ByteArrayRef> {
 
     @Override
-    public void setParameter(PreparedStatement ps, int i, ByteArrayRef parameter, JdbcType jdbcType)
-        throws SQLException {
-        ps.setString(i, getValueToSet(parameter));
+    public void setParameter(PreparedStatement ps, int i, ByteArrayRef parameter, JdbcType jdbcType) throws SQLException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private String getValueToSet(ByteArrayRef parameter) {
@@ -47,19 +44,16 @@ public class ByteArrayRefTypeHandler extends TypeReference<ByteArrayRef> impleme
 
     @Override
     public ByteArrayRef getResult(ResultSet rs, String columnName) throws SQLException {
-        String id = rs.getString(columnName);
-        return new ByteArrayRef(id);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ByteArrayRef getResult(ResultSet rs, int columnIndex) throws SQLException {
-        String id = rs.getString(columnIndex);
-        return new ByteArrayRef(id);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ByteArrayRef getResult(CallableStatement cs, int columnIndex) throws SQLException {
-        String id = cs.getString(columnIndex);
-        return new ByteArrayRef(id);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

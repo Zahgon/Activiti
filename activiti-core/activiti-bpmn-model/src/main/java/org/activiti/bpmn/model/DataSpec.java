@@ -18,42 +18,40 @@ package org.activiti.bpmn.model;
 public class DataSpec extends BaseElement {
 
     protected String name;
+
     protected String itemSubjectRef;
+
     protected boolean isCollection;
 
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setName(String name) {
-        this.name = name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getItemSubjectRef() {
-        return itemSubjectRef;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setItemSubjectRef(String itemSubjectRef) {
-        this.itemSubjectRef = itemSubjectRef;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isCollection() {
-        return isCollection;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setCollection(boolean isCollection) {
-        this.isCollection = isCollection;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public DataSpec clone() {
-        DataSpec clone = new DataSpec();
-        clone.setValues(this);
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setValues(DataSpec otherDataSpec) {
-        setName(otherDataSpec.getName());
-        setItemSubjectRef(otherDataSpec.getItemSubjectRef());
-        setCollection(otherDataSpec.isCollection());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

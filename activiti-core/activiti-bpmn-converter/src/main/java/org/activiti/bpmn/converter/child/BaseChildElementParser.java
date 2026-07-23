@@ -16,7 +16,6 @@
 package org.activiti.bpmn.converter.child;
 
 import static java.util.Collections.unmodifiableList;
-
 import java.util.LinkedList;
 import java.util.List;
 import javax.xml.stream.XMLStreamReader;
@@ -28,7 +27,6 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
-
  */
 public abstract class BaseChildElementParser implements BpmnXMLConstants {
 
@@ -36,50 +34,17 @@ public abstract class BaseChildElementParser implements BpmnXMLConstants {
 
     public abstract String getElementName();
 
-    public abstract void parseChildElement(XMLStreamReader xtr, BaseElement parentElement, BpmnModel model)
-        throws Exception;
+    public abstract void parseChildElement(XMLStreamReader xtr, BaseElement parentElement, BpmnModel model) throws Exception;
 
-    protected void parseChildElements(
-        XMLStreamReader xtr,
-        BaseElement parentElement,
-        BpmnModel model,
-        BaseChildElementParser parser
-    ) throws Exception {
-        boolean readyWithChildElements = false;
-        while (!readyWithChildElements && xtr.hasNext()) {
-            xtr.next();
-            if (xtr.isStartElement()) {
-                if (parser.getElementName().equals(xtr.getLocalName())) {
-                    parser.parseChildElement(xtr, parentElement, model);
-                }
-            } else if (xtr.isEndElement() && getElementName().equalsIgnoreCase(xtr.getLocalName())) {
-                readyWithChildElements = true;
-            }
-        }
+    protected void parseChildElements(XMLStreamReader xtr, BaseElement parentElement, BpmnModel model, BaseChildElementParser parser) throws Exception {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean accepts(BaseElement element) {
-        return element != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    protected List<ExtensionAttribute> parseExtensionAttributes(
-        XMLStreamReader xtr,
-        BaseElement parentElement,
-        BpmnModel model
-    ) {
-        List<ExtensionAttribute> attributes = new LinkedList<>();
-
-        for (int i = 0; i < xtr.getAttributeCount(); i++) {
-            if (ACTIVITI_EXTENSIONS_NAMESPACE.equals(xtr.getAttributeNamespace(i))) {
-                ExtensionAttribute attr = new ExtensionAttribute(
-                    ACTIVITI_EXTENSIONS_NAMESPACE,
-                    xtr.getAttributeLocalName(i)
-                );
-                attr.setValue(xtr.getAttributeValue(i));
-                attributes.add(attr);
-            }
-        }
-
-        return unmodifiableList(attributes);
+    protected List<ExtensionAttribute> parseExtensionAttributes(XMLStreamReader xtr, BaseElement parentElement, BpmnModel model) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

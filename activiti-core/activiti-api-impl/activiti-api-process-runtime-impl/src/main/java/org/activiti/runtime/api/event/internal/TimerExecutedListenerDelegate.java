@@ -28,27 +28,18 @@ public class TimerExecutedListenerDelegate implements ActivitiEventListener {
 
     private ToTimerExecutedConverter converter;
 
-    public TimerExecutedListenerDelegate(
-        List<BPMNElementEventListener<BPMNTimerExecutedEvent>> processRuntimeEventListeners,
-        ToTimerExecutedConverter converter
-    ) {
+    public TimerExecutedListenerDelegate(List<BPMNElementEventListener<BPMNTimerExecutedEvent>> processRuntimeEventListeners, ToTimerExecutedConverter converter) {
         this.processRuntimeEventListeners = processRuntimeEventListeners;
         this.converter = converter;
     }
 
     @Override
     public void onEvent(ActivitiEvent event) {
-        converter
-            .from(event)
-            .ifPresent(convertedEvent -> {
-                for (BPMNElementEventListener<BPMNTimerExecutedEvent> listener : processRuntimeEventListeners) {
-                    listener.onEvent(convertedEvent);
-                }
-            });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isFailOnException() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

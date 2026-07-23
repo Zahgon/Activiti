@@ -16,7 +16,6 @@
 package org.activiti.runtime.api.event.impl;
 
 import static org.activiti.runtime.api.event.impl.ActivitiEntityEventHelper.isProcessInstanceEntity;
-
 import java.util.Optional;
 import org.activiti.api.process.runtime.events.ProcessSuspendedEvent;
 import org.activiti.engine.delegate.event.ActivitiEntityEvent;
@@ -33,12 +32,6 @@ public class ToProcessSuspendedConverter implements EventConverter<ProcessSuspen
 
     @Override
     public Optional<ProcessSuspendedEvent> from(ActivitiEntityEvent internalEvent) {
-        ProcessSuspendedEvent event = null;
-        if (isProcessInstanceEntity(internalEvent.getEntity())) {
-            event = new ProcessSuspendedEventImpl(
-                processInstanceConverter.from(((ExecutionEntity) internalEvent.getEntity()).getProcessInstance())
-            );
-        }
-        return Optional.ofNullable(event);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

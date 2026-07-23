@@ -29,29 +29,18 @@ public class ActivityStartedListenerDelegate implements ActivitiEventListener {
 
     private ToActivityStartedConverter converter;
 
-    public ActivityStartedListenerDelegate(
-        List<BPMNElementEventListener<BPMNActivityStartedEvent>> processRuntimeEventListeners,
-        ToActivityStartedConverter converter
-    ) {
+    public ActivityStartedListenerDelegate(List<BPMNElementEventListener<BPMNActivityStartedEvent>> processRuntimeEventListeners, ToActivityStartedConverter converter) {
         this.processRuntimeEventListeners = processRuntimeEventListeners;
         this.converter = converter;
     }
 
     @Override
     public void onEvent(ActivitiEvent event) {
-        if (event instanceof ActivitiActivityEvent) {
-            converter
-                .from((ActivitiActivityEvent) event)
-                .ifPresent(convertedEvent -> {
-                    for (BPMNElementEventListener<BPMNActivityStartedEvent> listener : processRuntimeEventListeners) {
-                        listener.onEvent(convertedEvent);
-                    }
-                });
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isFailOnException() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

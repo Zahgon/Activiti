@@ -22,8 +22,6 @@ import org.activiti.engine.delegate.Expression;
 
 /**
  * A simple data input association between a source and a target with assignments
- *
-
  */
 public class SimpleDataInputAssociation extends AbstractDataAssociation {
 
@@ -40,12 +38,10 @@ public class SimpleDataInputAssociation extends AbstractDataAssociation {
     }
 
     public void addAssignment(Assignment assignment) {
-        this.assignments.add(assignment);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void evaluate(DelegateExecution execution) {
-        for (Assignment assignment : this.assignments) {
-            assignment.evaluate(execution);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

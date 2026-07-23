@@ -24,16 +24,11 @@ public class ActivitiFailedjobRetryParser extends BaseChildElementParser {
 
     @Override
     public String getElementName() {
-        return FAILED_JOB_RETRY_TIME_CYCLE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void parseChildElement(XMLStreamReader xtr, BaseElement parentElement, BpmnModel model) throws Exception {
-        if (!(parentElement instanceof Activity)) return;
-        String cycle = xtr.getElementText();
-        if (cycle == null || cycle.isEmpty()) {
-            return;
-        }
-        ((Activity) parentElement).setFailedJobRetryTimeCycleValue(cycle);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

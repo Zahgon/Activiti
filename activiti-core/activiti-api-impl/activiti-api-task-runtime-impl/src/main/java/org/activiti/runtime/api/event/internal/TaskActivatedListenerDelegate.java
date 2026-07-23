@@ -29,29 +29,18 @@ public class TaskActivatedListenerDelegate implements ActivitiEventListener {
 
     private final ToTaskActivatedConverter taskActivatedConverter;
 
-    public TaskActivatedListenerDelegate(
-        List<TaskRuntimeEventListener<TaskActivatedEvent>> listeners,
-        ToTaskActivatedConverter taskActivatedConverter
-    ) {
+    public TaskActivatedListenerDelegate(List<TaskRuntimeEventListener<TaskActivatedEvent>> listeners, ToTaskActivatedConverter taskActivatedConverter) {
         this.listeners = listeners;
         this.taskActivatedConverter = taskActivatedConverter;
     }
 
     @Override
     public void onEvent(ActivitiEvent event) {
-        if (event instanceof ActivitiEntityEvent) {
-            taskActivatedConverter
-                .from((ActivitiEntityEvent) event)
-                .ifPresent(convertedEvent -> {
-                    for (TaskRuntimeEventListener<TaskActivatedEvent> listener : listeners) {
-                        listener.onEvent(convertedEvent);
-                    }
-                });
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isFailOnException() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

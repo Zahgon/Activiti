@@ -32,15 +32,6 @@ public class EventSubscriptionVariablesMappingProvider implements EventSubscript
     @SuppressWarnings("unchecked")
     @Override
     public <T> T apply(Object payload, EventSubscriptionEntity eventSubscription) {
-        if (Map.class.isInstance(payload)) {
-            MappingExecutionContext context = new MappingExecutionContext(
-                eventSubscription.getProcessDefinitionId(),
-                eventSubscription.getActivityId()
-            );
-
-            return (T) variablesCalculator.calculateOutPutVariables(context, (Map<String, Object>) payload);
-        } else {
-            return EventSubscriptionPayloadMappingProvider.super.apply(payload, eventSubscription);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

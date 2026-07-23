@@ -23,9 +23,6 @@ import org.activiti.engine.impl.persistence.entity.ExecutionEntity;
 
 /**
  * An {@link ActivitiEventListener} that throws a error event when an event is dispatched to it.
- *
-
- *
  */
 public class ErrorThrowingEventListener extends BaseDelegateEventListener {
 
@@ -33,38 +30,19 @@ public class ErrorThrowingEventListener extends BaseDelegateEventListener {
 
     @Override
     public void onEvent(ActivitiEvent event) {
-        if (isValidEvent(event)) {
-            onEventInternal(event);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void onEventInternal(ActivitiEvent event) {
-        ExecutionEntity execution = null;
-
-        if (event.getExecutionId() != null) {
-            // Get the execution based on the event's execution ID instead
-            execution = Context.getCommandContext().getExecutionEntityManager().findById(event.getExecutionId());
-        }
-
-        if (execution == null) {
-            throw new ActivitiException(
-                "No execution context active and event is not related to an execution. No compensation event can be thrown."
-            );
-        }
-
-        try {
-            ErrorPropagation.propagateError(errorCode, execution);
-        } catch (Exception e) {
-            throw new ActivitiException("Error while propagating error-event", e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setErrorCode(String errorCode) {
-        this.errorCode = errorCode;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isFailOnException() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

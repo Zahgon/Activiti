@@ -39,16 +39,27 @@ public class ProcessEngineImpl implements ProcessEngine {
     private static Logger log = LoggerFactory.getLogger(ProcessEngineImpl.class);
 
     protected String name;
+
     protected RepositoryService repositoryService;
+
     protected RuntimeService runtimeService;
+
     protected HistoryService historicDataService;
+
     protected TaskService taskService;
+
     protected ManagementService managementService;
+
     protected DynamicBpmnService dynamicBpmnService;
+
     protected AsyncExecutor asyncExecutor;
+
     protected CommandExecutor commandExecutor;
+
     protected Map<Class<?>, SessionFactory> sessionFactories;
+
     protected TransactionContextFactory transactionContextFactory;
+
     protected ProcessEngineConfigurationImpl processEngineConfiguration;
 
     public ProcessEngineImpl(ProcessEngineConfigurationImpl processEngineConfiguration) {
@@ -64,90 +75,59 @@ public class ProcessEngineImpl implements ProcessEngine {
         this.commandExecutor = processEngineConfiguration.getCommandExecutor();
         this.sessionFactories = processEngineConfiguration.getSessionFactories();
         this.transactionContextFactory = processEngineConfiguration.getTransactionContextFactory();
-
-        if (
-            processEngineConfiguration.isUsingRelationalDatabase() &&
-            processEngineConfiguration.getDatabaseSchemaUpdate() != null
-        ) {
-            commandExecutor.execute(
-                processEngineConfiguration.getSchemaCommandConfig(),
-                new SchemaOperationsProcessEngineBuild()
-            );
+        if (processEngineConfiguration.isUsingRelationalDatabase() && processEngineConfiguration.getDatabaseSchemaUpdate() != null) {
+            commandExecutor.execute(processEngineConfiguration.getSchemaCommandConfig(), new SchemaOperationsProcessEngineBuild());
         }
-
         if (name == null) {
             log.info("default activiti ProcessEngine created");
         } else {
             log.info("ProcessEngine {} created", name);
         }
-
         ProcessEngines.registerProcessEngine(this);
-
         if (asyncExecutor != null && asyncExecutor.isAutoActivate()) {
             asyncExecutor.start();
         }
-
         if (processEngineConfiguration.getProcessEngineLifecycleListener() != null) {
             processEngineConfiguration.getProcessEngineLifecycleListener().onProcessEngineBuilt(this);
         }
-
-        processEngineConfiguration
-            .getEventDispatcher()
-            .dispatchEvent(ActivitiEventBuilder.createGlobalEvent(ActivitiEventType.ENGINE_CREATED));
+        processEngineConfiguration.getEventDispatcher().dispatchEvent(ActivitiEventBuilder.createGlobalEvent(ActivitiEventType.ENGINE_CREATED));
     }
 
     public void close() {
-        ProcessEngines.unregister(this);
-        if (asyncExecutor != null && asyncExecutor.isActive()) {
-            asyncExecutor.shutdown();
-        }
-
-        commandExecutor.execute(
-            processEngineConfiguration.getSchemaCommandConfig(),
-            new SchemaOperationProcessEngineClose()
-        );
-
-        if (processEngineConfiguration.getProcessEngineLifecycleListener() != null) {
-            processEngineConfiguration.getProcessEngineLifecycleListener().onProcessEngineClosed(this);
-        }
-
-        processEngineConfiguration
-            .getEventDispatcher()
-            .dispatchEvent(ActivitiEventBuilder.createGlobalEvent(ActivitiEventType.ENGINE_CLOSED));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // getters and setters
     // //////////////////////////////////////////////////////
-
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ManagementService getManagementService() {
-        return managementService;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public TaskService getTaskService() {
-        return taskService;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public HistoryService getHistoryService() {
-        return historicDataService;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public RuntimeService getRuntimeService() {
-        return runtimeService;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public RepositoryService getRepositoryService() {
-        return repositoryService;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public DynamicBpmnService getDynamicBpmnService() {
-        return dynamicBpmnService;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfigurationImpl getProcessEngineConfiguration() {
-        return processEngineConfiguration;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

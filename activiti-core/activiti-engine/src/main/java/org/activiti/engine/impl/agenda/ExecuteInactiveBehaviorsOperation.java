@@ -32,8 +32,6 @@ import org.slf4j.LoggerFactory;
  *
  * Executes 'background' behaviours of executions that currently are in an activity that implements
  * the {@link InactiveActivityBehavior} interface.
- *
-
  */
 public class ExecuteInactiveBehaviorsOperation extends AbstractOperation {
 
@@ -48,47 +46,6 @@ public class ExecuteInactiveBehaviorsOperation extends AbstractOperation {
 
     @Override
     public void run() {
-        /*
-         * Algorithm: for each execution that is involved in this command context,
-         *
-         * 1) Get its process definition
-         * 2) Verify if its process definitions has any InactiveActivityBehavior behaviours.
-         * 3) If so, verify if there are any executions inactive in those activities
-         * 4) Execute the inactivated behavior
-         *
-         */
-
-        for (ExecutionEntity executionEntity : involvedExecutions) {
-            Process process = ProcessDefinitionUtil.getProcess(executionEntity.getProcessDefinitionId());
-            Collection<String> flowNodeIdsWithInactivatedBehavior = new ArrayList<String>();
-            for (FlowNode flowNode : process.findFlowElementsOfType(FlowNode.class)) {
-                if (flowNode.getBehavior() instanceof InactiveActivityBehavior) {
-                    flowNodeIdsWithInactivatedBehavior.add(flowNode.getId());
-                }
-            }
-
-            if (flowNodeIdsWithInactivatedBehavior.size() > 0) {
-                Collection<ExecutionEntity> inactiveExecutions = commandContext
-                    .getExecutionEntityManager()
-                    .findInactiveExecutionsByProcessInstanceId(executionEntity.getProcessInstanceId());
-                for (ExecutionEntity inactiveExecution : inactiveExecutions) {
-                    if (
-                        !inactiveExecution.isActive() &&
-                        flowNodeIdsWithInactivatedBehavior.contains(inactiveExecution.getActivityId()) &&
-                        !inactiveExecution.isDeleted()
-                    ) {
-                        FlowNode flowNode = (FlowNode) process.getFlowElement(inactiveExecution.getActivityId(), true);
-                        InactiveActivityBehavior inactiveActivityBehavior =
-                            ((InactiveActivityBehavior) flowNode.getBehavior());
-                        logger.debug(
-                            "Found InactiveActivityBehavior instance of class {} that can be executed on activity '{}'",
-                            inactiveActivityBehavior.getClass(),
-                            flowNode.getId()
-                        );
-                        inactiveActivityBehavior.executeInactive(inactiveExecution);
-                    }
-                }
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

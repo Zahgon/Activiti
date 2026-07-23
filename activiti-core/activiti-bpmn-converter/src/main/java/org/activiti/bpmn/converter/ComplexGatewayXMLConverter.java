@@ -24,33 +24,30 @@ import org.activiti.bpmn.model.ComplexGateway;
 import org.activiti.bpmn.model.ExclusiveGateway;
 
 /**
-
  */
 public class ComplexGatewayXMLConverter extends BaseBpmnXMLConverter {
 
     public Class<? extends BaseElement> getBpmnElementType() {
-        // complex gateway is not supported so transform it to exclusive gateway
-        return ComplexGateway.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected String getXMLElementName() {
-        return ELEMENT_GATEWAY_COMPLEX;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected BaseElement convertXMLToElement(XMLStreamReader xtr, BpmnModel model) throws Exception {
-        ExclusiveGateway gateway = new ExclusiveGateway();
-        BpmnXMLUtil.addXMLLocation(gateway, xtr);
-        parseChildElements(getXMLElementName(), gateway, model, xtr);
-        return gateway;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    protected void writeAdditionalAttributes(BaseElement element, BpmnModel model, XMLStreamWriter xtw)
-        throws Exception {}
+    protected void writeAdditionalAttributes(BaseElement element, BpmnModel model, XMLStreamWriter xtw) throws Exception {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     @Override
-    protected void writeAdditionalChildElements(BaseElement element, BpmnModel model, XMLStreamWriter xtw)
-        throws Exception {}
+    protected void writeAdditionalChildElements(BaseElement element, BpmnModel model, XMLStreamWriter xtw) throws Exception {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

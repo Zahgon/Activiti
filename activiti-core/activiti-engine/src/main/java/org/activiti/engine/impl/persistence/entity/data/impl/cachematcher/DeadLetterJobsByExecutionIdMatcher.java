@@ -19,12 +19,11 @@ import org.activiti.engine.impl.persistence.CachedEntityMatcherAdapter;
 import org.activiti.engine.impl.persistence.entity.DeadLetterJobEntity;
 
 /**
-
  */
 public class DeadLetterJobsByExecutionIdMatcher extends CachedEntityMatcherAdapter<DeadLetterJobEntity> {
 
     @Override
     public boolean isRetained(DeadLetterJobEntity jobEntity, Object param) {
-        return jobEntity.getExecutionId() != null && jobEntity.getExecutionId().equals(param); // param = executionId
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

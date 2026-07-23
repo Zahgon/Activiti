@@ -29,75 +29,18 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
-
  */
 public class IntermediateThrowEventParseHandler extends AbstractActivityBpmnParseHandler<ThrowEvent> {
 
     private static final Logger logger = LoggerFactory.getLogger(IntermediateThrowEventParseHandler.class);
 
     public Class<? extends BaseElement> getHandledType() {
-        return ThrowEvent.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void executeParse(BpmnParse bpmnParse, ThrowEvent intermediateEvent) {
-        EventDefinition eventDefinition = null;
-        if (!intermediateEvent.getEventDefinitions().isEmpty()) {
-            eventDefinition = intermediateEvent.getEventDefinitions().getFirst();
-        }
-
-        if (eventDefinition instanceof SignalEventDefinition) {
-            SignalEventDefinition signalEventDefinition = (SignalEventDefinition) eventDefinition;
-            intermediateEvent.setBehavior(
-                bpmnParse
-                    .getActivityBehaviorFactory()
-                    .createIntermediateThrowSignalEventActivityBehavior(
-                        intermediateEvent,
-                        signalEventDefinition,
-                        bpmnParse.getBpmnModel().getSignal(signalEventDefinition.getSignalRef())
-                    )
-            );
-        } else if (eventDefinition instanceof CompensateEventDefinition) {
-            CompensateEventDefinition compensateEventDefinition = (CompensateEventDefinition) eventDefinition;
-            intermediateEvent.setBehavior(
-                bpmnParse
-                    .getActivityBehaviorFactory()
-                    .createIntermediateThrowCompensationEventActivityBehavior(
-                        intermediateEvent,
-                        compensateEventDefinition
-                    )
-            );
-        } else if (eventDefinition instanceof MessageEventDefinition) {
-            MessageEventDefinition messageEventDefinition = (MessageEventDefinition) eventDefinition;
-            Message message = bpmnParse.getBpmnModel().getMessage(messageEventDefinition.getMessageRef());
-
-            BpmnModel bpmnModel = bpmnParse.getBpmnModel();
-            if (bpmnModel.containsMessageId(messageEventDefinition.getMessageRef())) {
-                messageEventDefinition.setMessageRef(message.getName());
-                messageEventDefinition.setExtensionElements(message.getExtensionElements());
-            }
-
-            intermediateEvent.setBehavior(
-                bpmnParse
-                    .getActivityBehaviorFactory()
-                    .createThrowMessageEventActivityBehavior(intermediateEvent, messageEventDefinition, message)
-            );
-        } else if (eventDefinition instanceof LinkEventDefinition linkEventDefinition) {
-            intermediateEvent.setBehavior(
-                bpmnParse
-                    .getActivityBehaviorFactory()
-                    .createThrowLinkEventActivityBehavior(intermediateEvent, linkEventDefinition)
-            );
-        } else if (eventDefinition == null) {
-            intermediateEvent.setBehavior(
-                bpmnParse
-                    .getActivityBehaviorFactory()
-                    .createIntermediateThrowNoneEventActivityBehavior(intermediateEvent)
-            );
-        } else {
-            logger.warn("Unsupported intermediate throw event type for throw event " + intermediateEvent.getId());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
     //
     // Seems not to be used anymore?
     //

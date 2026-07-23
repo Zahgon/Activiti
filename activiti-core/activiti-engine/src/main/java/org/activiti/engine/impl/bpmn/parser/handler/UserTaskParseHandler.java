@@ -20,16 +20,15 @@ import org.activiti.bpmn.model.UserTask;
 import org.activiti.engine.impl.bpmn.parser.BpmnParse;
 
 /**
-
  */
 public class UserTaskParseHandler extends AbstractActivityBpmnParseHandler<UserTask> {
 
     public Class<? extends BaseElement> getHandledType() {
-        return UserTask.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void executeParse(BpmnParse bpmnParse, UserTask userTask) {
-        userTask.setBehavior(bpmnParse.getActivityBehaviorFactory().createUserTaskActivityBehavior(userTask));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

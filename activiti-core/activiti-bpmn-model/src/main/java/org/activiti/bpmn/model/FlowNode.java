@@ -23,95 +23,88 @@ import org.apache.commons.collections4.CollectionUtils;
 public abstract class FlowNode extends FlowElement {
 
     protected boolean asynchronous;
+
     protected boolean notExclusive;
 
     protected List<SequenceFlow> incomingFlows = new ArrayList<SequenceFlow>();
+
     protected List<SequenceFlow> outgoingFlows = new ArrayList<SequenceFlow>();
 
     @JsonIgnore
     protected Object behavior;
 
-    public FlowNode() {}
+    public FlowNode() {
+    }
 
     public boolean isAsynchronous() {
-        return asynchronous;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setAsynchronous(boolean asynchronous) {
-        this.asynchronous = asynchronous;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isExclusive() {
-        return !notExclusive;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setExclusive(boolean exclusive) {
-        this.notExclusive = !exclusive;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isNotExclusive() {
-        return notExclusive;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setNotExclusive(boolean notExclusive) {
-        this.notExclusive = notExclusive;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Object getBehavior() {
-        return behavior;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setBehavior(Object behavior) {
-        this.behavior = behavior;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<SequenceFlow> getIncomingFlows() {
-        return incomingFlows;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setIncomingFlows(List<SequenceFlow> incomingFlows) {
-        this.incomingFlows = incomingFlows;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<SequenceFlow> getOutgoingFlows() {
-        return outgoingFlows;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setOutgoingFlows(List<SequenceFlow> outgoingFlows) {
-        this.outgoingFlows = outgoingFlows;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setValues(FlowNode otherNode) {
-        super.setValues(otherNode);
-        setAsynchronous(otherNode.isAsynchronous());
-        setNotExclusive(otherNode.isNotExclusive());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean hasIncomingFlows() {
-        return (CollectionUtils.isNotEmpty(this.incomingFlows));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean hasOutgoingFlows() {
-        return (CollectionUtils.isNotEmpty(this.outgoingFlows));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isLinkCatchEvent() {
-        if (this instanceof IntermediateCatchEvent intermediateCatchEvent) {
-            return intermediateCatchEvent.isLinkEvent();
-        }
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isLinkThrowEvent() {
-        if (this instanceof ThrowEvent throwEvent) {
-            return throwEvent.isLinkEvent();
-        }
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isInitialFlowNode() {
-        return (
-            CollectionUtils.isEmpty(this.getIncomingFlows()) && this.getSubProcess() == null && !this.isLinkCatchEvent()
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

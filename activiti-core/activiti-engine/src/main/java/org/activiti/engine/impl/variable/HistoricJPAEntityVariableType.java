@@ -17,8 +17,6 @@ package org.activiti.engine.impl.variable;
 
 /**
  * Subclass of {@link JPAEntityVariableType} which is cacheable, unlike the super-class. This is used when fetching historic variables
- *
-
  */
 public class HistoricJPAEntityVariableType extends JPAEntityVariableType {
 
@@ -26,10 +24,10 @@ public class HistoricJPAEntityVariableType extends JPAEntityVariableType {
 
     @Override
     public boolean isCachable() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static HistoricJPAEntityVariableType getSharedInstance() {
-        return INSTANCE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

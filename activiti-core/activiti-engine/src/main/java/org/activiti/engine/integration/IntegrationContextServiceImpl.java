@@ -30,11 +30,11 @@ public class IntegrationContextServiceImpl implements IntegrationContextService 
 
     @Override
     public IntegrationContextEntity findById(String id) {
-        return commandExecutor.execute(new RetrieveIntegrationContextsCmd(id));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void deleteIntegrationContext(IntegrationContextEntity integrationContextEntity) {
-        commandExecutor.execute(new DeleteIntegrationContextCmd(integrationContextEntity));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -16,7 +16,6 @@
 package org.activiti.runtime.api.model.impl;
 
 import static java.util.Collections.emptyList;
-
 import java.util.List;
 import java.util.Objects;
 import java.util.function.Function;
@@ -29,9 +28,7 @@ import org.activiti.engine.task.IdentityLink;
 import org.activiti.engine.task.IdentityLinkType;
 import org.springframework.beans.factory.annotation.Autowired;
 
-public class APITaskConverter
-    extends ListConverter<org.activiti.engine.task.Task, Task>
-    implements ModelConverter<org.activiti.engine.task.Task, Task> {
+public class APITaskConverter extends ListConverter<org.activiti.engine.task.Task, Task> implements ModelConverter<org.activiti.engine.task.Task, Task> {
 
     private final TaskService taskService;
 
@@ -42,13 +39,11 @@ public class APITaskConverter
 
     @Override
     public Task from(org.activiti.engine.task.Task internalTask) {
-        return from(internalTask, calculateStatus(internalTask));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Task fromWithCandidates(org.activiti.engine.task.Task internalTask) {
-        TaskImpl task = buildFromInternalTask(internalTask, calculateStatus(internalTask));
-        extractCandidateUsersAndGroups(internalTask, task);
-        return task;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private TaskImpl buildFromInternalTask(org.activiti.engine.task.Task internalTask, Task.TaskStatus status) {
@@ -68,23 +63,15 @@ public class APITaskConverter
         task.setTaskDefinitionKey(internalTask.getTaskDefinitionKey());
         task.setAppVersion(Objects.toString(internalTask.getAppVersion(), null));
         task.setBusinessKey(internalTask.getBusinessKey());
-
         return task;
     }
 
     public Task from(org.activiti.engine.task.Task internalTask, Task.TaskStatus status) {
-        return buildFromInternalTask(internalTask, status);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public Task fromWithCompletedBy(
-        org.activiti.engine.task.Task internalTask,
-        Task.TaskStatus status,
-        String completedBy
-    ) {
-        TaskImpl task = buildFromInternalTask(internalTask, status);
-        task.setCompletedBy(completedBy);
-
-        return task;
+    public Task fromWithCompletedBy(org.activiti.engine.task.Task internalTask, Task.TaskStatus status, String completedBy) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void extractCandidateUsersAndGroups(org.activiti.engine.task.Task source, TaskImpl destination) {
@@ -96,12 +83,7 @@ public class APITaskConverter
     private List<String> extractCandidatesBy(List<IdentityLink> candidates, Function<IdentityLink, String> extractor) {
         List<String> result = emptyList();
         if (candidates != null) {
-            result = candidates
-                .stream()
-                .filter(candidate -> IdentityLinkType.CANDIDATE.equals(candidate.getType()))
-                .map(extractor::apply)
-                .filter(Objects::nonNull)
-                .collect(Collectors.toList());
+            result = candidates.stream().filter(candidate -> IdentityLinkType.CANDIDATE.equals(candidate.getType())).map(extractor::apply).filter(Objects::nonNull).collect(Collectors.toList());
         }
         return result;
     }

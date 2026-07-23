@@ -29,29 +29,31 @@ public class ProcessDefinitionResourceFinderDescriptor implements ResourceFinder
 
     @Override
     public List<String> getLocationSuffixes() {
-        return activitiProperties.getProcessDefinitionLocationSuffixes();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getLocationPrefix() {
-        return activitiProperties.getProcessDefinitionLocationPrefix();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean shouldLookUpResources() {
-        return activitiProperties.isCheckProcessDefinitions();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getMsgForEmptyResources() {
-        return "No process definitions were found for auto-deployment in the location `" + getLocationPrefix() + "`";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getMsgForResourcesFound(List<String> foundProcessResources) {
-        return "The following process definition files will be deployed: " + foundProcessResources;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public void validate(List<Resource> resources) {}
+    public void validate(List<Resource> resources) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

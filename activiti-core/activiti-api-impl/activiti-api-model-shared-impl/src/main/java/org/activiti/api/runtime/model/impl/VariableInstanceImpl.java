@@ -20,12 +20,17 @@ import org.activiti.api.model.shared.model.VariableInstance;
 public class VariableInstanceImpl<T> implements VariableInstance {
 
     private String name;
+
     private String type;
+
     private String processInstanceId;
+
     private T value;
+
     private String taskId;
 
-    public VariableInstanceImpl() {}
+    public VariableInstanceImpl() {
+    }
 
     public VariableInstanceImpl(String name, String type, T value, String processInstanceId, String taskId) {
         this.name = name;
@@ -37,62 +42,44 @@ public class VariableInstanceImpl<T> implements VariableInstance {
 
     @Override
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getType() {
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getProcessInstanceId() {
-        return processInstanceId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setProcessInstanceId(String processInstanceId) {
-        this.processInstanceId = processInstanceId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getTaskId() {
-        return taskId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isTaskVariable() {
-        return taskId != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setTaskId(String taskId) {
-        this.taskId = taskId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public T getValue() {
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return (
-            "VariableInstanceImpl{" +
-            "name='" +
-            name +
-            '\'' +
-            ", type='" +
-            type +
-            '\'' +
-            ", processInstanceId='" +
-            processInstanceId +
-            '\'' +
-            ", taskId='" +
-            taskId +
-            '\'' +
-            ", value='" +
-            value +
-            '\'' +
-            '}'
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

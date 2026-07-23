@@ -56,7 +56,6 @@ public class NodePrinter {
         }
         writer.print("+- ");
         writer.println(node.toString());
-
         predecessors.push(node);
         for (int i = 0; i < node.getCardinality(); i++) {
             dump(writer, node.getChild(i), predecessors);
@@ -65,6 +64,6 @@ public class NodePrinter {
     }
 
     public static void dump(PrintWriter writer, Node node) {
-        dump(writer, node, new Stack<Node>());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

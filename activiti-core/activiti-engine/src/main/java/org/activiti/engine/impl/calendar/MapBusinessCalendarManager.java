@@ -33,26 +33,14 @@ public class MapBusinessCalendarManager implements BusinessCalendarManager {
         if (businessCalendars == null) {
             throw new IllegalArgumentException("businessCalendars can not be null");
         }
-
         this.businessCalendars = new HashMap<String, BusinessCalendar>(businessCalendars);
     }
 
     public BusinessCalendar getBusinessCalendar(String businessCalendarRef) {
-        BusinessCalendar businessCalendar = businessCalendars.get(businessCalendarRef);
-        if (businessCalendar == null) {
-            throw new ActivitiException(
-                "Requested business calendar " +
-                businessCalendarRef +
-                " does not exist. Allowed calendars are " +
-                this.businessCalendars.keySet() +
-                "."
-            );
-        }
-        return businessCalendar;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public BusinessCalendarManager addBusinessCalendar(String businessCalendarRef, BusinessCalendar businessCalendar) {
-        businessCalendars.put(businessCalendarRef, businessCalendar);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -22,7 +22,8 @@ public class TaskCandidateGroupImpl extends TaskCandidateImpl implements TaskCan
 
     private String groupId;
 
-    public TaskCandidateGroupImpl() {}
+    public TaskCandidateGroupImpl() {
+    }
 
     public TaskCandidateGroupImpl(String groupId, String taskId) {
         super(taskId);
@@ -31,23 +32,16 @@ public class TaskCandidateGroupImpl extends TaskCandidateImpl implements TaskCan
 
     @Override
     public String getGroupId() {
-        return groupId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) {
-            return true;
-        }
-        if (o == null || getClass() != o.getClass()) {
-            return false;
-        }
-        TaskCandidateGroupImpl that = (TaskCandidateGroupImpl) o;
-        return Objects.equals(groupId, that.groupId) && Objects.equals(getTaskId(), that.getTaskId());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(groupId, getTaskId());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

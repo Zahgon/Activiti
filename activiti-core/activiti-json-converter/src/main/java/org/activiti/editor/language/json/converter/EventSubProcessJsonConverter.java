@@ -27,93 +27,58 @@ import org.activiti.bpmn.model.SubProcess;
 import org.activiti.editor.language.json.model.ModelInfo;
 
 /**
-
  */
-public class EventSubProcessJsonConverter
-    extends BaseBpmnJsonConverter
-    implements FormAwareConverter, FormKeyAwareConverter, DecisionTableAwareConverter, DecisionTableKeyAwareConverter {
+public class EventSubProcessJsonConverter extends BaseBpmnJsonConverter implements FormAwareConverter, FormKeyAwareConverter, DecisionTableAwareConverter, DecisionTableKeyAwareConverter {
 
     protected Map<String, String> formMap;
+
     protected Map<String, ModelInfo> formKeyMap;
+
     protected Map<String, String> decisionTableMap;
+
     protected Map<String, ModelInfo> decisionTableKeyMap;
 
-    public static void fillTypes(
-        Map<String, Class<? extends BaseBpmnJsonConverter>> convertersToBpmnMap,
-        Map<Class<? extends BaseElement>, Class<? extends BaseBpmnJsonConverter>> convertersToJsonMap
-    ) {
-        fillJsonTypes(convertersToBpmnMap);
-        fillBpmnTypes(convertersToJsonMap);
+    public static void fillTypes(Map<String, Class<? extends BaseBpmnJsonConverter>> convertersToBpmnMap, Map<Class<? extends BaseElement>, Class<? extends BaseBpmnJsonConverter>> convertersToJsonMap) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static void fillJsonTypes(Map<String, Class<? extends BaseBpmnJsonConverter>> convertersToBpmnMap) {
-        convertersToBpmnMap.put(STENCIL_EVENT_SUB_PROCESS, EventSubProcessJsonConverter.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public static void fillBpmnTypes(
-        Map<Class<? extends BaseElement>, Class<? extends BaseBpmnJsonConverter>> convertersToJsonMap
-    ) {
-        convertersToJsonMap.put(EventSubProcess.class, EventSubProcessJsonConverter.class);
+    public static void fillBpmnTypes(Map<Class<? extends BaseElement>, Class<? extends BaseBpmnJsonConverter>> convertersToJsonMap) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected String getStencilId(BaseElement baseElement) {
-        return STENCIL_EVENT_SUB_PROCESS;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void convertElementToJson(ObjectNode propertiesNode, BaseElement baseElement) {
-        SubProcess subProcess = (SubProcess) baseElement;
-        propertiesNode.put("activitytype", "Event-Sub-Process");
-        propertiesNode.put("subprocesstype", "Embedded");
-        ArrayNode subProcessShapesArrayNode = objectMapper.createArrayNode();
-        GraphicInfo graphicInfo = model.getGraphicInfo(subProcess.getId());
-        processor.processFlowElements(
-            subProcess,
-            model,
-            subProcessShapesArrayNode,
-            formKeyMap,
-            decisionTableKeyMap,
-            graphicInfo.getX(),
-            graphicInfo.getY()
-        );
-        flowElementNode.set("childShapes", subProcessShapesArrayNode);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    protected FlowElement convertJsonToElement(
-        JsonNode elementNode,
-        JsonNode modelNode,
-        Map<String, JsonNode> shapeMap
-    ) {
-        EventSubProcess subProcess = new EventSubProcess();
-        JsonNode childShapesArray = elementNode.get(EDITOR_CHILD_SHAPES);
-        processor.processJsonElements(
-            childShapesArray,
-            modelNode,
-            subProcess,
-            shapeMap,
-            formMap,
-            decisionTableMap,
-            model
-        );
-        return subProcess;
+    protected FlowElement convertJsonToElement(JsonNode elementNode, JsonNode modelNode, Map<String, JsonNode> shapeMap) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setFormMap(Map<String, String> formMap) {
-        this.formMap = formMap;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setFormKeyMap(Map<String, ModelInfo> formKeyMap) {
-        this.formKeyMap = formKeyMap;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setDecisionTableMap(Map<String, String> decisionTableMap) {
-        this.decisionTableMap = decisionTableMap;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setDecisionTableKeyMap(Map<String, ModelInfo> decisionTableKeyMap) {
-        this.decisionTableKeyMap = decisionTableKeyMap;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

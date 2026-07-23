@@ -35,17 +35,11 @@ public class NativeModelQueryImpl extends AbstractNativeQuery<NativeModelQuery, 
     }
 
     // results ////////////////////////////////////////////////////////////////
-
-    public List<Model> executeList(
-        CommandContext commandContext,
-        Map<String, Object> parameterMap,
-        int firstResult,
-        int maxResults
-    ) {
-        return commandContext.getModelEntityManager().findModelsByNativeQuery(parameterMap, firstResult, maxResults);
+    public List<Model> executeList(CommandContext commandContext, Map<String, Object> parameterMap, int firstResult, int maxResults) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public long executeCount(CommandContext commandContext, Map<String, Object> parameterMap) {
-        return commandContext.getModelEntityManager().findModelCountByNativeQuery(parameterMap);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

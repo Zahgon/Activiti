@@ -17,8 +17,6 @@ package org.activiti.engine.impl.bpmn.data;
 
 /**
  * Implementation of the BPMN 2.0 'itemDefinition'
- *
-
  */
 public class ItemDefinition {
 
@@ -42,30 +40,30 @@ public class ItemDefinition {
     }
 
     public ItemInstance createInstance() {
-        return new ItemInstance(this, this.structure.createInstance());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public StructureDefinition getStructureDefinition() {
-        return this.structure;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isCollection() {
-        return isCollection;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setCollection(boolean isCollection) {
-        this.isCollection = isCollection;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ItemKind getItemKind() {
-        return itemKind;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setItemKind(ItemKind itemKind) {
-        this.itemKind = itemKind;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getId() {
-        return this.id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

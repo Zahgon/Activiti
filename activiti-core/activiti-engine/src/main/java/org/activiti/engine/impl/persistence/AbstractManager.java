@@ -49,8 +49,6 @@ import org.activiti.engine.impl.persistence.entity.VariableInstanceEntityManager
 import org.activiti.engine.runtime.Clock;
 
 /**
-
-
  */
 public abstract class AbstractManager {
 
@@ -61,134 +59,132 @@ public abstract class AbstractManager {
     }
 
     // Command scoped
-
     protected CommandContext getCommandContext() {
-        return Context.getCommandContext();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected <T> T getSession(Class<T> sessionClass) {
-        return getCommandContext().getSession(sessionClass);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // Engine scoped
-
     protected ProcessEngineConfigurationImpl getProcessEngineConfiguration() {
-        return processEngineConfiguration;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected CommandExecutor getCommandExecutor() {
-        return getProcessEngineConfiguration().getCommandExecutor();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected Clock getClock() {
-        return getProcessEngineConfiguration().getClock();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected AsyncExecutor getAsyncExecutor() {
-        return getProcessEngineConfiguration().getAsyncExecutor();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected ActivitiEventDispatcher getEventDispatcher() {
-        return getProcessEngineConfiguration().getEventDispatcher();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected HistoryManager getHistoryManager() {
-        return getProcessEngineConfiguration().getHistoryManager();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected JobManager getJobManager() {
-        return getProcessEngineConfiguration().getJobManager();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected DeploymentEntityManager getDeploymentEntityManager() {
-        return getProcessEngineConfiguration().getDeploymentEntityManager();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected ResourceEntityManager getResourceEntityManager() {
-        return getProcessEngineConfiguration().getResourceEntityManager();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected ByteArrayEntityManager getByteArrayEntityManager() {
-        return getProcessEngineConfiguration().getByteArrayEntityManager();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected ProcessDefinitionEntityManager getProcessDefinitionEntityManager() {
-        return getProcessEngineConfiguration().getProcessDefinitionEntityManager();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected ProcessDefinitionInfoEntityManager getProcessDefinitionInfoEntityManager() {
-        return getProcessEngineConfiguration().getProcessDefinitionInfoEntityManager();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected ModelEntityManager getModelEntityManager() {
-        return getProcessEngineConfiguration().getModelEntityManager();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected ExecutionEntityManager getExecutionEntityManager() {
-        return getProcessEngineConfiguration().getExecutionEntityManager();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected TaskEntityManager getTaskEntityManager() {
-        return getProcessEngineConfiguration().getTaskEntityManager();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected IdentityLinkEntityManager getIdentityLinkEntityManager() {
-        return getProcessEngineConfiguration().getIdentityLinkEntityManager();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected EventSubscriptionEntityManager getEventSubscriptionEntityManager() {
-        return getProcessEngineConfiguration().getEventSubscriptionEntityManager();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected VariableInstanceEntityManager getVariableInstanceEntityManager() {
-        return getProcessEngineConfiguration().getVariableInstanceEntityManager();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected JobEntityManager getJobEntityManager() {
-        return getProcessEngineConfiguration().getJobEntityManager();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected TimerJobEntityManager getTimerJobEntityManager() {
-        return getProcessEngineConfiguration().getTimerJobEntityManager();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected SuspendedJobEntityManager getSuspendedJobEntityManager() {
-        return getProcessEngineConfiguration().getSuspendedJobEntityManager();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected DeadLetterJobEntityManager getDeadLetterJobEntityManager() {
-        return getProcessEngineConfiguration().getDeadLetterJobEntityManager();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected HistoricProcessInstanceEntityManager getHistoricProcessInstanceEntityManager() {
-        return getProcessEngineConfiguration().getHistoricProcessInstanceEntityManager();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected HistoricDetailEntityManager getHistoricDetailEntityManager() {
-        return getProcessEngineConfiguration().getHistoricDetailEntityManager();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected HistoricActivityInstanceEntityManager getHistoricActivityInstanceEntityManager() {
-        return getProcessEngineConfiguration().getHistoricActivityInstanceEntityManager();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected HistoricVariableInstanceEntityManager getHistoricVariableInstanceEntityManager() {
-        return getProcessEngineConfiguration().getHistoricVariableInstanceEntityManager();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected HistoricTaskInstanceEntityManager getHistoricTaskInstanceEntityManager() {
-        return getProcessEngineConfiguration().getHistoricTaskInstanceEntityManager();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected HistoricIdentityLinkEntityManager getHistoricIdentityLinkEntityManager() {
-        return getProcessEngineConfiguration().getHistoricIdentityLinkEntityManager();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected AttachmentEntityManager getAttachmentEntityManager() {
-        return getProcessEngineConfiguration().getAttachmentEntityManager();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected CommentEntityManager getCommentEntityManager() {
-        return getProcessEngineConfiguration().getCommentEntityManager();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

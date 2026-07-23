@@ -21,52 +21,50 @@ package org.activiti.bpmn.model;
 public class EventListener extends BaseElement {
 
     protected String events;
+
     protected String implementationType;
+
     protected String implementation;
+
     protected String entityType;
 
     public String getEvents() {
-        return events;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setEvents(String events) {
-        this.events = events;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getImplementationType() {
-        return implementationType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setImplementationType(String implementationType) {
-        this.implementationType = implementationType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getImplementation() {
-        return implementation;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setImplementation(String implementation) {
-        this.implementation = implementation;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setEntityType(String entityType) {
-        this.entityType = entityType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getEntityType() {
-        return entityType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public EventListener clone() {
-        EventListener clone = new EventListener();
-        clone.setValues(this);
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setValues(EventListener otherListener) {
-        setEvents(otherListener.getEvents());
-        setImplementation(otherListener.getImplementation());
-        setImplementationType(otherListener.getImplementationType());
-        setEntityType(otherListener.getEntityType());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

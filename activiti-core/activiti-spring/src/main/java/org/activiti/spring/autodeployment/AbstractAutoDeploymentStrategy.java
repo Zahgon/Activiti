@@ -53,76 +53,15 @@ public abstract class AbstractAutoDeploymentStrategy implements AutoDeploymentSt
 
     @Override
     public boolean handlesMode(final String mode) {
-        return StringUtils.equalsIgnoreCase(mode, getDeploymentMode());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Determines the name to be used for the provided resource.
-     *
-     * @param resource the resource to get the name for
-     * @return the name of the resource
-     */
     protected String determineResourceName(final Resource resource) {
-        String resourceName;
-
-        if (resource instanceof ContextResource) {
-            resourceName = ((ContextResource) resource).getPathWithinContext();
-        } else if (resource instanceof ByteArrayResource) {
-            resourceName = resource.getDescription();
-        } else {
-            try {
-                resourceName = resource.getFile().getAbsolutePath();
-            } catch (IOException e) {
-                resourceName = resource.getFilename();
-            }
-        }
-        return resourceName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected boolean validateModel(Resource resource, final RepositoryService repositoryService) {
-        String resourceName = determineResourceName(resource);
-
-        if (isProcessDefinitionResource(resourceName)) {
-            try {
-                BpmnXMLConverter converter = new BpmnXMLConverter();
-                BpmnModel bpmnModel = converter.convertToBpmnModel(
-                    new InputStreamSource(resource.getInputStream()),
-                    true,
-                    false
-                );
-                List<ValidationError> validationErrors = repositoryService.validateProcess(bpmnModel);
-                if (validationErrors != null && !validationErrors.isEmpty()) {
-                    StringBuilder warningBuilder = new StringBuilder();
-                    StringBuilder errorBuilder = new StringBuilder();
-
-                    for (ValidationError error : validationErrors) {
-                        if (error.isWarning()) {
-                            warningBuilder.append(error.toString());
-                            warningBuilder.append("\n");
-                        } else {
-                            errorBuilder.append(error.toString());
-                            errorBuilder.append("\n");
-                        }
-
-                        // Write out warnings (if any)
-                        if (warningBuilder.length() > 0) {
-                            LOGGER.warn(
-                                "Following warnings encountered during process validation: " + warningBuilder.toString()
-                            );
-                        }
-
-                        if (errorBuilder.length() > 0) {
-                            LOGGER.error("Errors while parsing:\n" + errorBuilder.toString());
-                            return false;
-                        }
-                    }
-                }
-            } catch (Exception e) {
-                LOGGER.error("Error parsing XML", e);
-                return false;
-            }
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private boolean isProcessDefinitionResource(String resource) {
@@ -130,11 +69,7 @@ public abstract class AbstractAutoDeploymentStrategy implements AutoDeploymentSt
     }
 
     protected DeploymentBuilder loadApplicationUpgradeContext(DeploymentBuilder deploymentBuilder) {
-        if (applicationUpgradeContextService != null) {
-            loadProjectManifest(deploymentBuilder);
-            loadEnforcedAppVersion(deploymentBuilder);
-        }
-        return deploymentBuilder;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void loadProjectManifest(DeploymentBuilder deploymentBuilder) {
@@ -142,9 +77,7 @@ public abstract class AbstractAutoDeploymentStrategy implements AutoDeploymentSt
             try {
                 deploymentBuilder.setProjectManifest(applicationUpgradeContextService.loadProjectManifest());
             } catch (IOException e) {
-                LOGGER.warn(
-                    "Manifest of application not found. Project release version will not be set for deployment."
-                );
+                LOGGER.warn("Manifest of application not found. Project release version will not be set for deployment.");
             }
         }
     }
@@ -152,10 +85,7 @@ public abstract class AbstractAutoDeploymentStrategy implements AutoDeploymentSt
     private void loadEnforcedAppVersion(DeploymentBuilder deploymentBuilder) {
         if (applicationUpgradeContextService.hasEnforcedAppVersion()) {
             deploymentBuilder.setEnforcedAppVersion(applicationUpgradeContextService.getEnforcedAppVersion());
-            LOGGER.warn(
-                "Enforced application version set to " +
-                applicationUpgradeContextService.getEnforcedAppVersion().toString()
-            );
+            LOGGER.warn("Enforced application version set to " + applicationUpgradeContextService.getEnforcedAppVersion().toString());
         } else {
             LOGGER.warn("Enforced application version not set.");
         }

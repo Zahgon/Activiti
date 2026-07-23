@@ -30,241 +30,177 @@ import org.slf4j.LoggerFactory;
 /**
  * An {@link AsyncExecutor} that has one {@link AsyncExecutor} per tenant.
  * So each tenant has its own acquiring threads and it's own threadpool for executing jobs.
- *
-
  */
 public class ExecutorPerTenantAsyncExecutor implements TenantAwareAsyncExecutor {
 
     private static final Logger logger = LoggerFactory.getLogger(ExecutorPerTenantAsyncExecutor.class);
 
     protected TenantInfoHolder tenantInfoHolder;
+
     protected TenantAwareAsyncExecutorFactory tenantAwareAyncExecutorFactory;
 
     protected Map<String, AsyncExecutor> tenantExecutors = new HashMap<String, AsyncExecutor>();
 
     protected ProcessEngineConfigurationImpl processEngineConfiguration;
+
     protected boolean active;
+
     protected boolean autoActivate;
 
     public ExecutorPerTenantAsyncExecutor(TenantInfoHolder tenantInfoHolder) {
         this(tenantInfoHolder, null);
     }
 
-    public ExecutorPerTenantAsyncExecutor(
-        TenantInfoHolder tenantInfoHolder,
-        TenantAwareAsyncExecutorFactory tenantAwareAyncExecutorFactory
-    ) {
+    public ExecutorPerTenantAsyncExecutor(TenantInfoHolder tenantInfoHolder, TenantAwareAsyncExecutorFactory tenantAwareAyncExecutorFactory) {
         this.tenantInfoHolder = tenantInfoHolder;
         this.tenantAwareAyncExecutorFactory = tenantAwareAyncExecutorFactory;
     }
 
     @Override
     public Set<String> getTenantIds() {
-        return tenantExecutors.keySet();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addTenantAsyncExecutor(String tenantId, boolean startExecutor) {
-        AsyncExecutor tenantExecutor = null;
-
-        if (tenantAwareAyncExecutorFactory == null) {
-            tenantExecutor = new DefaultAsyncJobExecutor();
-        } else {
-            tenantExecutor = tenantAwareAyncExecutorFactory.createAsyncExecutor(tenantId);
-        }
-
-        tenantExecutor.setProcessEngineConfiguration(processEngineConfiguration);
-
-        if (tenantExecutor instanceof DefaultAsyncJobExecutor) {
-            DefaultAsyncJobExecutor defaultAsyncJobExecutor = (DefaultAsyncJobExecutor) tenantExecutor;
-            defaultAsyncJobExecutor.setAsyncJobsDueRunnable(
-                new TenantAwareAcquireAsyncJobsDueRunnable(defaultAsyncJobExecutor, tenantInfoHolder, tenantId)
-            );
-            defaultAsyncJobExecutor.setTimerJobRunnable(
-                new TenantAwareAcquireTimerJobsRunnable(defaultAsyncJobExecutor, tenantInfoHolder, tenantId)
-            );
-            defaultAsyncJobExecutor.setExecuteAsyncRunnableFactory(
-                new TenantAwareExecuteAsyncRunnableFactory(tenantInfoHolder, tenantId)
-            );
-            defaultAsyncJobExecutor.setResetExpiredJobsRunnable(
-                new TenantAwareResetExpiredJobsRunnable(defaultAsyncJobExecutor, tenantInfoHolder, tenantId)
-            );
-        }
-
-        tenantExecutors.put(tenantId, tenantExecutor);
-
-        if (startExecutor) {
-            tenantExecutor.start();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void removeTenantAsyncExecutor(String tenantId) {
-        shutdownTenantExecutor(tenantId);
-        tenantExecutors.remove(tenantId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected AsyncExecutor determineAsyncExecutor() {
-        return tenantExecutors.get(tenantInfoHolder.getCurrentTenantId());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean executeAsyncJob(Job job) {
-        return determineAsyncExecutor().executeAsyncJob(job);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public JobManager getJobManager() {
-        // Should never be accessed on this class, should be accessed on the actual AsyncExecutor
-        throw new UnsupportedOperationException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setProcessEngineConfiguration(ProcessEngineConfigurationImpl processEngineConfiguration) {
-        this.processEngineConfiguration = processEngineConfiguration;
-        for (AsyncExecutor asyncExecutor : tenantExecutors.values()) {
-            asyncExecutor.setProcessEngineConfiguration(processEngineConfiguration);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ProcessEngineConfigurationImpl getProcessEngineConfiguration() {
-        throw new UnsupportedOperationException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isAutoActivate() {
-        return autoActivate;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setAutoActivate(boolean isAutoActivate) {
-        autoActivate = isAutoActivate;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isActive() {
-        return active;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void start() {
-        for (AsyncExecutor asyncExecutor : tenantExecutors.values()) {
-            asyncExecutor.start();
-        }
-        active = true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public synchronized void shutdown() {
-        for (String tenantId : tenantExecutors.keySet()) {
-            shutdownTenantExecutor(tenantId);
-        }
-        active = false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void shutdownTenantExecutor(String tenantId) {
-        logger.info("Shutting down async executor for tenant " + tenantId);
-        tenantExecutors.get(tenantId).shutdown();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getLockOwner() {
-        return determineAsyncExecutor().getLockOwner();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getTimerLockTimeInMillis() {
-        return determineAsyncExecutor().getTimerLockTimeInMillis();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setTimerLockTimeInMillis(int lockTimeInMillis) {
-        for (AsyncExecutor asyncExecutor : tenantExecutors.values()) {
-            asyncExecutor.setTimerLockTimeInMillis(lockTimeInMillis);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getAsyncJobLockTimeInMillis() {
-        return determineAsyncExecutor().getAsyncJobLockTimeInMillis();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setAsyncJobLockTimeInMillis(int lockTimeInMillis) {
-        for (AsyncExecutor asyncExecutor : tenantExecutors.values()) {
-            asyncExecutor.setAsyncJobLockTimeInMillis(lockTimeInMillis);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getDefaultTimerJobAcquireWaitTimeInMillis() {
-        return determineAsyncExecutor().getDefaultTimerJobAcquireWaitTimeInMillis();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDefaultTimerJobAcquireWaitTimeInMillis(int waitTimeInMillis) {
-        for (AsyncExecutor asyncExecutor : tenantExecutors.values()) {
-            asyncExecutor.setDefaultTimerJobAcquireWaitTimeInMillis(waitTimeInMillis);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getDefaultAsyncJobAcquireWaitTimeInMillis() {
-        return determineAsyncExecutor().getDefaultAsyncJobAcquireWaitTimeInMillis();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDefaultAsyncJobAcquireWaitTimeInMillis(int waitTimeInMillis) {
-        for (AsyncExecutor asyncExecutor : tenantExecutors.values()) {
-            asyncExecutor.setDefaultAsyncJobAcquireWaitTimeInMillis(waitTimeInMillis);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getDefaultQueueSizeFullWaitTimeInMillis() {
-        return determineAsyncExecutor().getDefaultQueueSizeFullWaitTimeInMillis();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDefaultQueueSizeFullWaitTimeInMillis(int defaultQueueSizeFullWaitTimeInMillis) {
-        for (AsyncExecutor asyncExecutor : tenantExecutors.values()) {
-            asyncExecutor.setDefaultQueueSizeFullWaitTimeInMillis(defaultQueueSizeFullWaitTimeInMillis);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getMaxAsyncJobsDuePerAcquisition() {
-        return determineAsyncExecutor().getMaxAsyncJobsDuePerAcquisition();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setMaxAsyncJobsDuePerAcquisition(int maxJobs) {
-        for (AsyncExecutor asyncExecutor : tenantExecutors.values()) {
-            asyncExecutor.setMaxAsyncJobsDuePerAcquisition(maxJobs);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getMaxTimerJobsPerAcquisition() {
-        return determineAsyncExecutor().getMaxTimerJobsPerAcquisition();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setMaxTimerJobsPerAcquisition(int maxJobs) {
-        for (AsyncExecutor asyncExecutor : tenantExecutors.values()) {
-            asyncExecutor.setMaxTimerJobsPerAcquisition(maxJobs);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getRetryWaitTimeInMillis() {
-        return determineAsyncExecutor().getRetryWaitTimeInMillis();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setRetryWaitTimeInMillis(int retryWaitTimeInMillis) {
-        for (AsyncExecutor asyncExecutor : tenantExecutors.values()) {
-            asyncExecutor.setRetryWaitTimeInMillis(retryWaitTimeInMillis);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getResetExpiredJobsInterval() {
-        return determineAsyncExecutor().getResetExpiredJobsInterval();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setResetExpiredJobsInterval(int resetExpiredJobsInterval) {
-        for (AsyncExecutor asyncExecutor : tenantExecutors.values()) {
-            asyncExecutor.setResetExpiredJobsInterval(resetExpiredJobsInterval);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getResetExpiredJobsPageSize() {
-        return determineAsyncExecutor().getResetExpiredJobsPageSize();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setResetExpiredJobsPageSize(int resetExpiredJobsPageSize) {
-        for (AsyncExecutor asyncExecutor : tenantExecutors.values()) {
-            asyncExecutor.setResetExpiredJobsPageSize(resetExpiredJobsPageSize);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

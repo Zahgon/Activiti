@@ -20,24 +20,20 @@ import java.util.UUID;
 import org.activiti.api.process.model.builders.ProcessPayloadBuilder;
 import org.activiti.api.process.model.payloads.GetProcessInstancesPayload;
 
-public class SecurityPoliciesProcessInstanceRestrictionApplier
-    implements SecurityPoliciesRestrictionApplier<GetProcessInstancesPayload> {
+public class SecurityPoliciesProcessInstanceRestrictionApplier implements SecurityPoliciesRestrictionApplier<GetProcessInstancesPayload> {
 
     @Override
     public GetProcessInstancesPayload restrictToKeys(Set<String> keys) {
-        return ProcessPayloadBuilder.processInstances().withProcessDefinitionKeys(keys).build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public GetProcessInstancesPayload denyAll() {
-        //user should not see anything so give unsatisfiable condition
-        return ProcessPayloadBuilder.processInstances()
-            .withProcessDefinitionKey("missing-" + UUID.randomUUID().toString())
-            .build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public GetProcessInstancesPayload allowAll() {
-        return ProcessPayloadBuilder.processInstances().build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

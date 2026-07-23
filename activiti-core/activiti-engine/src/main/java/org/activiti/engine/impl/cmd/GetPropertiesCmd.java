@@ -24,7 +24,6 @@ import org.activiti.engine.impl.interceptor.CommandContext;
 import org.activiti.engine.impl.persistence.entity.PropertyEntity;
 
 /**
-
  */
 public class GetPropertiesCmd implements Command<Map<String, String>>, Serializable {
 
@@ -32,12 +31,6 @@ public class GetPropertiesCmd implements Command<Map<String, String>>, Serializa
 
     @SuppressWarnings("unchecked")
     public Map<String, String> execute(CommandContext commandContext) {
-        List<PropertyEntity> propertyEntities = commandContext.getPropertyEntityManager().findAll();
-
-        Map<String, String> properties = new HashMap<String, String>();
-        for (PropertyEntity propertyEntity : propertyEntities) {
-            properties.put(propertyEntity.getName(), propertyEntity.getValue());
-        }
-        return properties;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

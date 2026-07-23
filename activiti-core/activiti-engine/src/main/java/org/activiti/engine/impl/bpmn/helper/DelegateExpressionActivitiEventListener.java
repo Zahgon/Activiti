@@ -26,12 +26,11 @@ import org.activiti.engine.impl.el.NoExecutionVariableScope;
  * An {@link ActivitiEventListener} implementation which resolves an expression to a delegate {@link ActivitiEventListener} instance and uses this for event notification. <br>
  * <br>
  * In case an entityClass was passed in the constructor, only events that are {@link ActivitiEntityEvent}'s that target an entity of the given type, are dispatched to the delegate.
- *
-
  */
 public class DelegateExpressionActivitiEventListener extends BaseDelegateEventListener {
 
     protected Expression expression;
+
     protected boolean failOnException = false;
 
     public DelegateExpressionActivitiEventListener(Expression expression, Class<?> entityClass) {
@@ -41,35 +40,11 @@ public class DelegateExpressionActivitiEventListener extends BaseDelegateEventLi
 
     @Override
     public void onEvent(ActivitiEvent event) {
-        if (isValidEvent(event)) {
-            Object delegate = DelegateExpressionUtil.resolveDelegateExpression(
-                expression,
-                new NoExecutionVariableScope()
-            );
-            if (delegate instanceof ActivitiEventListener) {
-                // Cache result of isFailOnException() from delegate-instance
-                // until next event is received. This prevents us from having to resolve
-                // the expression twice when an error occurs.
-                failOnException = ((ActivitiEventListener) delegate).isFailOnException();
-
-                // Call the delegate
-                ((ActivitiEventListener) delegate).onEvent(event);
-            } else {
-                // Force failing, since the exception we're about to throw
-                // cannot be ignored, because it did not originate from the listener itself
-                failOnException = true;
-                throw new ActivitiIllegalArgumentException(
-                    "Delegate expression " +
-                    expression +
-                    " did not resolve to an implementation of " +
-                    ActivitiEventListener.class.getName()
-                );
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isFailOnException() {
-        return failOnException;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

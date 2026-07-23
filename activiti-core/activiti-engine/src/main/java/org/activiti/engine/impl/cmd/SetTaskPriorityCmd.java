@@ -19,7 +19,6 @@ import org.activiti.engine.impl.interceptor.CommandContext;
 import org.activiti.engine.impl.persistence.entity.TaskEntity;
 
 /**
-
  */
 public class SetTaskPriorityCmd extends NeedsActiveTaskCmd<Void> {
 
@@ -33,9 +32,6 @@ public class SetTaskPriorityCmd extends NeedsActiveTaskCmd<Void> {
     }
 
     protected Void execute(CommandContext commandContext, TaskEntity task) {
-        task.setPriority(priority);
-        commandContext.getHistoryManager().recordTaskPriorityChange(task.getId(), task.getPriority());
-        commandContext.getTaskEntityManager().update(task);
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

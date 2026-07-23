@@ -33,14 +33,11 @@ public class NoneAutoDeploymentStrategy extends AbstractAutoDeploymentStrategy {
 
     @Override
     protected String getDeploymentMode() {
-        return DEPLOYMENT_MODE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void deployResources(String deploymentNameHint, Resource[] resources, RepositoryService repositoryService) {
-        LOGGER.info(
-            "Auto-deployment strategy is set to 'none'. No resources will be deployed for deployment '{}'.",
-            deploymentNameHint
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

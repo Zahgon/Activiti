@@ -31,16 +31,7 @@ public class JsonMessagePayloadMappingProviderFactory implements MessagePayloadM
     }
 
     @Override
-    public MessagePayloadMappingProvider create(
-        Event bpmnEvent,
-        MessageEventDefinition messageEventDefinition,
-        ExpressionManager expressionManager
-    ) {
-        return new JsonMessagePayloadMappingProvider(
-            bpmnEvent,
-            messageEventDefinition,
-            expressionManager,
-            variablesCalculator
-        );
+    public MessagePayloadMappingProvider create(Event bpmnEvent, MessageEventDefinition messageEventDefinition, ExpressionManager expressionManager) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

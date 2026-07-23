@@ -24,6 +24,6 @@ public class LocalDateTimeToStringConverter implements Converter<LocalDateTime, 
 
     @Override
     public String convert(LocalDateTime source) {
-        return source.format(DateTimeFormatter.ISO_DATE_TIME);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

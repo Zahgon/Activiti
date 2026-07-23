@@ -26,13 +26,13 @@ import org.activiti.engine.impl.persistence.deploy.ProcessDefinitionInfoCacheObj
 import org.activiti.engine.repository.ProcessDefinition;
 
 /**
-
  */
 public class GetProcessDefinitionInfoCmd implements Command<ObjectNode>, Serializable {
 
     private static final long serialVersionUID = 1L;
 
     protected String processDefinitionId;
+
     protected ProcessDefinition processDefinition;
 
     public GetProcessDefinitionInfoCmd(String processDefinitionId) {
@@ -45,35 +45,14 @@ public class GetProcessDefinitionInfoCmd implements Command<ObjectNode>, Seriali
     }
 
     public ObjectNode execute(CommandContext commandContext) {
-        if (processDefinitionId == null) {
-            throw new ActivitiIllegalArgumentException("process definition id is null");
-        }
-
-        DeploymentManager deploymentManager = commandContext.getProcessEngineConfiguration().getDeploymentManager();
-        // make sure the process definition is in the cache
-        var processDefinition = resolveProcessDefinition(deploymentManager);
-
-        return executeInternal(deploymentManager, commandContext, processDefinition);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected ProcessDefinition resolveProcessDefinition(DeploymentManager deploymentManager) {
-        return Optional.ofNullable(processDefinition).orElseGet(() ->
-            deploymentManager.findDeployedProcessDefinitionById(processDefinitionId)
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    protected ObjectNode executeInternal(
-        DeploymentManager deploymentManager,
-        CommandContext commandContext,
-        ProcessDefinition processDefinition
-    ) {
-        ObjectNode resultNode = null;
-        ProcessDefinitionInfoCacheObject definitionInfoCacheObject = deploymentManager
-            .getProcessDefinitionInfoCache()
-            .get(processDefinitionId);
-        if (definitionInfoCacheObject != null) {
-            resultNode = definitionInfoCacheObject.getInfoNode();
-        }
-        return resultNode;
+    protected ObjectNode executeInternal(DeploymentManager deploymentManager, CommandContext commandContext, ProcessDefinition processDefinition) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

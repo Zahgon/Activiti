@@ -20,71 +20,46 @@ import org.activiti.engine.impl.persistence.entity.data.DataManager;
 import org.activiti.engine.impl.persistence.entity.data.ProcessDefinitionInfoDataManager;
 
 /**
-
  */
-public class ProcessDefinitionInfoEntityManagerImpl
-    extends AbstractEntityManager<ProcessDefinitionInfoEntity>
-    implements ProcessDefinitionInfoEntityManager {
+public class ProcessDefinitionInfoEntityManagerImpl extends AbstractEntityManager<ProcessDefinitionInfoEntity> implements ProcessDefinitionInfoEntityManager {
 
     protected ProcessDefinitionInfoDataManager processDefinitionInfoDataManager;
 
-    public ProcessDefinitionInfoEntityManagerImpl(
-        ProcessEngineConfigurationImpl processEngineConfiguration,
-        ProcessDefinitionInfoDataManager processDefinitionInfoDataManager
-    ) {
+    public ProcessDefinitionInfoEntityManagerImpl(ProcessEngineConfigurationImpl processEngineConfiguration, ProcessDefinitionInfoDataManager processDefinitionInfoDataManager) {
         super(processEngineConfiguration);
         this.processDefinitionInfoDataManager = processDefinitionInfoDataManager;
     }
 
     @Override
     protected DataManager<ProcessDefinitionInfoEntity> getDataManager() {
-        return processDefinitionInfoDataManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void insertProcessDefinitionInfo(ProcessDefinitionInfoEntity processDefinitionInfo) {
-        insert(processDefinitionInfo);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void updateProcessDefinitionInfo(ProcessDefinitionInfoEntity updatedProcessDefinitionInfo) {
-        update(updatedProcessDefinitionInfo, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void deleteProcessDefinitionInfo(String processDefinitionId) {
-        ProcessDefinitionInfoEntity processDefinitionInfo = findProcessDefinitionInfoByProcessDefinitionId(
-            processDefinitionId
-        );
-        if (processDefinitionInfo != null) {
-            delete(processDefinitionInfo);
-            deleteInfoJson(processDefinitionInfo);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void updateInfoJson(String id, byte[] json) {
-        ProcessDefinitionInfoEntity processDefinitionInfo = findById(id);
-        if (processDefinitionInfo != null) {
-            ByteArrayRef ref = new ByteArrayRef(processDefinitionInfo.getInfoJsonId());
-            ref.setValue("json", json);
-
-            if (processDefinitionInfo.getInfoJsonId() == null) {
-                processDefinitionInfo.setInfoJsonId(ref.getId());
-                updateProcessDefinitionInfo(processDefinitionInfo);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void deleteInfoJson(ProcessDefinitionInfoEntity processDefinitionInfo) {
-        if (processDefinitionInfo.getInfoJsonId() != null) {
-            ByteArrayRef ref = new ByteArrayRef(processDefinitionInfo.getInfoJsonId());
-            ref.delete();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessDefinitionInfoEntity findProcessDefinitionInfoByProcessDefinitionId(String processDefinitionId) {
-        return processDefinitionInfoDataManager.findProcessDefinitionInfoByProcessDefinitionId(processDefinitionId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public byte[] findInfoJsonById(String infoJsonId) {
-        ByteArrayRef ref = new ByteArrayRef(infoJsonId);
-        return ref.getBytes();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

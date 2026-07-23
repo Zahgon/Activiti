@@ -16,7 +16,6 @@
 package org.activiti.runtime.api.impl;
 
 import static java.util.Collections.emptyMap;
-
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ArrayNode;
@@ -61,78 +60,27 @@ public class ExtensionsVariablesMappingProvider implements VariablesCalculator {
 
     public static final String JSON_PATCH_MAPPING_ERROR = "Invalid jsonPatch variable mapping";
 
-    public ExtensionsVariablesMappingProvider(
-        ProcessExtensionService processExtensionService,
-        ExpressionResolver expressionResolver,
-        VariableParsingService variableParsingService
-    ) {
+    public ExtensionsVariablesMappingProvider(ProcessExtensionService processExtensionService, ExpressionResolver expressionResolver, VariableParsingService variableParsingService) {
         this.processExtensionService = processExtensionService;
         this.expressionResolver = expressionResolver;
         this.variableParsingService = variableParsingService;
     }
 
-    protected Optional<Object> calculateMappedValue(
-        Mapping inputMapping,
-        DelegateExecution execution,
-        Extension extensions
-    ) {
-        if (inputMapping != null) {
-            if (Mapping.SourceMappingType.VALUE.equals(inputMapping.getType())) {
-                return Optional.of(inputMapping.getValue());
-            }
-
-            if (Mapping.SourceMappingType.VARIABLE.equals(inputMapping.getType())) {
-                String name = inputMapping.getValue().toString();
-
-                if (isTargetProcessVariableDefined(extensions, execution, name)) {
-                    return Optional.ofNullable(execution.getVariable(name));
-                }
-            }
-        }
-        return Optional.empty();
+    protected Optional<Object> calculateMappedValue(Mapping inputMapping, DelegateExecution execution, Extension extensions) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Map<String, Object> calculateInputVariables(DelegateExecution execution) {
-        Extension extensions = processExtensionService.getExtensionsForId(execution.getProcessDefinitionId());
-
-        Map<String, Object> constants = calculateConstants(execution, extensions);
-
-        if (!extensions.hasMapping(execution.getCurrentActivityId())) {
-            return constants;
-        }
-
-        if (extensions.shouldMapAllInputs(execution.getCurrentActivityId())) {
-            Map<String, Object> variables = new HashMap<>(constants);
-            variables.putAll(execution.getVariables());
-            return variables;
-        }
-
-        Map<String, Object> inboundVariables = calculateInputVariables(execution, extensions);
-        inboundVariables = expressionResolver.resolveExpressionsMap(
-            new VariableScopeExpressionEvaluator(execution),
-            inboundVariables
-        );
-        inboundVariables.putAll(constants);
-        return inboundVariables;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isMappingEphemeral(DelegateExecution execution) {
-        String processDefinitionId = execution.getProcessDefinitionId();
-        String activityId = execution.getCurrentActivityId();
-
-        return Optional.ofNullable(processExtensionService.getExtensionsForId(processDefinitionId))
-            .map(Extension::getMappings)
-            .map(mappings -> mappings.get(activityId))
-            .map(ProcessVariablesMapping::isEphemeral)
-            .orElse(false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Map<String, Object> calculateConstants(DelegateExecution execution, Extension extensions) {
         Map<String, Object> constants = new HashMap<>();
-
-        ProcessConstantsMapping processConstantsMapping = extensions.getConstantForFlowElement(
-            execution.getCurrentActivityId()
-        );
+        ProcessConstantsMapping processConstantsMapping = extensions.getConstantForFlowElement(execution.getCurrentActivityId());
         for (Map.Entry<String, ConstantDefinition> mapping : processConstantsMapping.entrySet()) {
             constants.put(mapping.getKey(), mapping.getValue().getValue());
         }
@@ -141,11 +89,7 @@ public class ExtensionsVariablesMappingProvider implements VariablesCalculator {
 
     private Map<String, Object> calculateInputVariables(DelegateExecution execution, Extension extensions) {
         Map<String, Object> inboundVariables = new HashMap<>();
-
-        ProcessVariablesMapping processVariablesMapping = extensions.getMappingForFlowElement(
-            execution.getCurrentActivityId()
-        );
-
+        ProcessVariablesMapping processVariablesMapping = extensions.getMappingForFlowElement(execution.getCurrentActivityId());
         Map<String, Mapping> inputMappings = processVariablesMapping.getInputs();
         for (Map.Entry<String, Mapping> mapping : inputMappings.entrySet()) {
             Optional<Object> mappedValue = calculateMappedValue(mapping.getValue(), execution, extensions);
@@ -154,18 +98,12 @@ public class ExtensionsVariablesMappingProvider implements VariablesCalculator {
         return inboundVariables;
     }
 
-    private Optional<Object> calculateOutPutMappedValue(
-        Map.Entry<String, Mapping> mappingEntry,
-        Map<String, Object> currentContextVariables,
-        DelegateExecution execution,
-        Extension extensions
-    ) {
+    private Optional<Object> calculateOutPutMappedValue(Map.Entry<String, Mapping> mappingEntry, Map<String, Object> currentContextVariables, DelegateExecution execution, Extension extensions) {
         Mapping mapping = mappingEntry.getValue();
         if (mapping == null || mapping.getType() == null) {
             return Optional.empty();
         }
-
-        switch (mapping.getType()) {
+        switch(mapping.getType()) {
             case VALUE:
                 return Optional.of(mapping.getValue());
             case JSONPATCH:
@@ -179,18 +117,9 @@ public class ExtensionsVariablesMappingProvider implements VariablesCalculator {
         }
     }
 
-    private Optional<Object> resolvePatchMapping(
-        String outputVariableName,
-        Object changesToApply,
-        DelegateExecution execution,
-        Extension extensions
-    ) {
+    private Optional<Object> resolvePatchMapping(String outputVariableName, Object changesToApply, DelegateExecution execution, Extension extensions) {
         Object executionVariableValue = execution != null ? execution.getVariable(outputVariableName) : null;
-        Object processVariableCurrentValue = calculateProcessVariableCurrentValue(
-            executionVariableValue,
-            extensions.getPropertyByName(outputVariableName)
-        );
-
+        Object processVariableCurrentValue = calculateProcessVariableCurrentValue(executionVariableValue, extensions.getPropertyByName(outputVariableName));
         try {
             JsonNode oldNode;
             if (isObjectVariable(processVariableCurrentValue)) {
@@ -198,22 +127,13 @@ public class ExtensionsVariablesMappingProvider implements VariablesCalculator {
             } else {
                 oldNode = objectMapper.createObjectNode();
             }
-
             JsonNode patchNode = objectMapper.convertValue(changesToApply, JsonNode.class);
-
             replaceVariablesInJsonPath(patchNode, execution, extensions);
             initializePath(oldNode, patchNode);
-
             JsonNode patchedNode = JsonPatch.apply(patchNode, oldNode);
-
             return Optional.ofNullable(objectMapper.treeToValue(patchedNode, Object.class));
         } catch (Exception e) {
-            LOGGER.error(
-                "Error patching variable. Changes to apply: {}, Process variable current value: {}",
-                changesToApply,
-                processVariableCurrentValue,
-                e
-            );
+            LOGGER.error("Error patching variable. Changes to apply: {}, Process variable current value: {}", changesToApply, processVariableCurrentValue, e);
             throw new ActivitiIllegalArgumentException(JSON_PATCH_MAPPING_ERROR, e);
         }
     }
@@ -227,7 +147,6 @@ public class ExtensionsVariablesMappingProvider implements VariablesCalculator {
             if (patch.has("path")) {
                 String path = patch.get("path").asText();
                 String updatedPath = resolvePath(path, execution, extensions);
-
                 // Only update if there was a variable in the path
                 if (!path.equals(updatedPath) && patch instanceof ObjectNode) {
                     ((ObjectNode) patch).put("path", updatedPath);
@@ -239,74 +158,49 @@ public class ExtensionsVariablesMappingProvider implements VariablesCalculator {
     private String resolvePath(String path, DelegateExecution execution, Extension extensions) {
         Matcher matcher = VARIABLE_PATTERN.matcher(path);
         StringBuilder updatedPath = new StringBuilder();
-
         while (matcher.find()) {
-            String variableName = matcher.group(1); // Extract variable name without `${..}`
+            // Extract variable name without `${..}`
+            String variableName = matcher.group(1);
             String replacedValue = replacePathVariables(variableName, execution, extensions);
             matcher.appendReplacement(updatedPath, "/" + replacedValue);
         }
-
         matcher.appendTail(updatedPath);
         return updatedPath.toString();
     }
 
     private String replacePathVariables(String variableName, DelegateExecution execution, Extension extensions) {
         if (!isTargetProcessVariableDefined(extensions, execution, variableName)) {
-            throw new ActivitiIllegalArgumentException(
-                String.format(
-                    "Path variable $%s used in JsonPatch mapping is not defined for the current process",
-                    variableName
-                )
-            );
+            throw new ActivitiIllegalArgumentException(String.format("Path variable $%s used in JsonPatch mapping is not defined for the current process", variableName));
         }
-
         VariableInstance variableInstance = execution != null ? execution.getVariableInstance(variableName) : null;
         if (variableInstance != null) {
-            return replaceVariableIfSupported(
-                variableInstance.getValue(),
-                variableInstance.getTypeName(),
-                variableName
-            );
+            return replaceVariableIfSupported(variableInstance.getValue(), variableInstance.getTypeName(), variableName);
         }
-
         VariableDefinition propertyObj = extensions.getPropertyByName(variableName);
         return replaceVariableIfSupported(propertyObj.getValue(), propertyObj.getType(), variableName);
     }
 
     private String replaceVariableIfSupported(Object value, String type, String originalProperty) {
         if (value == null || StringUtils.isBlank(value.toString())) {
-            throw new ActivitiIllegalArgumentException(
-                String.format("Path variable $%s used in JsonPatch mapping should not be empty", originalProperty)
-            );
+            throw new ActivitiIllegalArgumentException(String.format("Path variable $%s used in JsonPatch mapping should not be empty", originalProperty));
         }
-
         String typeLowerCase = type.toLowerCase();
         if ("string".equals(typeLowerCase) || "integer".equals(typeLowerCase)) {
             return value.toString();
         }
-
-        throw new ActivitiIllegalArgumentException(
-            String.format(
-                "Variable %s of type '%s' is not allowed in JsonPatch mapping. Only string and integer types are allowed",
-                originalProperty,
-                type
-            )
-        );
+        throw new ActivitiIllegalArgumentException(String.format("Variable %s of type '%s' is not allowed in JsonPatch mapping. Only string and integer types are allowed", originalProperty, type));
     }
 
     private void initializePath(JsonNode oldNode, JsonNode patchNode) {
         for (JsonNode patch : patchNode) {
             String path = patch.get("path").asText();
             String[] properties = path.split("/");
-
             JsonNode currentNode = oldNode;
-
             for (int i = 1; i < properties.length; i++) {
                 String property = properties[i];
-                if(isArrayElementPath(i, properties, property)) {
+                if (isArrayElementPath(i, properties, property)) {
                     prepareArrayElementForReplace((ObjectNode) patch, currentNode, property);
-                }
-                else if (isArrayProperty(currentNode, property)) {
+                } else if (isArrayProperty(currentNode, property)) {
                     currentNode = handleArrayPath(property, currentNode);
                 } else {
                     if (!currentNode.has(property) || !currentNode.get(property).isObject()) {
@@ -319,10 +213,7 @@ public class ExtensionsVariablesMappingProvider implements VariablesCalculator {
     }
 
     private boolean isArrayProperty(JsonNode node, String property) {
-        return (
-            node.isArray() ||
-            ((!node.isEmpty() && (node.has(property) && node.get(property).isArray())) || property.matches("\\d+"))
-        );
+        return (node.isArray() || ((!node.isEmpty() && (node.has(property) && node.get(property).isArray())) || property.matches("\\d+")));
     }
 
     private void prepareArrayElementForReplace(ObjectNode patch, JsonNode currentNode, String property) {
@@ -346,133 +237,56 @@ public class ExtensionsVariablesMappingProvider implements VariablesCalculator {
         }
         int index = Integer.parseInt(property);
         ArrayNode arrayNode = (ArrayNode) currentNode;
-
         while (arrayNode.size() <= index) {
             arrayNode.add(objectMapper.createObjectNode());
         }
-
         return arrayNode.get(index);
     }
 
-    public Map<String, Object> calculateOutPutVariables(
-        MappingExecutionContext mappingExecutionContext,
-        Map<String, Object> availableVariables
-    ) {
-        Extension extensions = processExtensionService.getExtensionsForId(
-            mappingExecutionContext.getProcessDefinitionId()
-        );
-
-        if (!extensions.hasMapping(mappingExecutionContext.getActivityId())) {
-            return emptyMap();
-        }
-
-        if (expressionResolver.containsExpression(availableVariables)) {
-            throw new ActivitiIllegalArgumentException(
-                "Expressions are not allowed as variable values in the output mapping"
-            );
-        }
-
-        if (extensions.shouldMapAllOutputs(mappingExecutionContext.getActivityId())) {
-            return (availableVariables != null ? new HashMap<>(availableVariables) : emptyMap());
-        }
-
-        return calculateOutPutVariables(mappingExecutionContext, extensions, availableVariables);
+    public Map<String, Object> calculateOutPutVariables(MappingExecutionContext mappingExecutionContext, Map<String, Object> availableVariables) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private Map<String, Object> calculateOutPutVariables(
-        MappingExecutionContext mappingExecutionContext,
-        Extension extensions,
-        Map<String, Object> availableVariables
-    ) {
+    private Map<String, Object> calculateOutPutVariables(MappingExecutionContext mappingExecutionContext, Extension extensions, Map<String, Object> availableVariables) {
         Map<String, Object> outboundVariables = new HashMap<>();
-        ProcessVariablesMapping processVariablesMapping = extensions.getMappingForFlowElement(
-            mappingExecutionContext.getActivityId()
-        );
+        ProcessVariablesMapping processVariablesMapping = extensions.getMappingForFlowElement(mappingExecutionContext.getActivityId());
         Map<String, Mapping> outputMappings = processVariablesMapping.getOutputs();
         DelegateExecution execution = mappingExecutionContext.getExecution();
-
         for (Map.Entry<String, Mapping> mappingEntry : outputMappings.entrySet()) {
             String name = mappingEntry.getKey();
-
             if (isTargetProcessVariableDefined(extensions, execution, name)) {
                 calculateOutPutMappedValue(mappingEntry, availableVariables, execution, extensions).ifPresent(value -> {
-                        extensions
-                            .getProperties()
-                            .values()
-                            .stream()
-                            .filter(v -> v.getName().equals(name))
-                            .findAny()
-                            .ifPresentOrElse(
-                                v ->
-                                    outboundVariables.put(
-                                        name,
-                                        variableParsingService.parse(new VariableDefinition(v.getType(), value))
-                                    ),
-                                () -> outboundVariables.put(name, value)
-                            );
-                    });
+                    extensions.getProperties().values().stream().filter(v -> v.getName().equals(name)).findAny().ifPresentOrElse(v -> outboundVariables.put(name, variableParsingService.parse(new VariableDefinition(v.getType(), value))), () -> outboundVariables.put(name, value));
+                });
             }
         }
-
         return resolveExpressions(mappingExecutionContext, availableVariables, outboundVariables);
     }
 
-    private Object calculateProcessVariableCurrentValue(
-        Object executionVariableValue,
-        VariableDefinition propertyVariableDefinition
-    ) {
-        return !isProcessVariableNull(executionVariableValue)
-            ? executionVariableValue
-            : propertyVariableDefinition.getValue();
+    private Object calculateProcessVariableCurrentValue(Object executionVariableValue, VariableDefinition propertyVariableDefinition) {
+        return !isProcessVariableNull(executionVariableValue) ? executionVariableValue : propertyVariableDefinition.getValue();
     }
 
     private boolean isProcessVariableNull(Object variable) {
         return variable == null || NullNode.getInstance().equals(variable);
     }
 
-    private Map<String, Object> resolveExpressions(
-        MappingExecutionContext mappingExecutionContext,
-        Map<String, Object> availableVariables,
-        Map<String, Object> outboundVariables
-    ) {
+    private Map<String, Object> resolveExpressions(MappingExecutionContext mappingExecutionContext, Map<String, Object> availableVariables, Map<String, Object> outboundVariables) {
         if (mappingExecutionContext.hasExecution()) {
             return resolveExecutionExpressions(mappingExecutionContext, availableVariables, outboundVariables);
         } else {
-            return expressionResolver.resolveExpressionsMap(
-                new SimpleMapExpressionEvaluator(availableVariables),
-                outboundVariables
-            );
+            return expressionResolver.resolveExpressionsMap(new SimpleMapExpressionEvaluator(availableVariables), outboundVariables);
         }
     }
 
-    private Map<String, Object> resolveExecutionExpressions(
-        MappingExecutionContext mappingExecutionContext,
-        Map<String, Object> availableVariables,
-        Map<String, Object> outboundVariables
-    ) {
+    private Map<String, Object> resolveExecutionExpressions(MappingExecutionContext mappingExecutionContext, Map<String, Object> availableVariables, Map<String, Object> outboundVariables) {
         if (availableVariables != null && !availableVariables.isEmpty()) {
-            return expressionResolver.resolveExpressionsMap(
-                new CompositeVariableExpressionEvaluator(
-                    new SimpleMapExpressionEvaluator(availableVariables),
-                    new VariableScopeExpressionEvaluator(mappingExecutionContext.getExecution())
-                ),
-                outboundVariables
-            );
+            return expressionResolver.resolveExpressionsMap(new CompositeVariableExpressionEvaluator(new SimpleMapExpressionEvaluator(availableVariables), new VariableScopeExpressionEvaluator(mappingExecutionContext.getExecution())), outboundVariables);
         }
-        return expressionResolver.resolveExpressionsMap(
-            new VariableScopeExpressionEvaluator(mappingExecutionContext.getExecution()),
-            outboundVariables
-        );
+        return expressionResolver.resolveExpressionsMap(new VariableScopeExpressionEvaluator(mappingExecutionContext.getExecution()), outboundVariables);
     }
 
-    private boolean isTargetProcessVariableDefined(
-        Extension extensions,
-        DelegateExecution execution,
-        String variableName
-    ) {
-        return (
-            extensions.getPropertyByName(variableName) != null ||
-            (execution != null && execution.getVariable(variableName) != null)
-        );
+    private boolean isTargetProcessVariableDefined(Extension extensions, DelegateExecution execution, String variableName) {
+        return (extensions.getPropertyByName(variableName) != null || (execution != null && execution.getVariable(variableName) != null));
     }
 }

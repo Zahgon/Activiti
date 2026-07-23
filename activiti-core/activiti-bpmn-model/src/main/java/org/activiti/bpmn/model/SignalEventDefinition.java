@@ -18,43 +18,40 @@ package org.activiti.bpmn.model;
 public class SignalEventDefinition extends EventDefinition {
 
     protected String signalRef;
+
     protected String signalExpression;
+
     protected boolean async;
 
     public String getSignalRef() {
-        return signalRef;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setSignalRef(String signalRef) {
-        this.signalRef = signalRef;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getSignalExpression() {
-        return signalExpression;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setSignalExpression(String signalExpression) {
-        this.signalExpression = signalExpression;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isAsync() {
-        return async;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setAsync(boolean async) {
-        this.async = async;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public SignalEventDefinition clone() {
-        SignalEventDefinition clone = new SignalEventDefinition();
-        clone.setValues(this);
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setValues(SignalEventDefinition otherDefinition) {
-        super.setValues(otherDefinition);
-        setSignalRef(otherDefinition.getSignalRef());
-        setSignalExpression(otherDefinition.getSignalExpression());
-        setAsync(otherDefinition.isAsync());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

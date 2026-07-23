@@ -31,11 +31,7 @@ public class ToTaskSuspendedConverter implements EventConverter<TaskSuspendedEve
 
     @Override
     public Optional<TaskSuspendedEvent> from(ActivitiEntityEvent internalEvent) {
-        TaskSuspendedEvent event = null;
-        if (isTaskEvent(internalEvent)) {
-            event = new TaskSuspendedImpl(taskConverter.from((Task) internalEvent.getEntity()));
-        }
-        return Optional.ofNullable(event);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private boolean isTaskEvent(ActivitiEntityEvent internal) {

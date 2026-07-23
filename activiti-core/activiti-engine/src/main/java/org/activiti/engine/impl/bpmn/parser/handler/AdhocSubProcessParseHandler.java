@@ -21,20 +21,14 @@ import org.activiti.bpmn.model.SubProcess;
 import org.activiti.engine.impl.bpmn.parser.BpmnParse;
 
 /**
-
  */
 public class AdhocSubProcessParseHandler extends AbstractActivityBpmnParseHandler<SubProcess> {
 
     protected Class<? extends BaseElement> getHandledType() {
-        return AdhocSubProcess.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void executeParse(BpmnParse bpmnParse, SubProcess subProcess) {
-        subProcess.setBehavior(
-            bpmnParse.getActivityBehaviorFactory().createAdhocSubprocessActivityBehavior(subProcess)
-        );
-
-        bpmnParse.processFlowElements(subProcess.getFlowElements());
-        processArtifacts(bpmnParse, subProcess.getArtifacts());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -17,47 +17,48 @@ package org.activiti.engine.impl.persistence.entity;
 
 /**
  * Abstract superclass for the common properties of all {@link Entity} implementations.
- *
-
  */
 public abstract class AbstractEntityNoRevision implements Entity {
 
     protected String id;
+
     protected boolean isInserted;
+
     protected boolean isUpdated;
+
     protected boolean isDeleted;
 
     @Override
     public String getId() {
-        return id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setId(String id) {
-        this.id = id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isInserted() {
-        return isInserted;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setInserted(boolean isInserted) {
-        this.isInserted = isInserted;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isUpdated() {
-        return isUpdated;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setUpdated(boolean isUpdated) {
-        this.isUpdated = isUpdated;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isDeleted() {
-        return isDeleted;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDeleted(boolean isDeleted) {
-        this.isDeleted = isDeleted;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

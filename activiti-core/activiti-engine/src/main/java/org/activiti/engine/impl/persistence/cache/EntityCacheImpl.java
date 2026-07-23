@@ -16,7 +16,6 @@
 package org.activiti.engine.impl.persistence.cache;
 
 import static java.util.Collections.emptyList;
-
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashMap;
@@ -25,102 +24,53 @@ import java.util.Map;
 import org.activiti.engine.impl.persistence.entity.Entity;
 
 /**
-
  */
 public class EntityCacheImpl implements EntityCache {
 
-    protected Map<Class<?>, Map<String, CachedEntity>> cachedObjects = new HashMap<
-        Class<?>,
-        Map<String, CachedEntity>
-    >();
+    protected Map<Class<?>, Map<String, CachedEntity>> cachedObjects = new HashMap<Class<?>, Map<String, CachedEntity>>();
 
     @Override
     public CachedEntity put(Entity entity, boolean storeState) {
-        Map<String, CachedEntity> classCache = cachedObjects.get(entity.getClass());
-        if (classCache == null) {
-            classCache = new HashMap<String, CachedEntity>();
-            cachedObjects.put(entity.getClass(), classCache);
-        }
-        CachedEntity cachedObject = new CachedEntity(entity, storeState);
-        classCache.put(entity.getId(), cachedObject);
-        return cachedObject;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("unchecked")
     public <T> T findInCache(Class<T> entityClass, String id) {
-        CachedEntity cachedObject = null;
-        Map<String, CachedEntity> classCache = cachedObjects.get(entityClass);
-
-        if (classCache == null) {
-            classCache = findClassCacheByCheckingSubclasses(entityClass);
-        }
-
-        if (classCache != null) {
-            cachedObject = classCache.get(id);
-        }
-
-        if (cachedObject != null) {
-            return (T) cachedObject.getEntity();
-        }
-
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected Map<String, CachedEntity> findClassCacheByCheckingSubclasses(Class<?> entityClass) {
-        for (Class<?> clazz : cachedObjects.keySet()) {
-            if (entityClass.isAssignableFrom(clazz)) {
-                return cachedObjects.get(clazz);
-            }
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void cacheRemove(Class<?> entityClass, String entityId) {
-        Map<String, CachedEntity> classCache = cachedObjects.get(entityClass);
-        if (classCache == null) {
-            return;
-        }
-        classCache.remove(entityId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T> Collection<CachedEntity> findInCacheAsCachedObjects(Class<T> entityClass) {
-        Map<String, CachedEntity> classCache = cachedObjects.get(entityClass);
-        if (classCache != null) {
-            return classCache.values();
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("unchecked")
     public <T> List<T> findInCache(Class<T> entityClass) {
-        Map<String, CachedEntity> classCache = cachedObjects.get(entityClass);
-
-        if (classCache == null) {
-            classCache = findClassCacheByCheckingSubclasses(entityClass);
-        }
-
-        if (classCache != null) {
-            List<T> entities = new ArrayList<T>(classCache.size());
-            for (CachedEntity cachedObject : classCache.values()) {
-                entities.add((T) cachedObject.getEntity());
-            }
-            return entities;
-        }
-
-        return emptyList();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Map<Class<?>, Map<String, CachedEntity>> getAllCachedEntities() {
-        return cachedObjects;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public void close() {}
+    public void close() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     @Override
-    public void flush() {}
+    public void flush() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

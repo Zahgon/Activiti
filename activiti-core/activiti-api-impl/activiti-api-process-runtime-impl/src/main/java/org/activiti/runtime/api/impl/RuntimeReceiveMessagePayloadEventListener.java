@@ -30,7 +30,6 @@ import org.activiti.runtime.api.message.ReceiveMessagePayloadEventListener;
 /**
  * Default implementation of SignalPayloadEventListener that delegates
  * Spring SignalPayload event into embedded RuntimeService.
- *
  */
 public class RuntimeReceiveMessagePayloadEventListener implements ReceiveMessagePayloadEventListener {
 
@@ -38,41 +37,20 @@ public class RuntimeReceiveMessagePayloadEventListener implements ReceiveMessage
 
     private final ManagementService managementService;
 
-    public RuntimeReceiveMessagePayloadEventListener(
-        RuntimeService runtimeService,
-        ManagementService managementService
-    ) {
+    public RuntimeReceiveMessagePayloadEventListener(RuntimeService runtimeService, ManagementService managementService) {
         this.runtimeService = runtimeService;
         this.managementService = managementService;
     }
 
     @Override
     public void receiveMessage(ReceiveMessagePayload messagePayload) {
-        String messageName = messagePayload.getName();
-        String correlationKey = messagePayload.getCorrelationKey();
-
-        EventSubscriptionEntity subscription = managementService.executeCommand(
-            new FindMessageEventSubscription(messageName, correlationKey)
-        );
-        if (subscription != null && Objects.equals(correlationKey, subscription.getConfiguration())) {
-            Map<String, Object> variables = messagePayload.getVariables();
-            String executionId = subscription.getExecutionId();
-
-            runtimeService.messageEventReceived(messageName, executionId, variables);
-        } else {
-            throw new ActivitiObjectNotFoundException(
-                "Message subscription name '" +
-                messageName +
-                "' with correlation key '" +
-                correlationKey +
-                "' not found."
-            );
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static class FindMessageEventSubscription implements Command<EventSubscriptionEntity> {
 
         private final String messageName;
+
         private final String correlationKey;
 
         public FindMessageEventSubscription(String messageName, String correlationKey) {
@@ -81,11 +59,7 @@ public class RuntimeReceiveMessagePayloadEventListener implements ReceiveMessage
         }
 
         public EventSubscriptionEntity execute(CommandContext commandContext) {
-            return new EventSubscriptionQueryImpl(commandContext)
-                .eventType("message")
-                .eventName(messageName)
-                .configuration(correlationKey)
-                .singleResult();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

@@ -28,28 +28,20 @@ import org.apache.commons.lang3.StringUtils;
 
 /**
  * ActivityBehavior that evaluates an expression when executed. Optionally, it sets the result of the expression as a variable on the execution.
- *
-
-
-
-
-
  */
 public class ServiceTaskExpressionActivityBehavior extends TaskActivityBehavior {
 
     private static final long serialVersionUID = 1L;
 
     protected String serviceTaskId;
+
     protected Expression expression;
+
     protected Expression skipExpression;
+
     protected String resultVariable;
 
-    public ServiceTaskExpressionActivityBehavior(
-        String serviceTaskId,
-        Expression expression,
-        Expression skipExpression,
-        String resultVariable
-    ) {
+    public ServiceTaskExpressionActivityBehavior(String serviceTaskId, Expression expression, Expression skipExpression, String resultVariable) {
         this.serviceTaskId = serviceTaskId;
         this.expression = expression;
         this.skipExpression = skipExpression;
@@ -57,59 +49,6 @@ public class ServiceTaskExpressionActivityBehavior extends TaskActivityBehavior 
     }
 
     public void execute(DelegateExecution execution) {
-        Object value = null;
-        try {
-            boolean isSkipExpressionEnabled = SkipExpressionUtil.isSkipExpressionEnabled(execution, skipExpression);
-            if (
-                !isSkipExpressionEnabled ||
-                (isSkipExpressionEnabled && !SkipExpressionUtil.shouldSkipFlowElement(execution, skipExpression))
-            ) {
-                if (Context.getProcessEngineConfiguration().isEnableProcessDefinitionInfoCache()) {
-                    ObjectNode taskElementProperties = Context.getBpmnOverrideElementProperties(
-                        serviceTaskId,
-                        execution.getProcessDefinitionId()
-                    );
-                    if (
-                        taskElementProperties != null &&
-                        taskElementProperties.has(DynamicBpmnConstants.SERVICE_TASK_EXPRESSION)
-                    ) {
-                        String overrideExpression = taskElementProperties
-                            .get(DynamicBpmnConstants.SERVICE_TASK_EXPRESSION)
-                            .asText();
-                        if (
-                            StringUtils.isNotEmpty(overrideExpression) &&
-                            !overrideExpression.equals(expression.getExpressionText())
-                        ) {
-                            expression = Context.getProcessEngineConfiguration()
-                                .getExpressionManager()
-                                .createExpression(overrideExpression);
-                        }
-                    }
-                }
-
-                value = expression.getValue(execution);
-                if (resultVariable != null) {
-                    execution.setVariable(resultVariable, value);
-                }
-            }
-
-            leave(execution);
-        } catch (Exception exc) {
-            Throwable cause = exc;
-            BpmnError error = null;
-            while (cause != null) {
-                if (cause instanceof BpmnError) {
-                    error = (BpmnError) cause;
-                    break;
-                }
-                cause = cause.getCause();
-            }
-
-            if (error != null) {
-                ErrorPropagation.propagateError(error, execution);
-            } else {
-                throw new ActivitiException("Could not execute service task expression", exc);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -113,463 +113,321 @@ public class TestActivityBehaviorFactory extends AbstractBehaviorFactory impleme
     protected ActivityBehaviorFactory wrappedActivityBehaviorFactory;
 
     protected boolean allServiceTasksNoOp;
+
     protected Map<String, String> mockedClassDelegatesMapping = new HashMap<String, String>();
+
     protected Set<String> noOpServiceTaskIds = new HashSet<String>();
+
     protected Set<String> noOpServiceTaskClassNames = new HashSet<String>();
 
-    public TestActivityBehaviorFactory() {}
+    public TestActivityBehaviorFactory() {
+    }
 
     public TestActivityBehaviorFactory(ActivityBehaviorFactory wrappedActivityBehaviorFactory) {
         this.wrappedActivityBehaviorFactory = wrappedActivityBehaviorFactory;
     }
 
     public ActivityBehaviorFactory getWrappedActivityBehaviorFactory() {
-        return wrappedActivityBehaviorFactory;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setWrappedActivityBehaviorFactory(ActivityBehaviorFactory wrappedActivityBehaviorFactory) {
-        this.wrappedActivityBehaviorFactory = wrappedActivityBehaviorFactory;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public NoneStartEventActivityBehavior createNoneStartEventActivityBehavior(StartEvent startEvent) {
-        return wrappedActivityBehaviorFactory.createNoneStartEventActivityBehavior(startEvent);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public TaskActivityBehavior createTaskActivityBehavior(Task task) {
-        return wrappedActivityBehaviorFactory.createTaskActivityBehavior(task);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ManualTaskActivityBehavior createManualTaskActivityBehavior(ManualTask manualTask) {
-        return wrappedActivityBehaviorFactory.createManualTaskActivityBehavior(manualTask);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ReceiveTaskActivityBehavior createReceiveTaskActivityBehavior(ReceiveTask receiveTask) {
-        return wrappedActivityBehaviorFactory.createReceiveTaskActivityBehavior(receiveTask);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public UserTaskActivityBehavior createUserTaskActivityBehavior(UserTask userTask) {
-        return wrappedActivityBehaviorFactory.createUserTaskActivityBehavior(userTask);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ClassDelegate createClassDelegateServiceTask(ServiceTask serviceTask) {
-        if (
-            allServiceTasksNoOp ||
-            noOpServiceTaskIds.contains(serviceTask.getId()) ||
-            noOpServiceTaskClassNames.contains(serviceTask.getImplementation())
-        ) {
-            return createNoOpServiceTask(serviceTask);
-        } else if (
-            serviceTask.getImplementation() != null &&
-            mockedClassDelegatesMapping.containsKey(serviceTask.getImplementation())
-        ) {
-            return new ClassDelegate(
-                mockedClassDelegatesMapping.get(serviceTask.getImplementation()),
-                createFieldDeclarations(serviceTask.getFieldExtensions())
-            );
-        }
-
-        return wrappedActivityBehaviorFactory.createClassDelegateServiceTask(serviceTask);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private ClassDelegate createNoOpServiceTask(ServiceTask serviceTask) {
         List<FieldDeclaration> fieldDeclarations = new ArrayList<FieldDeclaration>();
-        fieldDeclarations.add(
-            new FieldDeclaration("name", Expression.class.getName(), new FixedValue(serviceTask.getImplementation()))
-        );
+        fieldDeclarations.add(new FieldDeclaration("name", Expression.class.getName(), new FixedValue(serviceTask.getImplementation())));
         return new ClassDelegate(NoOpServiceTask.class, fieldDeclarations);
     }
 
     @Override
-    public ServiceTaskDelegateExpressionActivityBehavior createServiceTaskDelegateExpressionActivityBehavior(
-        ServiceTask serviceTask
-    ) {
-        return wrappedActivityBehaviorFactory.createServiceTaskDelegateExpressionActivityBehavior(serviceTask);
+    public ServiceTaskDelegateExpressionActivityBehavior createServiceTaskDelegateExpressionActivityBehavior(ServiceTask serviceTask) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ActivityBehavior createDefaultServiceTaskBehavior(ServiceTask serviceTask) {
-        return wrappedActivityBehaviorFactory.createDefaultServiceTaskBehavior(serviceTask);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ServiceTaskExpressionActivityBehavior createServiceTaskExpressionActivityBehavior(ServiceTask serviceTask) {
-        return wrappedActivityBehaviorFactory.createServiceTaskExpressionActivityBehavior(serviceTask);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public WebServiceActivityBehavior createWebServiceActivityBehavior(ServiceTask serviceTask) {
-        return wrappedActivityBehaviorFactory.createWebServiceActivityBehavior(serviceTask);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public WebServiceActivityBehavior createWebServiceActivityBehavior(SendTask sendTask) {
-        return wrappedActivityBehaviorFactory.createWebServiceActivityBehavior(sendTask);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public MailActivityBehavior createMailActivityBehavior(ServiceTask serviceTask) {
-        return wrappedActivityBehaviorFactory.createMailActivityBehavior(serviceTask);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public MailActivityBehavior createMailActivityBehavior(SendTask sendTask) {
-        return wrappedActivityBehaviorFactory.createMailActivityBehavior(sendTask);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ActivityBehavior createMuleActivityBehavior(ServiceTask serviceTask) {
-        return wrappedActivityBehaviorFactory.createMuleActivityBehavior(serviceTask);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ActivityBehavior createMuleActivityBehavior(SendTask sendTask) {
-        return wrappedActivityBehaviorFactory.createMuleActivityBehavior(sendTask);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ActivityBehavior createCamelActivityBehavior(ServiceTask serviceTask) {
-        return wrappedActivityBehaviorFactory.createCamelActivityBehavior(serviceTask);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ActivityBehavior createCamelActivityBehavior(SendTask sendTask) {
-        return wrappedActivityBehaviorFactory.createCamelActivityBehavior(sendTask);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ShellActivityBehavior createShellActivityBehavior(ServiceTask serviceTask) {
-        return wrappedActivityBehaviorFactory.createShellActivityBehavior(serviceTask);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ActivityBehavior createBusinessRuleTaskActivityBehavior(BusinessRuleTask businessRuleTask) {
-        return wrappedActivityBehaviorFactory.createBusinessRuleTaskActivityBehavior(businessRuleTask);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ScriptTaskActivityBehavior createScriptTaskActivityBehavior(ScriptTask scriptTask) {
-        return wrappedActivityBehaviorFactory.createScriptTaskActivityBehavior(scriptTask);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ExclusiveGatewayActivityBehavior createExclusiveGatewayActivityBehavior(ExclusiveGateway exclusiveGateway) {
-        return wrappedActivityBehaviorFactory.createExclusiveGatewayActivityBehavior(exclusiveGateway);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ParallelGatewayActivityBehavior createParallelGatewayActivityBehavior(ParallelGateway parallelGateway) {
-        return wrappedActivityBehaviorFactory.createParallelGatewayActivityBehavior(parallelGateway);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public InclusiveGatewayActivityBehavior createInclusiveGatewayActivityBehavior(InclusiveGateway inclusiveGateway) {
-        return wrappedActivityBehaviorFactory.createInclusiveGatewayActivityBehavior(inclusiveGateway);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public EventBasedGatewayActivityBehavior createEventBasedGatewayActivityBehavior(EventGateway eventGateway) {
-        return wrappedActivityBehaviorFactory.createEventBasedGatewayActivityBehavior(eventGateway);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public SequentialMultiInstanceBehavior createSequentialMultiInstanceBehavior(
-        Activity activity,
-        AbstractBpmnActivityBehavior innerActivityBehavior
-    ) {
-        return wrappedActivityBehaviorFactory.createSequentialMultiInstanceBehavior(activity, innerActivityBehavior);
+    public SequentialMultiInstanceBehavior createSequentialMultiInstanceBehavior(Activity activity, AbstractBpmnActivityBehavior innerActivityBehavior) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public ParallelMultiInstanceBehavior createParallelMultiInstanceBehavior(
-        Activity activity,
-        AbstractBpmnActivityBehavior innerActivityBehavior
-    ) {
-        return wrappedActivityBehaviorFactory.createParallelMultiInstanceBehavior(activity, innerActivityBehavior);
+    public ParallelMultiInstanceBehavior createParallelMultiInstanceBehavior(Activity activity, AbstractBpmnActivityBehavior innerActivityBehavior) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SubProcessActivityBehavior createSubprocessActivityBehavior(SubProcess subProcess) {
-        return wrappedActivityBehaviorFactory.createSubprocessActivityBehavior(subProcess);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public EventSubProcessErrorStartEventActivityBehavior createEventSubProcessErrorStartEventActivityBehavior(
-        StartEvent startEvent
-    ) {
-        return wrappedActivityBehaviorFactory.createEventSubProcessErrorStartEventActivityBehavior(startEvent);
+    public EventSubProcessErrorStartEventActivityBehavior createEventSubProcessErrorStartEventActivityBehavior(StartEvent startEvent) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public EventSubProcessMessageStartEventActivityBehavior createEventSubProcessMessageStartEventActivityBehavior(
-        StartEvent startEvent,
-        MessageEventDefinition messageEventDefinition
-    ) {
-        return wrappedActivityBehaviorFactory.createEventSubProcessMessageStartEventActivityBehavior(
-            startEvent,
-            messageEventDefinition
-        );
+    public EventSubProcessMessageStartEventActivityBehavior createEventSubProcessMessageStartEventActivityBehavior(StartEvent startEvent, MessageEventDefinition messageEventDefinition) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public AdhocSubProcessActivityBehavior createAdhocSubprocessActivityBehavior(SubProcess subProcess) {
-        return wrappedActivityBehaviorFactory.createAdhocSubprocessActivityBehavior(subProcess);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public CallActivityBehavior createCallActivityBehavior(CallActivity callActivity) {
-        return wrappedActivityBehaviorFactory.createCallActivityBehavior(callActivity);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public TransactionActivityBehavior createTransactionActivityBehavior(Transaction transaction) {
-        return wrappedActivityBehaviorFactory.createTransactionActivityBehavior(transaction);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public IntermediateCatchEventActivityBehavior createIntermediateCatchEventActivityBehavior(
-        IntermediateCatchEvent intermediateCatchEvent
-    ) {
-        return wrappedActivityBehaviorFactory.createIntermediateCatchEventActivityBehavior(intermediateCatchEvent);
+    public IntermediateCatchEventActivityBehavior createIntermediateCatchEventActivityBehavior(IntermediateCatchEvent intermediateCatchEvent) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public IntermediateCatchMessageEventActivityBehavior createIntermediateCatchMessageEventActivityBehavior(
-        IntermediateCatchEvent intermediateCatchEvent,
-        MessageEventDefinition messageEventDefinition
-    ) {
-        return wrappedActivityBehaviorFactory.createIntermediateCatchMessageEventActivityBehavior(
-            intermediateCatchEvent,
-            messageEventDefinition
-        );
+    public IntermediateCatchMessageEventActivityBehavior createIntermediateCatchMessageEventActivityBehavior(IntermediateCatchEvent intermediateCatchEvent, MessageEventDefinition messageEventDefinition) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public IntermediateCatchLinkEventActivityBehavior createIntermediateCatchLinkEventActivityBehavior(
-        IntermediateCatchEvent intermediateCatchEvent,
-        LinkEventDefinition linkEventDefinition
-    ) {
-        return wrappedActivityBehaviorFactory.createIntermediateCatchLinkEventActivityBehavior(
-            intermediateCatchEvent,
-            linkEventDefinition
-        );
+    public IntermediateCatchLinkEventActivityBehavior createIntermediateCatchLinkEventActivityBehavior(IntermediateCatchEvent intermediateCatchEvent, LinkEventDefinition linkEventDefinition) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public IntermediateCatchTimerEventActivityBehavior createIntermediateCatchTimerEventActivityBehavior(
-        IntermediateCatchEvent intermediateCatchEvent,
-        TimerEventDefinition timerEventDefinition
-    ) {
-        return wrappedActivityBehaviorFactory.createIntermediateCatchTimerEventActivityBehavior(
-            intermediateCatchEvent,
-            timerEventDefinition
-        );
+    public IntermediateCatchTimerEventActivityBehavior createIntermediateCatchTimerEventActivityBehavior(IntermediateCatchEvent intermediateCatchEvent, TimerEventDefinition timerEventDefinition) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public IntermediateCatchSignalEventActivityBehavior createIntermediateCatchSignalEventActivityBehavior(
-        IntermediateCatchEvent intermediateCatchEvent,
-        SignalEventDefinition signalEventDefinition,
-        Signal signal
-    ) {
-        return wrappedActivityBehaviorFactory.createIntermediateCatchSignalEventActivityBehavior(
-            intermediateCatchEvent,
-            signalEventDefinition,
-            signal
-        );
+    public IntermediateCatchSignalEventActivityBehavior createIntermediateCatchSignalEventActivityBehavior(IntermediateCatchEvent intermediateCatchEvent, SignalEventDefinition signalEventDefinition, Signal signal) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public IntermediateThrowNoneEventActivityBehavior createIntermediateThrowNoneEventActivityBehavior(
-        ThrowEvent throwEvent
-    ) {
-        return wrappedActivityBehaviorFactory.createIntermediateThrowNoneEventActivityBehavior(throwEvent);
+    public IntermediateThrowNoneEventActivityBehavior createIntermediateThrowNoneEventActivityBehavior(ThrowEvent throwEvent) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public IntermediateThrowSignalEventActivityBehavior createIntermediateThrowSignalEventActivityBehavior(
-        ThrowEvent throwEvent,
-        SignalEventDefinition signalEventDefinition,
-        Signal signal
-    ) {
-        return wrappedActivityBehaviorFactory.createIntermediateThrowSignalEventActivityBehavior(
-            throwEvent,
-            signalEventDefinition,
-            signal
-        );
+    public IntermediateThrowSignalEventActivityBehavior createIntermediateThrowSignalEventActivityBehavior(ThrowEvent throwEvent, SignalEventDefinition signalEventDefinition, Signal signal) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public IntermediateThrowCompensationEventActivityBehavior createIntermediateThrowCompensationEventActivityBehavior(
-        ThrowEvent throwEvent,
-        CompensateEventDefinition compensateEventDefinition
-    ) {
-        return wrappedActivityBehaviorFactory.createIntermediateThrowCompensationEventActivityBehavior(
-            throwEvent,
-            compensateEventDefinition
-        );
+    public IntermediateThrowCompensationEventActivityBehavior createIntermediateThrowCompensationEventActivityBehavior(ThrowEvent throwEvent, CompensateEventDefinition compensateEventDefinition) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public NoneEndEventActivityBehavior createNoneEndEventActivityBehavior(EndEvent endEvent) {
-        return wrappedActivityBehaviorFactory.createNoneEndEventActivityBehavior(endEvent);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public ErrorEndEventActivityBehavior createErrorEndEventActivityBehavior(
-        EndEvent endEvent,
-        ErrorEventDefinition errorEventDefinition
-    ) {
-        return wrappedActivityBehaviorFactory.createErrorEndEventActivityBehavior(endEvent, errorEventDefinition);
+    public ErrorEndEventActivityBehavior createErrorEndEventActivityBehavior(EndEvent endEvent, ErrorEventDefinition errorEventDefinition) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public CancelEndEventActivityBehavior createCancelEndEventActivityBehavior(EndEvent endEvent) {
-        return wrappedActivityBehaviorFactory.createCancelEndEventActivityBehavior(endEvent);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public TerminateEndEventActivityBehavior createTerminateEndEventActivityBehavior(EndEvent endEvent) {
-        return wrappedActivityBehaviorFactory.createTerminateEndEventActivityBehavior(endEvent);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public BoundaryEventActivityBehavior createBoundaryEventActivityBehavior(
-        BoundaryEvent boundaryEvent,
-        boolean interrupting
-    ) {
-        return wrappedActivityBehaviorFactory.createBoundaryEventActivityBehavior(boundaryEvent, interrupting);
+    public BoundaryEventActivityBehavior createBoundaryEventActivityBehavior(BoundaryEvent boundaryEvent, boolean interrupting) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public BoundaryCancelEventActivityBehavior createBoundaryCancelEventActivityBehavior(
-        CancelEventDefinition cancelEventDefinition
-    ) {
-        return wrappedActivityBehaviorFactory.createBoundaryCancelEventActivityBehavior(cancelEventDefinition);
+    public BoundaryCancelEventActivityBehavior createBoundaryCancelEventActivityBehavior(CancelEventDefinition cancelEventDefinition) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public BoundaryTimerEventActivityBehavior createBoundaryTimerEventActivityBehavior(
-        BoundaryEvent boundaryEvent,
-        TimerEventDefinition timerEventDefinition,
-        boolean interrupting
-    ) {
-        return wrappedActivityBehaviorFactory.createBoundaryTimerEventActivityBehavior(
-            boundaryEvent,
-            timerEventDefinition,
-            interrupting
-        );
+    public BoundaryTimerEventActivityBehavior createBoundaryTimerEventActivityBehavior(BoundaryEvent boundaryEvent, TimerEventDefinition timerEventDefinition, boolean interrupting) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public BoundarySignalEventActivityBehavior createBoundarySignalEventActivityBehavior(
-        BoundaryEvent boundaryEvent,
-        SignalEventDefinition signalEventDefinition,
-        Signal signal,
-        boolean interrupting
-    ) {
-        return wrappedActivityBehaviorFactory.createBoundarySignalEventActivityBehavior(
-            boundaryEvent,
-            signalEventDefinition,
-            signal,
-            interrupting
-        );
+    public BoundarySignalEventActivityBehavior createBoundarySignalEventActivityBehavior(BoundaryEvent boundaryEvent, SignalEventDefinition signalEventDefinition, Signal signal, boolean interrupting) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public BoundaryMessageEventActivityBehavior createBoundaryMessageEventActivityBehavior(
-        BoundaryEvent boundaryEvent,
-        MessageEventDefinition messageEventDefinition,
-        boolean interrupting
-    ) {
-        return wrappedActivityBehaviorFactory.createBoundaryMessageEventActivityBehavior(
-            boundaryEvent,
-            messageEventDefinition,
-            interrupting
-        );
+    public BoundaryMessageEventActivityBehavior createBoundaryMessageEventActivityBehavior(BoundaryEvent boundaryEvent, MessageEventDefinition messageEventDefinition, boolean interrupting) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public BoundaryCompensateEventActivityBehavior createBoundaryCompensateEventActivityBehavior(
-        BoundaryEvent boundaryEvent,
-        CompensateEventDefinition compensateEventDefinition,
-        boolean interrupting
-    ) {
-        return wrappedActivityBehaviorFactory.createBoundaryCompensateEventActivityBehavior(
-            boundaryEvent,
-            compensateEventDefinition,
-            interrupting
-        );
+    public BoundaryCompensateEventActivityBehavior createBoundaryCompensateEventActivityBehavior(BoundaryEvent boundaryEvent, CompensateEventDefinition compensateEventDefinition, boolean interrupting) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public IntermediateThrowMessageEventActivityBehavior createThrowMessageEventActivityBehavior(
-        ThrowEvent throwEvent,
-        MessageEventDefinition messageEventDefinition,
-        Message message
-    ) {
-        return wrappedActivityBehaviorFactory.createThrowMessageEventActivityBehavior(
-            throwEvent,
-            messageEventDefinition,
-            message
-        );
+    public IntermediateThrowMessageEventActivityBehavior createThrowMessageEventActivityBehavior(ThrowEvent throwEvent, MessageEventDefinition messageEventDefinition, Message message) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public IntermediateThrowLinkEventActivityBehavior createThrowLinkEventActivityBehavior(
-        ThrowEvent throwEvent,
-        LinkEventDefinition linkEventDefinition
-    ) {
-        return wrappedActivityBehaviorFactory.createThrowLinkEventActivityBehavior(throwEvent, linkEventDefinition);
+    public IntermediateThrowLinkEventActivityBehavior createThrowLinkEventActivityBehavior(ThrowEvent throwEvent, LinkEventDefinition linkEventDefinition) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public ThrowMessageEndEventActivityBehavior createThrowMessageEndEventActivityBehavior(
-        EndEvent endEvent,
-        MessageEventDefinition messageEventDefinition,
-        Message message
-    ) {
-        return wrappedActivityBehaviorFactory.createThrowMessageEndEventActivityBehavior(
-            endEvent,
-            messageEventDefinition,
-            message
-        );
+    public ThrowMessageEndEventActivityBehavior createThrowMessageEndEventActivityBehavior(EndEvent endEvent, MessageEventDefinition messageEventDefinition, Message message) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // Mock support //////////////////////////////////////////////////////
-
     public void addClassDelegateMock(String originalClassFqn, Class<?> mockClass) {
-        mockedClassDelegatesMapping.put(originalClassFqn, mockClass.getName());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addClassDelegateMock(String originalClassFqn, String mockedClassFqn) {
-        mockedClassDelegatesMapping.put(originalClassFqn, mockedClassFqn);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addNoOpServiceTaskById(String id) {
-        noOpServiceTaskIds.add(id);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addNoOpServiceTaskByClassName(String className) {
-        noOpServiceTaskClassNames.add(className);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setAllServiceTasksNoOp() {
-        allServiceTasksNoOp = true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void reset() {
-        this.mockedClassDelegatesMapping.clear();
-
-        this.noOpServiceTaskIds.clear();
-        this.noOpServiceTaskClassNames.clear();
-
-        allServiceTasksNoOp = false;
-        NoOpServiceTask.reset();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

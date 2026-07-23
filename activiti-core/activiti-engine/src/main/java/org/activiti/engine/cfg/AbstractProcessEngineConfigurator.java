@@ -18,7 +18,6 @@ package org.activiti.engine.cfg;
 import org.activiti.engine.impl.cfg.ProcessEngineConfigurationImpl;
 
 /**
-
  */
 public abstract class AbstractProcessEngineConfigurator implements ProcessEngineConfigurator {
 
@@ -26,10 +25,14 @@ public abstract class AbstractProcessEngineConfigurator implements ProcessEngine
 
     @Override
     public int getPriority() {
-        return DEFAULT_CONFIGURATOR_PRIORITY;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public void beforeInit(ProcessEngineConfigurationImpl processEngineConfiguration) {}
+    public void beforeInit(ProcessEngineConfigurationImpl processEngineConfiguration) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-    public void configure(ProcessEngineConfigurationImpl processEngineConfiguration) {}
+    public void configure(ProcessEngineConfigurationImpl processEngineConfiguration) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

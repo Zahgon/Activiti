@@ -69,24 +69,31 @@ import org.junit.runners.model.Statement;
  * order to verify e.g. e.g. due dates of timers. Or start, end and duration times in the history service. In the tearDown, the internal clock will automatically be reset to use the current system
  * time rather then the time that was set during a test method.
  * </p>
- *
  */
 public class ActivitiRule implements TestRule {
 
     protected String configurationResource = "activiti.cfg.xml";
+
     protected String deploymentId;
 
     protected ProcessEngineConfiguration processEngineConfiguration;
+
     protected ProcessEngine processEngine;
+
     protected RepositoryService repositoryService;
+
     protected RuntimeService runtimeService;
+
     protected TaskService taskService;
+
     protected HistoryService historyService;
+
     protected ManagementService managementService;
 
     protected ActivitiMockSupport mockSupport;
 
-    public ActivitiRule() {}
+    public ActivitiRule() {
+    }
 
     public ActivitiRule(String configurationResource) {
         this.configurationResource = configurationResource;
@@ -96,33 +103,9 @@ public class ActivitiRule implements TestRule {
         setProcessEngine(processEngine);
     }
 
-    /**
-     * Implementation based on {@link TestWatcher}.
-     */
     @Override
     public Statement apply(final Statement base, final Description description) {
-        return new Statement() {
-            @Override
-            public void evaluate() throws Throwable {
-                List<Throwable> errors = new ArrayList<Throwable>();
-
-                startingQuietly(description, errors);
-                try {
-                    base.evaluate();
-                    succeededQuietly(description, errors);
-                } catch (AssumptionViolatedException e) {
-                    errors.add(e);
-                    skippedQuietly(e, description, errors);
-                } catch (Throwable t) {
-                    errors.add(t);
-                    failedQuietly(t, description, errors);
-                } finally {
-                    finishedQuietly(description, errors);
-                }
-
-                MultipleFailureException.assertEmpty(errors);
-            }
-        };
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void succeededQuietly(Description description, List<Throwable> errors) {
@@ -165,174 +148,111 @@ public class ActivitiRule implements TestRule {
         }
     }
 
-    /**
-     * Invoked when a test succeeds
-     */
-    protected void succeeded(Description description) {}
+    protected void succeeded(Description description) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-    /**
-     * Invoked when a test fails
-     */
-    protected void failed(Throwable e, Description description) {}
+    protected void failed(Throwable e, Description description) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-    /**
-     * Invoked when a test is skipped due to a failed assumption.
-     */
-    protected void skipped(AssumptionViolatedException e, Description description) {}
+    protected void skipped(AssumptionViolatedException e, Description description) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     protected void starting(Description description) {
-        if (processEngine == null) {
-            initializeProcessEngine();
-        }
-
-        if (processEngineConfiguration == null) {
-            initializeServices();
-        }
-
-        if (mockSupport == null) {
-            initializeMockSupport();
-        }
-
-        // Allow for mock configuration
-        configureProcessEngine();
-
-        // Allow for annotations
-        try {
-            TestHelper.annotationMockSupportSetup(
-                Class.forName(description.getClassName()),
-                description.getMethodName(),
-                mockSupport
-            );
-        } catch (ClassNotFoundException e) {
-            throw new ActivitiException("Programmatic error: could not instantiate " + description.getClassName(), e);
-        }
-
-        try {
-            deploymentId = TestHelper.annotationDeploymentSetUp(
-                processEngine,
-                Class.forName(description.getClassName()),
-                description.getMethodName()
-            );
-        } catch (ClassNotFoundException e) {
-            throw new ActivitiException("Programmatic error: could not instantiate " + description.getClassName(), e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void initializeProcessEngine() {
-        processEngine = TestHelper.getProcessEngine(configurationResource);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void initializeServices() {
-        processEngineConfiguration = processEngine.getProcessEngineConfiguration();
-        repositoryService = processEngine.getRepositoryService();
-        runtimeService = processEngine.getRuntimeService();
-        taskService = processEngine.getTaskService();
-        historyService = processEngine.getHistoryService();
-        managementService = processEngine.getManagementService();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void initializeMockSupport() {
-        if (ActivitiMockSupport.isMockSupportPossible(processEngine)) {
-            this.mockSupport = new ActivitiMockSupport(processEngine);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void configureProcessEngine() {
-        /** meant to be overridden */
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void finished(Description description) {
-        // Remove the test deployment
-        try {
-            TestHelper.annotationDeploymentTearDown(
-                processEngine,
-                deploymentId,
-                Class.forName(description.getClassName()),
-                description.getMethodName()
-            );
-        } catch (ClassNotFoundException e) {
-            throw new ActivitiException("Programmatic error: could not instantiate " + description.getClassName(), e);
-        }
-
-        // Reset internal clock
-        processEngineConfiguration.getClock().reset();
-
-        // Rest mocks
-        if (mockSupport != null) {
-            TestHelper.annotationMockSupportTeardown(mockSupport);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setCurrentTime(Date currentTime) {
-        processEngineConfiguration.getClock().setCurrentTime(currentTime);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getConfigurationResource() {
-        return configurationResource;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setConfigurationResource(String configurationResource) {
-        this.configurationResource = configurationResource;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngine getProcessEngine() {
-        return processEngine;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setProcessEngine(ProcessEngine processEngine) {
-        this.processEngine = processEngine;
-        initializeServices();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public RepositoryService getRepositoryService() {
-        return repositoryService;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setRepositoryService(RepositoryService repositoryService) {
-        this.repositoryService = repositoryService;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public RuntimeService getRuntimeService() {
-        return runtimeService;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setRuntimeService(RuntimeService runtimeService) {
-        this.runtimeService = runtimeService;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public TaskService getTaskService() {
-        return taskService;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setTaskService(TaskService taskService) {
-        this.taskService = taskService;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public HistoryService getHistoryService() {
-        return historyService;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setHistoricDataService(HistoryService historicDataService) {
-        this.historyService = historicDataService;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ManagementService getManagementService() {
-        return managementService;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setManagementService(ManagementService managementService) {
-        this.managementService = managementService;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setProcessEngineConfiguration(ProcessEngineConfigurationImpl processEngineConfiguration) {
-        this.processEngineConfiguration = processEngineConfiguration;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ActivitiMockSupport getMockSupport() {
-        return mockSupport;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ActivitiMockSupport mockSupport() {
-        return mockSupport;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

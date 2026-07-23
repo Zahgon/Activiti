@@ -19,8 +19,6 @@ import java.util.List;
 
 /**
  * Stores waypoints of a diagram edge.
- *
-
  */
 public class DiagramEdge extends DiagramElement {
 
@@ -28,7 +26,8 @@ public class DiagramEdge extends DiagramElement {
 
     private List<DiagramEdgeWaypoint> waypoints;
 
-    public DiagramEdge() {}
+    public DiagramEdge() {
+    }
 
     public DiagramEdge(String id, List<DiagramEdgeWaypoint> waypoints) {
         super(id);
@@ -37,19 +36,19 @@ public class DiagramEdge extends DiagramElement {
 
     @Override
     public boolean isNode() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isEdge() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<DiagramEdgeWaypoint> getWaypoints() {
-        return waypoints;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setWaypoints(List<DiagramEdgeWaypoint> waypoints) {
-        this.waypoints = waypoints;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

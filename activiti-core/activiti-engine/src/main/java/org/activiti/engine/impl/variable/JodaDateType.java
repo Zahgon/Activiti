@@ -18,38 +18,26 @@ package org.activiti.engine.impl.variable;
 import org.joda.time.LocalDate;
 
 /**
-
  */
 public class JodaDateType implements VariableType {
 
     public String getTypeName() {
-        return "jodadate";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isCachable() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isAbleToStore(Object value) {
-        if (value == null) {
-            return true;
-        }
-        return LocalDate.class.isAssignableFrom(value.getClass());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Object getValue(ValueFields valueFields) {
-        Long longValue = valueFields.getLongValue();
-        if (longValue != null) {
-            return new LocalDate(longValue);
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setValue(Object value, ValueFields valueFields) {
-        if (value != null) {
-            valueFields.setLongValue(((LocalDate) value).toDateTimeAtStartOfDay().getMillis());
-        } else {
-            valueFields.setLongValue(null);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -28,10 +28,10 @@ public class SecurityPoliciesProperties {
     private String wildcard = "*";
 
     public List<SecurityPolicy> getPolicies() {
-        return policies;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getWildcard() {
-        return wildcard;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

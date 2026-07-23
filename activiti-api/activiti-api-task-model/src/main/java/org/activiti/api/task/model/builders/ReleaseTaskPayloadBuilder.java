@@ -22,11 +22,10 @@ public class ReleaseTaskPayloadBuilder {
     private String taskId;
 
     public ReleaseTaskPayloadBuilder withTaskId(String taskId) {
-        this.taskId = taskId;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ReleaseTaskPayload build() {
-        return new ReleaseTaskPayload(taskId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -23,7 +23,6 @@ import java.util.regex.Pattern;
 import org.activiti.engine.api.internal.Internal;
 
 /**
-
  */
 @Internal
 @Deprecated
@@ -32,131 +31,112 @@ public class CommentEntityImpl extends AbstractEntityNoRevision implements Comme
     private static final long serialVersionUID = 1L;
 
     // If comments would be removable, revision needs to be added!
-
     protected String type;
+
     protected String userId;
+
     protected Date time;
+
     protected String taskId;
+
     protected String processInstanceId;
+
     protected String action;
+
     protected String message;
+
     protected String fullMessage;
 
-    public CommentEntityImpl() {}
+    public CommentEntityImpl() {
+    }
 
     public Object getPersistentState() {
-        return CommentEntityImpl.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public byte[] getFullMessageBytes() {
-        return (fullMessage != null ? fullMessage.getBytes() : null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setFullMessageBytes(byte[] fullMessageBytes) {
-        fullMessage = (fullMessageBytes != null ? new String(fullMessageBytes) : null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static String MESSAGE_PARTS_MARKER = "_|_";
+
     public static Pattern MESSAGE_PARTS_MARKER_REGEX = Pattern.compile("_\\|_");
 
     public void setMessage(String[] messageParts) {
-        StringBuilder stringBuilder = new StringBuilder();
-        for (String part : messageParts) {
-            if (part != null) {
-                stringBuilder.append(part.replace(MESSAGE_PARTS_MARKER, " | "));
-                stringBuilder.append(MESSAGE_PARTS_MARKER);
-            } else {
-                stringBuilder.append("null");
-                stringBuilder.append(MESSAGE_PARTS_MARKER);
-            }
-        }
-        for (int i = 0; i < MESSAGE_PARTS_MARKER.length(); i++) {
-            stringBuilder.deleteCharAt(stringBuilder.length() - 1);
-        }
-        message = stringBuilder.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<String> getMessageParts() {
-        if (message == null) {
-            return null;
-        }
-        List<String> messageParts = new ArrayList<String>();
-
-        String[] parts = MESSAGE_PARTS_MARKER_REGEX.split(message);
-        for (String part : parts) {
-            if ("null".equals(part)) {
-                messageParts.add(null);
-            } else {
-                messageParts.add(part);
-            }
-        }
-        return messageParts;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // getters and setters
     // //////////////////////////////////////////////////////
-
     public String getUserId() {
-        return userId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setUserId(String userId) {
-        this.userId = userId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getTaskId() {
-        return taskId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setTaskId(String taskId) {
-        this.taskId = taskId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getMessage() {
-        return message;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setMessage(String message) {
-        this.message = message;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Date getTime() {
-        return time;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setTime(Date time) {
-        this.time = time;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getProcessInstanceId() {
-        return processInstanceId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setProcessInstanceId(String processInstanceId) {
-        this.processInstanceId = processInstanceId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getType() {
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setType(String type) {
-        this.type = type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getFullMessage() {
-        return fullMessage;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setFullMessage(String fullMessage) {
-        this.fullMessage = fullMessage;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getAction() {
-        return action;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setAction(String action) {
-        this.action = action;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

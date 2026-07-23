@@ -19,22 +19,13 @@ import java.util.List;
 
 /**
  * Applies a list of transformers to the input object
- *
-
  */
 public class ComposedTransformer extends AbstractTransformer {
 
     protected List<Transformer> transformers;
 
-    /**
-     * {@inheritDoc}
-     */
     @Override
     protected Object primTransform(Object anObject) throws Exception {
-        Object current = anObject;
-        for (Transformer transformer : this.transformers) {
-            current = transformer.transform(current);
-        }
-        return current;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

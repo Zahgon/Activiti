@@ -23,36 +23,31 @@ import org.activiti.bpmn.model.BpmnModel;
 import org.activiti.bpmn.model.EndEvent;
 
 /**
-
  */
 public class EndEventXMLConverter extends BaseBpmnXMLConverter {
 
     @Override
     public Class<? extends BaseElement> getBpmnElementType() {
-        return EndEvent.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected String getXMLElementName() {
-        return ELEMENT_EVENT_END;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected BaseElement convertXMLToElement(XMLStreamReader xtr, BpmnModel model) throws Exception {
-        EndEvent endEvent = new EndEvent();
-        BpmnXMLUtil.addXMLLocation(endEvent, xtr);
-        parseChildElements(getXMLElementName(), endEvent, model, xtr);
-        return endEvent;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    protected void writeAdditionalAttributes(BaseElement element, BpmnModel model, XMLStreamWriter xtw)
-        throws Exception {}
+    protected void writeAdditionalAttributes(BaseElement element, BpmnModel model, XMLStreamWriter xtw) throws Exception {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     @Override
-    protected void writeAdditionalChildElements(BaseElement element, BpmnModel model, XMLStreamWriter xtw)
-        throws Exception {
-        EndEvent endEvent = (EndEvent) element;
-        writeEventDefinitions(endEvent, endEvent.getEventDefinitions(), model, xtw);
+    protected void writeAdditionalChildElements(BaseElement element, BpmnModel model, XMLStreamWriter xtw) throws Exception {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -18,11 +18,15 @@ package org.activiti.bpmn.model;
 public class ExtensionAttribute {
 
     protected String name;
+
     protected String value;
+
     protected String namespacePrefix;
+
     protected String namespace;
 
-    public ExtensionAttribute() {}
+    public ExtensionAttribute() {
+    }
 
     public ExtensionAttribute(String name) {
         this.name = name;
@@ -34,58 +38,47 @@ public class ExtensionAttribute {
     }
 
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setName(String name) {
-        this.name = name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getValue() {
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setValue(String value) {
-        this.value = value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getNamespacePrefix() {
-        return namespacePrefix;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setNamespacePrefix(String namespacePrefix) {
-        this.namespacePrefix = namespacePrefix;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getNamespace() {
-        return namespace;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setNamespace(String namespace) {
-        this.namespace = namespace;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        StringBuilder sb = new StringBuilder();
-        if (namespacePrefix != null) {
-            sb.append(namespacePrefix);
-            if (name != null) sb.append(":").append(name);
-        } else sb.append(name);
-        if (value != null) sb.append("=").append(value);
-        return sb.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ExtensionAttribute clone() {
-        ExtensionAttribute clone = new ExtensionAttribute();
-        clone.setValues(this);
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setValues(ExtensionAttribute otherAttribute) {
-        setName(otherAttribute.getName());
-        setValue(otherAttribute.getValue());
-        setNamespacePrefix(otherAttribute.getNamespacePrefix());
-        setNamespace(otherAttribute.getNamespace());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

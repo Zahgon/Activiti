@@ -29,11 +29,7 @@ public class VariableScopeExpressionEvaluator implements ExpressionEvaluator {
     }
 
     @Override
-    public Object evaluate(
-        Expression expression,
-        ExpressionManager expressionManager,
-        DelegateInterceptor delegateInterceptor
-    ) {
-        return expression.getValue(variableScope);
+    public Object evaluate(Expression expression, ExpressionManager expressionManager, DelegateInterceptor delegateInterceptor) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

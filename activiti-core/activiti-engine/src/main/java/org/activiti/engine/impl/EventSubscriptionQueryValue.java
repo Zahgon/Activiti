@@ -18,13 +18,13 @@ package org.activiti.engine.impl;
 import java.io.Serializable;
 
 /**
-
  */
 public class EventSubscriptionQueryValue implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
     protected String eventType;
+
     protected String eventName;
 
     public EventSubscriptionQueryValue(String eventName, String eventType) {
@@ -33,18 +33,18 @@ public class EventSubscriptionQueryValue implements Serializable {
     }
 
     public String getEventType() {
-        return eventType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setEventType(String eventType) {
-        this.eventType = eventType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getEventName() {
-        return eventName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setEventName(String eventName) {
-        this.eventName = eventName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

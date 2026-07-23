@@ -18,19 +18,21 @@ package org.activiti.engine.impl.bpmn.parser;
 import java.io.Serializable;
 
 /**
-
-
  */
 public class EventSubscriptionDeclaration implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
     protected final String eventName;
+
     protected final String eventType;
 
     protected boolean async;
+
     protected String activityId;
+
     protected boolean isStartEvent;
+
     protected String configuration;
 
     public EventSubscriptionDeclaration(String eventName, String eventType) {
@@ -39,42 +41,42 @@ public class EventSubscriptionDeclaration implements Serializable {
     }
 
     public String getEventName() {
-        return eventName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isAsync() {
-        return async;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setAsync(boolean async) {
-        this.async = async;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setActivityId(String activityId) {
-        this.activityId = activityId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getActivityId() {
-        return activityId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isStartEvent() {
-        return isStartEvent;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setStartEvent(boolean isStartEvent) {
-        this.isStartEvent = isStartEvent;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getEventType() {
-        return eventType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getConfiguration() {
-        return configuration;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setConfiguration(String configuration) {
-        this.configuration = configuration;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

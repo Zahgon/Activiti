@@ -21,64 +21,50 @@ import java.util.List;
 public class IOSpecification extends BaseElement {
 
     protected List<DataSpec> dataInputs = new ArrayList<DataSpec>();
+
     protected List<DataSpec> dataOutputs = new ArrayList<DataSpec>();
+
     protected List<String> dataInputRefs = new ArrayList<String>();
+
     protected List<String> dataOutputRefs = new ArrayList<String>();
 
     public List<DataSpec> getDataInputs() {
-        return dataInputs;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDataInputs(List<DataSpec> dataInputs) {
-        this.dataInputs = dataInputs;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<DataSpec> getDataOutputs() {
-        return dataOutputs;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDataOutputs(List<DataSpec> dataOutputs) {
-        this.dataOutputs = dataOutputs;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<String> getDataInputRefs() {
-        return dataInputRefs;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDataInputRefs(List<String> dataInputRefs) {
-        this.dataInputRefs = dataInputRefs;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<String> getDataOutputRefs() {
-        return dataOutputRefs;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDataOutputRefs(List<String> dataOutputRefs) {
-        this.dataOutputRefs = dataOutputRefs;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public IOSpecification clone() {
-        IOSpecification clone = new IOSpecification();
-        clone.setValues(this);
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setValues(IOSpecification otherSpec) {
-        dataInputs = new ArrayList<DataSpec>();
-        if (otherSpec.getDataInputs() != null && !otherSpec.getDataInputs().isEmpty()) {
-            for (DataSpec dataSpec : otherSpec.getDataInputs()) {
-                dataInputs.add(dataSpec.clone());
-            }
-        }
-
-        dataOutputs = new ArrayList<DataSpec>();
-        if (otherSpec.getDataOutputs() != null && !otherSpec.getDataOutputs().isEmpty()) {
-            for (DataSpec dataSpec : otherSpec.getDataOutputs()) {
-                dataOutputs.add(dataSpec.clone());
-            }
-        }
-
-        dataInputRefs = new ArrayList<String>(otherSpec.getDataInputRefs());
-        dataOutputRefs = new ArrayList<String>(otherSpec.getDataOutputRefs());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

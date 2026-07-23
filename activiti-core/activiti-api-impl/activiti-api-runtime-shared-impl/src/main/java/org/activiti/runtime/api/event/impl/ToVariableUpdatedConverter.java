@@ -31,11 +31,6 @@ public class ToVariableUpdatedConverter implements EventConverter<VariableUpdate
 
     @Override
     public Optional<VariableUpdatedEvent> from(ActivitiVariableUpdatedEvent internalEvent) {
-        boolean isEphemeral = ephemeralVariableResolver.isEphemeralVariable(internalEvent);
-
-        VariableInstanceImpl<Object> variableInstance = createVariableInstance(internalEvent, isEphemeral);
-        Object previousValue = isEphemeral ? null : internalEvent.getVariablePreviousValue();
-
-        return Optional.of(new VariableUpdatedEventImpl<>(variableInstance, previousValue, isEphemeral));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

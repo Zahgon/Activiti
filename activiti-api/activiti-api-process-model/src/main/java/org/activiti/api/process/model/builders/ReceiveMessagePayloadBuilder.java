@@ -23,82 +23,51 @@ import org.activiti.api.process.model.payloads.ReceiveMessagePayload;
 public class ReceiveMessagePayloadBuilder {
 
     private String name;
+
     private String correlationKey;
+
     private Map<String, Object> variables;
 
     public static ReceiveMessagePayloadBuilder from(ReceiveMessagePayload messagePayload) {
-        Objects.requireNonNull(messagePayload, "messagePayload must not be null");
-
-        return new ReceiveMessagePayloadBuilder()
-            .withName(messagePayload.getName())
-            .withCorrelationKey(messagePayload.getCorrelationKey())
-            .withVariables(messagePayload.getVariables());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static ReceiveMessagePayloadBuilder receive(String name) {
-        return new ReceiveMessagePayloadBuilder().withName(name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ReceiveMessagePayloadBuilder withName(String name) {
-        Objects.requireNonNull(name, "name must not be null");
-
-        this.name = name;
-
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ReceiveMessagePayloadBuilder withVariables(Map<String, Object> variables) {
-        this.variables = variables;
-
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ReceiveMessagePayloadBuilder withVariable(String name, Object value) {
-        if (this.variables == null) {
-            this.variables = new LinkedHashMap<>();
-        }
-        this.variables.put(name, value);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ReceiveMessagePayloadBuilder withCorrelationKey(String correlationKey) {
-        this.correlationKey = correlationKey;
-
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ReceiveMessagePayload build() {
-        return new ReceiveMessagePayload(name, correlationKey, this.variables);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        StringBuilder builder = new StringBuilder();
-        builder.append("ReceiveMessagePayloadBuilder [name=");
-        builder.append(name);
-        builder.append(", correlationKey=");
-        builder.append(correlationKey);
-        builder.append(", variables=");
-        builder.append(variables);
-        builder.append("]");
-        return builder.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(correlationKey, name, variables);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object obj) {
-        if (this == obj) return true;
-        if (obj == null) return false;
-        if (getClass() != obj.getClass()) return false;
-        ReceiveMessagePayloadBuilder other = (ReceiveMessagePayloadBuilder) obj;
-        return (
-            Objects.equals(correlationKey, other.correlationKey) &&
-            Objects.equals(name, other.name) &&
-            Objects.equals(variables, other.variables)
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

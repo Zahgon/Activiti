@@ -19,14 +19,10 @@ import org.activiti.api.process.model.ProcessCandidateStarterUser;
 import org.activiti.api.process.model.events.ProcessCandidateStarterUserEvent;
 import org.activiti.api.process.runtime.events.ProcessCandidateStarterUserAddedEvent;
 
-public class ProcessCandidateStarterUserAddedEventImpl
-    extends RuntimeEventImpl<
-        ProcessCandidateStarterUser,
-        ProcessCandidateStarterUserEvent.ProcessCandidateStarterUserEvents
-    >
-    implements ProcessCandidateStarterUserAddedEvent {
+public class ProcessCandidateStarterUserAddedEventImpl extends RuntimeEventImpl<ProcessCandidateStarterUser, ProcessCandidateStarterUserEvent.ProcessCandidateStarterUserEvents> implements ProcessCandidateStarterUserAddedEvent {
 
-    public ProcessCandidateStarterUserAddedEventImpl() {}
+    public ProcessCandidateStarterUserAddedEventImpl() {
+    }
 
     public ProcessCandidateStarterUserAddedEventImpl(ProcessCandidateStarterUser entity) {
         super(entity);
@@ -34,6 +30,6 @@ public class ProcessCandidateStarterUserAddedEventImpl
 
     @Override
     public ProcessCandidateStarterUserEvents getEventType() {
-        return ProcessCandidateStarterUserEvents.PROCESS_CANDIDATE_STARTER_USER_ADDED;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

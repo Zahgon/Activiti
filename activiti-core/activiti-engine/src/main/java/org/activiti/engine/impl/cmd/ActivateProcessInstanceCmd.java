@@ -18,8 +18,6 @@ package org.activiti.engine.impl.cmd;
 import org.activiti.engine.impl.persistence.entity.SuspensionState;
 
 /**
- *
-
  */
 public class ActivateProcessInstanceCmd extends AbstractSetProcessInstanceStateCmd {
 
@@ -29,6 +27,6 @@ public class ActivateProcessInstanceCmd extends AbstractSetProcessInstanceStateC
 
     @Override
     protected SuspensionState getNewState() {
-        return SuspensionState.ACTIVE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

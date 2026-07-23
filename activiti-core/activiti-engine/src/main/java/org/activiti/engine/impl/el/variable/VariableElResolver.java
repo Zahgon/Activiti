@@ -33,24 +33,15 @@ public class VariableElResolver implements VariableScopeItemELResolver {
 
     @Override
     public boolean canResolve(String property, VariableScope variableScope) {
-        return variableScope.hasVariable(property);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Object resolve(String property, VariableScope variableScope) {
-        VariableInstance variableInstance = variableScope.getVariableInstance(property);
-        Object value = variableInstance.getValue();
-        if (hasJsonType(variableInstance) && (value instanceof JsonNode) && ((JsonNode) value).isArray()) {
-            return objectMapper.convertValue(value, List.class);
-        } else {
-            return value;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private boolean hasJsonType(VariableInstance variableInstance) {
-        return (
-            JsonType.JSON.equals(variableInstance.getTypeName()) ||
-            LongJsonType.LONG_JSON.equals(variableInstance.getTypeName())
-        );
+        return (JsonType.JSON.equals(variableInstance.getTypeName()) || LongJsonType.LONG_JSON.equals(variableInstance.getTypeName()));
     }
 }

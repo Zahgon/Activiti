@@ -21,8 +21,6 @@ import org.activiti.engine.delegate.Expression;
 
 /**
  * A data association (Input or Output) between a source and a target
- *
-
  */
 public abstract class AbstractDataAssociation implements Serializable {
 
@@ -47,14 +45,14 @@ public abstract class AbstractDataAssociation implements Serializable {
     public abstract void evaluate(DelegateExecution execution);
 
     public String getSource() {
-        return source;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getTarget() {
-        return target;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Expression getSourceExpression() {
-        return sourceExpression;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

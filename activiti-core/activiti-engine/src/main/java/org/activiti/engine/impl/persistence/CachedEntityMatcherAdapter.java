@@ -20,18 +20,12 @@ import org.activiti.engine.impl.persistence.cache.CachedEntity;
 import org.activiti.engine.impl.persistence.entity.Entity;
 
 /**
-
  */
 public abstract class CachedEntityMatcherAdapter<EntityImpl extends Entity> implements CachedEntityMatcher<EntityImpl> {
 
     @Override
-    public boolean isRetained(
-        Collection<EntityImpl> databaseEntities,
-        Collection<CachedEntity> cachedEntities,
-        EntityImpl entity,
-        Object param
-    ) {
-        return isRetained(entity, param);
+    public boolean isRetained(Collection<EntityImpl> databaseEntities, Collection<CachedEntity> cachedEntities, EntityImpl entity, Object param) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public abstract boolean isRetained(EntityImpl entity, Object param);

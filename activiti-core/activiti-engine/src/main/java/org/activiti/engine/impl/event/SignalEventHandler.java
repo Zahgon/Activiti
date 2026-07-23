@@ -31,95 +31,22 @@ import org.activiti.engine.impl.util.ProcessInstanceHelper;
 import org.activiti.engine.repository.ProcessDefinition;
 
 /**
-
-
  */
 public class SignalEventHandler extends AbstractEventHandler {
 
     public static final String EVENT_HANDLER_TYPE = "signal";
 
     public String getEventHandlerType() {
-        return EVENT_HANDLER_TYPE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
     @Override
     public void handleEvent(EventSubscriptionEntity eventSubscription, Object payload, CommandContext commandContext) {
-        if (eventSubscription.getExecutionId() != null) {
-            dispatchActivitySignalledEvent(
-                eventSubscription.getExecution(),
-                eventSubscription.getEventName(),
-                payload,
-                commandContext
-            );
-
-            super.handleEvent(eventSubscription, payload, commandContext);
-        } else if (eventSubscription.getProcessDefinitionId() != null) {
-            // Find initial flow element matching the signal start event
-            String processDefinitionId = eventSubscription.getProcessDefinitionId();
-            ProcessDefinition processDefinition = ProcessDefinitionUtil.getProcessDefinition(processDefinitionId);
-
-            if (processDefinition == null) {
-                throw new ActivitiObjectNotFoundException(
-                    "No process definition found for id '" + processDefinitionId + "'",
-                    ProcessDefinition.class
-                );
-            }
-
-            if (processDefinition.isSuspended()) {
-                throw new ActivitiException(
-                    "Could not handle signal: process definition with id: " + processDefinitionId + " is suspended"
-                );
-            }
-
-            org.activiti.bpmn.model.Process process = ProcessDefinitionUtil.getProcess(processDefinitionId);
-            FlowElement flowElement = process.getFlowElement(eventSubscription.getActivityId(), true);
-            if (flowElement == null) {
-                throw new ActivitiException(
-                    "Could not find matching FlowElement for activityId " + eventSubscription.getActivityId()
-                );
-            }
-
-            // Start process instance via that flow element
-            Map<String, Object> variables = null;
-            if (payload instanceof Map) {
-                variables = (Map<String, Object>) payload;
-            }
-
-            ProcessInstanceHelper processInstanceHelper = commandContext
-                .getProcessEngineConfiguration()
-                .getProcessInstanceHelper();
-
-            ExecutionEntity executionEntity = processInstanceHelper.createProcessInstanceWithInitialFlowElement(
-                processDefinition,
-                null,
-                null,
-                flowElement,
-                process
-            );
-            DelegateExecution execution = executionEntity.getExecutions().getFirst();
-            dispatchActivitySignalledEvent(execution, eventSubscription.getEventName(), payload, commandContext);
-
-            processInstanceHelper.startProcessInstance(executionEntity, commandContext, variables, flowElement, null, null, null);
-        } else {
-            throw new ActivitiException("Invalid signal handling: no execution nor process definition set");
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    protected void dispatchActivitySignalledEvent(
-        DelegateExecution execution,
-        String signalName,
-        Object payload,
-        CommandContext commandContext
-    ) {
-        if (commandContext.getProcessEngineConfiguration().getEventDispatcher().isEnabled()) {
-            ActivitiSignalEvent signalEvent = ActivitiEventBuilder.createActivitiySignalledEvent(
-                execution,
-                signalName,
-                payload
-            );
-
-            Context.getProcessEngineConfiguration().getEventDispatcher().dispatchEvent(signalEvent);
-        }
+    protected void dispatchActivitySignalledEvent(DelegateExecution execution, String signalName, Object payload, CommandContext commandContext) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

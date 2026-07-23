@@ -16,7 +16,6 @@
 package org.activiti.application;
 
 import static java.util.Collections.emptyList;
-
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -27,11 +26,10 @@ public class ApplicationContent {
     private Map<String, List<FileContent>> entries = new HashMap<>();
 
     public void add(ApplicationEntry entry) {
-        List<FileContent> fileContents = entries.computeIfAbsent(entry.getType(), k -> new ArrayList<>());
-        fileContents.add(entry.getFileContent());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<FileContent> getFileContents(String entryType) {
-        return entries.getOrDefault(entryType, emptyList());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

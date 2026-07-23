@@ -26,22 +26,18 @@ public class AuthenticationPrincipalIdentityProvider implements PrincipalIdentit
 
     @Override
     public String getUserId(Principal principal) {
-        return Optional.of(principal)
-            .filter(Authentication.class::isInstance)
-            .map(Authentication.class::cast)
-            .map(this::getUserId)
-            .orElseThrow(this::securityException);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected String getUserId(Authentication authentication) {
-        return Optional.ofNullable(authentication.getName()).orElseGet(this::getAnonymousUserId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected String getAnonymousUserId() {
-        return EMPTY_ANONYMOUS_USER_ID;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected SecurityException securityException() {
-        return new SecurityException("Invalid principal authentication object instance");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

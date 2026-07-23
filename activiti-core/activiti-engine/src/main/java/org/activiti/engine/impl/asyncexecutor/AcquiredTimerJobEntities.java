@@ -27,18 +27,18 @@ public class AcquiredTimerJobEntities {
     protected Map<String, TimerJobEntity> acquiredJobs = new HashMap<String, TimerJobEntity>();
 
     public void addJob(TimerJobEntity job) {
-        acquiredJobs.put(job.getId(), job);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Collection<TimerJobEntity> getJobs() {
-        return acquiredJobs.values();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean contains(String jobId) {
-        return acquiredJobs.containsKey(jobId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int size() {
-        return acquiredJobs.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

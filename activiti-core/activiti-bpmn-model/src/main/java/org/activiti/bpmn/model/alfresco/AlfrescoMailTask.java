@@ -20,12 +20,10 @@ import org.activiti.bpmn.model.ServiceTask;
 public class AlfrescoMailTask extends ServiceTask {
 
     public AlfrescoMailTask clone() {
-        AlfrescoMailTask clone = new AlfrescoMailTask();
-        clone.setValues(this);
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setValues(AlfrescoMailTask otherElement) {
-        super.setValues(otherElement);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

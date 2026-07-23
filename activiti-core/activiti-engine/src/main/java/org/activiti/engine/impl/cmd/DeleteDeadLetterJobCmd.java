@@ -29,12 +29,11 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
-
  */
-
 public class DeleteDeadLetterJobCmd implements Command<Object>, Serializable {
 
     private static final Logger log = LoggerFactory.getLogger(DeleteDeadLetterJobCmd.class);
+
     private static final long serialVersionUID = 1L;
 
     protected String timerJobId;
@@ -44,38 +43,14 @@ public class DeleteDeadLetterJobCmd implements Command<Object>, Serializable {
     }
 
     public Object execute(CommandContext commandContext) {
-        DeadLetterJobEntity jobToDelete = getJobToDelete(commandContext);
-
-        sendCancelEvent(jobToDelete);
-
-        commandContext.getDeadLetterJobEntityManager().delete(jobToDelete);
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void sendCancelEvent(DeadLetterJobEntity jobToDelete) {
-        if (Context.getProcessEngineConfiguration().getEventDispatcher().isEnabled()) {
-            Context.getProcessEngineConfiguration()
-                .getEventDispatcher()
-                .dispatchEvent(ActivitiEventBuilder.createEntityEvent(ActivitiEventType.JOB_CANCELED, jobToDelete));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected DeadLetterJobEntity getJobToDelete(CommandContext commandContext) {
-        if (timerJobId == null) {
-            throw new ActivitiIllegalArgumentException("jobId is null");
-        }
-        if (log.isDebugEnabled()) {
-            log.debug("Deleting job {}", timerJobId);
-        }
-
-        DeadLetterJobEntity job = commandContext.getDeadLetterJobEntityManager().findById(timerJobId);
-        if (job == null) {
-            throw new ActivitiObjectNotFoundException(
-                "No dead letter job found with id '" + timerJobId + "'",
-                Job.class
-            );
-        }
-
-        return job;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

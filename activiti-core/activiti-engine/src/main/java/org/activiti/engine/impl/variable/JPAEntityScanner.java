@@ -23,45 +23,11 @@ import org.activiti.engine.ActivitiException;
 
 /**
  * Scans class and creates {@link EntityMetaData} based on it.
- *
-
  */
 public class JPAEntityScanner {
 
     public EntityMetaData scanClass(Class<?> clazz) {
-        EntityMetaData metaData = new EntityMetaData();
-        // in case with JPA Enhancement
-        // method should iterate over superclasses list
-        // to find @Entity and @Id annotations
-        while (clazz != null && !clazz.equals(Object.class)) {
-            // Class should have @Entity annotation
-            boolean isEntity = isEntityAnnotationPresent(clazz);
-
-            if (isEntity) {
-                metaData.setEntityClass(clazz);
-                metaData.setJPAEntity(true);
-                // Try to find a field annotated with @Id
-                Field idField = getIdField(clazz);
-                if (idField != null) {
-                    metaData.setIdField(idField);
-                } else {
-                    // Try to find a method annotated with @Id
-                    Method idMethod = getIdMethod(clazz);
-                    if (idMethod != null) {
-                        metaData.setIdMethod(idMethod);
-                    } else {
-                        throw new ActivitiException(
-                            "Cannot find field or method with annotation @Id on class '" +
-                            clazz.getName() +
-                            "', only single-valued primary keys are supported on JPA-entities"
-                        );
-                    }
-                }
-                break;
-            }
-            clazz = clazz.getSuperclass();
-        }
-        return metaData;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Method getIdMethod(Class<?> clazz) {
@@ -92,7 +58,6 @@ public class JPAEntityScanner {
                 break;
             }
         }
-
         if (idField == null) {
             // Check superClass for fields with @Id, since getDeclaredFields
             // does

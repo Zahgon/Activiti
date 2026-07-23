@@ -26,44 +26,46 @@ public class ByteArrayEntityImpl extends AbstractEntity implements ByteArrayEnti
     private static final long serialVersionUID = 1L;
 
     protected String name;
+
     protected byte[] bytes;
+
     protected String deploymentId;
 
-    public ByteArrayEntityImpl() {}
+    public ByteArrayEntityImpl() {
+    }
 
     public byte[] getBytes() {
-        return bytes;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Object getPersistentState() {
-        return new PersistentState(name, bytes);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // getters and setters ////////////////////////////////////////////////////////
-
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setName(String name) {
-        this.name = name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getDeploymentId() {
-        return deploymentId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDeploymentId(String deploymentId) {
-        this.deploymentId = deploymentId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setBytes(byte[] bytes) {
-        this.bytes = bytes;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "ByteArrayEntity[id=" + id + ", name=" + name + ", size=" + (bytes != null ? bytes.length : 0) + "]";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // Wrapper for a byte array, needed to do byte array comparisons
@@ -71,6 +73,7 @@ public class ByteArrayEntityImpl extends AbstractEntity implements ByteArrayEnti
     private static class PersistentState {
 
         private final String name;
+
         private final byte[] bytes;
 
         public PersistentState(String name, byte[] bytes) {
@@ -79,16 +82,12 @@ public class ByteArrayEntityImpl extends AbstractEntity implements ByteArrayEnti
         }
 
         public boolean equals(Object obj) {
-            if (obj instanceof PersistentState) {
-                PersistentState other = (PersistentState) obj;
-                return StringUtils.equals(this.name, other.name) && Arrays.equals(this.bytes, other.bytes);
-            }
-            return false;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public int hashCode() {
-            throw new UnsupportedOperationException();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

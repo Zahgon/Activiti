@@ -22,12 +22,8 @@ import org.activiti.engine.impl.persistence.entity.ExecutionEntity;
 
 /**
  * An {@link org.activiti.engine.delegate.event.ActivitiCancelledEvent} implementation.
- *
-
  */
-public class ActivitiProcessStartedEventImpl
-    extends ActivitiEntityWithVariablesEventImpl
-    implements ActivitiProcessStartedEvent {
+public class ActivitiProcessStartedEventImpl extends ActivitiEntityWithVariablesEventImpl implements ActivitiProcessStartedEvent {
 
     protected final String nestedProcessInstanceId;
 
@@ -44,20 +40,13 @@ public class ActivitiProcessStartedEventImpl
     /**
      * Constructor with link attributes
      */
-    public ActivitiProcessStartedEventImpl(
-        final Object entity,
-        final Map variables,
-        final boolean localScope,
-        final String linkedProcessInstanceId,
-        final String linkedProcessInstanceType
-    ) {
+    public ActivitiProcessStartedEventImpl(final Object entity, final Map variables, final boolean localScope, final String linkedProcessInstanceId, final String linkedProcessInstanceType) {
         super(entity, variables, localScope, ActivitiEventType.PROCESS_STARTED);
         if (entity instanceof ExecutionEntity) {
             ExecutionEntity executionEntity = (ExecutionEntity) entity;
             if (!executionEntity.isProcessInstanceType()) {
                 executionEntity = executionEntity.getParent();
             }
-
             final ExecutionEntity superExecution = executionEntity.getSuperExecution();
             if (superExecution != null) {
                 this.nestedProcessDefinitionId = superExecution.getProcessDefinitionId();
@@ -76,21 +65,21 @@ public class ActivitiProcessStartedEventImpl
 
     @Override
     public String getNestedProcessInstanceId() {
-        return this.nestedProcessInstanceId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getNestedProcessDefinitionId() {
-        return this.nestedProcessDefinitionId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getLinkedProcessInstanceId() {
-        return this.linkedProcessInstanceId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getLinkedProcessInstanceType() {
-        return this.linkedProcessInstanceType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

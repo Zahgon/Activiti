@@ -18,7 +18,9 @@ package org.activiti.bpmn.model;
 public class MapExceptionEntry {
 
     String errorCode;
+
     String className;
+
     boolean andChildren;
 
     public MapExceptionEntry(String errorCode, String className, boolean andChildren) {
@@ -28,26 +30,26 @@ public class MapExceptionEntry {
     }
 
     public String getErrorCode() {
-        return errorCode;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setErrorCode(String errorCode) {
-        this.errorCode = errorCode;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getClassName() {
-        return className;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setClassName(String className) {
-        this.className = className;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isAndChildren() {
-        return andChildren;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setAndChildren(boolean andChildren) {
-        this.andChildren = andChildren;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

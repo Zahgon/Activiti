@@ -26,7 +26,6 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
-
  */
 public class MoveTimerToExecutableJobCmd implements Command<JobEntity>, Serializable {
 
@@ -41,24 +40,10 @@ public class MoveTimerToExecutableJobCmd implements Command<JobEntity>, Serializ
     }
 
     public JobEntity execute(CommandContext commandContext) {
-        if (jobId == null) {
-            throw new ActivitiIllegalArgumentException("jobId and job is null");
-        }
-
-        TimerJobEntity timerJob = commandContext.getTimerJobEntityManager().findById(jobId);
-
-        if (timerJob == null) {
-            throw new JobNotFoundException(jobId);
-        }
-
-        if (log.isDebugEnabled()) {
-            log.debug("Executing timer job {}", timerJob.getId());
-        }
-
-        return commandContext.getJobManager().moveTimerJobToExecutableJob(timerJob);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getJobId() {
-        return jobId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

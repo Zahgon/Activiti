@@ -28,84 +28,48 @@ import org.springframework.context.ApplicationContext;
 import org.springframework.context.ApplicationContextAware;
 
 /**
-
-
-
-
-
  */
 public class ProcessEngineFactoryBean implements FactoryBean<ProcessEngine>, DisposableBean, ApplicationContextAware {
 
     protected ProcessEngineConfigurationImpl processEngineConfiguration;
 
     protected ApplicationContext applicationContext;
+
     protected ProcessEngine processEngine;
 
     public void destroy() throws Exception {
-        if (processEngine != null) {
-            processEngine.close();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setApplicationContext(ApplicationContext applicationContext) throws BeansException {
-        this.applicationContext = applicationContext;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngine getObject() throws Exception {
-        configureExpressionManager();
-        configureExternallyManagedTransactions();
-
-        if (processEngineConfiguration.getBeans() == null) {
-            processEngineConfiguration.setBeans(new SpringBeanFactoryProxyMap(applicationContext));
-        }
-
-        this.processEngine = processEngineConfiguration.buildProcessEngine();
-        return this.processEngine;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void configureExpressionManager() {
-        if (processEngineConfiguration.getExpressionManager() == null && applicationContext != null) {
-            SpringExpressionManager expressionManager = new SpringExpressionManager(
-                applicationContext,
-                processEngineConfiguration.getBeans()
-            );
-            List<CustomFunctionProvider> customFunctionProviders =
-                processEngineConfiguration.getCustomFunctionProviders();
-            List<ELResolver> customELResolvers = processEngineConfiguration.getCustomELResolvers();
-            if (customFunctionProviders != null) {
-                expressionManager.setCustomFunctionProviders(customFunctionProviders);
-            }
-            if (customELResolvers != null) {
-                expressionManager.setCustomELResolvers(customELResolvers);
-            }
-            processEngineConfiguration.setExpressionManager(expressionManager);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void configureExternallyManagedTransactions() {
-        if (processEngineConfiguration instanceof SpringProcessEngineConfiguration) {
-            // remark: any config can be injected, so we cannot have SpringConfiguration as member
-            SpringProcessEngineConfiguration engineConfiguration =
-                (SpringProcessEngineConfiguration) processEngineConfiguration;
-            if (engineConfiguration.getTransactionManager() != null) {
-                processEngineConfiguration.setTransactionsExternallyManaged(true);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Class<ProcessEngine> getObjectType() {
-        return ProcessEngine.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isSingleton() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfigurationImpl getProcessEngineConfiguration() {
-        return processEngineConfiguration;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setProcessEngineConfiguration(ProcessEngineConfigurationImpl processEngineConfiguration) {
-        this.processEngineConfiguration = processEngineConfiguration;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

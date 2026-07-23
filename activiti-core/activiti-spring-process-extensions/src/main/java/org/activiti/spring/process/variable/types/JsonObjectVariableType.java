@@ -32,30 +32,15 @@ public class JsonObjectVariableType extends VariableType {
     }
 
     public ObjectMapper getObjectMapper() {
-        return objectMapper;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setObjectMapper(ObjectMapper objectMapper) {
-        this.objectMapper = objectMapper;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void validate(Object var, List<ActivitiException> errors) {
-        //we can consider var json so long as it can be stored as json
-        //this doesn't guarantee a string body to be valid json as jackson will wrap a string to make it valid
-        //also doesn't guarantee it will be persisted as json
-        //could be a pojo and then could be persisted as serializable if user sets serializePOJOsInVariablesToJson to false - see JsonType.java
-
-        if (!objectMapper.canSerialize(var.getClass())) {
-            String message = var.getClass() + " is not serializable as json";
-            errors.add(new ActivitiException(message));
-            logger.error(message);
-        }
-
-        if (!objectMapper.canDeserialize(objectMapper.constructType(var.getClass()))) {
-            String message = var.getClass() + " is not deserializable as json";
-            errors.add(new ActivitiException(message));
-            logger.error(message);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

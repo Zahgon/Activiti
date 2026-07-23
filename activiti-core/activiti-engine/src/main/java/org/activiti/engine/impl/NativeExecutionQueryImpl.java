@@ -22,9 +22,7 @@ import org.activiti.engine.impl.interceptor.CommandExecutor;
 import org.activiti.engine.runtime.Execution;
 import org.activiti.engine.runtime.NativeExecutionQuery;
 
-public class NativeExecutionQueryImpl
-    extends AbstractNativeQuery<NativeExecutionQuery, Execution>
-    implements NativeExecutionQuery {
+public class NativeExecutionQueryImpl extends AbstractNativeQuery<NativeExecutionQuery, Execution> implements NativeExecutionQuery {
 
     private static final long serialVersionUID = 1L;
 
@@ -37,19 +35,11 @@ public class NativeExecutionQueryImpl
     }
 
     // results ////////////////////////////////////////////////////////////////
-
-    public List<Execution> executeList(
-        CommandContext commandContext,
-        Map<String, Object> parameterMap,
-        int firstResult,
-        int maxResults
-    ) {
-        return commandContext
-            .getExecutionEntityManager()
-            .findExecutionsByNativeQuery(parameterMap, firstResult, maxResults);
+    public List<Execution> executeList(CommandContext commandContext, Map<String, Object> parameterMap, int firstResult, int maxResults) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public long executeCount(CommandContext commandContext, Map<String, Object> parameterMap) {
-        return commandContext.getExecutionEntityManager().findExecutionCountByNativeQuery(parameterMap);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

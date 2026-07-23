@@ -25,7 +25,6 @@ import org.springframework.test.context.support.AbstractTestExecutionListener;
  * <p>
  * Use this as follows in a Spring test:
  *
-
  * {@literal @}RunWith(SpringJUnit4ClassRunner.class)
  * {@literal @}TestExecutionListeners(CleanTestExecutionListener.class)
  * {@literal @}ContextConfiguration("...")
@@ -34,9 +33,6 @@ public class CleanTestExecutionListener extends AbstractTestExecutionListener {
 
     @Override
     public void afterTestClass(TestContext testContext) throws Exception {
-        RepositoryService repositoryService = testContext.getApplicationContext().getBean(RepositoryService.class);
-        for (Deployment deployment : repositoryService.createDeploymentQuery().list()) {
-            repositoryService.deleteDeployment(deployment.getId(), true);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

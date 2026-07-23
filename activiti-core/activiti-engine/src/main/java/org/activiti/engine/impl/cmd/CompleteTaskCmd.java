@@ -23,11 +23,15 @@ import org.activiti.engine.impl.persistence.entity.TaskEntity;
 public class CompleteTaskCmd extends AbstractCompleteTaskCmd {
 
     private static final long serialVersionUID = 1L;
+
     private static final String ASSIGNEE_VARIABLE_NAME = "sys_task_assignee";
 
     protected Map<String, Object> variables;
+
     protected Map<String, Object> transientVariables;
+
     protected Map<String, Object> taskVariables;
+
     protected boolean localScope;
 
     public CompleteTaskCmd(String taskId, Map<String, Object> variables) {
@@ -46,40 +50,16 @@ public class CompleteTaskCmd extends AbstractCompleteTaskCmd {
     }
 
     protected Void execute(CommandContext commandContext, TaskEntity task) {
-        if (variables != null) {
-            if (localScope) {
-                task.setVariablesLocal(variables);
-            } else if (task.getExecutionId() != null) {
-                task.setExecutionVariables(variables);
-            } else {
-                task.setVariables(variables);
-            }
-        }
-
-        if (transientVariables != null) {
-            if (localScope) {
-                task.setTransientVariablesLocal(transientVariables);
-            } else {
-                task.setTransientVariables(transientVariables);
-            }
-        }
-
-        Map<String, Object> taskLocalVariables = new HashMap<>(task.getVariablesLocal());
-        taskLocalVariables.put(ASSIGNEE_VARIABLE_NAME, task.getAssignee());
-
-        setTaskVariables(taskLocalVariables);
-
-        executeTaskComplete(commandContext, task, variables, localScope);
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected String getSuspendedTaskException() {
-        return "Cannot complete a suspended task";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Map<String, Object> getTaskVariables() {
-        return taskVariables;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void setTaskVariables(Map<String, Object> taskVariables) {
@@ -87,6 +67,6 @@ public class CompleteTaskCmd extends AbstractCompleteTaskCmd {
     }
 
     public String getTaskId() {
-        return taskId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

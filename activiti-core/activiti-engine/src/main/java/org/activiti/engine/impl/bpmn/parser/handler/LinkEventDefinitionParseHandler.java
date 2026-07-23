@@ -23,16 +23,10 @@ import org.activiti.engine.impl.bpmn.parser.BpmnParse;
 public class LinkEventDefinitionParseHandler extends AbstractBpmnParseHandler<LinkEventDefinition> {
 
     protected Class<? extends BaseElement> getHandledType() {
-        return LinkEventDefinition.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void executeParse(BpmnParse bpmnParse, LinkEventDefinition element) {
-        if (bpmnParse.getCurrentFlowElement() instanceof IntermediateCatchEvent intermediateCatchEvent) {
-            intermediateCatchEvent.setBehavior(
-                bpmnParse
-                    .getActivityBehaviorFactory()
-                    .createIntermediateCatchLinkEventActivityBehavior(intermediateCatchEvent, element)
-            );
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

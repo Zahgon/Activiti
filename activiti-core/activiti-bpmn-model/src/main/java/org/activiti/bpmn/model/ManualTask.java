@@ -18,12 +18,10 @@ package org.activiti.bpmn.model;
 public class ManualTask extends Task {
 
     public ManualTask clone() {
-        ManualTask clone = new ManualTask();
-        clone.setValues(this);
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setValues(ManualTask otherElement) {
-        super.setValues(otherElement);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

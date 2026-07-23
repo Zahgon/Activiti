@@ -18,9 +18,8 @@ package org.activiti.api.runtime.shared.query;
 public class Order {
 
     public enum Direction {
-        ASC,
 
-        DESC,
+        ASC, DESC
     }
 
     private String property;
@@ -37,14 +36,14 @@ public class Order {
     }
 
     public String getProperty() {
-        return property;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Direction getDirection() {
-        return direction;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Order by(String property, Direction direction) {
-        return new Order(property, direction);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

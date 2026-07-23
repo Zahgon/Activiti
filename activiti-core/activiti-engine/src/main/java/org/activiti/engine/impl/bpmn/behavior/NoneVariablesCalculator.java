@@ -22,15 +22,12 @@ import org.activiti.engine.delegate.DelegateExecution;
 public class NoneVariablesCalculator implements VariablesCalculator {
 
     @Override
-    public Map<String, Object> calculateOutPutVariables(
-        MappingExecutionContext mappingExecutionContext,
-        Map<String, Object> availableVariables
-    ) {
-        return Collections.emptyMap();
+    public Map<String, Object> calculateOutPutVariables(MappingExecutionContext mappingExecutionContext, Map<String, Object> availableVariables) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Map<String, Object> calculateInputVariables(DelegateExecution execution) {
-        return Collections.emptyMap();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

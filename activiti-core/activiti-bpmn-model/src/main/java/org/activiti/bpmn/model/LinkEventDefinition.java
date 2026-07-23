@@ -27,46 +27,38 @@ public class LinkEventDefinition extends EventDefinition {
     private List<String> sources;
 
     public LinkEventDefinition clone() {
-        LinkEventDefinition clone = new LinkEventDefinition();
-        clone.setValues(this);
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setName(String name) {
-        this.name = name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getTarget() {
-        return target;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setTarget(String target) {
-        this.target = target;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<String> getSources() {
-        return sources;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setSources(List<String> sources) {
-        this.sources = sources;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addSource(String source) {
-        if (sources == null) {
-            sources = new ArrayList<>();
-        }
-        sources.add(source);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setValues(LinkEventDefinition otherDefinition) {
-        super.setValues(otherDefinition);
-        setName(otherDefinition.getName());
-        setTarget(otherDefinition.getTarget());
-        setSources(otherDefinition.getSources());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

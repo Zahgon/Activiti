@@ -25,144 +25,96 @@ import org.activiti.engine.impl.persistence.entity.data.ModelDataManager;
 import org.activiti.engine.repository.Model;
 
 /**
-
-
  */
 public class ModelEntityManagerImpl extends AbstractEntityManager<ModelEntity> implements ModelEntityManager {
 
     protected ModelDataManager modelDataManager;
 
-    public ModelEntityManagerImpl(
-        ProcessEngineConfigurationImpl processEngineConfiguration,
-        ModelDataManager modelDataManager
-    ) {
+    public ModelEntityManagerImpl(ProcessEngineConfigurationImpl processEngineConfiguration, ModelDataManager modelDataManager) {
         super(processEngineConfiguration);
         this.modelDataManager = modelDataManager;
     }
 
     @Override
     protected DataManager<ModelEntity> getDataManager() {
-        return modelDataManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ModelEntity findById(String entityId) {
-        return modelDataManager.findById(entityId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void insert(ModelEntity model) {
-        ((ModelEntity) model).setCreateTime(getClock().getCurrentTime());
-        ((ModelEntity) model).setLastUpdateTime(getClock().getCurrentTime());
-
-        super.insert(model);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void updateModel(ModelEntity updatedModel) {
-        updatedModel.setLastUpdateTime(getClock().getCurrentTime());
-        update(updatedModel);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void delete(String modelId) {
-        ModelEntity modelEntity = findById(modelId);
-        super.delete(modelEntity);
-        deleteEditorSource(modelEntity);
-        deleteEditorSourceExtra(modelEntity);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void insertEditorSourceForModel(String modelId, byte[] modelSource) {
-        ModelEntity model = findById(modelId);
-        if (model != null) {
-            ByteArrayRef ref = new ByteArrayRef(model.getEditorSourceValueId());
-            ref.setValue("source", modelSource);
-
-            if (model.getEditorSourceValueId() == null) {
-                model.setEditorSourceValueId(ref.getId());
-                updateModel(model);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void deleteEditorSource(ModelEntity model) {
-        if (model.getEditorSourceValueId() != null) {
-            ByteArrayRef ref = new ByteArrayRef(model.getEditorSourceValueId());
-            ref.delete();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void deleteEditorSourceExtra(ModelEntity model) {
-        if (model.getEditorSourceExtraValueId() != null) {
-            ByteArrayRef ref = new ByteArrayRef(model.getEditorSourceExtraValueId());
-            ref.delete();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void insertEditorSourceExtraForModel(String modelId, byte[] modelSource) {
-        ModelEntity model = findById(modelId);
-        if (model != null) {
-            ByteArrayRef ref = new ByteArrayRef(model.getEditorSourceExtraValueId());
-            ref.setValue("source-extra", modelSource);
-
-            if (model.getEditorSourceExtraValueId() == null) {
-                model.setEditorSourceExtraValueId(ref.getId());
-                updateModel(model);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<Model> findModelsByQueryCriteria(ModelQueryImpl query, Page page) {
-        return modelDataManager.findModelsByQueryCriteria(query, page);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long findModelCountByQueryCriteria(ModelQueryImpl query) {
-        return modelDataManager.findModelCountByQueryCriteria(query);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public byte[] findEditorSourceByModelId(String modelId) {
-        ModelEntity model = findById(modelId);
-        if (model == null || model.getEditorSourceValueId() == null) {
-            return null;
-        }
-
-        ByteArrayRef ref = new ByteArrayRef(model.getEditorSourceValueId());
-        return ref.getBytes();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public byte[] findEditorSourceExtraByModelId(String modelId) {
-        ModelEntity model = findById(modelId);
-        if (model == null || model.getEditorSourceExtraValueId() == null) {
-            return null;
-        }
-
-        ByteArrayRef ref = new ByteArrayRef(model.getEditorSourceExtraValueId());
-        return ref.getBytes();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<Model> findModelsByNativeQuery(Map<String, Object> parameterMap, int firstResult, int maxResults) {
-        return modelDataManager.findModelsByNativeQuery(parameterMap, firstResult, maxResults);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long findModelCountByNativeQuery(Map<String, Object> parameterMap) {
-        return modelDataManager.findModelCountByNativeQuery(parameterMap);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ModelDataManager getModelDataManager() {
-        return modelDataManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setModelDataManager(ModelDataManager modelDataManager) {
-        this.modelDataManager = modelDataManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

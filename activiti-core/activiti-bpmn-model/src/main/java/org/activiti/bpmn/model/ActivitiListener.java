@@ -22,96 +22,92 @@ import java.util.List;
 public class ActivitiListener extends BaseElement {
 
     protected String event;
+
     protected String implementationType;
+
     protected String implementation;
+
     protected List<FieldExtension> fieldExtensions = new ArrayList<FieldExtension>();
+
     protected String onTransaction;
+
     protected String customPropertiesResolverImplementationType;
+
     protected String customPropertiesResolverImplementation;
 
     @JsonIgnore
-    protected Object instance; // Can be used to set an instance of the listener directly. That instance will then always be reused.
+    protected Object // Can be used to set an instance of the listener directly. That instance will then always be reused.
+    instance;
 
     public String getEvent() {
-        return event;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setEvent(String event) {
-        this.event = event;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getImplementationType() {
-        return implementationType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setImplementationType(String implementationType) {
-        this.implementationType = implementationType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getImplementation() {
-        return implementation;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setImplementation(String implementation) {
-        this.implementation = implementation;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<FieldExtension> getFieldExtensions() {
-        return fieldExtensions;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setFieldExtensions(List<FieldExtension> fieldExtensions) {
-        this.fieldExtensions = fieldExtensions;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getOnTransaction() {
-        return onTransaction;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setOnTransaction(String onTransaction) {
-        this.onTransaction = onTransaction;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getCustomPropertiesResolverImplementationType() {
-        return customPropertiesResolverImplementationType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setCustomPropertiesResolverImplementationType(String customPropertiesResolverImplementationType) {
-        this.customPropertiesResolverImplementationType = customPropertiesResolverImplementationType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getCustomPropertiesResolverImplementation() {
-        return customPropertiesResolverImplementation;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setCustomPropertiesResolverImplementation(String customPropertiesResolverImplementation) {
-        this.customPropertiesResolverImplementation = customPropertiesResolverImplementation;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Object getInstance() {
-        return instance;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setInstance(Object instance) {
-        this.instance = instance;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ActivitiListener clone() {
-        ActivitiListener clone = new ActivitiListener();
-        clone.setValues(this);
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setValues(ActivitiListener otherListener) {
-        setEvent(otherListener.getEvent());
-        setImplementation(otherListener.getImplementation());
-        setImplementationType(otherListener.getImplementationType());
-
-        fieldExtensions = new ArrayList<FieldExtension>();
-        if (otherListener.getFieldExtensions() != null && !otherListener.getFieldExtensions().isEmpty()) {
-            for (FieldExtension extension : otherListener.getFieldExtensions()) {
-                fieldExtensions.add(extension.clone());
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

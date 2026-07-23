@@ -20,21 +20,20 @@ import org.activiti.api.task.model.payloads.UpdateTaskVariablePayload;
 public class UpdateTaskVariablePayloadBuilder {
 
     private String taskId;
+
     private String name;
+
     private Object value;
 
     public UpdateTaskVariablePayloadBuilder withTaskId(String taskId) {
-        this.taskId = taskId;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public UpdateTaskVariablePayloadBuilder withVariable(String name, Object value) {
-        this.name = name;
-        this.value = value;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public UpdateTaskVariablePayload build() {
-        return new UpdateTaskVariablePayload(taskId, name, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

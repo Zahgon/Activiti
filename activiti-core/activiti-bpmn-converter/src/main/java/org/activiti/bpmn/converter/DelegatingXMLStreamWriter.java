@@ -20,7 +20,6 @@ import javax.xml.stream.XMLStreamException;
 import javax.xml.stream.XMLStreamWriter;
 
 /**
-
  */
 abstract class DelegatingXMLStreamWriter implements XMLStreamWriter {
 
@@ -31,131 +30,130 @@ abstract class DelegatingXMLStreamWriter implements XMLStreamWriter {
     }
 
     public void writeStartElement(String localName) throws XMLStreamException {
-        writer.writeStartElement(localName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void writeStartElement(String namespaceURI, String localName) throws XMLStreamException {
-        writer.writeStartElement(namespaceURI, localName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void writeStartElement(String prefix, String localName, String namespaceURI) throws XMLStreamException {
-        writer.writeStartElement(prefix, localName, namespaceURI);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void writeEmptyElement(String namespaceURI, String localName) throws XMLStreamException {
-        writer.writeEmptyElement(namespaceURI, localName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void writeEmptyElement(String prefix, String localName, String namespaceURI) throws XMLStreamException {
-        writer.writeEmptyElement(prefix, localName, namespaceURI);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void writeEmptyElement(String localName) throws XMLStreamException {
-        writer.writeEmptyElement(localName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void writeEndElement() throws XMLStreamException {
-        writer.writeEndElement();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void writeEndDocument() throws XMLStreamException {
-        writer.writeEndDocument();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void close() throws XMLStreamException {
-        writer.close();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void flush() throws XMLStreamException {
-        writer.flush();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void writeAttribute(String localName, String value) throws XMLStreamException {
-        writer.writeAttribute(localName, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public void writeAttribute(String prefix, String namespaceURI, String localName, String value)
-        throws XMLStreamException {
-        writer.writeAttribute(prefix, namespaceURI, localName, value);
+    public void writeAttribute(String prefix, String namespaceURI, String localName, String value) throws XMLStreamException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void writeAttribute(String namespaceURI, String localName, String value) throws XMLStreamException {
-        writer.writeAttribute(namespaceURI, localName, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void writeNamespace(String prefix, String namespaceURI) throws XMLStreamException {
-        writer.writeNamespace(prefix, namespaceURI);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void writeDefaultNamespace(String namespaceURI) throws XMLStreamException {
-        writer.writeDefaultNamespace(namespaceURI);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void writeComment(String data) throws XMLStreamException {
-        writer.writeComment(data);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void writeProcessingInstruction(String target) throws XMLStreamException {
-        writer.writeProcessingInstruction(target);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void writeProcessingInstruction(String target, String data) throws XMLStreamException {
-        writer.writeProcessingInstruction(target, data);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void writeCData(String data) throws XMLStreamException {
-        writer.writeCData(data);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void writeDTD(String dtd) throws XMLStreamException {
-        writer.writeDTD(dtd);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void writeEntityRef(String name) throws XMLStreamException {
-        writer.writeEntityRef(name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void writeStartDocument() throws XMLStreamException {
-        writer.writeStartDocument();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void writeStartDocument(String version) throws XMLStreamException {
-        writer.writeStartDocument(version);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void writeStartDocument(String encoding, String version) throws XMLStreamException {
-        writer.writeStartDocument(encoding, version);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void writeCharacters(String text) throws XMLStreamException {
-        writer.writeCharacters(text);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void writeCharacters(char[] text, int start, int len) throws XMLStreamException {
-        writer.writeCharacters(text, start, len);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getPrefix(String uri) throws XMLStreamException {
-        return writer.getPrefix(uri);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setPrefix(String prefix, String uri) throws XMLStreamException {
-        writer.setPrefix(prefix, uri);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDefaultNamespace(String uri) throws XMLStreamException {
-        writer.setDefaultNamespace(uri);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setNamespaceContext(NamespaceContext context) throws XMLStreamException {
-        writer.setNamespaceContext(context);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public NamespaceContext getNamespaceContext() {
-        return writer.getNamespaceContext();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Object getProperty(String name) throws IllegalArgumentException {
-        return writer.getProperty(name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

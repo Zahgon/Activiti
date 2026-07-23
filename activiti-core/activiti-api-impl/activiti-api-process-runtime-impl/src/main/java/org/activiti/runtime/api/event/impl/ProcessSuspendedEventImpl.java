@@ -20,9 +20,7 @@ import org.activiti.api.process.model.events.ProcessRuntimeEvent;
 import org.activiti.api.process.runtime.events.ProcessSuspendedEvent;
 import org.activiti.api.runtime.event.impl.RuntimeEventImpl;
 
-public class ProcessSuspendedEventImpl
-    extends RuntimeEventImpl<ProcessInstance, ProcessRuntimeEvent.ProcessEvents>
-    implements ProcessSuspendedEvent {
+public class ProcessSuspendedEventImpl extends RuntimeEventImpl<ProcessInstance, ProcessRuntimeEvent.ProcessEvents> implements ProcessSuspendedEvent {
 
     public ProcessSuspendedEventImpl(ProcessInstance entity) {
         super(entity);
@@ -30,6 +28,6 @@ public class ProcessSuspendedEventImpl
 
     @Override
     public ProcessEvents getEventType() {
-        return ProcessEvents.PROCESS_SUSPENDED;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

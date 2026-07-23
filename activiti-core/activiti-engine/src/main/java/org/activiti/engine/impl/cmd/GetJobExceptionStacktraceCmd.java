@@ -24,13 +24,13 @@ import org.activiti.engine.impl.persistence.entity.AbstractJobEntity;
 import org.activiti.engine.runtime.Job;
 
 /**
-
-
  */
 public class GetJobExceptionStacktraceCmd implements Command<String>, Serializable {
 
     private static final long serialVersionUID = 1L;
+
     private String jobId;
+
     protected JobType jobType;
 
     public GetJobExceptionStacktraceCmd(String jobId, JobType jobType) {
@@ -39,21 +39,6 @@ public class GetJobExceptionStacktraceCmd implements Command<String>, Serializab
     }
 
     public String execute(CommandContext commandContext) {
-        if (jobId == null) {
-            throw new ActivitiIllegalArgumentException("jobId is null");
-        }
-
-        AbstractJobEntity job = switch (jobType) {
-            case ASYNC -> commandContext.getJobEntityManager().findById(jobId);
-            case TIMER -> commandContext.getTimerJobEntityManager().findById(jobId);
-            case SUSPENDED -> commandContext.getSuspendedJobEntityManager().findById(jobId);
-            case DEADLETTER -> commandContext.getDeadLetterJobEntityManager().findById(jobId);
-        };
-
-        if (job == null) {
-            throw new ActivitiObjectNotFoundException("No job found with id " + jobId, Job.class);
-        }
-
-        return job.getExceptionStacktrace();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

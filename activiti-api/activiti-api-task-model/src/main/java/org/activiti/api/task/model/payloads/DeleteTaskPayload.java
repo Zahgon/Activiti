@@ -21,7 +21,9 @@ import org.activiti.api.model.shared.Payload;
 public class DeleteTaskPayload implements Payload {
 
     private String id;
+
     private String taskId;
+
     private String reason;
 
     public DeleteTaskPayload() {
@@ -36,26 +38,26 @@ public class DeleteTaskPayload implements Payload {
 
     @Override
     public String getId() {
-        return id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getTaskId() {
-        return taskId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setTaskId(String taskId) {
-        this.taskId = taskId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getReason() {
-        return reason;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean hasReason() {
-        return reason != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setReason(String reason) {
-        this.reason = reason;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

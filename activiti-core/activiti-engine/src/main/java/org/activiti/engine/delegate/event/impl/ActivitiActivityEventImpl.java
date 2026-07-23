@@ -20,15 +20,15 @@ import org.activiti.engine.delegate.event.ActivitiEventType;
 
 /**
  * Implementation of an {@link ActivitiActivityEvent}.
- *
-
-
  */
 public class ActivitiActivityEventImpl extends ActivitiEventImpl implements ActivitiActivityEvent {
 
     protected String activityId;
+
     protected String activityName;
+
     protected String activityType;
+
     protected String behaviorClass;
 
     public ActivitiActivityEventImpl(ActivitiEventType type) {
@@ -37,35 +37,35 @@ public class ActivitiActivityEventImpl extends ActivitiEventImpl implements Acti
 
     @Override
     public String getActivityId() {
-        return activityId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setActivityId(String activityId) {
-        this.activityId = activityId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getActivityName() {
-        return activityName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setActivityName(String activityName) {
-        this.activityName = activityName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getActivityType() {
-        return activityType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setActivityType(String activityType) {
-        this.activityType = activityType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getBehaviorClass() {
-        return behaviorClass;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setBehaviorClass(String behaviorClass) {
-        this.behaviorClass = behaviorClass;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

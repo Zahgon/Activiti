@@ -20,8 +20,6 @@ import org.activiti.engine.impl.bpmn.data.StructureDefinition;
 
 /**
  * Implementation of the BPMN 2.0 'message'
- *
-
  */
 public class MessageDefinition {
 
@@ -34,22 +32,22 @@ public class MessageDefinition {
     }
 
     public MessageInstance createInstance() {
-        return new MessageInstance(this, this.itemDefinition.createInstance());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ItemDefinition getItemDefinition() {
-        return this.itemDefinition;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public StructureDefinition getStructureDefinition() {
-        return this.itemDefinition.getStructureDefinition();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setItemDefinition(ItemDefinition itemDefinition) {
-        this.itemDefinition = itemDefinition;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getId() {
-        return this.id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

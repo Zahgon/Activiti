@@ -36,6 +36,7 @@ import java.util.Iterator;
 public class SimpleResolver extends ELResolver {
 
     private static final ELResolver DEFAULT_RESOLVER_READ_ONLY = new CompositeELResolver() {
+
         {
             add(new ArrayELResolver(true));
             add(new ListELResolver(true));
@@ -44,7 +45,9 @@ public class SimpleResolver extends ELResolver {
             add(new BeanELResolver(true));
         }
     };
+
     private static final ELResolver DEFAULT_RESOLVER_READ_WRITE = new CompositeELResolver() {
+
         {
             add(new ArrayELResolver(false));
             add(new ListELResolver(false));
@@ -55,6 +58,7 @@ public class SimpleResolver extends ELResolver {
     };
 
     private final RootPropertyResolver root;
+
     private final CompositeELResolver delegate;
 
     /**
@@ -91,47 +95,42 @@ public class SimpleResolver extends ELResolver {
         this(DEFAULT_RESOLVER_READ_WRITE, false);
     }
 
-    /**
-     * Answer our root resolver which provides an API to access top-level properties.
-     *
-     * @return root property resolver
-     */
     public RootPropertyResolver getRootPropertyResolver() {
-        return root;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Class<?> getCommonPropertyType(ELContext context, Object base) {
-        return delegate.getCommonPropertyType(context, base);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Iterator<FeatureDescriptor> getFeatureDescriptors(ELContext context, Object base) {
-        return delegate.getFeatureDescriptors(context, base);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Class<?> getType(ELContext context, Object base, Object property) {
-        return delegate.getType(context, base, property);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Object getValue(ELContext context, Object base, Object property) {
-        return delegate.getValue(context, base, property);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isReadOnly(ELContext context, Object base, Object property) {
-        return delegate.isReadOnly(context, base, property);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setValue(ELContext context, Object base, Object property, Object value) {
-        delegate.setValue(context, base, property, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Object invoke(ELContext context, Object base, Object method, Class<?>[] paramTypes, Object[] params) {
-        return delegate.invoke(context, base, method, paramTypes, params);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

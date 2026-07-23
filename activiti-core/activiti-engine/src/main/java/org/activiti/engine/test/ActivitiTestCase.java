@@ -45,114 +45,87 @@ import org.activiti.engine.test.mock.ActivitiMockSupport;
  * e.g. e.g. due dates of timers. Or start, end and duration times in the history service. In the tearDown, the internal clock will automatically be reset to use the current system time rather then
  * the time that was set during a test method.
  * </p>
- *
-
  */
 public abstract class ActivitiTestCase extends TestCase {
 
     protected String configurationResource = "activiti.cfg.xml";
+
     protected String deploymentId;
 
     protected ProcessEngineConfiguration processEngineConfiguration;
+
     protected ProcessEngine processEngine;
+
     protected RepositoryService repositoryService;
+
     protected RuntimeService runtimeService;
+
     protected TaskService taskService;
+
     protected HistoryService historicDataService;
+
     protected ManagementService managementService;
 
     private ActivitiMockSupport mockSupport;
 
-    /** uses 'activiti.cfg.xml' as it's configuration resource */
-    public ActivitiTestCase() {}
+    /**
+     * uses 'activiti.cfg.xml' as it's configuration resource
+     */
+    public ActivitiTestCase() {
+    }
 
     public void assertProcessEnded(final String processInstanceId) {
-        TestHelper.assertProcessEnded(processEngine, processInstanceId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void setUp() throws Exception {
-        super.setUp();
-
-        if (processEngine == null) {
-            initializeProcessEngine();
-            initializeServices();
-            initializeMockSupport();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void runTest() throws Throwable {
-        // Support for mockup annotations on test method
-        TestHelper.annotationMockSupportSetup(getClass(), getName(), mockSupport);
-
-        // The deployment of processes denoted by @Deployment should
-        // be done after the setup(). After all, the mockups must be
-        // configured in the engine before the actual deployment happens
-        deploymentId = TestHelper.annotationDeploymentSetUp(processEngine, getClass(), getName());
-
-        super.runTest();
-
-        // Remove deployment
-        TestHelper.annotationDeploymentTearDown(processEngine, deploymentId, getClass(), getName());
-
-        // Reset mocks
-        TestHelper.annotationMockSupportTeardown(mockSupport);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void initializeProcessEngine() {
-        processEngine = TestHelper.getProcessEngine(getConfigurationResource());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void initializeServices() {
-        processEngineConfiguration = ((ProcessEngineImpl) processEngine).getProcessEngineConfiguration();
-        repositoryService = processEngine.getRepositoryService();
-        runtimeService = processEngine.getRuntimeService();
-        taskService = processEngine.getTaskService();
-        historicDataService = processEngine.getHistoryService();
-        managementService = processEngine.getManagementService();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void initializeMockSupport() {
-        if (ActivitiMockSupport.isMockSupportPossible(processEngine)) {
-            this.mockSupport = new ActivitiMockSupport(processEngine);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void tearDown() throws Exception {
-        // Reset any timers
-        processEngineConfiguration.getClock().reset();
-
-        // Reset any mocks
-        if (mockSupport != null) {
-            mockSupport.reset();
-        }
-
-        super.tearDown();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static void closeProcessEngines() {
-        TestHelper.closeProcessEngines();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setCurrentTime(Date currentTime) {
-        processEngineConfiguration.getClock().setCurrentTime(currentTime);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getConfigurationResource() {
-        return configurationResource;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setConfigurationResource(String configurationResource) {
-        this.configurationResource = configurationResource;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ActivitiMockSupport getMockSupport() {
-        return mockSupport;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ActivitiMockSupport mockSupport() {
-        return mockSupport;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

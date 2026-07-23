@@ -19,13 +19,9 @@ import org.activiti.api.process.model.ProcessInstance;
 import org.activiti.api.process.model.events.ProcessRuntimeEvent;
 import org.activiti.api.process.runtime.events.ProcessCompletedEvent;
 import org.activiti.api.runtime.event.impl.RuntimeEventImpl;
-
 import static org.activiti.engine.impl.persistence.entity.ExecutionEntityManagerImpl.SERVICE_USER;
 
-
-public class ProcessCompletedImpl
-    extends RuntimeEventImpl<ProcessInstance, ProcessRuntimeEvent.ProcessEvents>
-    implements ProcessCompletedEvent {
+public class ProcessCompletedImpl extends RuntimeEventImpl<ProcessInstance, ProcessRuntimeEvent.ProcessEvents> implements ProcessCompletedEvent {
 
     private final String actor;
 
@@ -43,16 +39,16 @@ public class ProcessCompletedImpl
 
     @Override
     public ProcessEvents getEventType() {
-        return ProcessEvents.PROCESS_COMPLETED;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "ProcessCompletedEventImpl{" + super.toString() + '}';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getActor() {
-        return actor;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

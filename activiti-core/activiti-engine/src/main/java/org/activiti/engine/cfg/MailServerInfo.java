@@ -16,71 +16,76 @@
 package org.activiti.engine.cfg;
 
 /**
-
  */
 public class MailServerInfo {
 
     protected String mailServerDefaultFrom;
+
     protected String mailServerHost;
+
     protected int mailServerPort;
+
     protected String mailServerUsername;
+
     protected String mailServerPassword;
+
     protected boolean mailServerUseSSL;
+
     protected boolean mailServerUseTLS;
 
     public String getMailServerDefaultFrom() {
-        return mailServerDefaultFrom;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setMailServerDefaultFrom(String mailServerDefaultFrom) {
-        this.mailServerDefaultFrom = mailServerDefaultFrom;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getMailServerHost() {
-        return mailServerHost;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setMailServerHost(String mailServerHost) {
-        this.mailServerHost = mailServerHost;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getMailServerPort() {
-        return mailServerPort;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setMailServerPort(int mailServerPort) {
-        this.mailServerPort = mailServerPort;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getMailServerUsername() {
-        return mailServerUsername;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setMailServerUsername(String mailServerUsername) {
-        this.mailServerUsername = mailServerUsername;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getMailServerPassword() {
-        return mailServerPassword;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setMailServerPassword(String mailServerPassword) {
-        this.mailServerPassword = mailServerPassword;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isMailServerUseSSL() {
-        return mailServerUseSSL;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setMailServerUseSSL(boolean mailServerUseSSL) {
-        this.mailServerUseSSL = mailServerUseSSL;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isMailServerUseTLS() {
-        return mailServerUseTLS;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setMailServerUseTLS(boolean mailServerUseTLS) {
-        this.mailServerUseTLS = mailServerUseTLS;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -28,16 +28,16 @@ public class IntegrationActivityBehavior extends ReceiveTaskActivityBehavior {
 
     @Override
     public void execute(DelegateExecution execution) {
-        gateway.execute(this, execution);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void leave(DelegateExecution execution) {
-        super.leave(execution);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void trigger(DelegateExecution execution, String signalName, Object data) {
-        gateway.signal(this, execution, signalName, data);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

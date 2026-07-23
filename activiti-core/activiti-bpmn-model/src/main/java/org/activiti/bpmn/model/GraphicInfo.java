@@ -18,75 +18,82 @@ package org.activiti.bpmn.model;
 public class GraphicInfo {
 
     protected double x;
+
     protected double y;
+
     protected double height;
+
     protected double width;
+
     protected BaseElement element;
+
     protected Boolean expanded;
+
     protected int xmlRowNumber;
+
     protected int xmlColumnNumber;
 
     public double getX() {
-        return x;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setX(double x) {
-        this.x = x;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public double getY() {
-        return y;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setY(double y) {
-        this.y = y;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public double getHeight() {
-        return height;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setHeight(double height) {
-        this.height = height;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public double getWidth() {
-        return width;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setWidth(double width) {
-        this.width = width;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Boolean getExpanded() {
-        return expanded;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setExpanded(Boolean expanded) {
-        this.expanded = expanded;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public BaseElement getElement() {
-        return element;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setElement(BaseElement element) {
-        this.element = element;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getXmlRowNumber() {
-        return xmlRowNumber;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setXmlRowNumber(int xmlRowNumber) {
-        this.xmlRowNumber = xmlRowNumber;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getXmlColumnNumber() {
-        return xmlColumnNumber;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setXmlColumnNumber(int xmlColumnNumber) {
-        this.xmlColumnNumber = xmlColumnNumber;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

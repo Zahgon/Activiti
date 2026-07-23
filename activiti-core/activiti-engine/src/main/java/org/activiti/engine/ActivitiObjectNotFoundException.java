@@ -17,8 +17,6 @@ package org.activiti.engine;
 
 /**
  * An exception indicating that the object that is required or actioned on does not exist.
- *
-
  */
 public class ActivitiObjectNotFoundException extends ActivitiException {
 
@@ -43,10 +41,7 @@ public class ActivitiObjectNotFoundException extends ActivitiException {
         this.objectClass = objectClass;
     }
 
-    /**
-     * The class of the object that was not found. Contains the interface-class of the activiti-object that was not found.
-     */
     public Class<?> getObjectClass() {
-        return objectClass;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

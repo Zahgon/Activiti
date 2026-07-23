@@ -32,19 +32,23 @@ import org.activiti.engine.impl.variable.JPAEntityListVariableType;
 import org.activiti.engine.impl.variable.JPAEntityVariableType;
 
 /**
-
  */
-public class ProcessInstanceHistoryLogQueryImpl
-    implements ProcessInstanceHistoryLogQuery, Command<ProcessInstanceHistoryLog> {
+public class ProcessInstanceHistoryLogQueryImpl implements ProcessInstanceHistoryLogQuery, Command<ProcessInstanceHistoryLog> {
 
     protected CommandExecutor commandExecutor;
 
     protected String processInstanceId;
+
     protected boolean includeTasks;
+
     protected boolean includeActivities;
+
     protected boolean includeVariables;
+
     protected boolean includeComments;
+
     protected boolean includeVariableUpdates;
+
     protected boolean includeFormProperties;
 
     public ProcessInstanceHistoryLogQueryImpl(CommandExecutor commandExecutor, String processInstanceId) {
@@ -54,151 +58,41 @@ public class ProcessInstanceHistoryLogQueryImpl
 
     @Override
     public ProcessInstanceHistoryLogQuery includeTasks() {
-        this.includeTasks = true;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ProcessInstanceHistoryLogQuery includeComments() {
-        this.includeComments = true;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ProcessInstanceHistoryLogQuery includeActivities() {
-        this.includeActivities = true;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ProcessInstanceHistoryLogQuery includeVariables() {
-        this.includeVariables = true;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ProcessInstanceHistoryLogQuery includeVariableUpdates() {
-        this.includeVariableUpdates = true;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ProcessInstanceHistoryLogQuery includeFormProperties() {
-        this.includeFormProperties = true;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ProcessInstanceHistoryLog singleResult() {
-        return commandExecutor.execute(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ProcessInstanceHistoryLog execute(CommandContext commandContext) {
-        // Fetch historic process instance
-        HistoricProcessInstanceEntity historicProcessInstance = commandContext
-            .getHistoricProcessInstanceEntityManager()
-            .findById(processInstanceId);
-
-        if (historicProcessInstance == null) {
-            return null;
-        }
-
-        // Create a log using this historic process instance
-        ProcessInstanceHistoryLogImpl processInstanceHistoryLog = new ProcessInstanceHistoryLogImpl(
-            historicProcessInstance
-        );
-
-        // Add events, based on query settings
-
-        // Tasks
-        if (includeTasks) {
-            List<? extends HistoricData> tasks = commandContext
-                .getHistoricTaskInstanceEntityManager()
-                .findHistoricTaskInstancesByQueryCriteria(
-                    new HistoricTaskInstanceQueryImpl(commandExecutor).processInstanceId(processInstanceId)
-                );
-            processInstanceHistoryLog.addHistoricData(tasks);
-        }
-
-        // Activities
-        if (includeActivities) {
-            List<HistoricActivityInstance> activities = commandContext
-                .getHistoricActivityInstanceEntityManager()
-                .findHistoricActivityInstancesByQueryCriteria(
-                    new HistoricActivityInstanceQueryImpl(commandExecutor).processInstanceId(processInstanceId),
-                    null
-                );
-            processInstanceHistoryLog.addHistoricData(activities);
-        }
-
-        // Variables
-        if (includeVariables) {
-            List<HistoricVariableInstance> variables = commandContext
-                .getHistoricVariableInstanceEntityManager()
-                .findHistoricVariableInstancesByQueryCriteria(
-                    new HistoricVariableInstanceQueryImpl(commandExecutor).processInstanceId(processInstanceId),
-                    null
-                );
-
-            // Make sure all variables values are fetched (similar to the HistoricVariableInstance query)
-            for (HistoricVariableInstance historicVariableInstance : variables) {
-                historicVariableInstance.getValue();
-
-                // make sure JPA entities are cached for later retrieval
-                HistoricVariableInstanceEntity variableEntity =
-                    (HistoricVariableInstanceEntity) historicVariableInstance;
-                if (
-                    JPAEntityVariableType.TYPE_NAME.equals(variableEntity.getVariableType().getTypeName()) ||
-                    JPAEntityListVariableType.TYPE_NAME.equals(variableEntity.getVariableType().getTypeName())
-                ) {
-                    ((CacheableVariable) variableEntity.getVariableType()).setForceCacheable(true);
-                }
-            }
-
-            processInstanceHistoryLog.addHistoricData(variables);
-        }
-
-        // Comment
-        if (includeComments) {
-            List<? extends HistoricData> comments = commandContext
-                .getCommentEntityManager()
-                .findCommentsByProcessInstanceId(processInstanceId);
-            processInstanceHistoryLog.addHistoricData(comments);
-        }
-
-        // Details: variables
-        if (includeVariableUpdates) {
-            List<? extends HistoricData> variableUpdates = commandContext
-                .getHistoricDetailEntityManager()
-                .findHistoricDetailsByQueryCriteria(
-                    new HistoricDetailQueryImpl(commandExecutor).variableUpdates(),
-                    null
-                );
-
-            // Make sure all variables values are fetched (similar to the HistoricVariableInstance query)
-            for (HistoricData historicData : variableUpdates) {
-                HistoricVariableUpdate variableUpdate = (HistoricVariableUpdate) historicData;
-                variableUpdate.getValue();
-            }
-
-            processInstanceHistoryLog.addHistoricData(variableUpdates);
-        }
-
-        // Details: form properties
-        if (includeFormProperties) {
-            List<? extends HistoricData> formProperties = commandContext
-                .getHistoricDetailEntityManager()
-                .findHistoricDetailsByQueryCriteria(
-                    new HistoricDetailQueryImpl(commandExecutor).formProperties(),
-                    null
-                );
-            processInstanceHistoryLog.addHistoricData(formProperties);
-        }
-
-        // All events collected. Sort them by date.
-        processInstanceHistoryLog.orderHistoricData();
-
-        return processInstanceHistoryLog;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

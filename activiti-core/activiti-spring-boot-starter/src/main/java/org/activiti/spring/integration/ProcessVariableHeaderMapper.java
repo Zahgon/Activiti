@@ -23,7 +23,6 @@ import org.springframework.integration.mapping.HeaderMapper;
 import org.springframework.messaging.MessageHeaders;
 
 /**
-
  */
 public class ProcessVariableHeaderMapper implements HeaderMapper<Map<String, Object>> {
 
@@ -35,18 +34,17 @@ public class ProcessVariableHeaderMapper implements HeaderMapper<Map<String, Obj
 
     @Override
     public void fromHeaders(MessageHeaders headers, Map<String, Object> target) {
-        // inbound SI msg. take the headers and convert it to
-        sync(this.keysToPreserve, headers, target);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Map<String, Object> toHeaders(Map<String, Object> source) {
-        Map<String, Object> matches = sync(this.keysToPreserve, source, new HashMap<String, Object>());
-        return matches;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static Map<String, Object> sync(Set<String> keys, Map<String, Object> in, Map<String, Object> out) {
-        for (String k : keys) if (in.containsKey(k)) out.put(k, in.get(k));
+        for (String k : keys) if (in.containsKey(k))
+            out.put(k, in.get(k));
         return out;
     }
 }

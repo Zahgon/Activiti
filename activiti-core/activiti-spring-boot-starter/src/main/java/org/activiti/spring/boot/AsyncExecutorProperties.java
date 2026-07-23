@@ -45,7 +45,6 @@ public class AsyncExecutorProperties {
      * setting > 0 takes resources, but in the case of many job executions it
      * avoids creating new threads all the time. If 0, threads will be destroyed
      * after they've been used for job execution.
-     *
      */
     private long keepAliveTime = 5000L;
 
@@ -59,7 +58,6 @@ public class AsyncExecutorProperties {
      * The time (in seconds) that is waited to gracefully shut down the threadpool
      * used for job execution when the a shutdown on the executor (or process
      * engine) is requested. Default value = 60.
-     *
      */
     private long secondsToWaitOnShutdown = 60L;
 
@@ -70,7 +68,6 @@ public class AsyncExecutorProperties {
      *
      * Default value = 1, as this lowers the potential on optimistic locking
      * exceptions. Change this value if you know what you are doing.
-     *
      */
     private int maxTimerJobsPerAcquisition = 1;
 
@@ -81,7 +78,6 @@ public class AsyncExecutorProperties {
      *
      * Default value = 1, as this lowers the potential on optimistic locking
      * exceptions. Change this value if you know what you are doing.
-     *
      */
     private int maxAsyncJobsDuePerAcquisition = 1;
 
@@ -90,7 +86,6 @@ public class AsyncExecutorProperties {
      * execute the next acquirement query. This happens when no new timer jobs
      * were found or when less timer jobs have been fetched than set. Default value = 10
      * seconds.
-     *
      */
     private int defaultTimerJobAcquireWaitTimeInMillis = 10 * 1000;
 
@@ -100,7 +95,6 @@ public class AsyncExecutorProperties {
      * were found or when less async jobs have been fetched than set.
      *
      * Default value = 10 seconds.
-     *
      */
     private int defaultAsyncJobAcquireWaitTimeInMillis = 10 * 1000;
 
@@ -116,7 +110,6 @@ public class AsyncExecutorProperties {
      * will try to acquire and lock this job.
      *
      * Default value = 5 minutes;
-     *
      */
     private int timerLockTimeInMillis = 5 * 60 * 1000;
 
@@ -126,7 +119,6 @@ public class AsyncExecutorProperties {
      * will try to acquire and lock this job.
      *
      * Default value = 5 minutes;
-     *
      */
     private int asyncJobLockTimeInMillis = 5 * 60 * 1000;
 
@@ -157,138 +149,138 @@ public class AsyncExecutorProperties {
     private boolean messageQueueMode = false;
 
     public int getCorePoolSize() {
-        return corePoolSize;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setCorePoolSize(int corePoolSize) {
-        this.corePoolSize = corePoolSize;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getMaxPoolSize() {
-        return maxPoolSize;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setMaxPoolSize(int maxPoolSize) {
-        this.maxPoolSize = maxPoolSize;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public long getKeepAliveTime() {
-        return keepAliveTime;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setKeepAliveTime(long keepAliveTime) {
-        this.keepAliveTime = keepAliveTime;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getQueueSize() {
-        return queueSize;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setQueueSize(int queueSize) {
-        this.queueSize = queueSize;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public long getSecondsToWaitOnShutdown() {
-        return secondsToWaitOnShutdown;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setSecondsToWaitOnShutdown(long secondsToWaitOnShutdown) {
-        this.secondsToWaitOnShutdown = secondsToWaitOnShutdown;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isMessageQueueMode() {
-        return messageQueueMode;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setMessageQueueMode(boolean isMessageQueueMode) {
-        this.messageQueueMode = isMessageQueueMode;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getMaxTimerJobsPerAcquisition() {
-        return maxTimerJobsPerAcquisition;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setMaxTimerJobsPerAcquisition(int maxTimerJobsPerAcquisition) {
-        this.maxTimerJobsPerAcquisition = maxTimerJobsPerAcquisition;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getMaxAsyncJobsDuePerAcquisition() {
-        return maxAsyncJobsDuePerAcquisition;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setMaxAsyncJobsDuePerAcquisition(int maxAsyncJobsDuePerAcquisition) {
-        this.maxAsyncJobsDuePerAcquisition = maxAsyncJobsDuePerAcquisition;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getDefaultTimerJobAcquireWaitTimeInMillis() {
-        return defaultTimerJobAcquireWaitTimeInMillis;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDefaultTimerJobAcquireWaitTimeInMillis(int defaultTimerJobAcquireWaitTimeInMillis) {
-        this.defaultTimerJobAcquireWaitTimeInMillis = defaultTimerJobAcquireWaitTimeInMillis;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getDefaultAsyncJobAcquireWaitTimeInMillis() {
-        return defaultAsyncJobAcquireWaitTimeInMillis;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDefaultAsyncJobAcquireWaitTimeInMillis(int defaultAsyncJobAcquireWaitTimeInMillis) {
-        this.defaultAsyncJobAcquireWaitTimeInMillis = defaultAsyncJobAcquireWaitTimeInMillis;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getDefaultQueueSizeFullWaitTime() {
-        return defaultQueueSizeFullWaitTime;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDefaultQueueSizeFullWaitTime(int defaultQueueSizeFullWaitTime) {
-        this.defaultQueueSizeFullWaitTime = defaultQueueSizeFullWaitTime;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getTimerLockTimeInMillis() {
-        return timerLockTimeInMillis;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setTimerLockTimeInMillis(int timerLockTimeInMillis) {
-        this.timerLockTimeInMillis = timerLockTimeInMillis;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getAsyncJobLockTimeInMillis() {
-        return asyncJobLockTimeInMillis;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setAsyncJobLockTimeInMillis(int asyncJobLockTimeInMillis) {
-        this.asyncJobLockTimeInMillis = asyncJobLockTimeInMillis;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getRetryWaitTimeInMillis() {
-        return retryWaitTimeInMillis;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setRetryWaitTimeInMillis(int retryWaitTimeInMillis) {
-        this.retryWaitTimeInMillis = retryWaitTimeInMillis;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getResetExpiredJobsInterval() {
-        return resetExpiredJobsInterval;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setResetExpiredJobsInterval(int resetExpiredJobsInterval) {
-        this.resetExpiredJobsInterval = resetExpiredJobsInterval;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getResetExpiredJobsPageSize() {
-        return resetExpiredJobsPageSize;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setResetExpiredJobsPageSize(int resetExpiredJobsPageSize) {
-        this.resetExpiredJobsPageSize = resetExpiredJobsPageSize;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getNumberOfRetries() {
-        return numberOfRetries;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setNumberOfRetries(int numberOfRetries) {
-        this.numberOfRetries = numberOfRetries;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

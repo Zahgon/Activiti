@@ -27,44 +27,24 @@ import org.activiti.engine.impl.persistence.entity.MessageEventSubscriptionEntit
 /**
  * An {@link ActivitiEventListener} that throws a message event when an event is dispatched to it. Sends the message to the execution the event was fired from. If the execution is not subscribed to a
  * message, the process-instance is checked.
- *
-
- *
  */
 public class MessageThrowingEventListener extends BaseDelegateEventListener {
 
     protected String messageName;
+
     protected Class<?> entityClass;
 
     @Override
     public void onEvent(ActivitiEvent event) {
-        if (isValidEvent(event)) {
-            if (event.getProcessInstanceId() == null) {
-                throw new ActivitiIllegalArgumentException(
-                    "Cannot throw process-instance scoped message, since the dispatched event is not part of an ongoing process instance"
-                );
-            }
-
-            EventSubscriptionEntityManager eventSubscriptionEntityManager =
-                Context.getCommandContext().getEventSubscriptionEntityManager();
-            List<MessageEventSubscriptionEntity> subscriptionEntities =
-                eventSubscriptionEntityManager.findMessageEventSubscriptionsByProcessInstanceAndEventName(
-                    event.getProcessInstanceId(),
-                    messageName
-                );
-
-            for (EventSubscriptionEntity messageEventSubscriptionEntity : subscriptionEntities) {
-                eventSubscriptionEntityManager.eventReceived(messageEventSubscriptionEntity, null, false);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setMessageName(String messageName) {
-        this.messageName = messageName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isFailOnException() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

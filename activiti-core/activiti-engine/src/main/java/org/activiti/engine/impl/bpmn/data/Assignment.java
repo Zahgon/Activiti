@@ -21,8 +21,6 @@ import org.activiti.engine.delegate.VariableScope;
 
 /**
  * Implementation of the BPMN 2.0 'assignment'
- *
-
  */
 public class Assignment {
 
@@ -36,8 +34,6 @@ public class Assignment {
     }
 
     public void evaluate(DelegateExecution execution) {
-        VariableScope variableScope = (VariableScope) execution;
-        Object value = this.fromExpression.getValue(variableScope);
-        this.toExpression.setValue(value, variableScope);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -21,13 +21,12 @@ import org.activiti.engine.impl.interceptor.CommandContext;
 import org.activiti.engine.repository.Model;
 
 /**
-
  */
 public class CreateModelCmd implements Command<Model>, Serializable {
 
     private static final long serialVersionUID = 1L;
 
     public Model execute(CommandContext commandContext) {
-        return commandContext.getModelEntityManager().create();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

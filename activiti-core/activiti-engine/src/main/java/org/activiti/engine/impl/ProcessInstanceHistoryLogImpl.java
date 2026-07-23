@@ -26,7 +26,6 @@ import org.activiti.engine.history.HistoricProcessInstance;
 import org.activiti.engine.history.ProcessInstanceHistoryLog;
 
 /**
-
  */
 public class ProcessInstanceHistoryLogImpl implements ProcessInstanceHistoryLog {
 
@@ -40,81 +39,73 @@ public class ProcessInstanceHistoryLogImpl implements ProcessInstanceHistoryLog 
 
     @Override
     public String getId() {
-        return historicProcessInstance.getId();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getBusinessKey() {
-        return historicProcessInstance.getBusinessKey();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getProcessDefinitionId() {
-        return historicProcessInstance.getProcessDefinitionId();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Date getStartTime() {
-        return historicProcessInstance.getStartTime();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Date getEndTime() {
-        return historicProcessInstance.getEndTime();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Long getDurationInMillis() {
-        return historicProcessInstance.getDurationInMillis();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getStartUserId() {
-        return historicProcessInstance.getStartUserId();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getStartActivityId() {
-        return historicProcessInstance.getStartActivityId();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getDeleteReason() {
-        return historicProcessInstance.getDeleteReason();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getSuperProcessInstanceId() {
-        return historicProcessInstance.getSuperProcessInstanceId();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getTenantId() {
-        return historicProcessInstance.getTenantId();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<HistoricData> getHistoricData() {
-        return historicData;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addHistoricData(HistoricData historicEvent) {
-        historicData.add(historicEvent);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addHistoricData(Collection<? extends HistoricData> historicEvents) {
-        historicData.addAll(historicEvents);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void orderHistoricData() {
-        Collections.sort(
-            historicData,
-            new Comparator<HistoricData>() {
-                @Override
-                public int compare(HistoricData data1, HistoricData data2) {
-                    return data1.getTime().compareTo(data2.getTime());
-                }
-            }
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

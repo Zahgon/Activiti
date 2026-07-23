@@ -21,19 +21,6 @@ import org.activiti.engine.delegate.event.ActivitiErrorEvent;
 public class BPMNErrorConverter {
 
     public BPMNErrorImpl convertToBPMNError(ActivitiErrorEvent internalEvent) {
-        BPMNErrorImpl bpmnError = new BPMNErrorImpl(
-            internalEvent.getActivityId(),
-            internalEvent.getActivityName(),
-            internalEvent.getActivityType()
-        );
-
-        bpmnError.setProcessDefinitionId(internalEvent.getProcessDefinitionId());
-        bpmnError.setProcessInstanceId(internalEvent.getProcessInstanceId());
-        bpmnError.setExecutionId(internalEvent.getExecutionId());
-
-        bpmnError.setErrorId(internalEvent.getErrorId());
-        bpmnError.setErrorCode(internalEvent.getErrorCode());
-
-        return bpmnError;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

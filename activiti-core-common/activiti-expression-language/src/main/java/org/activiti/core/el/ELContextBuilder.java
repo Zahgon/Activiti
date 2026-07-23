@@ -17,7 +17,6 @@ package org.activiti.core.el;
 
 import static org.activiti.core.el.DateResolverHelper.addDateFunctions;
 import static org.activiti.core.el.ListResolverHelper.addListFunctions;
-
 import jakarta.el.CompositeELResolver;
 import jakarta.el.ELContext;
 import jakarta.el.ELResolver;
@@ -39,42 +38,23 @@ public class ELContextBuilder {
     private static final Logger logger = LoggerFactory.getLogger(ELContextBuilder.class);
 
     private List<ELResolver> resolvers;
+
     private Map<String, Object> variables;
 
     public ELContextBuilder withResolvers(ELResolver... resolvers) {
-        this.resolvers = List.of(resolvers);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ELContextBuilder withVariables(Map<String, Object> variables) {
-        this.variables = variables;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ELContext build() {
-        CompositeELResolver elResolver = createCompositeResolver();
-        return new ActivitiElContext(elResolver);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ELContext buildWithCustomFunctions(List<CustomFunctionProvider> customFunctionProviders) {
-        CompositeELResolver elResolver = createCompositeResolver();
-        ActivitiElContext elContext = new ActivitiElContext(elResolver);
-        try {
-            addDateFunctions(elContext);
-            addListFunctions(elContext);
-            if (customFunctionProviders != null) {
-                customFunctionProviders.forEach(provider -> {
-                    try {
-                        provider.addCustomFunctions(elContext);
-                    } catch (Exception e) {
-                        logger.error("Error setting up EL custom functions", e);
-                    }
-                });
-            }
-        } catch (NoSuchMethodException e) {
-            logger.error("Error setting up EL custom functions", e);
-        }
-        return elContext;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void addResolvers(CompositeELResolver compositeResolver) {
@@ -83,9 +63,7 @@ public class ELContextBuilder {
 
     private CompositeELResolver createCompositeResolver() {
         CompositeELResolver elResolver = new CompositeELResolver();
-        elResolver.add(
-            new ReadOnlyMapELResolver((Objects.nonNull(variables) ? new HashMap<>(variables) : Collections.emptyMap()))
-        );
+        elResolver.add(new ReadOnlyMapELResolver((Objects.nonNull(variables) ? new HashMap<>(variables) : Collections.emptyMap())));
         addResolvers(elResolver);
         return elResolver;
     }

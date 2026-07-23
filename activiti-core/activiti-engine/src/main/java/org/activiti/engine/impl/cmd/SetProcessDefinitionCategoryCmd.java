@@ -27,11 +27,11 @@ import org.activiti.engine.impl.persistence.entity.ProcessDefinitionEntity;
 import org.activiti.engine.repository.ProcessDefinition;
 
 /**
-
  */
 public class SetProcessDefinitionCategoryCmd implements Command<Void> {
 
     protected String processDefinitionId;
+
     protected String category;
 
     public SetProcessDefinitionCategoryCmd(String processDefinitionId, String category) {
@@ -40,59 +40,26 @@ public class SetProcessDefinitionCategoryCmd implements Command<Void> {
     }
 
     public Void execute(CommandContext commandContext) {
-        if (processDefinitionId == null) {
-            throw new ActivitiIllegalArgumentException("Process definition id is null");
-        }
-
-        ProcessDefinitionEntity processDefinition = commandContext
-            .getProcessDefinitionEntityManager()
-            .findById(processDefinitionId);
-
-        if (processDefinition == null) {
-            throw new ActivitiObjectNotFoundException(
-                "No process definition found for id = '" + processDefinitionId + "'",
-                ProcessDefinition.class
-            );
-        }
-
-        executeInternal(commandContext, processDefinition);
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void executeInternal(CommandContext commandContext, ProcessDefinitionEntity processDefinition) {
-        // Update category
-        processDefinition.setCategory(category);
-
-        // Remove process definition from cache, it will be refetched later
-        DeploymentCache<ProcessDefinitionCacheEntry> processDefinitionCache = commandContext
-            .getProcessEngineConfiguration()
-            .getProcessDefinitionCache();
-        if (processDefinitionCache != null) {
-            processDefinitionCache.remove(processDefinitionId);
-        }
-
-        if (commandContext.getEventDispatcher().isEnabled()) {
-            commandContext
-                .getEventDispatcher()
-                .dispatchEvent(
-                    ActivitiEventBuilder.createEntityEvent(ActivitiEventType.ENTITY_UPDATED, processDefinition)
-                );
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getProcessDefinitionId() {
-        return processDefinitionId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setProcessDefinitionId(String processDefinitionId) {
-        this.processDefinitionId = processDefinitionId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getCategory() {
-        return category;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setCategory(String category) {
-        this.category = category;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

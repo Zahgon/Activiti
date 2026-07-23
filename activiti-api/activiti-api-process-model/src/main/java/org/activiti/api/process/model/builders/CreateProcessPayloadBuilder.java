@@ -20,33 +20,33 @@ import org.activiti.api.process.model.payloads.CreateProcessInstancePayload;
 public class CreateProcessPayloadBuilder {
 
     private String processDefinitionId;
+
     private String processDefinitionKey;
+
     private String name;
+
     private String businessKey;
 
-    public CreateProcessPayloadBuilder() {}
+    public CreateProcessPayloadBuilder() {
+    }
 
     public CreateProcessPayloadBuilder withProcessDefinitionId(String processDefinitionId) {
-        this.processDefinitionId = processDefinitionId;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CreateProcessPayloadBuilder withName(String name) {
-        this.name = name;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CreateProcessPayloadBuilder withProcessDefinitionKey(String processDefinitionKey) {
-        this.processDefinitionKey = processDefinitionKey;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CreateProcessPayloadBuilder withBusinessKey(String businessKey) {
-        this.businessKey = businessKey;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CreateProcessInstancePayload build() {
-        return new CreateProcessInstancePayload(processDefinitionId, processDefinitionKey, name, businessKey);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -22,11 +22,11 @@ import org.activiti.engine.impl.interceptor.CommandContext;
 import org.activiti.engine.task.Event;
 
 /**
-
  */
 public class GetTaskEventsCmd implements Command<List<Event>>, Serializable {
 
     private static final long serialVersionUID = 1L;
+
     protected String taskId;
 
     public GetTaskEventsCmd(String taskId) {
@@ -34,6 +34,6 @@ public class GetTaskEventsCmd implements Command<List<Event>>, Serializable {
     }
 
     public List<Event> execute(CommandContext commandContext) {
-        return commandContext.getCommentEntityManager().findEventsByTaskId(taskId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

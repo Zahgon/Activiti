@@ -27,124 +27,63 @@ import org.activiti.engine.runtime.Job;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-public class DeadLetterJobEntityManagerImpl
-    extends AbstractEntityManager<DeadLetterJobEntity>
-    implements DeadLetterJobEntityManager {
+public class DeadLetterJobEntityManagerImpl extends AbstractEntityManager<DeadLetterJobEntity> implements DeadLetterJobEntityManager {
 
     protected DeadLetterJobDataManager jobDataManager;
 
-    public DeadLetterJobEntityManagerImpl(
-        ProcessEngineConfigurationImpl processEngineConfiguration,
-        DeadLetterJobDataManager jobDataManager
-    ) {
+    public DeadLetterJobEntityManagerImpl(ProcessEngineConfigurationImpl processEngineConfiguration, DeadLetterJobDataManager jobDataManager) {
         super(processEngineConfiguration);
         this.jobDataManager = jobDataManager;
     }
 
     @Override
     public List<DeadLetterJobEntity> findJobsByExecutionId(String id) {
-        return jobDataManager.findJobsByExecutionId(id);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<Job> findJobsByQueryCriteria(DeadLetterJobQueryImpl jobQuery, Page page) {
-        return jobDataManager.findJobsByQueryCriteria(jobQuery, page);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long findJobCountByQueryCriteria(DeadLetterJobQueryImpl jobQuery) {
-        return jobDataManager.findJobCountByQueryCriteria(jobQuery);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void updateJobTenantIdForDeployment(String deploymentId, String newTenantId) {
-        jobDataManager.updateJobTenantIdForDeployment(deploymentId, newTenantId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void insert(DeadLetterJobEntity jobEntity, boolean fireCreateEvent) {
-        // add link to execution
-        if (jobEntity.getExecutionId() != null) {
-            ExecutionEntity execution = getExecutionEntityManager().findById(jobEntity.getExecutionId());
-
-            // Inherit tenant if (if applicable)
-            if (execution.getTenantId() != null) {
-                jobEntity.setTenantId(execution.getTenantId());
-            }
-
-            if (isExecutionRelatedEntityCountEnabledGlobally()) {
-                CountingExecutionEntity countingExecutionEntity = (CountingExecutionEntity) execution;
-                if (isExecutionRelatedEntityCountEnabled(countingExecutionEntity)) {
-                    countingExecutionEntity.setDeadLetterJobCount(countingExecutionEntity.getDeadLetterJobCount() + 1);
-                }
-            }
-        }
-
-        super.insert(jobEntity, fireCreateEvent);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void insert(DeadLetterJobEntity jobEntity) {
-        insert(jobEntity, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void delete(DeadLetterJobEntity jobEntity) {
-        super.delete(jobEntity);
-
-        deleteExceptionByteArrayRef(jobEntity);
-
-        if (jobEntity.getExecutionId() != null && isExecutionRelatedEntityCountEnabledGlobally()) {
-            CountingExecutionEntity executionEntity = (CountingExecutionEntity) getExecutionEntityManager().findById(
-                jobEntity.getExecutionId()
-            );
-            if (isExecutionRelatedEntityCountEnabled(executionEntity)) {
-                executionEntity.setDeadLetterJobCount(executionEntity.getDeadLetterJobCount() - 1);
-            }
-        }
-
-        // Send event
-        if (getEventDispatcher().isEnabled()) {
-            getEventDispatcher().dispatchEvent(
-                ActivitiEventBuilder.createEntityEvent(ActivitiEventType.ENTITY_DELETED, this)
-            );
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Deletes a the byte array used to store the exception information.  Subclasses may override
-     * to provide custom implementations.
-     */
     protected void deleteExceptionByteArrayRef(DeadLetterJobEntity jobEntity) {
-        ByteArrayRef exceptionByteArrayRef = jobEntity.getExceptionByteArrayRef();
-        if (exceptionByteArrayRef != null) {
-            exceptionByteArrayRef.delete();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected DeadLetterJobEntity createDeadLetterJob(AbstractJobEntity job) {
-        DeadLetterJobEntity newJobEntity = create();
-        newJobEntity.setJobHandlerConfiguration(job.getJobHandlerConfiguration());
-        newJobEntity.setJobHandlerType(job.getJobHandlerType());
-        newJobEntity.setExclusive(job.isExclusive());
-        newJobEntity.setRepeat(job.getRepeat());
-        newJobEntity.setRetries(job.getRetries());
-        newJobEntity.setEndDate(job.getEndDate());
-        newJobEntity.setExecutionId(job.getExecutionId());
-        newJobEntity.setProcessInstanceId(job.getProcessInstanceId());
-        newJobEntity.setProcessDefinitionId(job.getProcessDefinitionId());
-
-        // Inherit tenant
-        newJobEntity.setTenantId(job.getTenantId());
-        newJobEntity.setJobType(job.getJobType());
-        return newJobEntity;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected DeadLetterJobDataManager getDataManager() {
-        return jobDataManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setJobDataManager(DeadLetterJobDataManager jobDataManager) {
-        this.jobDataManager = jobDataManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

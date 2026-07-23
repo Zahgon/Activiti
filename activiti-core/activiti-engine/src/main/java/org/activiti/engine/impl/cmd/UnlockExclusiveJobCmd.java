@@ -25,8 +25,6 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
-
-
  */
 public class UnlockExclusiveJobCmd implements Command<Object>, Serializable {
 
@@ -41,25 +39,6 @@ public class UnlockExclusiveJobCmd implements Command<Object>, Serializable {
     }
 
     public Object execute(CommandContext commandContext) {
-        if (job == null) {
-            throw new ActivitiIllegalArgumentException("job is null");
-        }
-
-        if (log.isDebugEnabled()) {
-            log.debug("Unlocking exclusive job {}", job.getId());
-        }
-
-        if (job.isExclusive()) {
-            if (job.getProcessInstanceId() != null) {
-                ExecutionEntity execution = commandContext
-                    .getExecutionEntityManager()
-                    .findById(job.getProcessInstanceId());
-                if (execution != null) {
-                    commandContext.getExecutionEntityManager().clearProcessInstanceLockTime(execution.getId());
-                }
-            }
-        }
-
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

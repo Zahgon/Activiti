@@ -29,29 +29,18 @@ public class ProcessCancelledListenerDelegate implements ActivitiEventListener {
 
     private ToProcessCancelledConverter processCancelledConverter;
 
-    public ProcessCancelledListenerDelegate(
-        List<ProcessRuntimeEventListener<ProcessCancelledEvent>> listeners,
-        ToProcessCancelledConverter processCancelledConverter
-    ) {
+    public ProcessCancelledListenerDelegate(List<ProcessRuntimeEventListener<ProcessCancelledEvent>> listeners, ToProcessCancelledConverter processCancelledConverter) {
         this.processRuntimeEventListeners = listeners;
         this.processCancelledConverter = processCancelledConverter;
     }
 
     @Override
     public void onEvent(ActivitiEvent event) {
-        if (event instanceof ActivitiProcessCancelledEvent) {
-            processCancelledConverter
-                .from((ActivitiProcessCancelledEvent) event)
-                .ifPresent(convertedEvent -> {
-                    for (ProcessRuntimeEventListener<ProcessCancelledEvent> listener : processRuntimeEventListeners) {
-                        listener.onEvent(convertedEvent);
-                    }
-                });
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isFailOnException() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

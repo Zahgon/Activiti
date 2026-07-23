@@ -16,7 +16,6 @@
 package org.activiti.engine.impl.util;
 
 import static java.util.Arrays.asList;
-
 import java.io.InputStream;
 import java.lang.reflect.Constructor;
 import java.lang.reflect.Field;
@@ -38,183 +37,47 @@ public abstract class ReflectUtil {
     private static final Logger LOG = LoggerFactory.getLogger(ReflectUtil.class);
 
     private static final Pattern GETTER_PATTERN = Pattern.compile("(get|is)[A-Z].*");
+
     private static final Pattern SETTER_PATTERN = Pattern.compile("set[A-Z].*");
 
     public static ClassLoader getClassLoader() {
-        ClassLoader loader = getCustomClassLoader();
-        if (loader == null) {
-            loader = Thread.currentThread().getContextClassLoader();
-        }
-        return loader;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Class<?> loadClass(String className) {
-        Class<?> clazz = null;
-        ClassLoader classLoader = getCustomClassLoader();
-
-        // First exception in chain of classloaders will be used as cause when
-        // no class is found in any of them
-        Throwable throwable = null;
-
-        if (classLoader != null) {
-            try {
-                LOG.trace("Trying to load class with custom classloader: {}", className);
-                clazz = loadClass(classLoader, className);
-            } catch (Throwable t) {
-                throwable = t;
-            }
-        }
-        if (clazz == null) {
-            try {
-                LOG.trace("Trying to load class with current thread context classloader: {}", className);
-                clazz = loadClass(Thread.currentThread().getContextClassLoader(), className);
-            } catch (Throwable t) {
-                if (throwable == null) {
-                    throwable = t;
-                }
-            }
-            if (clazz == null) {
-                try {
-                    LOG.trace("Trying to load class with local classloader: {}", className);
-                    clazz = loadClass(ReflectUtil.class.getClassLoader(), className);
-                } catch (Throwable t) {
-                    if (throwable == null) {
-                        throwable = t;
-                    }
-                }
-            }
-        }
-
-        if (clazz == null) {
-            throw new ActivitiClassLoadingException(className, throwable);
-        }
-        return clazz;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static InputStream getResourceAsStream(String name) {
-        InputStream resourceStream = null;
-        ClassLoader classLoader = getCustomClassLoader();
-        if (classLoader != null) {
-            resourceStream = classLoader.getResourceAsStream(name);
-        }
-
-        if (resourceStream == null) {
-            // Try the current Thread context classloader
-            classLoader = Thread.currentThread().getContextClassLoader();
-            resourceStream = classLoader.getResourceAsStream(name);
-            if (resourceStream == null) {
-                // Finally, try the classloader for this class
-                classLoader = ReflectUtil.class.getClassLoader();
-                resourceStream = classLoader.getResourceAsStream(name);
-            }
-        }
-        return resourceStream;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static URL getResource(String name) {
-        URL url = null;
-        ClassLoader classLoader = getCustomClassLoader();
-        if (classLoader != null) {
-            url = classLoader.getResource(name);
-        }
-        if (url == null) {
-            // Try the current Thread context classloader
-            classLoader = Thread.currentThread().getContextClassLoader();
-            url = classLoader.getResource(name);
-            if (url == null) {
-                // Finally, try the classloader for this class
-                classLoader = ReflectUtil.class.getClassLoader();
-                url = classLoader.getResource(name);
-            }
-        }
-
-        return url;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Object instantiate(String className) {
-        try {
-            Class<?> clazz = loadClass(className);
-            return clazz.getDeclaredConstructor().newInstance();
-        } catch (Exception e) {
-            throw new ActivitiException("couldn't instantiate class " + className, e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Object invoke(Object target, String methodName, Object[] args) {
-        try {
-            Class<? extends Object> clazz = target.getClass();
-            Method method = findMethod(clazz, methodName, args);
-            method.setAccessible(true);
-            return method.invoke(target, args);
-        } catch (Exception e) {
-            throw new ActivitiException("couldn't invoke " + methodName + " on " + target, e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the field of the given object or null if it doesn't exist.
-     */
     public static Field getField(String fieldName, Object object) {
-        return getField(fieldName, object.getClass());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the field of the given class or null if it doesn't exist.
-     */
     public static Field getField(String fieldName, Class<?> clazz) {
-        Field field = null;
-        try {
-            field = clazz.getDeclaredField(fieldName);
-        } catch (SecurityException e) {
-            throw new ActivitiException(
-                "not allowed to access field " + field + " on class " + clazz.getCanonicalName()
-            );
-        } catch (NoSuchFieldException e) {
-            // for some reason getDeclaredFields doesn't search superclasses
-            // (which getFields() does ... but that gives only public fields)
-            Class<?> superClass = clazz.getSuperclass();
-            if (superClass != null) {
-                return getField(fieldName, superClass);
-            }
-        }
-        return field;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static void setField(Field field, Object object, Object value) {
-        try {
-            field.setAccessible(true);
-            field.set(object, value);
-        } catch (IllegalArgumentException e) {
-            throw new ActivitiException("Could not set field " + field.toString(), e);
-        } catch (IllegalAccessException e) {
-            throw new ActivitiException("Could not set field " + field.toString(), e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the setter-method for the given field name or null if no setter exists.
-     */
     public static Method getSetter(String fieldName, Class<?> clazz, Class<?> fieldType) {
-        String setterName =
-            "set" + Character.toTitleCase(fieldName.charAt(0)) + fieldName.substring(1, fieldName.length());
-        try {
-            // Using getMethods(), getMethod(...) expects exact parameter type
-            // matching and ignores inheritance-tree.
-            Method[] methods = clazz.getMethods();
-            for (Method method : methods) {
-                if (method.getName().equals(setterName)) {
-                    Class<?>[] paramTypes = method.getParameterTypes();
-                    if (paramTypes != null && paramTypes.length == 1 && paramTypes[0].isAssignableFrom(fieldType)) {
-                        return method;
-                    }
-                }
-            }
-            return null;
-        } catch (SecurityException e) {
-            throw new ActivitiException(
-                "Not allowed to access method " + setterName + " on class " + clazz.getCanonicalName()
-            );
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static Method findMethod(Class<? extends Object> clazz, String methodName, Object[] args) {
@@ -232,16 +95,7 @@ public abstract class ReflectUtil {
     }
 
     public static Object instantiate(String className, Object[] args) {
-        Class<?> clazz = loadClass(className);
-        Constructor<?> constructor = findMatchingConstructor(clazz, args);
-        if (constructor == null) {
-            throw new ActivitiException("couldn't find constructor for " + className + " with args " + asList(args));
-        }
-        try {
-            return constructor.newInstance(args);
-        } catch (Exception e) {
-            throw new ActivitiException("couldn't find constructor for " + className + " with args " + asList(args), e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings({ "unchecked", "rawtypes" })
@@ -283,75 +137,27 @@ public abstract class ReflectUtil {
 
     private static Class loadClass(ClassLoader classLoader, String className) throws ClassNotFoundException {
         ProcessEngineConfigurationImpl processEngineConfiguration = Context.getProcessEngineConfiguration();
-        boolean useClassForName =
-            processEngineConfiguration == null || processEngineConfiguration.isUseClassForNameClassLoading();
+        boolean useClassForName = processEngineConfiguration == null || processEngineConfiguration.isUseClassForNameClassLoading();
         return useClassForName ? Class.forName(className, true, classLoader) : classLoader.loadClass(className);
     }
 
     public static boolean isGetter(Method method) {
-        String name = method.getName();
-        Class<?> type = method.getReturnType();
-        Class<?> params[] = method.getParameterTypes();
-
-        if (!GETTER_PATTERN.matcher(name).matches()) {
-            return false;
-        }
-
-        // special for isXXX boolean
-        if (name.startsWith("is")) {
-            return params.length == 0 && type.getSimpleName().equalsIgnoreCase("boolean");
-        }
-
-        return params.length == 0 && !type.equals(Void.TYPE);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static boolean isSetter(Method method, boolean allowBuilderPattern) {
-        String name = method.getName();
-        Class<?> type = method.getReturnType();
-        Class<?> params[] = method.getParameterTypes();
-
-        if (!SETTER_PATTERN.matcher(name).matches()) {
-            return false;
-        }
-
-        return (
-            params.length == 1 &&
-            (type.equals(Void.TYPE) || (allowBuilderPattern && method.getDeclaringClass().isAssignableFrom(type)))
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static boolean isSetter(Method method) {
-        return isSetter(method, false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static String getGetterShorthandName(Method method) {
-        if (!isGetter(method)) {
-            return method.getName();
-        }
-
-        String name = method.getName();
-        if (name.startsWith("get")) {
-            name = name.substring(3);
-            name = name.substring(0, 1).toLowerCase(Locale.ENGLISH) + name.substring(1);
-        } else if (name.startsWith("is")) {
-            name = name.substring(2);
-            name = name.substring(0, 1).toLowerCase(Locale.ENGLISH) + name.substring(1);
-        }
-
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static String getSetterShorthandName(Method method) {
-        if (!isSetter(method)) {
-            return method.getName();
-        }
-
-        String name = method.getName();
-        if (name.startsWith("set")) {
-            name = name.substring(3);
-            name = name.substring(0, 1).toLowerCase(Locale.ENGLISH) + name.substring(1);
-        }
-
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

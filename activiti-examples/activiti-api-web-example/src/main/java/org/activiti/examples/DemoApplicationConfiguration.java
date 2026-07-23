@@ -17,7 +17,6 @@ package org.activiti.examples;
 
 import static java.util.Arrays.asList;
 import static org.springframework.security.config.Customizer.withDefaults;
-
 import java.util.Arrays;
 import java.util.List;
 import org.slf4j.Logger;
@@ -39,35 +38,11 @@ public class DemoApplicationConfiguration {
 
     @Bean
     public UserDetailsService userDetailsService() {
-        InMemoryUserDetailsManager inMemoryUserDetailsManager = new InMemoryUserDetailsManager();
-
-        String[][] usersGroupsAndRoles = {
-            { "bob", "password", "ROLE_ACTIVITI_USER", "GROUP_activitiTeam" },
-            { "john", "password", "ROLE_ACTIVITI_USER", "GROUP_activitiTeam" },
-            { "hannah", "password", "ROLE_ACTIVITI_USER", "GROUP_activitiTeam" },
-            { "other", "}password", "ROLE_ACTIVITI_USER", "GROUP_otherTeam" },
-            { "admin", "password", "ROLE_ACTIVITI_ADMIN" },
-        };
-
-        for (String[] user : usersGroupsAndRoles) {
-            List<String> authoritiesStrings = asList(Arrays.copyOfRange(user, 2, user.length));
-            logger.info(
-                "> Registering new user: " + user[0] + " with the following Authorities[" + authoritiesStrings + "]"
-            );
-
-            inMemoryUserDetailsManager.createUser(
-                User.withDefaultPasswordEncoder().username(user[0]).password(user[1]).authorities(user[2]).build()
-            );
-        }
-
-        return inMemoryUserDetailsManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
-        return http
-            .authorizeHttpRequests(auth -> auth.anyRequest().authenticated())
-            .httpBasic(withDefaults())
-            .build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

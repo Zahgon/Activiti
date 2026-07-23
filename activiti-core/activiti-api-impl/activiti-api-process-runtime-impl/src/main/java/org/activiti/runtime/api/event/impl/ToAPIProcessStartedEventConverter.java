@@ -21,8 +21,7 @@ import org.activiti.engine.delegate.event.ActivitiProcessStartedEvent;
 import org.activiti.engine.impl.persistence.entity.ExecutionEntity;
 import org.activiti.runtime.api.model.impl.APIProcessInstanceConverter;
 
-public class ToAPIProcessStartedEventConverter
-    implements EventConverter<ProcessStartedEvent, ActivitiProcessStartedEvent> {
+public class ToAPIProcessStartedEventConverter implements EventConverter<ProcessStartedEvent, ActivitiProcessStartedEvent> {
 
     private final APIProcessInstanceConverter processInstanceConverter;
 
@@ -32,14 +31,6 @@ public class ToAPIProcessStartedEventConverter
 
     @Override
     public Optional<ProcessStartedEvent> from(ActivitiProcessStartedEvent internalEvent) {
-        ExecutionEntity entity = (ExecutionEntity) internalEvent.getEntity();
-        ProcessStartedEventImpl processStartedEvent = new ProcessStartedEventImpl(
-            processInstanceConverter.from(entity.getProcessInstance())
-        );
-        processStartedEvent.setNestedProcessDefinitionId(internalEvent.getNestedProcessDefinitionId());
-        processStartedEvent.setNestedProcessInstanceId(internalEvent.getNestedProcessInstanceId());
-        processStartedEvent.setLinkedProcessInstanceId(internalEvent.getLinkedProcessInstanceId());
-        processStartedEvent.setLinkedProcessInstanceType(internalEvent.getLinkedProcessInstanceType());
-        return Optional.of(processStartedEvent);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

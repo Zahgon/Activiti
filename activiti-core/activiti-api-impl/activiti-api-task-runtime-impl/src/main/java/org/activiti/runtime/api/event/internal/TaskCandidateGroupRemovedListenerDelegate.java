@@ -29,29 +29,18 @@ public class TaskCandidateGroupRemovedListenerDelegate implements ActivitiEventL
 
     private final ToTaskCandidateGroupRemovedConverter converter;
 
-    public TaskCandidateGroupRemovedListenerDelegate(
-        List<TaskRuntimeEventListener<TaskCandidateGroupRemovedEvent>> listeners,
-        ToTaskCandidateGroupRemovedConverter converter
-    ) {
+    public TaskCandidateGroupRemovedListenerDelegate(List<TaskRuntimeEventListener<TaskCandidateGroupRemovedEvent>> listeners, ToTaskCandidateGroupRemovedConverter converter) {
         this.listeners = listeners;
         this.converter = converter;
     }
 
     @Override
     public void onEvent(ActivitiEvent event) {
-        if (event instanceof ActivitiEntityEvent) {
-            converter
-                .from((ActivitiEntityEvent) event)
-                .ifPresent(convertedEvent -> {
-                    for (TaskRuntimeEventListener<TaskCandidateGroupRemovedEvent> listener : listeners) {
-                        listener.onEvent(convertedEvent);
-                    }
-                });
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isFailOnException() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

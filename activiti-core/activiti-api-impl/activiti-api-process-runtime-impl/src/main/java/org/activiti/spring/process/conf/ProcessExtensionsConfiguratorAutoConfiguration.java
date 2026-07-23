@@ -31,7 +31,6 @@ public class ProcessExtensionsConfiguratorAutoConfiguration extends AbstractProc
 
     @Override
     public void configure(ProcessEngineConfigurationImpl processEngineConfiguration) {
-        super.configure(processEngineConfiguration);
-        processEngineConfiguration.setProcessInstanceHelper(processVariablesInitiator);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

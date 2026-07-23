@@ -18,33 +18,30 @@ package org.activiti.bpmn.model;
 public class CompensateEventDefinition extends EventDefinition {
 
     protected String activityRef;
+
     protected boolean waitForCompletion = true;
 
     public String getActivityRef() {
-        return activityRef;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setActivityRef(String activityRef) {
-        this.activityRef = activityRef;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isWaitForCompletion() {
-        return waitForCompletion;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setWaitForCompletion(boolean waitForCompletion) {
-        this.waitForCompletion = waitForCompletion;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CompensateEventDefinition clone() {
-        CompensateEventDefinition clone = new CompensateEventDefinition();
-        clone.setValues(this);
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setValues(CompensateEventDefinition otherDefinition) {
-        super.setValues(otherDefinition);
-        setActivityRef(otherDefinition.getActivityRef());
-        setWaitForCompletion(otherDefinition.isWaitForCompletion());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

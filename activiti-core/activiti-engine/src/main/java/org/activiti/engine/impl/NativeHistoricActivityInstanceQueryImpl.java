@@ -22,9 +22,7 @@ import org.activiti.engine.history.NativeHistoricActivityInstanceQuery;
 import org.activiti.engine.impl.interceptor.CommandContext;
 import org.activiti.engine.impl.interceptor.CommandExecutor;
 
-public class NativeHistoricActivityInstanceQueryImpl
-    extends AbstractNativeQuery<NativeHistoricActivityInstanceQuery, HistoricActivityInstance>
-    implements NativeHistoricActivityInstanceQuery {
+public class NativeHistoricActivityInstanceQueryImpl extends AbstractNativeQuery<NativeHistoricActivityInstanceQuery, HistoricActivityInstance> implements NativeHistoricActivityInstanceQuery {
 
     private static final long serialVersionUID = 1L;
 
@@ -37,21 +35,11 @@ public class NativeHistoricActivityInstanceQueryImpl
     }
 
     // results ////////////////////////////////////////////////////////////////
-
-    public List<HistoricActivityInstance> executeList(
-        CommandContext commandContext,
-        Map<String, Object> parameterMap,
-        int firstResult,
-        int maxResults
-    ) {
-        return commandContext
-            .getHistoricActivityInstanceEntityManager()
-            .findHistoricActivityInstancesByNativeQuery(parameterMap, firstResult, maxResults);
+    public List<HistoricActivityInstance> executeList(CommandContext commandContext, Map<String, Object> parameterMap, int firstResult, int maxResults) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public long executeCount(CommandContext commandContext, Map<String, Object> parameterMap) {
-        return commandContext
-            .getHistoricActivityInstanceEntityManager()
-            .findHistoricActivityInstanceCountByNativeQuery(parameterMap);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

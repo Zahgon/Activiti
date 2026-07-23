@@ -22,19 +22,14 @@ import org.activiti.bpmn.model.DataStore;
 import org.activiti.bpmn.model.DataStoreReference;
 
 /**
-
  */
 public class DataStateParser extends BaseChildElementParser {
 
     public String getElementName() {
-        return ELEMENT_DATA_STATE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void parseChildElement(XMLStreamReader xtr, BaseElement parentElement, BpmnModel model) throws Exception {
-        if (parentElement instanceof DataStore) {
-            ((DataStore) parentElement).setDataState(xtr.getElementText());
-        } else if (parentElement instanceof DataStoreReference) {
-            ((DataStoreReference) parentElement).setDataState(xtr.getElementText());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

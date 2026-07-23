@@ -34,19 +34,15 @@ public class JavaObjectVariableType extends VariableType {
     }
 
     public Class getClazz() {
-        return clazz;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setClazz(Class clazz) {
-        this.clazz = clazz;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void validate(Object var, List<ActivitiException> errors) {
-        if (var != null && !(var).getClass().isAssignableFrom(clazz) && !isExpression(var)) {
-            String message = var.getClass() + " is not assignable from " + clazz;
-            errors.add(new ActivitiException(message));
-            logger.error(message);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

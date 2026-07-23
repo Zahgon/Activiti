@@ -24,7 +24,8 @@ public class VariableUpdatedEventImpl<T> extends VariableEventImpl implements Va
 
     private boolean isEphemeralVariable;
 
-    public VariableUpdatedEventImpl() {}
+    public VariableUpdatedEventImpl() {
+    }
 
     public VariableUpdatedEventImpl(VariableInstance entity, T previousValue, boolean isEphemeralVariable) {
         super(entity);
@@ -34,16 +35,16 @@ public class VariableUpdatedEventImpl<T> extends VariableEventImpl implements Va
 
     @Override
     public VariableEvents getEventType() {
-        return VariableEvents.VARIABLE_UPDATED;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public T getPreviousValue() {
-        return previousValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isEphemeralVariable() {
-        return isEphemeralVariable;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

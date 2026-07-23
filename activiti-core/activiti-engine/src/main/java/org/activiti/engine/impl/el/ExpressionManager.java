@@ -51,8 +51,11 @@ import org.activiti.engine.impl.persistence.entity.VariableScopeImpl;
 public class ExpressionManager {
 
     protected ExpressionFactory expressionFactory;
+
     protected Map<Object, Object> beans;
+
     protected List<CustomFunctionProvider> customFunctionProviders;
+
     protected List<ELResolver> customELResolvers;
 
     public ExpressionManager() {
@@ -77,75 +80,43 @@ public class ExpressionManager {
     }
 
     public Expression createExpression(String expression) {
-        ValueExpression valueExpression = expressionFactory.createValueExpression(
-            getElContext(Collections.emptyMap()),
-            expression.trim(),
-            Object.class
-        );
-        return new JuelExpression(valueExpression, expression);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setExpressionFactory(ExpressionFactory expressionFactory) {
-        this.expressionFactory = expressionFactory;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<CustomFunctionProvider> getCustomFunctionProviders() {
-        return customFunctionProviders;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setCustomFunctionProviders(List<CustomFunctionProvider> customFunctionProviders) {
-        this.customFunctionProviders = customFunctionProviders;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<ELResolver> getCustomELResolvers() {
-        return customELResolvers;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setCustomELResolvers(List<ELResolver> customELResolvers) {
-        this.customELResolvers = customELResolvers;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ELContext getElContext(VariableScope variableScope) {
-        ELContext elContext = null;
-        if (variableScope instanceof VariableScopeImpl) {
-            VariableScopeImpl variableScopeImpl = (VariableScopeImpl) variableScope;
-            elContext = variableScopeImpl.getCachedElContext();
-        }
-
-        if (elContext == null) {
-            elContext = createElContext(variableScope);
-            if (variableScope instanceof VariableScopeImpl) {
-                ((VariableScopeImpl) variableScope).setCachedElContext(elContext);
-            }
-        }
-
-        return elContext;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected ActivitiElContext createElContext(VariableScope variableScope) {
-        return (ActivitiElContext) new ELContextBuilder()
-            .withResolvers(createElResolver(variableScope))
-            .buildWithCustomFunctions(customFunctionProviders);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected ELResolver createElResolver(VariableScope variableScope) {
-        CompositeELResolver elResolver = new CompositeELResolver();
-        elResolver.add(new VariableScopeElResolver(variableScope));
-        if (customELResolvers != null) {
-            customELResolvers.forEach(elResolver::add);
-        }
-        addBeansResolver(elResolver);
-        addBaseResolvers(elResolver);
-        return elResolver;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void addBeansResolver(CompositeELResolver elResolver) {
-        if (beans != null) {
-            // ACT-1102: Also expose all beans in configuration when using
-            // standalone activiti, not
-            // in spring-context
-            elResolver.add(new ReadOnlyMapELResolver(beans));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void addBaseResolvers(CompositeELResolver elResolver) {
@@ -153,24 +124,20 @@ public class ExpressionManager {
         elResolver.add(new ListELResolver());
         elResolver.add(new MapELResolver());
         elResolver.add(new CustomMapperJsonNodeELResolver());
-        elResolver.add(new DynamicBeanPropertyELResolver(ItemInstance.class, "getFieldValue", "setFieldValue")); // TODO: needs verification
+        // TODO: needs verification
+        elResolver.add(new DynamicBeanPropertyELResolver(ItemInstance.class, "getFieldValue", "setFieldValue"));
         elResolver.add(new ELResolverReflectionBlockerDecorator(new BeanELResolver()));
     }
 
     public Map<Object, Object> getBeans() {
-        return beans;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setBeans(Map<Object, Object> beans) {
-        this.beans = beans;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ELContext getElContext(Map<String, Object> availableVariables) {
-        CompositeELResolver elResolver = new CompositeELResolver();
-        addBaseResolvers(elResolver);
-        return new ELContextBuilder()
-            .withResolvers(elResolver)
-            .withVariables(availableVariables)
-            .buildWithCustomFunctions(customFunctionProviders);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

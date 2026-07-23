@@ -20,14 +20,13 @@ import org.activiti.engine.impl.interceptor.CommandContext;
 import org.activiti.engine.impl.persistence.entity.TaskEntity;
 
 /**
-
-
  */
 public class SetTaskVariablesCmd extends NeedsActiveTaskCmd<Object> {
 
     private static final long serialVersionUID = 1L;
 
     protected Map<String, ? extends Object> variables;
+
     protected boolean isLocal;
 
     public SetTaskVariablesCmd(String taskId, Map<String, ? extends Object> variables, boolean isLocal) {
@@ -38,29 +37,11 @@ public class SetTaskVariablesCmd extends NeedsActiveTaskCmd<Object> {
     }
 
     protected Object execute(CommandContext commandContext, TaskEntity task) {
-        if (isLocal) {
-            if (variables != null) {
-                for (String variableName : variables.keySet()) {
-                    task.setVariableLocal(variableName, variables.get(variableName), false);
-                }
-            }
-        } else {
-            if (variables != null) {
-                for (String variableName : variables.keySet()) {
-                    task.setVariable(variableName, variables.get(variableName), false);
-                }
-            }
-        }
-
-        // ACT-1887: Force an update of the task's revision to prevent
-        // simultaneous inserts of the same variable. If not, duplicate variables may occur since optimistic
-        // locking doesn't work on inserts
-        task.forceUpdate();
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected String getSuspendedTaskException() {
-        return "Cannot add variables to a suspended task";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

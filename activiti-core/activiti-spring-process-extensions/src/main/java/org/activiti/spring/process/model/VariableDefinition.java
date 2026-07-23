@@ -19,7 +19,8 @@ public class VariableDefinition extends org.activiti.core.common.model.connector
 
     private Object value;
 
-    public VariableDefinition() {}
+    public VariableDefinition() {
+    }
 
     public VariableDefinition(String type, Object value) {
         super();
@@ -28,10 +29,10 @@ public class VariableDefinition extends org.activiti.core.common.model.connector
     }
 
     public Object getValue() {
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setValue(Object value) {
-        this.value = value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

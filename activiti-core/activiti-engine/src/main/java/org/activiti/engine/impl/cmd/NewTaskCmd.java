@@ -35,11 +35,7 @@ public class NewTaskCmd implements Command<Task>, Serializable {
     }
 
     public Task execute(CommandContext commandContext) {
-        TaskEntity task = commandContext.getTaskEntityManager().create();
-        task.setId(taskId);
-        task.setRevision(0);
-        findAppVersionFromDeployment(commandContext.getDeploymentEntityManager()).ifPresent(task::setAppVersion);
-        return task;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Optional<Integer> findAppVersionFromDeployment(DeploymentEntityManager deploymentEntityManager) {

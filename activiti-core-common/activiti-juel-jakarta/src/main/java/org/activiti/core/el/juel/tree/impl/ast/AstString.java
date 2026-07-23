@@ -28,25 +28,16 @@ public final class AstString extends AstLiteral {
 
     @Override
     public Object eval(Bindings bindings, ELContext context) {
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "\"" + value + "\"";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void appendStructure(StringBuilder b, Bindings bindings) {
-        b.append("'");
-        int length = value.length();
-        for (int i = 0; i < length; i++) {
-            char c = value.charAt(i);
-            if (c == '\\' || c == '\'') {
-                b.append('\\');
-            }
-            b.append(c);
-        }
-        b.append("'");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

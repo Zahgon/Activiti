@@ -20,15 +20,14 @@ import org.activiti.bpmn.model.InclusiveGateway;
 import org.activiti.engine.impl.bpmn.parser.BpmnParse;
 
 /**
-
  */
 public class InclusiveGatewayParseHandler extends AbstractActivityBpmnParseHandler<InclusiveGateway> {
 
     public Class<? extends BaseElement> getHandledType() {
-        return InclusiveGateway.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void executeParse(BpmnParse bpmnParse, InclusiveGateway gateway) {
-        gateway.setBehavior(bpmnParse.getActivityBehaviorFactory().createInclusiveGatewayActivityBehavior(gateway));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

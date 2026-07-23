@@ -20,14 +20,10 @@ import org.activiti.engine.ActivitiIllegalArgumentException;
 
 /**
  * Enum that contains all possible history-levels.
- *
-
  */
 public enum HistoryLevel {
-    NONE("none"),
-    ACTIVITY("activity"),
-    AUDIT("audit"),
-    FULL("full");
+
+    NONE("none"), ACTIVITY("activity"), AUDIT("audit"), FULL("full");
 
     private String key;
 
@@ -35,35 +31,15 @@ public enum HistoryLevel {
         this.key = key;
     }
 
-    /**
-     * @param key
-     *          string representation of level
-     * @return {@link HistoryLevel} for the given key
-     * @throws ActivitiException
-     *           when passed in key doesn't correspond to existing level
-     */
     public static HistoryLevel getHistoryLevelForKey(String key) {
-        for (HistoryLevel level : values()) {
-            if (level.key.equals(key)) {
-                return level;
-            }
-        }
-        throw new ActivitiIllegalArgumentException("Illegal value for history-level: " + key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * String representation of this history-level.
-     */
     public String getKey() {
-        return key;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Checks if the given level is the same as, or higher in order than the level this method is executed on.
-     */
     public boolean isAtLeast(HistoryLevel level) {
-        // Comparing enums actually compares the location of values declared in
-        // the enum
-        return this.compareTo(level) >= 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

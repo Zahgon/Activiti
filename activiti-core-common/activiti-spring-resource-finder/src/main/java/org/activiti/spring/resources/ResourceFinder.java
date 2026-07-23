@@ -16,7 +16,6 @@
 package org.activiti.spring.resources;
 
 import static java.util.Arrays.asList;
-
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
@@ -37,25 +36,6 @@ public class ResourceFinder {
     }
 
     public List<Resource> discoverResources(ResourceFinderDescriptor resourceFinderDescriptor) throws IOException {
-        List<Resource> resources = new ArrayList<>();
-
-        if (resourceFinderDescriptor.shouldLookUpResources()) {
-            for (String suffix : resourceFinderDescriptor.getLocationSuffixes()) {
-                String path = resourceFinderDescriptor.getLocationPrefix() + suffix;
-                resources.addAll(asList(resourceLoader.getResources(path)));
-            }
-            if (resources.isEmpty()) {
-                LOGGER.info(resourceFinderDescriptor.getMsgForEmptyResources());
-            } else {
-                resourceFinderDescriptor.validate(resources);
-
-                List<String> foundResources = resources
-                    .stream()
-                    .map(Resource::getFilename)
-                    .collect(Collectors.toList());
-                LOGGER.info(resourceFinderDescriptor.getMsgForResourcesFound(foundResources));
-            }
-        }
-        return resources;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -21,13 +21,19 @@ import org.activiti.api.process.model.BPMNSequenceFlow;
 public class BPMNSequenceFlowImpl extends BPMNElementImpl implements BPMNSequenceFlow {
 
     private String sourceActivityElementId;
+
     private String sourceActivityName;
+
     private String sourceActivityType;
+
     private String targetActivityElementId;
+
     private String targetActivityName;
+
     private String targetActivityType;
 
-    public BPMNSequenceFlowImpl() {}
+    public BPMNSequenceFlowImpl() {
+    }
 
     public BPMNSequenceFlowImpl(String elementId, String sourceActivityElementId, String targetActivityElementId) {
         this.setElementId(elementId);
@@ -37,98 +43,62 @@ public class BPMNSequenceFlowImpl extends BPMNElementImpl implements BPMNSequenc
 
     @Override
     public String getSourceActivityElementId() {
-        return sourceActivityElementId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getSourceActivityName() {
-        return sourceActivityName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setSourceActivityName(String sourceActivityName) {
-        this.sourceActivityName = sourceActivityName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getSourceActivityType() {
-        return sourceActivityType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setSourceActivityType(String sourceActivityType) {
-        this.sourceActivityType = sourceActivityType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getTargetActivityElementId() {
-        return targetActivityElementId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getTargetActivityName() {
-        return targetActivityName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setTargetActivityName(String targetActivityName) {
-        this.targetActivityName = targetActivityName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getTargetActivityType() {
-        return targetActivityType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setTargetActivityType(String targetActivityType) {
-        this.targetActivityType = targetActivityType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) {
-            return true;
-        }
-        if (o == null || getClass() != o.getClass()) {
-            return false;
-        }
-        BPMNSequenceFlowImpl that = (BPMNSequenceFlowImpl) o;
-        return (
-            Objects.equals(getElementId(), that.getElementId()) &&
-            Objects.equals(sourceActivityElementId, that.getSourceActivityElementId()) &&
-            Objects.equals(sourceActivityType, that.getSourceActivityType()) &&
-            Objects.equals(sourceActivityName, that.getSourceActivityName()) &&
-            Objects.equals(targetActivityElementId, that.getTargetActivityElementId()) &&
-            Objects.equals(targetActivityType, that.getTargetActivityType()) &&
-            Objects.equals(targetActivityName, that.getTargetActivityName())
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(getElementId(), sourceActivityElementId, targetActivityElementId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return (
-            "SequenceFlowImpl{" +
-            "sourceActivityElementId='" +
-            sourceActivityElementId +
-            '\'' +
-            ", sourceActivityName='" +
-            sourceActivityName +
-            '\'' +
-            ", sourceActivityType='" +
-            sourceActivityType +
-            '\'' +
-            ", targetActivityElementId='" +
-            targetActivityElementId +
-            '\'' +
-            ", targetActivityName='" +
-            targetActivityName +
-            '\'' +
-            ", targetActivityType='" +
-            targetActivityType +
-            '\'' +
-            '}'
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

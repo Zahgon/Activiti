@@ -28,29 +28,18 @@ public class TimerRetriesDecrementedListenerDelegate implements ActivitiEventLis
 
     private ToTimerRetriesDecrementedConverter converter;
 
-    public TimerRetriesDecrementedListenerDelegate(
-        List<BPMNElementEventListener<BPMNTimerRetriesDecrementedEvent>> processRuntimeEventListeners,
-        ToTimerRetriesDecrementedConverter converter
-    ) {
+    public TimerRetriesDecrementedListenerDelegate(List<BPMNElementEventListener<BPMNTimerRetriesDecrementedEvent>> processRuntimeEventListeners, ToTimerRetriesDecrementedConverter converter) {
         this.processRuntimeEventListeners = processRuntimeEventListeners;
         this.converter = converter;
     }
 
     @Override
     public void onEvent(ActivitiEvent event) {
-        converter
-            .from(event)
-            .ifPresent(convertedEvent -> {
-                for (BPMNElementEventListener<
-                    BPMNTimerRetriesDecrementedEvent
-                > listener : processRuntimeEventListeners) {
-                    listener.onEvent(convertedEvent);
-                }
-            });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isFailOnException() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -31,9 +31,6 @@ public class ToSignalReceivedConverter implements EventConverter<BPMNSignalRecei
 
     @Override
     public Optional<BPMNSignalReceivedEvent> from(ActivitiSignalEvent internalEvent) {
-        BPMNSignalReceivedEventImpl event = new BPMNSignalReceivedEventImpl(toSignalConverter.from(internalEvent));
-        event.setProcessInstanceId(internalEvent.getProcessInstanceId());
-        event.setProcessDefinitionId(internalEvent.getProcessDefinitionId());
-        return Optional.of(event);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

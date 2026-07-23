@@ -22,9 +22,11 @@ public abstract class Result<T> implements Serializable {
     private static final long serialVersionUID = 1L;
 
     private Payload payload;
+
     private T entity;
 
-    public Result() {}
+    public Result() {
+    }
 
     public Result(Payload payload, T entity) {
         this.payload = payload;
@@ -32,10 +34,10 @@ public abstract class Result<T> implements Serializable {
     }
 
     public Payload getPayload() {
-        return payload;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public T getEntity() {
-        return entity;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

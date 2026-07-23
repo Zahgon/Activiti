@@ -36,13 +36,7 @@ public class ApplicationUpgradeContextService {
 
     private ResourcePatternResolver resourceLoader;
 
-    public ApplicationUpgradeContextService(
-        String path,
-        Integer enforcedAppVersion,
-        Boolean isRollbackDeployment,
-        ObjectMapper objectMapper,
-        ResourcePatternResolver resourceLoader
-    ) {
+    public ApplicationUpgradeContextService(String path, Integer enforcedAppVersion, Boolean isRollbackDeployment, ObjectMapper objectMapper, ResourcePatternResolver resourceLoader) {
         this.projectManifestFilePath = path;
         this.enforcedAppVersion = enforcedAppVersion;
         this.isRollbackDeployment = isRollbackDeployment;
@@ -64,28 +58,22 @@ public class ApplicationUpgradeContextService {
     }
 
     public boolean isRollbackDeployment() {
-        return isRollbackDeployment;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProjectManifest loadProjectManifest() throws IOException {
-        Optional<Resource> resourceOptional = retrieveResource();
-
-        return read(
-            resourceOptional
-                .orElseThrow(() -> new FileNotFoundException("'" + projectManifestFilePath + "' manifest not found."))
-                .getInputStream()
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean hasProjectManifest() {
-        return retrieveResource().isPresent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean hasEnforcedAppVersion() {
-        return this.enforcedAppVersion > 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Integer getEnforcedAppVersion() {
-        return this.enforcedAppVersion;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

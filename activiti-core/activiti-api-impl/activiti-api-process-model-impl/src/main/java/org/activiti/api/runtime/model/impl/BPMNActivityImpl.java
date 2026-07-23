@@ -21,10 +21,13 @@ import org.activiti.api.process.model.BPMNActivity;
 public class BPMNActivityImpl extends BPMNElementImpl implements BPMNActivity {
 
     private String activityName;
+
     private String activityType;
+
     private String executionId;
 
-    public BPMNActivityImpl() {}
+    public BPMNActivityImpl() {
+    }
 
     public BPMNActivityImpl(String elementId, String activityName, String activityType) {
         this.setElementId(elementId);
@@ -34,71 +37,43 @@ public class BPMNActivityImpl extends BPMNElementImpl implements BPMNActivity {
 
     @Override
     public String getActivityName() {
-        return activityName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setActivityName(String activityName) {
-        this.activityName = activityName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getActivityType() {
-        return activityType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setActivityType(String activityType) {
-        this.activityType = activityType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getExecutionId() {
-        return this.executionId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setExecutionId(String executionId) {
-        this.executionId = executionId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!super.equals(obj)) {
-            return false;
-        }
-        if (getClass() != obj.getClass()) {
-            return false;
-        }
-        BPMNActivityImpl other = (BPMNActivityImpl) obj;
-        return (
-            Objects.equals(activityName, other.activityName) &&
-            Objects.equals(activityType, other.activityType) &&
-            Objects.equals(executionId, other.executionId)
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        final int prime = 31;
-        int result = super.hashCode();
-        result = prime * result + Objects.hash(activityName, activityType, executionId);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        StringBuilder builder = new StringBuilder();
-        builder
-            .append("BPMNActivityImpl [activityName=")
-            .append(activityName)
-            .append(", activityType=")
-            .append(activityType)
-            .append(", executionId=")
-            .append(executionId)
-            .append(", toString()=")
-            .append(super.toString())
-            .append("]");
-        return builder.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

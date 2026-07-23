@@ -19,27 +19,26 @@ import org.activiti.engine.delegate.BpmnError;
 
 /**
  * Represents a BPMN Error definition, whereas {@link BpmnError} represents an actual instance of an Error.
- *
-
  */
 public class Error {
 
     protected String id;
+
     protected String errorCode;
 
     public String getId() {
-        return id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setId(String id) {
-        this.id = id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getErrorCode() {
-        return errorCode;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setErrorCode(String errorCode) {
-        this.errorCode = errorCode;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

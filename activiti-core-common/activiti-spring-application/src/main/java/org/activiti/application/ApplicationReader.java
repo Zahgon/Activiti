@@ -31,30 +31,7 @@ public class ApplicationReader {
     }
 
     public ApplicationContent read(InputStream inputStream) {
-        ApplicationContent application = new ApplicationContent();
-        try (ZipInputStream zipInputStream = new ZipInputStream(inputStream)) {
-            ZipEntry zipEntry;
-            while ((zipEntry = zipInputStream.getNextEntry()) != null) {
-                ZipEntry currentEntry = zipEntry;
-                applicationEntryDiscoveries
-                    .stream()
-                    .filter(applicationEntryDiscovery ->
-                        applicationEntryDiscovery.filter(currentEntry).test(currentEntry)
-                    )
-                    .findFirst()
-                    .ifPresent(applicationEntryDiscovery ->
-                        application.add(
-                            new ApplicationEntry(
-                                applicationEntryDiscovery.getEntryType(),
-                                new FileContent(currentEntry.getName(), readBytes(zipInputStream))
-                            )
-                        )
-                    );
-            }
-        } catch (IOException e) {
-            throw new ApplicationLoadException("Unable to read zip file", e);
-        }
-        return application;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private byte[] readBytes(ZipInputStream zipInputStream) {

@@ -18,24 +18,22 @@ package org.activiti.engine.impl.interceptor;
 import org.activiti.engine.impl.cfg.ProcessEngineConfigurationImpl;
 
 /**
-
  */
 public class CommandContextFactory {
 
     protected ProcessEngineConfigurationImpl processEngineConfiguration;
 
     public CommandContext createCommandContext(Command<?> cmd) {
-        return new CommandContext(cmd, processEngineConfiguration);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // getters and setters
     // //////////////////////////////////////////////////////
-
     public ProcessEngineConfigurationImpl getProcessEngineConfiguration() {
-        return processEngineConfiguration;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setProcessEngineConfiguration(ProcessEngineConfigurationImpl processEngineConfiguration) {
-        this.processEngineConfiguration = processEngineConfiguration;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

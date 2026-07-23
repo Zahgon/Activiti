@@ -21,14 +21,15 @@ import org.activiti.engine.delegate.event.ActivitiSignalEvent;
 
 /**
  * An {@link ActivitiSignalEvent} implementation.
- *
-
  */
 public class ActivitiMessageEventImpl extends ActivitiActivityEventImpl implements ActivitiMessageEvent {
 
     protected String messageName;
+
     protected String correlationKey;
+
     protected Object messageData;
+
     protected String businessKey;
 
     public ActivitiMessageEventImpl(ActivitiEventType type) {
@@ -36,34 +37,34 @@ public class ActivitiMessageEventImpl extends ActivitiActivityEventImpl implemen
     }
 
     public void setMessageName(String messageName) {
-        this.messageName = messageName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getMessageName() {
-        return messageName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setMessageData(Object messageData) {
-        this.messageData = messageData;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Object getMessageData() {
-        return messageData;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getMessageCorrelationKey() {
-        return correlationKey;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setMessageCorrelationKey(String correlationKey) {
-        this.correlationKey = correlationKey;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getMessageBusinessKey() {
-        return businessKey;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setMessageBusinessKey(String businessKey) {
-        this.businessKey = businessKey;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

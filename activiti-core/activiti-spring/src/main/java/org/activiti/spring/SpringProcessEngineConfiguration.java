@@ -37,17 +37,22 @@ import org.springframework.core.io.Resource;
 import org.springframework.jdbc.datasource.TransactionAwareDataSourceProxy;
 import org.springframework.transaction.PlatformTransactionManager;
 
-public class SpringProcessEngineConfiguration
-    extends ProcessEngineConfigurationImpl
-    implements ApplicationContextAware {
+public class SpringProcessEngineConfiguration extends ProcessEngineConfigurationImpl implements ApplicationContextAware {
 
     protected PlatformTransactionManager transactionManager;
+
     protected String deploymentName = "SpringAutoDeployment";
+
     protected Resource[] deploymentResources = new Resource[0];
+
     protected String deploymentMode = "default";
+
     protected ApplicationContext applicationContext;
+
     protected Integer transactionSynchronizationAdapterOrder = null;
+
     private Collection<AutoDeploymentStrategy> deploymentStrategies = new ArrayList<>();
+
     private DefaultAutoDeploymentStrategy defaultAutoDeploymentStrategy;
 
     public SpringProcessEngineConfiguration() {
@@ -70,137 +75,89 @@ public class SpringProcessEngineConfiguration
 
     @Override
     public ProcessEngine buildProcessEngine() {
-        ProcessEngine processEngine = super.buildProcessEngine();
-        ProcessEngines.setInitialized(true);
-        autoDeployResources(processEngine);
-        return processEngine;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public UserGroupManager getUserGroupManager() {
-        return userGroupManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setTransactionSynchronizationAdapterOrder(Integer transactionSynchronizationAdapterOrder) {
-        this.transactionSynchronizationAdapterOrder = transactionSynchronizationAdapterOrder;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void initDefaultCommandConfig() {
-        if (defaultCommandConfig == null) {
-            defaultCommandConfig = new CommandConfig().setContextReusePossible(true);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public CommandInterceptor createTransactionInterceptor() {
-        if (transactionManager == null) {
-            throw new ActivitiException(
-                "transactionManager is required property for SpringProcessEngineConfiguration, use " +
-                StandaloneProcessEngineConfiguration.class.getName() +
-                " otherwise"
-            );
-        }
-
-        return new SpringTransactionInterceptor(transactionManager);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void initTransactionContextFactory() {
-        if (transactionContextFactory == null && transactionManager != null) {
-            transactionContextFactory =
-                new SpringTransactionContextFactory(transactionManager, transactionSynchronizationAdapterOrder);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void initJpa() {
-        super.initJpa();
-        if (jpaEntityManagerFactory != null) {
-            sessionFactories.put(
-                EntityManagerSession.class,
-                new SpringEntityManagerSessionFactory(
-                    jpaEntityManagerFactory,
-                    jpaHandleTransaction,
-                    jpaCloseEntityManager
-                )
-            );
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void autoDeployResources(ProcessEngine processEngine) {
-        final AutoDeploymentStrategy strategy = getAutoDeploymentStrategy(deploymentMode);
-        strategy.deployResources(deploymentName, deploymentResources, processEngine.getRepositoryService());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ProcessEngineConfiguration setDataSource(DataSource dataSource) {
-        if (dataSource instanceof TransactionAwareDataSourceProxy) {
-            return super.setDataSource(dataSource);
-        } else {
-            // Wrap datasource in Transaction-aware proxy
-            DataSource proxiedDataSource = new TransactionAwareDataSourceProxy(dataSource);
-            return super.setDataSource(proxiedDataSource);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public PlatformTransactionManager getTransactionManager() {
-        return transactionManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setTransactionManager(PlatformTransactionManager transactionManager) {
-        this.transactionManager = transactionManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getDeploymentName() {
-        return deploymentName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDeploymentName(String deploymentName) {
-        this.deploymentName = deploymentName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Resource[] getDeploymentResources() {
-        return deploymentResources;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDeploymentResources(Resource[] deploymentResources) {
-        this.deploymentResources = deploymentResources;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ApplicationContext getApplicationContext() {
-        return applicationContext;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setApplicationContext(ApplicationContext applicationContext) throws BeansException {
-        this.applicationContext = applicationContext;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getDeploymentMode() {
-        return deploymentMode;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDeploymentMode(String deploymentMode) {
-        this.deploymentMode = deploymentMode;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Gets the {@link AutoDeploymentStrategy} for the provided mode. This method may be overridden to implement custom deployment strategies if required, but implementors should take care not to return
-     * <code>null</code>.
-     *
-     * @param mode
-     *          the mode to get the strategy for
-     * @return the deployment strategy to use for the mode. Never <code>null</code>
-     */
     protected AutoDeploymentStrategy getAutoDeploymentStrategy(final String mode) {
-        AutoDeploymentStrategy result = defaultAutoDeploymentStrategy;
-        for (final AutoDeploymentStrategy strategy : deploymentStrategies) {
-            if (strategy.handlesMode(mode)) {
-                result = strategy;
-                break;
-            }
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

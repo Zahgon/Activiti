@@ -21,52 +21,48 @@ import org.activiti.engine.impl.interceptor.CommandConfig;
 import org.activiti.engine.impl.interceptor.CommandExecutor;
 
 /**
-
  */
 public class DbIdGenerator implements IdGenerator {
 
     protected int idBlockSize;
+
     protected long nextId;
+
     protected long lastId = -1;
 
     protected CommandExecutor commandExecutor;
+
     protected CommandConfig commandConfig;
 
     public synchronized String getNextId() {
-        if (lastId < nextId) {
-            getNewBlock();
-        }
-        long _nextId = nextId++;
-        return Long.toString(_nextId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected synchronized void getNewBlock() {
-        IdBlock idBlock = commandExecutor.execute(commandConfig, new GetNextIdBlockCmd(idBlockSize));
-        this.nextId = idBlock.getNextId();
-        this.lastId = idBlock.getLastId();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getIdBlockSize() {
-        return idBlockSize;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setIdBlockSize(int idBlockSize) {
-        this.idBlockSize = idBlockSize;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CommandExecutor getCommandExecutor() {
-        return commandExecutor;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setCommandExecutor(CommandExecutor commandExecutor) {
-        this.commandExecutor = commandExecutor;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CommandConfig getCommandConfig() {
-        return commandConfig;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setCommandConfig(CommandConfig commandConfig) {
-        this.commandConfig = commandConfig;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -16,25 +16,22 @@
 package org.activiti.engine.impl.util;
 
 /**
-
  */
 public class JvmUtil {
 
     public static String getJavaVersion() {
-        return System.getProperty("java.version");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static boolean isJDK8() {
-        String version = System.getProperty("java.version");
-        return version.startsWith("1.8");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static boolean isJDK7() {
-        String version = System.getProperty("java.version");
-        return version.startsWith("1.7");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static boolean isAtLeastJDK7() {
-        return isJDK7() || isJDK8();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

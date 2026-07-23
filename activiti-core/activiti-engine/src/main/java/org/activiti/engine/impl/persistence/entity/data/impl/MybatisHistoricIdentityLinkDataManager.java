@@ -25,14 +25,10 @@ import org.activiti.engine.impl.persistence.entity.data.HistoricIdentityLinkData
 import org.activiti.engine.impl.persistence.entity.data.impl.cachematcher.HistoricIdentityLinksByProcInstMatcher;
 
 /**
-
  */
-public class MybatisHistoricIdentityLinkDataManager
-    extends AbstractDataManager<HistoricIdentityLinkEntity>
-    implements HistoricIdentityLinkDataManager {
+public class MybatisHistoricIdentityLinkDataManager extends AbstractDataManager<HistoricIdentityLinkEntity> implements HistoricIdentityLinkDataManager {
 
-    protected CachedEntityMatcher<HistoricIdentityLinkEntity> historicIdentityLinksByProcInstMatcher =
-        new HistoricIdentityLinksByProcInstMatcher();
+    protected CachedEntityMatcher<HistoricIdentityLinkEntity> historicIdentityLinksByProcInstMatcher = new HistoricIdentityLinksByProcInstMatcher();
 
     public MybatisHistoricIdentityLinkDataManager(ProcessEngineConfigurationImpl processEngineConfiguration) {
         super(processEngineConfiguration);
@@ -40,29 +36,22 @@ public class MybatisHistoricIdentityLinkDataManager
 
     @Override
     public Class<? extends HistoricIdentityLinkEntity> getManagedEntityClass() {
-        return HistoricIdentityLinkEntityImpl.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public HistoricIdentityLinkEntity create() {
-        return new HistoricIdentityLinkEntityImpl();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("unchecked")
     public List<HistoricIdentityLinkEntity> findHistoricIdentityLinksByTaskId(String taskId) {
-        return getDbSqlSession().selectList("selectHistoricIdentityLinksByTask", taskId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public List<HistoricIdentityLinkEntity> findHistoricIdentityLinksByProcessInstanceId(
-        final String processInstanceId
-    ) {
-        return getList(
-            "selectHistoricIdentityLinksByProcessInstance",
-            processInstanceId,
-            historicIdentityLinksByProcInstMatcher,
-            true
-        );
+    public List<HistoricIdentityLinkEntity> findHistoricIdentityLinksByProcessInstanceId(final String processInstanceId) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

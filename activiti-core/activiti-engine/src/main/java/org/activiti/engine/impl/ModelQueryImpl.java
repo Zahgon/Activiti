@@ -23,29 +23,43 @@ import org.activiti.engine.repository.Model;
 import org.activiti.engine.repository.ModelQuery;
 
 /**
-
-
  */
 public class ModelQueryImpl extends AbstractQuery<ModelQuery, Model> implements ModelQuery {
 
     private static final long serialVersionUID = 1L;
+
     protected String id;
+
     protected String category;
+
     protected String categoryLike;
+
     protected String categoryNotEquals;
+
     protected String name;
+
     protected String nameLike;
+
     protected String key;
+
     protected Integer version;
+
     protected boolean latest;
+
     protected String deploymentId;
+
     protected boolean notDeployed;
+
     protected boolean deployed;
+
     protected String tenantId;
+
     protected String tenantIdLike;
+
     protected boolean withoutTenantId;
 
-    public ModelQueryImpl() {}
+    public ModelQueryImpl() {
+    }
 
     public ModelQueryImpl(CommandContext commandContext) {
         super(commandContext);
@@ -56,231 +70,169 @@ public class ModelQueryImpl extends AbstractQuery<ModelQuery, Model> implements 
     }
 
     public ModelQueryImpl modelId(String modelId) {
-        this.id = modelId;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ModelQueryImpl modelCategory(String category) {
-        if (category == null) {
-            throw new ActivitiIllegalArgumentException("category is null");
-        }
-        this.category = category;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ModelQueryImpl modelCategoryLike(String categoryLike) {
-        if (categoryLike == null) {
-            throw new ActivitiIllegalArgumentException("categoryLike is null");
-        }
-        this.categoryLike = categoryLike;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ModelQueryImpl modelCategoryNotEquals(String categoryNotEquals) {
-        if (categoryNotEquals == null) {
-            throw new ActivitiIllegalArgumentException("categoryNotEquals is null");
-        }
-        this.categoryNotEquals = categoryNotEquals;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ModelQueryImpl modelName(String name) {
-        if (name == null) {
-            throw new ActivitiIllegalArgumentException("name is null");
-        }
-        this.name = name;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ModelQueryImpl modelNameLike(String nameLike) {
-        if (nameLike == null) {
-            throw new ActivitiIllegalArgumentException("nameLike is null");
-        }
-        this.nameLike = nameLike;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ModelQuery modelKey(String key) {
-        if (key == null) {
-            throw new ActivitiIllegalArgumentException("key is null");
-        }
-        this.key = key;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ModelQueryImpl modelVersion(Integer version) {
-        if (version == null) {
-            throw new ActivitiIllegalArgumentException("version is null");
-        } else if (version <= 0) {
-            throw new ActivitiIllegalArgumentException("version must be positive");
-        }
-        this.version = version;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ModelQuery latestVersion() {
-        this.latest = true;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ModelQuery deploymentId(String deploymentId) {
-        if (deploymentId == null) {
-            throw new ActivitiIllegalArgumentException("DeploymentId is null");
-        }
-        this.deploymentId = deploymentId;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ModelQuery notDeployed() {
-        if (deployed) {
-            throw new ActivitiIllegalArgumentException(
-                "Invalid usage: cannot use deployed() and notDeployed() in the same query"
-            );
-        }
-        this.notDeployed = true;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ModelQuery deployed() {
-        if (notDeployed) {
-            throw new ActivitiIllegalArgumentException(
-                "Invalid usage: cannot use deployed() and notDeployed() in the same query"
-            );
-        }
-        this.deployed = true;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ModelQuery modelTenantId(String tenantId) {
-        if (tenantId == null) {
-            throw new ActivitiIllegalArgumentException("Model tenant id is null");
-        }
-        this.tenantId = tenantId;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ModelQuery modelTenantIdLike(String tenantIdLike) {
-        if (tenantIdLike == null) {
-            throw new ActivitiIllegalArgumentException("Model tenant id is null");
-        }
-        this.tenantIdLike = tenantIdLike;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ModelQuery modelWithoutTenantId() {
-        this.withoutTenantId = true;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // sorting ////////////////////////////////////////////
-
     public ModelQuery orderByModelCategory() {
-        return orderBy(ModelQueryProperty.MODEL_CATEGORY);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ModelQuery orderByModelId() {
-        return orderBy(ModelQueryProperty.MODEL_ID);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ModelQuery orderByModelKey() {
-        return orderBy(ModelQueryProperty.MODEL_KEY);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ModelQuery orderByModelVersion() {
-        return orderBy(ModelQueryProperty.MODEL_VERSION);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ModelQuery orderByModelName() {
-        return orderBy(ModelQueryProperty.MODEL_NAME);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ModelQuery orderByCreateTime() {
-        return orderBy(ModelQueryProperty.MODEL_CREATE_TIME);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ModelQuery orderByLastUpdateTime() {
-        return orderBy(ModelQueryProperty.MODEL_LAST_UPDATE_TIME);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ModelQuery orderByTenantId() {
-        return orderBy(ModelQueryProperty.MODEL_TENANT_ID);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // results ////////////////////////////////////////////
-
     public long executeCount(CommandContext commandContext) {
-        checkQueryOk();
-        return commandContext.getModelEntityManager().findModelCountByQueryCriteria(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<Model> executeList(CommandContext commandContext, Page page) {
-        checkQueryOk();
-        return commandContext.getModelEntityManager().findModelsByQueryCriteria(this, page);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // getters ////////////////////////////////////////////
-
     public String getId() {
-        return id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getNameLike() {
-        return nameLike;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Integer getVersion() {
-        return version;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getCategory() {
-        return category;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getCategoryLike() {
-        return categoryLike;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getCategoryNotEquals() {
-        return categoryNotEquals;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static long getSerialversionuid() {
-        return serialVersionUID;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getKey() {
-        return key;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isLatest() {
-        return latest;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getDeploymentId() {
-        return deploymentId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isNotDeployed() {
-        return notDeployed;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isDeployed() {
-        return deployed;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getTenantId() {
-        return tenantId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getTenantIdLike() {
-        return tenantIdLike;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isWithoutTenantId() {
-        return withoutTenantId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

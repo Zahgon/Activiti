@@ -41,64 +41,48 @@ public class ActivitiSpringSecurityAutoConfiguration {
     @Bean
     @ConditionalOnMissingBean
     public GrantedAuthoritiesResolver grantedAuthoritiesResolver() {
-        return new SimpleGrantedAuthoritiesResolver();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Bean
     @ConditionalOnMissingBean
     public GrantedAuthoritiesGroupsMapper grantedAuthoritiesGroupsMapper() {
-        return new SimpleGrantedAuthoritiesGroupsMapper();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Bean
     @ConditionalOnMissingBean
     public GrantedAuthoritiesRolesMapper grantedAuthoritiesRolesMapper() {
-        return new SimpleGrantedAuthoritiesRolesMapper();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Bean
     @ConditionalOnMissingBean
     public SecurityContextPrincipalProvider securityContextPrincipalProvider() {
-        return new LocalSpringSecurityContextPrincipalProvider();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Bean
     @ConditionalOnMissingBean
     public PrincipalIdentityProvider principalIdentityProvider() {
-        return new AuthenticationPrincipalIdentityProvider();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Bean
     @ConditionalOnMissingBean
-    public PrincipalGroupsProvider principalGroupsProvider(
-        GrantedAuthoritiesResolver grantedAuthoritiesResolver,
-        GrantedAuthoritiesGroupsMapper grantedAuthoritiesGroupsMapper
-    ) {
-        return new AuthenticationPrincipalGroupsProvider(grantedAuthoritiesResolver, grantedAuthoritiesGroupsMapper);
+    public PrincipalGroupsProvider principalGroupsProvider(GrantedAuthoritiesResolver grantedAuthoritiesResolver, GrantedAuthoritiesGroupsMapper grantedAuthoritiesGroupsMapper) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Bean
     @ConditionalOnMissingBean
-    public PrincipalRolesProvider principalRolessProvider(
-        GrantedAuthoritiesResolver grantedAuthoritiesResolver,
-        GrantedAuthoritiesRolesMapper grantedAuthoritiesRolesMapper
-    ) {
-        return new AuthenticationPrincipalRolesProvider(grantedAuthoritiesResolver, grantedAuthoritiesRolesMapper);
+    public PrincipalRolesProvider principalRolessProvider(GrantedAuthoritiesResolver grantedAuthoritiesResolver, GrantedAuthoritiesRolesMapper grantedAuthoritiesRolesMapper) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Bean
     @ConditionalOnMissingBean
-    public SecurityManager securityManager(
-        SecurityContextPrincipalProvider securityContextPrincipalProvider,
-        PrincipalIdentityProvider principalIdentityProvider,
-        PrincipalGroupsProvider principalGroupsProvider,
-        PrincipalRolesProvider principalRolessProvider
-    ) {
-        return new LocalSpringSecurityManager(
-            securityContextPrincipalProvider,
-            principalIdentityProvider,
-            principalGroupsProvider,
-            principalRolessProvider
-        );
+    public SecurityManager securityManager(SecurityContextPrincipalProvider securityContextPrincipalProvider, PrincipalIdentityProvider principalIdentityProvider, PrincipalGroupsProvider principalGroupsProvider, PrincipalRolesProvider principalRolessProvider) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

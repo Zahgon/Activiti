@@ -35,11 +35,7 @@ public class ConnectorDefinitionService {
 
     private ResourcePatternResolver resourceLoader;
 
-    public ConnectorDefinitionService(
-        String connectorRoot,
-        ObjectMapper objectMapper,
-        ResourcePatternResolver resourceLoader
-    ) {
+    public ConnectorDefinitionService(String connectorRoot, ObjectMapper objectMapper, ResourcePatternResolver resourceLoader) {
         this.connectorRoot = connectorRoot;
         this.objectMapper = objectMapper;
         this.resourceLoader = resourceLoader;
@@ -47,7 +43,6 @@ public class ConnectorDefinitionService {
 
     private Optional<Resource[]> retrieveResources() throws IOException {
         Optional<Resource[]> resources = Optional.empty();
-
         Resource connectorRootPath = resourceLoader.getResource(connectorRoot);
         if (connectorRootPath.exists()) {
             return Optional.ofNullable(resourceLoader.getResources(connectorRoot + "**.json"));
@@ -60,35 +55,10 @@ public class ConnectorDefinitionService {
     }
 
     public List<ConnectorDefinition> get() throws IOException {
-        List<ConnectorDefinition> connectorDefinitions = new ArrayList<>();
-        Optional<Resource[]> resourcesOptional = retrieveResources();
-        if (resourcesOptional.isPresent()) {
-            for (Resource resource : resourcesOptional.get()) {
-                connectorDefinitions.add(read(resource.getInputStream()));
-            }
-            validate(connectorDefinitions);
-        }
-        return connectorDefinitions;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void validate(List<ConnectorDefinition> connectorDefinitions) {
-        if (!connectorDefinitions.isEmpty()) {
-            Set<String> processedNames = new HashSet<>();
-
-            for (ConnectorDefinition connectorDefinition : connectorDefinitions) {
-                String name = connectorDefinition.getName();
-                if (name == null || name.isEmpty()) {
-                    throw new IllegalStateException("connectorDefinition name cannot be null or empty");
-                }
-                if (name.contains(".")) {
-                    throw new IllegalStateException("connectorDefinition name cannot have '.' character");
-                }
-                if (!processedNames.add(name)) {
-                    throw new IllegalStateException(
-                        "More than one connectorDefinition with name '" + name + "' was found. Names must be unique."
-                    );
-                }
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

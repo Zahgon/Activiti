@@ -16,41 +16,28 @@
 package org.activiti.engine.impl.variable;
 
 /**
-
  */
 public class IntegerType implements VariableType {
 
     private static final long serialVersionUID = 1L;
 
     public String getTypeName() {
-        return "integer";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isCachable() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Object getValue(ValueFields valueFields) {
-        if (valueFields.getLongValue() != null) {
-            return Integer.valueOf(valueFields.getLongValue().intValue());
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setValue(Object value, ValueFields valueFields) {
-        if (value != null) {
-            valueFields.setLongValue(((Integer) value).longValue());
-            valueFields.setTextValue(value.toString());
-        } else {
-            valueFields.setLongValue(null);
-            valueFields.setTextValue(null);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isAbleToStore(Object value) {
-        if (value == null) {
-            return true;
-        }
-        return Integer.class.isAssignableFrom(value.getClass()) || int.class.isAssignableFrom(value.getClass());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

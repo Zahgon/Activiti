@@ -27,60 +27,15 @@ import org.activiti.validation.validator.ProcessLevelValidator;
 import org.apache.commons.lang3.StringUtils;
 
 /**
-
  */
 public class ExclusiveGatewayValidator extends ProcessLevelValidator {
 
     @Override
     protected void executeValidation(BpmnModel bpmnModel, Process process, List<ValidationError> errors) {
-        List<ExclusiveGateway> gateways = process.findFlowElementsOfType(ExclusiveGateway.class);
-        for (ExclusiveGateway gateway : gateways) {
-            validateExclusiveGateway(process, gateway, errors);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public void validateExclusiveGateway(
-        Process process,
-        ExclusiveGateway exclusiveGateway,
-        List<ValidationError> errors
-    ) {
-        if (exclusiveGateway.getOutgoingFlows().isEmpty()) {
-            addError(errors, Problems.EXCLUSIVE_GATEWAY_NO_OUTGOING_SEQ_FLOW, process, exclusiveGateway);
-        } else if (exclusiveGateway.getOutgoingFlows().size() == 1) {
-            SequenceFlow sequenceFlow = exclusiveGateway.getOutgoingFlows().getFirst();
-            if (StringUtils.isNotEmpty(sequenceFlow.getConditionExpression())) {
-                addError(
-                    errors,
-                    Problems.EXCLUSIVE_GATEWAY_CONDITION_NOT_ALLOWED_ON_SINGLE_SEQ_FLOW,
-                    process,
-                    exclusiveGateway
-                );
-            }
-        } else {
-            String defaultSequenceFlow = exclusiveGateway.getDefaultFlow();
-
-            List<SequenceFlow> flowsWithoutCondition = new ArrayList<SequenceFlow>();
-            for (SequenceFlow flow : exclusiveGateway.getOutgoingFlows()) {
-                String condition = flow.getConditionExpression();
-                boolean isDefaultFlow = flow.getId() != null && flow.getId().equals(defaultSequenceFlow);
-                boolean hasConditon = StringUtils.isNotEmpty(condition);
-
-                if (!hasConditon && !isDefaultFlow) {
-                    flowsWithoutCondition.add(flow);
-                }
-                if (hasConditon && isDefaultFlow) {
-                    addError(
-                        errors,
-                        Problems.EXCLUSIVE_GATEWAY_CONDITION_ON_DEFAULT_SEQ_FLOW,
-                        process,
-                        exclusiveGateway
-                    );
-                }
-            }
-
-            if (!flowsWithoutCondition.isEmpty()) {
-                addWarning(errors, Problems.EXCLUSIVE_GATEWAY_SEQ_FLOW_WITHOUT_CONDITIONS, process, exclusiveGateway);
-            }
-        }
+    public void validateExclusiveGateway(Process process, ExclusiveGateway exclusiveGateway, List<ValidationError> errors) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -29,43 +29,11 @@ import org.apache.commons.lang3.StringUtils;
 public class BpmnMessagePayloadMappingProviderFactory implements MessagePayloadMappingProviderFactory {
 
     @Override
-    public MessagePayloadMappingProvider create(
-        Event bpmnEvent,
-        MessageEventDefinition messageEventDefinition,
-        ExpressionManager expressionManager
-    ) {
-        List<FieldDeclaration> fieldDeclarations = createFieldDeclarations(
-            messageEventDefinition.getFieldExtensions(),
-            expressionManager
-        );
-
-        return new BpmnMessagePayloadMappingProvider(fieldDeclarations);
+    public MessagePayloadMappingProvider create(Event bpmnEvent, MessageEventDefinition messageEventDefinition, ExpressionManager expressionManager) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public List<FieldDeclaration> createFieldDeclarations(
-        List<FieldExtension> fieldList,
-        ExpressionManager expressionManager
-    ) {
-        List<FieldDeclaration> fieldDeclarations = new ArrayList<FieldDeclaration>();
-
-        for (FieldExtension fieldExtension : fieldList) {
-            FieldDeclaration fieldDeclaration = null;
-            if (StringUtils.isNotEmpty(fieldExtension.getExpression())) {
-                fieldDeclaration = new FieldDeclaration(
-                    fieldExtension.getFieldName(),
-                    Expression.class.getName(),
-                    expressionManager.createExpression(fieldExtension.getExpression())
-                );
-            } else {
-                fieldDeclaration = new FieldDeclaration(
-                    fieldExtension.getFieldName(),
-                    Expression.class.getName(),
-                    new FixedValue(fieldExtension.getStringValue())
-                );
-            }
-
-            fieldDeclarations.add(fieldDeclaration);
-        }
-        return fieldDeclarations;
+    public List<FieldDeclaration> createFieldDeclarations(List<FieldExtension> fieldList, ExpressionManager expressionManager) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

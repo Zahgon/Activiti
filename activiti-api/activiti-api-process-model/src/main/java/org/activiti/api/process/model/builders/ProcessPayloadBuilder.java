@@ -26,113 +26,99 @@ import org.activiti.api.process.model.payloads.SuspendProcessPayload;
 public class ProcessPayloadBuilder {
 
     public static StartProcessPayloadBuilder start() {
-        return new StartProcessPayloadBuilder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static CreateProcessPayloadBuilder create() {
-        return new CreateProcessPayloadBuilder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static StartProcessPayloadBuilder start(StartProcessPayload from) {
-        return new StartProcessPayloadBuilder()
-            .withBusinessKey(from.getBusinessKey())
-            .withName(from.getName())
-            .withProcessDefinitionId(from.getProcessDefinitionId())
-            .withProcessDefinitionKey(from.getProcessDefinitionKey())
-            .withVariables(from.getVariables())
-            .withLinkedProcessInstanceId(from.getLinkedProcessInstanceId())
-            .withLinkedProcessInstanceType(from.getLinkedProcessInstanceType());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static CreateProcessPayloadBuilder create(CreateProcessInstancePayload from) {
-        return new CreateProcessPayloadBuilder()
-            .withName(from.getName())
-            .withProcessDefinitionId(from.getProcessDefinitionId())
-            .withProcessDefinitionKey(from.getProcessDefinitionKey())
-            .withBusinessKey(from.getBusinessKey());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static DeleteProcessPayloadBuilder delete() {
-        return new DeleteProcessPayloadBuilder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static SuspendProcessPayloadBuilder suspend() {
-        return new SuspendProcessPayloadBuilder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static ResumeProcessPayloadBuilder resume() {
-        return new ResumeProcessPayloadBuilder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static UpdateProcessPayloadBuilder update() {
-        return new UpdateProcessPayloadBuilder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static GetVariablesPayloadBuilder variables() {
-        return new GetVariablesPayloadBuilder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static SetVariablesPayloadBuilder setVariables() {
-        return new SetVariablesPayloadBuilder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static SetVariablesPayloadBuilder setVariables(ProcessInstance processInstance) {
-        return new SetVariablesPayloadBuilder(processInstance);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static SetVariablesPayloadBuilder setVariables(String processInstanceId) {
-        return new SetVariablesPayloadBuilder(processInstanceId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static RemoveVariablesPayloadBuilder removeVariables() {
-        return new RemoveVariablesPayloadBuilder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static SignalPayloadBuilder signal() {
-        return new SignalPayloadBuilder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static GetProcessDefinitionsPayloadBuilder processDefinitions() {
-        return new GetProcessDefinitionsPayloadBuilder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static GetProcessInstancesPayloadBuilder processInstances() {
-        return new GetProcessInstancesPayloadBuilder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static GetProcessInstancesPayload subprocesses(String parentProcessInstanceId) {
-        return new GetProcessInstancesPayloadBuilder().withParentProcessInstanceId(parentProcessInstanceId).build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static GetProcessInstancesPayload subprocesses(ProcessInstance parentProcessInstance) {
-        return new GetProcessInstancesPayloadBuilder()
-            .withParentProcessInstanceId(parentProcessInstance.getId())
-            .build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /* shortcuts - This needs to be justified and validated before adding any new one*/
-
     public static SuspendProcessPayload suspend(String processInstanceId) {
-        return new SuspendProcessPayloadBuilder().withProcessInstanceId(processInstanceId).build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static SuspendProcessPayload suspend(ProcessInstance processInstance) {
-        return new SuspendProcessPayloadBuilder().withProcessInstance(processInstance).build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static ResumeProcessPayload resume(String processInstanceId) {
-        return new ResumeProcessPayloadBuilder().withProcessInstanceId(processInstanceId).build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static ResumeProcessPayload resume(ProcessInstance processInstance) {
-        return new ResumeProcessPayloadBuilder().withProcessInstance(processInstance).build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static DeleteProcessPayload delete(String processInstanceId) {
-        return new DeleteProcessPayloadBuilder().withProcessInstanceId(processInstanceId).build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static DeleteProcessPayload delete(ProcessInstance processInstance) {
-        return new DeleteProcessPayloadBuilder().withProcessInstance(processInstance).build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

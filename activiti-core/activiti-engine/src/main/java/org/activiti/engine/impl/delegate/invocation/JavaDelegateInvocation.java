@@ -20,12 +20,11 @@ import org.activiti.engine.delegate.JavaDelegate;
 
 /**
  * Class handling invocations of JavaDelegates
- *
-
  */
 public class JavaDelegateInvocation extends DelegateInvocation {
 
     protected final JavaDelegate delegateInstance;
+
     protected final DelegateExecution execution;
 
     public JavaDelegateInvocation(JavaDelegate delegateInstance, DelegateExecution execution) {
@@ -34,10 +33,10 @@ public class JavaDelegateInvocation extends DelegateInvocation {
     }
 
     protected void invoke() {
-        delegateInstance.execute((DelegateExecution) execution);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Object getTarget() {
-        return delegateInstance;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

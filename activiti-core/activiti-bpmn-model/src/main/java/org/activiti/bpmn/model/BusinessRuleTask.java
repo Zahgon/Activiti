@@ -21,63 +21,60 @@ import java.util.List;
 public class BusinessRuleTask extends Task {
 
     protected String resultVariableName;
+
     protected boolean exclude;
+
     protected List<String> ruleNames = new ArrayList<String>();
+
     protected List<String> inputVariables = new ArrayList<String>();
+
     protected String className;
 
     public boolean isExclude() {
-        return exclude;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setExclude(boolean exclude) {
-        this.exclude = exclude;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getResultVariableName() {
-        return resultVariableName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setResultVariableName(String resultVariableName) {
-        this.resultVariableName = resultVariableName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<String> getRuleNames() {
-        return ruleNames;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setRuleNames(List<String> ruleNames) {
-        this.ruleNames = ruleNames;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<String> getInputVariables() {
-        return inputVariables;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setInputVariables(List<String> inputVariables) {
-        this.inputVariables = inputVariables;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getClassName() {
-        return className;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setClassName(String className) {
-        this.className = className;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public BusinessRuleTask clone() {
-        BusinessRuleTask clone = new BusinessRuleTask();
-        clone.setValues(this);
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setValues(BusinessRuleTask otherElement) {
-        super.setValues(otherElement);
-        setResultVariableName(otherElement.getResultVariableName());
-        setExclude(otherElement.isExclude());
-        setClassName(otherElement.getClassName());
-        ruleNames = new ArrayList<String>(otherElement.getRuleNames());
-        inputVariables = new ArrayList<String>(otherElement.getInputVariables());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

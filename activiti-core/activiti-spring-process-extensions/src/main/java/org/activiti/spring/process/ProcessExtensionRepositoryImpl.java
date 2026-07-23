@@ -29,14 +29,12 @@ import org.springframework.lang.NonNull;
 public class ProcessExtensionRepositoryImpl implements ProcessExtensionRepository {
 
     private final DeploymentResourceLoader<ProcessExtensionModel> processExtensionLoader;
+
     private final ProcessExtensionResourceReader processExtensionReader;
+
     private final RepositoryService repositoryService;
 
-    public ProcessExtensionRepositoryImpl(
-        DeploymentResourceLoader<ProcessExtensionModel> processExtensionLoader,
-        ProcessExtensionResourceReader processExtensionReader,
-        RepositoryService repositoryService
-    ) {
+    public ProcessExtensionRepositoryImpl(DeploymentResourceLoader<ProcessExtensionModel> processExtensionLoader, ProcessExtensionResourceReader processExtensionReader, RepositoryService repositoryService) {
         this.processExtensionLoader = processExtensionLoader;
         this.processExtensionReader = processExtensionReader;
         this.repositoryService = repositoryService;
@@ -44,28 +42,16 @@ public class ProcessExtensionRepositoryImpl implements ProcessExtensionRepositor
 
     @Override
     public Optional<Extension> getExtensionsForId(@NonNull String processDefinitionId) {
-        return Optional.of(processDefinitionId)
-            .map(repositoryService::getProcessDefinition)
-            .map(this::getExtensionsFor);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Extension getExtensionsFor(ProcessDefinition processDefinition) {
-        Map<String, Extension> processExtensionModelMap = getProcessExtensionsForDeploymentId(
-            processDefinition.getDeploymentId()
-        );
-
+        Map<String, Extension> processExtensionModelMap = getProcessExtensionsForDeploymentId(processDefinition.getDeploymentId());
         return processExtensionModelMap.get(processDefinition.getKey());
     }
 
     private Map<String, Extension> getProcessExtensionsForDeploymentId(String deploymentId) {
-        List<ProcessExtensionModel> processExtensionModels = processExtensionLoader.loadResourcesForDeployment(
-            deploymentId,
-            processExtensionReader
-        );
-
-        return processExtensionModels
-            .stream()
-            .flatMap(it -> it.getAllExtensions().entrySet().stream())
-            .collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue));
+        List<ProcessExtensionModel> processExtensionModels = processExtensionLoader.loadResourcesForDeployment(deploymentId, processExtensionReader);
+        return processExtensionModels.stream().flatMap(it -> it.getAllExtensions().entrySet().stream()).collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue));
     }
 }

@@ -20,7 +20,8 @@ import org.activiti.api.process.model.events.BPMNActivityCancelledEvent;
 
 public class BPMNActivityCancelledEventImpl extends BPMNActivityEventImpl implements BPMNActivityCancelledEvent {
 
-    public BPMNActivityCancelledEventImpl() {}
+    public BPMNActivityCancelledEventImpl() {
+    }
 
     public BPMNActivityCancelledEventImpl(BPMNActivity entity) {
         super(entity);
@@ -28,11 +29,11 @@ public class BPMNActivityCancelledEventImpl extends BPMNActivityEventImpl implem
 
     @Override
     public ActivityEvents getEventType() {
-        return ActivityEvents.ACTIVITY_CANCELLED;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "BPMNActivityCancelledEventImpl{" + super.toString() + "}";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

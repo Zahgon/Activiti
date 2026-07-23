@@ -24,49 +24,22 @@ import org.activiti.bpmn.model.Event;
 import org.activiti.bpmn.model.TerminateEventDefinition;
 
 /**
-
-
  */
 public class TerminateEventDefinitionParser extends BaseChildElementParser {
 
     public String getElementName() {
-        return ELEMENT_EVENT_TERMINATEDEFINITION;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void parseChildElement(XMLStreamReader xtr, BaseElement parentElement, BpmnModel model) throws Exception {
-        if (!(parentElement instanceof EndEvent)) {
-            return;
-        }
-
-        TerminateEventDefinition eventDefinition = new TerminateEventDefinition();
-
-        parseTerminateAllAttribute(xtr, eventDefinition);
-        parseTerminateMultiInstanceAttribute(xtr, eventDefinition);
-
-        BpmnXMLUtil.addXMLLocation(eventDefinition, xtr);
-        BpmnXMLUtil.parseChildElements(ELEMENT_EVENT_TERMINATEDEFINITION, eventDefinition, xtr, model);
-
-        ((Event) parentElement).getEventDefinitions().add(eventDefinition);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void parseTerminateAllAttribute(XMLStreamReader xtr, TerminateEventDefinition eventDefinition) {
-        String terminateAllValue = xtr.getAttributeValue(ACTIVITI_EXTENSIONS_NAMESPACE, ATTRIBUTE_TERMINATE_ALL);
-        if (terminateAllValue != null && "true".equals(terminateAllValue)) {
-            eventDefinition.setTerminateAll(true);
-        } else {
-            eventDefinition.setTerminateAll(false);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void parseTerminateMultiInstanceAttribute(XMLStreamReader xtr, TerminateEventDefinition eventDefinition) {
-        String terminateMiValue = xtr.getAttributeValue(
-            ACTIVITI_EXTENSIONS_NAMESPACE,
-            ATTRIBUTE_TERMINATE_MULTI_INSTANCE
-        );
-        if (terminateMiValue != null && "true".equals(terminateMiValue)) {
-            eventDefinition.setTerminateMultiInstance(true);
-        } else {
-            eventDefinition.setTerminateMultiInstance(false);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

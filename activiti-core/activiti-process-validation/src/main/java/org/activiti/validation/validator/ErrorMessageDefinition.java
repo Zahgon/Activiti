@@ -18,21 +18,22 @@ package org.activiti.validation.validator;
 class ErrorMessageDefinition {
 
     private String problem;
+
     private String description;
 
     public String getProblem() {
-        return problem;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setProblem(String problem) {
-        this.problem = problem;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getDescription() {
-        return description;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDescription(String description) {
-        this.description = description;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

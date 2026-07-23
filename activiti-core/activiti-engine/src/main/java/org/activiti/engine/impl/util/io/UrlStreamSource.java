@@ -22,7 +22,6 @@ import java.net.URL;
 import org.activiti.engine.ActivitiIllegalArgumentException;
 
 /**
-
  */
 public class UrlStreamSource implements StreamSource {
 
@@ -33,10 +32,6 @@ public class UrlStreamSource implements StreamSource {
     }
 
     public InputStream getInputStream() {
-        try {
-            return new BufferedInputStream(url.openStream());
-        } catch (IOException e) {
-            throw new ActivitiIllegalArgumentException("couldn't open url '" + url + "'", e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

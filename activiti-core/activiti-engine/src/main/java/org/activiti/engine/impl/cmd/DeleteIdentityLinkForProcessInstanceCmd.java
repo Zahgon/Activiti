@@ -23,8 +23,6 @@ import org.activiti.engine.impl.interceptor.CommandContext;
 import org.activiti.engine.impl.persistence.entity.ExecutionEntity;
 
 /**
-
-
  */
 public class DeleteIdentityLinkForProcessInstanceCmd implements Command<Object>, Serializable {
 
@@ -38,12 +36,7 @@ public class DeleteIdentityLinkForProcessInstanceCmd implements Command<Object>,
 
     protected String type;
 
-    public DeleteIdentityLinkForProcessInstanceCmd(
-        String processInstanceId,
-        String userId,
-        String groupId,
-        String type
-    ) {
+    public DeleteIdentityLinkForProcessInstanceCmd(String processInstanceId, String userId, String groupId, String type) {
         validateParams(userId, groupId, processInstanceId, type);
         this.processInstanceId = processInstanceId;
         this.userId = userId;
@@ -52,37 +45,14 @@ public class DeleteIdentityLinkForProcessInstanceCmd implements Command<Object>,
     }
 
     protected void validateParams(String userId, String groupId, String processInstanceId, String type) {
-        if (processInstanceId == null) {
-            throw new ActivitiIllegalArgumentException("processInstanceId is null");
-        }
-
-        if (type == null) {
-            throw new ActivitiIllegalArgumentException("type is required when deleting a process identity link");
-        }
-
-        if (userId == null && groupId == null) {
-            throw new ActivitiIllegalArgumentException("userId and groupId cannot both be null");
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Void execute(CommandContext commandContext) {
-        ExecutionEntity processInstance = commandContext.getExecutionEntityManager().findById(processInstanceId);
-
-        if (processInstance == null) {
-            throw new ActivitiObjectNotFoundException(
-                "Cannot find process instance with id " + processInstanceId,
-                ExecutionEntity.class
-            );
-        }
-
-        executeInternal(commandContext, processInstance);
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void executeInternal(CommandContext commandContext, ExecutionEntity processInstance) {
-        commandContext.getIdentityLinkEntityManager().deleteIdentityLink(processInstance, userId, groupId, type);
-        commandContext
-            .getHistoryManager()
-            .createProcessInstanceIdentityLinkComment(processInstanceId, userId, groupId, type, false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

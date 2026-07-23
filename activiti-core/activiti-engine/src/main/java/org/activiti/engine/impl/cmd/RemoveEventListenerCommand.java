@@ -22,8 +22,6 @@ import org.activiti.engine.impl.interceptor.CommandContext;
 
 /**
  * Command that removes an event-listener to the Activiti engine.
- *
-
  */
 public class RemoveEventListenerCommand implements Command<Void> {
 
@@ -36,12 +34,6 @@ public class RemoveEventListenerCommand implements Command<Void> {
 
     @Override
     public Void execute(CommandContext commandContext) {
-        if (listener == null) {
-            throw new ActivitiIllegalArgumentException("listener is null.");
-        }
-
-        commandContext.getProcessEngineConfiguration().getEventDispatcher().removeEventListener(listener);
-
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -24,33 +24,31 @@ public class MockElResolver extends ELResolver {
 
     @Override
     public Class<?> getCommonPropertyType(ELContext context, Object base) {
-        return Object.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Iterator<FeatureDescriptor> getFeatureDescriptors(ELContext context, Object base) {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Class<?> getType(ELContext context, Object base, Object property) {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Object getValue(ELContext context, Object base, Object property) {
-        Object bean = Mocks.get(property);
-        if (bean != null) {
-            context.setPropertyResolved(true);
-        }
-        return bean;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isReadOnly(ELContext context, Object base, Object property) {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public void setValue(ELContext context, Object base, Object property, Object value) {}
+    public void setValue(ELContext context, Object base, Object property, Object value) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

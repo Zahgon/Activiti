@@ -49,72 +49,33 @@ public class DestroyScopeOperation extends AbstractOperation {
 
     @Override
     public void run() {
-        // Find the actual scope that needs to be destroyed.
-        // This could be the incoming execution, or the first parent execution where isScope = true
-
-        // Find parent scope execution
-        ExecutionEntity scopeExecution = execution.isScope() ? execution : findFirstParentScopeExecution(execution);
-
-        if (scopeExecution == null) {
-            throw new ActivitiException("Programmatic error: no parent scope execution found for boundary event");
-        }
-
-        ExecutionEntityManager executionEntityManager = commandContext.getExecutionEntityManager();
-        deleteAllChildExecutions(executionEntityManager, scopeExecution);
-
-        // Delete all scope tasks
-        TaskEntityManager taskEntityManager = commandContext.getTaskEntityManager();
-        deleteAllScopeTasks(scopeExecution, taskEntityManager);
-
-        // Delete all scope jobs
-        TimerJobEntityManager timerJobEntityManager = commandContext.getTimerJobEntityManager();
-        deleteAllScopeJobs(scopeExecution, timerJobEntityManager);
-
-        // Remove variables associated with this scope
-        VariableInstanceEntityManager variableInstanceEntityManager = commandContext.getVariableInstanceEntityManager();
-        removeAllVariablesFromScope(scopeExecution, variableInstanceEntityManager);
-
-        commandContext.getHistoryManager().recordActivityEnd(scopeExecution, scopeExecution.getDeleteReason());
-        executionEntityManager.delete(scopeExecution);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private void removeAllVariablesFromScope(
-        ExecutionEntity scopeExecution,
-        VariableInstanceEntityManager variableInstanceEntityManager
-    ) {
-        Collection<VariableInstanceEntity> variablesForExecution =
-            variableInstanceEntityManager.findVariableInstancesByExecutionId(scopeExecution.getId());
+    private void removeAllVariablesFromScope(ExecutionEntity scopeExecution, VariableInstanceEntityManager variableInstanceEntityManager) {
+        Collection<VariableInstanceEntity> variablesForExecution = variableInstanceEntityManager.findVariableInstancesByExecutionId(scopeExecution.getId());
         for (VariableInstanceEntity variable : variablesForExecution) {
             variableInstanceEntityManager.delete(variable);
         }
     }
 
     private void deleteAllScopeJobs(ExecutionEntity scopeExecution, TimerJobEntityManager timerJobEntityManager) {
-        Collection<TimerJobEntity> timerJobsForExecution = timerJobEntityManager.findJobsByExecutionId(
-            scopeExecution.getId()
-        );
+        Collection<TimerJobEntity> timerJobsForExecution = timerJobEntityManager.findJobsByExecutionId(scopeExecution.getId());
         for (TimerJobEntity job : timerJobsForExecution) {
             timerJobEntityManager.delete(job);
         }
-
         JobEntityManager jobEntityManager = commandContext.getJobEntityManager();
         Collection<JobEntity> jobsForExecution = jobEntityManager.findJobsByExecutionId(scopeExecution.getId());
         for (JobEntity job : jobsForExecution) {
             jobEntityManager.delete(job);
         }
-
         SuspendedJobEntityManager suspendedJobEntityManager = commandContext.getSuspendedJobEntityManager();
-        Collection<SuspendedJobEntity> suspendedJobsForExecution = suspendedJobEntityManager.findJobsByExecutionId(
-            scopeExecution.getId()
-        );
+        Collection<SuspendedJobEntity> suspendedJobsForExecution = suspendedJobEntityManager.findJobsByExecutionId(scopeExecution.getId());
         for (SuspendedJobEntity job : suspendedJobsForExecution) {
             suspendedJobEntityManager.delete(job);
         }
-
         DeadLetterJobEntityManager deadLetterJobEntityManager = commandContext.getDeadLetterJobEntityManager();
-        Collection<DeadLetterJobEntity> deadLetterJobsForExecution = deadLetterJobEntityManager.findJobsByExecutionId(
-            scopeExecution.getId()
-        );
+        Collection<DeadLetterJobEntity> deadLetterJobsForExecution = deadLetterJobEntityManager.findJobsByExecutionId(scopeExecution.getId());
         for (DeadLetterJobEntity job : deadLetterJobsForExecution) {
             deadLetterJobEntityManager.delete(job);
         }
@@ -127,14 +88,9 @@ public class DestroyScopeOperation extends AbstractOperation {
         }
     }
 
-    private ExecutionEntityManager deleteAllChildExecutions(
-        ExecutionEntityManager executionEntityManager,
-        ExecutionEntity scopeExecution
-    ) {
+    private ExecutionEntityManager deleteAllChildExecutions(ExecutionEntityManager executionEntityManager, ExecutionEntity scopeExecution) {
         // Delete all child executions
-        Collection<ExecutionEntity> childExecutions = executionEntityManager.findChildExecutionsByParentExecutionId(
-            scopeExecution.getId()
-        );
+        Collection<ExecutionEntity> childExecutions = executionEntityManager.findChildExecutionsByParentExecutionId(scopeExecution.getId());
         for (ExecutionEntity childExecution : childExecutions) {
             executionEntityManager.deleteExecutionAndRelatedData(childExecution, execution.getDeleteReason());
         }

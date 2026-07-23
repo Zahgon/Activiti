@@ -23,56 +23,46 @@ public class LinkThrowIconType extends IconType {
 
     @Override
     public Integer getWidth() {
-        return 17;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Integer getHeight() {
-        return 15;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getAnchorValue() {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getFillValue() {
-        return "#585858";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getStyleValue() {
-        return "stroke-width:1.4;stroke-miterlimit:4;stroke-dasharray:none";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getDValue() {
-        return "m 3 3 l 0 0 m 8 8 l 8 0 l 0 -2 l 4 4 l -4 4 l 0 -2 l -8 0 l 0 -4 z";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void drawIcon(int imageX, int imageY, int iconPadding, ProcessDiagramSVGGraphics2D svgGenerator) {
-        Element gTag = svgGenerator.getDOMFactory().createElementNS(null, SVGGraphics2D.SVG_G_TAG);
-        gTag.setAttributeNS(null, "transform", "translate(" + (imageX - 7) + "," + (imageY - 7) + ")");
-
-        Element pathTag = svgGenerator.getDOMFactory().createElementNS(null, SVGGraphics2D.SVG_PATH_TAG);
-        pathTag.setAttributeNS(null, "d", this.getDValue());
-        pathTag.setAttributeNS(null, "style", this.getStyleValue());
-        pathTag.setAttributeNS(null, "fill", this.getFillValue());
-        pathTag.setAttributeNS(null, "stroke", this.getStrokeValue());
-
-        gTag.appendChild(pathTag);
-        svgGenerator.getExtendDOMGroupManager().addElement(gTag);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getStrokeValue() {
-        return "#585858";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getStrokeWidth() {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

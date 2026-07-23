@@ -26,125 +26,50 @@ import org.activiti.validation.ValidationError;
 public abstract class ValidatorImpl implements Validator {
 
     public void addError(List<ValidationError> validationErrors, ValidationError error) {
-        validationErrors.add(error);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void addError(List<ValidationError> validationErrors, String problem) {
-        addError(validationErrors, problem, null, null, false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void addError(List<ValidationError> validationErrors, String problem, Map<String, String> params) {
-        addError(validationErrors, problem, null, null, false, params);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void addError(List<ValidationError> validationErrors, String problem, BaseElement baseElement) {
-        addError(validationErrors, problem, null, baseElement);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    protected void addError(
-        List<ValidationError> validationErrors,
-        String problem,
-        BaseElement baseElement,
-        Map<String, String> params
-    ) {
-        addError(validationErrors, problem, null, baseElement, params);
+    protected void addError(List<ValidationError> validationErrors, String problem, BaseElement baseElement, Map<String, String> params) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    protected void addError(
-        List<ValidationError> validationErrors,
-        String problem,
-        Process process,
-        BaseElement baseElement
-    ) {
-        addError(validationErrors, problem, process, baseElement, false);
+    protected void addError(List<ValidationError> validationErrors, String problem, Process process, BaseElement baseElement) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    protected void addError(
-        List<ValidationError> validationErrors,
-        String problem,
-        Process process,
-        BaseElement baseElement,
-        Map<String, String> params
-    ) {
-        addError(validationErrors, problem, process, baseElement, false, params);
+    protected void addError(List<ValidationError> validationErrors, String problem, Process process, BaseElement baseElement, Map<String, String> params) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    protected void addWarning(
-        List<ValidationError> validationErrors,
-        String problem,
-        Process process,
-        BaseElement baseElement
-    ) {
-        addError(validationErrors, problem, process, baseElement, true);
+    protected void addWarning(List<ValidationError> validationErrors, String problem, Process process, BaseElement baseElement) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    protected void addWarning(
-        List<ValidationError> validationErrors,
-        String problem,
-        Process process,
-        BaseElement baseElement,
-        Map<String, String> params
-    ) {
-        addError(validationErrors, problem, process, baseElement, true, params);
+    protected void addWarning(List<ValidationError> validationErrors, String problem, Process process, BaseElement baseElement, Map<String, String> params) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    protected void addError(
-        List<ValidationError> validationErrors,
-        String problem,
-        Process process,
-        BaseElement baseElement,
-        boolean isWarning
-    ) {
-        addError(validationErrors, problem, process, baseElement, isWarning, new HashMap<>());
+    protected void addError(List<ValidationError> validationErrors, String problem, Process process, BaseElement baseElement, boolean isWarning) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    protected void addError(
-        List<ValidationError> validationErrors,
-        String problem,
-        Process process,
-        BaseElement baseElement,
-        boolean isWarning,
-        Map<String, String> params
-    ) {
-        ValidationError error = new ValidationError();
-        error.setWarning(isWarning);
-
-        if (process != null) {
-            error.setProcessDefinitionId(process.getId());
-            error.setProcessDefinitionName(process.getName());
-        }
-
-        if (baseElement != null) {
-            error.setXmlLineNumber(baseElement.getXmlRowNumber());
-            error.setXmlColumnNumber(baseElement.getXmlColumnNumber());
-        }
-        error.setKey(problem);
-        error.setProblem(problem);
-        error.setDefaultDescription(problem);
-        error.setParams(params);
-
-        if (baseElement instanceof FlowElement) {
-            FlowElement flowElement = (FlowElement) baseElement;
-            error.setActivityId(flowElement.getId());
-            error.setActivityName(flowElement.getName());
-        }
-
-        addError(validationErrors, error);
+    protected void addError(List<ValidationError> validationErrors, String problem, Process process, BaseElement baseElement, boolean isWarning, Map<String, String> params) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void addError(List<ValidationError> validationErrors, String problem, Process process, String id) {
-        ValidationError error = new ValidationError();
-
-        if (process != null) {
-            error.setProcessDefinitionId(process.getId());
-            error.setProcessDefinitionName(process.getName());
-        }
-
-        error.setKey(problem);
-        error.setProblem(problem);
-        error.setDefaultDescription(problem);
-        error.setActivityId(id);
-
-        addError(validationErrors, error);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

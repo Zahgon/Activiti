@@ -28,35 +28,11 @@ import org.activiti.validation.validator.Problems;
 import org.activiti.validation.validator.ProcessLevelValidator;
 
 /**
-
  */
 public class EventSubprocessValidator extends ProcessLevelValidator {
 
     @Override
     protected void executeValidation(BpmnModel bpmnModel, Process process, List<ValidationError> errors) {
-        List<EventSubProcess> eventSubprocesses = process.findFlowElementsOfType(EventSubProcess.class);
-        for (EventSubProcess eventSubprocess : eventSubprocesses) {
-            List<StartEvent> startEvents = process.findFlowElementsInSubProcessOfType(
-                eventSubprocess,
-                StartEvent.class
-            );
-            for (StartEvent startEvent : startEvents) {
-                if (startEvent.getEventDefinitions() != null && !startEvent.getEventDefinitions().isEmpty()) {
-                    EventDefinition eventDefinition = startEvent.getEventDefinitions().getFirst();
-                    if (
-                        !(eventDefinition instanceof org.activiti.bpmn.model.ErrorEventDefinition) &&
-                        !(eventDefinition instanceof MessageEventDefinition) &&
-                        !(eventDefinition instanceof SignalEventDefinition)
-                    ) {
-                        addError(
-                            errors,
-                            Problems.EVENT_SUBPROCESS_INVALID_START_EVENT_DEFINITION,
-                            process,
-                            eventSubprocess
-                        );
-                    }
-                }
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

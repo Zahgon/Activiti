@@ -20,19 +20,18 @@ import org.activiti.api.task.model.payloads.DeleteTaskPayload;
 public class DeleteTaskPayloadBuilder {
 
     private String taskId;
+
     private String reason;
 
     public DeleteTaskPayloadBuilder withTaskId(String taskId) {
-        this.taskId = taskId;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public DeleteTaskPayloadBuilder withReason(String reason) {
-        this.reason = reason;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public DeleteTaskPayload build() {
-        return new DeleteTaskPayload(taskId, reason);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

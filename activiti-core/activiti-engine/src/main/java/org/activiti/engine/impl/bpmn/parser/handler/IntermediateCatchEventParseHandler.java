@@ -27,38 +27,16 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
-
-
  */
 public class IntermediateCatchEventParseHandler extends AbstractFlowNodeBpmnParseHandler<IntermediateCatchEvent> {
 
     private static final Logger logger = LoggerFactory.getLogger(IntermediateCatchEventParseHandler.class);
 
     public Class<? extends BaseElement> getHandledType() {
-        return IntermediateCatchEvent.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void executeParse(BpmnParse bpmnParse, IntermediateCatchEvent event) {
-        EventDefinition eventDefinition = null;
-        if (!event.getEventDefinitions().isEmpty()) {
-            eventDefinition = event.getEventDefinitions().getFirst();
-        }
-
-        if (eventDefinition == null) {
-            event.setBehavior(
-                bpmnParse.getActivityBehaviorFactory().createIntermediateCatchEventActivityBehavior(event)
-            );
-        } else {
-            if (
-                eventDefinition instanceof TimerEventDefinition ||
-                eventDefinition instanceof SignalEventDefinition ||
-                eventDefinition instanceof MessageEventDefinition ||
-                eventDefinition instanceof LinkEventDefinition
-            ) {
-                bpmnParse.getBpmnParserHandlers().parseElement(bpmnParse, eventDefinition);
-            } else {
-                logger.warn("Unsupported intermediate catch event type for event " + event.getId());
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

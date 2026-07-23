@@ -38,14 +38,11 @@ public class SimpleContext extends ELContext {
 
         @Override
         public Method resolveFunction(String prefix, String localName) {
-            return map.get(prefix + ":" + localName);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void setFunction(String prefix, String localName, Method method) {
-            if (map.isEmpty()) {
-                map = new HashMap<String, Method>();
-            }
-            map.put(prefix + ":" + localName, method);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -55,20 +52,19 @@ public class SimpleContext extends ELContext {
 
         @Override
         public ValueExpression resolveVariable(String variable) {
-            return map.get(variable);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public ValueExpression setVariable(String variable, ValueExpression expression) {
-            if (map.isEmpty()) {
-                map = new HashMap<String, ValueExpression>();
-            }
-            return map.put(variable, expression);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     private Functions functions;
+
     private Variables variables;
+
     private ELResolver resolver;
 
     /**
@@ -85,65 +81,30 @@ public class SimpleContext extends ELContext {
         this.resolver = resolver;
     }
 
-    /**
-     * Define a function.
-     */
     public void setFunction(String prefix, String localName, Method method) {
-        if (functions == null) {
-            functions = new Functions();
-        }
-        functions.setFunction(prefix, localName, method);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Define a variable.
-     */
     public ValueExpression setVariable(String name, ValueExpression expression) {
-        if (variables == null) {
-            variables = new Variables();
-        }
-        return variables.setVariable(name, expression);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Get our function mapper.
-     */
     @Override
     public FunctionMapper getFunctionMapper() {
-        if (functions == null) {
-            functions = new Functions();
-        }
-        return functions;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Get our variable mapper.
-     */
     @Override
     public VariableMapper getVariableMapper() {
-        if (variables == null) {
-            variables = new Variables();
-        }
-        return variables;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Get our resolver. Lazy initialize to a {@link SimpleResolver} if necessary.
-     */
     @Override
     public ELResolver getELResolver() {
-        if (resolver == null) {
-            resolver = new SimpleResolver();
-        }
-        return resolver;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Set our resolver.
-     *
-     * @param resolver
-     */
     public void setELResolver(ELResolver resolver) {
-        this.resolver = resolver;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

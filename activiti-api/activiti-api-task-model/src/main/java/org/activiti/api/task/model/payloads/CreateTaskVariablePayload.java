@@ -21,8 +21,11 @@ import org.activiti.api.model.shared.Payload;
 public class CreateTaskVariablePayload implements Payload {
 
     private String id;
+
     private String taskId;
+
     private String name;
+
     private Object value;
 
     public CreateTaskVariablePayload() {
@@ -38,30 +41,30 @@ public class CreateTaskVariablePayload implements Payload {
 
     @Override
     public String getId() {
-        return id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getTaskId() {
-        return taskId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setTaskId(String taskId) {
-        this.taskId = taskId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setName(String name) {
-        this.name = name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Object getValue() {
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setValue(Object value) {
-        this.value = value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

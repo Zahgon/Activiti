@@ -22,26 +22,26 @@ import org.activiti.api.process.model.payloads.StartMessagePayload;
 public class MessagePayloadBuilder {
 
     public static StartMessagePayloadBuilder start(String name) {
-        return new StartMessagePayloadBuilder().withName(name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static StartMessagePayloadBuilder from(StartMessagePayload startMessagePayload) {
-        return StartMessagePayloadBuilder.from(startMessagePayload);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static ReceiveMessagePayloadBuilder receive(String name) {
-        return new ReceiveMessagePayloadBuilder().withName(name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static ReceiveMessagePayloadBuilder from(ReceiveMessagePayload receiveMessagePayload) {
-        return ReceiveMessagePayloadBuilder.from(receiveMessagePayload);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static MessageEventPayloadBuilder event(String name) {
-        return new MessageEventPayloadBuilder().withName(name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static MessageEventPayloadBuilder from(MessageEventPayload messageEventPayload) {
-        return MessageEventPayloadBuilder.from(messageEventPayload);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

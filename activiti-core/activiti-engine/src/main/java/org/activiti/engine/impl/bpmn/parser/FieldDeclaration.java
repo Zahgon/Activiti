@@ -21,16 +21,15 @@ import java.io.Serializable;
  * Represents a field declaration in object form:
  *
  * &lt;field name='someField&gt; &lt;string ...
- *
-
-
  */
 public class FieldDeclaration implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
     protected String name;
+
     protected String type;
+
     protected Object value;
 
     public FieldDeclaration(String name, String type, Object value) {
@@ -39,29 +38,30 @@ public class FieldDeclaration implements Serializable {
         this.value = value;
     }
 
-    public FieldDeclaration() {}
+    public FieldDeclaration() {
+    }
 
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setName(String name) {
-        this.name = name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getType() {
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setType(String type) {
-        this.type = type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Object getValue() {
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setValue(Object value) {
-        this.value = value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

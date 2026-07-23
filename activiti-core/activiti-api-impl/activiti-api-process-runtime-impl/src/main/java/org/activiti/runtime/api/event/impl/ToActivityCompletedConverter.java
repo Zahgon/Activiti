@@ -31,6 +31,6 @@ public class ToActivityCompletedConverter implements EventConverter<BPMNActivity
 
     @Override
     public Optional<BPMNActivityCompletedEvent> from(ActivitiActivityEvent internalEvent) {
-        return Optional.of(new BPMNActivityCompletedEventImpl(toActivityConverter.from(internalEvent)));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

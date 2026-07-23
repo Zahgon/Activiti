@@ -19,14 +19,10 @@ import org.activiti.api.process.model.ProcessCandidateStarterGroup;
 import org.activiti.api.process.model.events.ProcessCandidateStarterGroupEvent;
 import org.activiti.api.process.runtime.events.ProcessCandidateStarterGroupRemovedEvent;
 
-public class ProcessCandidateStarterGroupRemovedEventImpl
-    extends RuntimeEventImpl<
-        ProcessCandidateStarterGroup,
-        ProcessCandidateStarterGroupEvent.ProcessCandidateStarterGroupEvents
-    >
-    implements ProcessCandidateStarterGroupRemovedEvent {
+public class ProcessCandidateStarterGroupRemovedEventImpl extends RuntimeEventImpl<ProcessCandidateStarterGroup, ProcessCandidateStarterGroupEvent.ProcessCandidateStarterGroupEvents> implements ProcessCandidateStarterGroupRemovedEvent {
 
-    public ProcessCandidateStarterGroupRemovedEventImpl() {}
+    public ProcessCandidateStarterGroupRemovedEventImpl() {
+    }
 
     public ProcessCandidateStarterGroupRemovedEventImpl(ProcessCandidateStarterGroup entity) {
         super(entity);
@@ -34,6 +30,6 @@ public class ProcessCandidateStarterGroupRemovedEventImpl
 
     @Override
     public ProcessCandidateStarterGroupEvents getEventType() {
-        return ProcessCandidateStarterGroupEvents.PROCESS_CANDIDATE_STARTER_GROUP_REMOVED;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

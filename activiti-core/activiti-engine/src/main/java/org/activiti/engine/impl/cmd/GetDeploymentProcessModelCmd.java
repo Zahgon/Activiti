@@ -24,33 +24,21 @@ import org.activiti.engine.repository.ProcessDefinition;
 
 /**
  * Gives access to a deployed process model, e.g., a BPMN 2.0 XML file, through a stream of bytes.
- *
-
  */
 public class GetDeploymentProcessModelCmd implements Command<InputStream>, Serializable {
 
     private static final long serialVersionUID = 1L;
+
     protected String processDefinitionId;
 
     public GetDeploymentProcessModelCmd(String processDefinitionId) {
         if (processDefinitionId == null || processDefinitionId.length() < 1) {
-            throw new ActivitiIllegalArgumentException(
-                "The process definition id is mandatory, but '" + processDefinitionId + "' has been provided."
-            );
+            throw new ActivitiIllegalArgumentException("The process definition id is mandatory, but '" + processDefinitionId + "' has been provided.");
         }
         this.processDefinitionId = processDefinitionId;
     }
 
     public InputStream execute(CommandContext commandContext) {
-        ProcessDefinition processDefinition = commandContext
-            .getProcessEngineConfiguration()
-            .getDeploymentManager()
-            .findDeployedProcessDefinitionById(processDefinitionId);
-        String deploymentId = processDefinition.getDeploymentId();
-        String resourceName = processDefinition.getResourceName();
-        InputStream processModelStream = new GetDeploymentResourceCmd(deploymentId, resourceName).execute(
-            commandContext
-        );
-        return processModelStream;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

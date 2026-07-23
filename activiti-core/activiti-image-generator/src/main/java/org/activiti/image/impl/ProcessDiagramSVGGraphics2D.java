@@ -28,19 +28,19 @@ public class ProcessDiagramSVGGraphics2D extends SVGGraphics2D {
 
     @Override
     public void setRenderingHints(@SuppressWarnings("rawtypes") Map hints) {
-        super.setRenderingHints(hints);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void addRenderingHints(@SuppressWarnings("rawtypes") Map hints) {
-        super.addRenderingHints(hints);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setCurrentGroupId(String id) {
-        this.getExtendDOMGroupManager().setCurrentGroupId(id);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessDiagramDOMGroupManager getExtendDOMGroupManager() {
-        return (ProcessDiagramDOMGroupManager) super.getDOMGroupManager();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

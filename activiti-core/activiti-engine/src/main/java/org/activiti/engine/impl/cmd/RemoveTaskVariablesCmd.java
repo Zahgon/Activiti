@@ -20,14 +20,13 @@ import org.activiti.engine.impl.interceptor.CommandContext;
 import org.activiti.engine.impl.persistence.entity.TaskEntity;
 
 /**
-
-
  */
 public class RemoveTaskVariablesCmd extends NeedsActiveTaskCmd<Void> {
 
     private static final long serialVersionUID = 1L;
 
     private final Collection<String> variableNames;
+
     private final boolean isLocal;
 
     public RemoveTaskVariablesCmd(String taskId, Collection<String> variableNames, boolean isLocal) {
@@ -37,17 +36,11 @@ public class RemoveTaskVariablesCmd extends NeedsActiveTaskCmd<Void> {
     }
 
     protected Void execute(CommandContext commandContext, TaskEntity task) {
-        if (isLocal) {
-            task.removeVariablesLocal(variableNames);
-        } else {
-            task.removeVariables(variableNames);
-        }
-
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected String getSuspendedTaskException() {
-        return "Cannot remove variables from a suspended task.";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

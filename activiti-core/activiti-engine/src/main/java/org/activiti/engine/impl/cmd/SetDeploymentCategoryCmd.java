@@ -25,11 +25,11 @@ import org.activiti.engine.impl.persistence.entity.DeploymentEntity;
 import org.activiti.engine.repository.Deployment;
 
 /**
-
  */
 public class SetDeploymentCategoryCmd implements Command<Void> {
 
     protected String deploymentId;
+
     protected String category;
 
     public SetDeploymentCategoryCmd(String deploymentId, String category) {
@@ -38,48 +38,26 @@ public class SetDeploymentCategoryCmd implements Command<Void> {
     }
 
     public Void execute(CommandContext commandContext) {
-        if (deploymentId == null) {
-            throw new ActivitiIllegalArgumentException("Deployment id is null");
-        }
-
-        DeploymentEntity deployment = commandContext.getDeploymentEntityManager().findById(deploymentId);
-
-        if (deployment == null) {
-            throw new ActivitiObjectNotFoundException(
-                "No deployment found for id = '" + deploymentId + "'",
-                Deployment.class
-            );
-        }
-
-        executeInternal(commandContext, deployment);
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void executeInternal(CommandContext commandContext, DeploymentEntity deployment) {
-        // Update category
-        deployment.setCategory(category);
-
-        if (commandContext.getProcessEngineConfiguration().getEventDispatcher().isEnabled()) {
-            commandContext
-                .getProcessEngineConfiguration()
-                .getEventDispatcher()
-                .dispatchEvent(ActivitiEventBuilder.createEntityEvent(ActivitiEventType.ENTITY_UPDATED, deployment));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getDeploymentId() {
-        return deploymentId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDeploymentId(String deploymentId) {
-        this.deploymentId = deploymentId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getCategory() {
-        return category;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setCategory(String category) {
-        this.category = category;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

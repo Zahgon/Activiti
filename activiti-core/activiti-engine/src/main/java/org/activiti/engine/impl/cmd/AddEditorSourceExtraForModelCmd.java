@@ -20,13 +20,13 @@ import org.activiti.engine.impl.interceptor.Command;
 import org.activiti.engine.impl.interceptor.CommandContext;
 
 /**
-
  */
 public class AddEditorSourceExtraForModelCmd implements Command<Object>, Serializable {
 
     private static final long serialVersionUID = 1L;
 
     protected String modelId;
+
     protected byte[] bytes;
 
     public AddEditorSourceExtraForModelCmd(String modelId, byte[] bytes) {
@@ -35,8 +35,6 @@ public class AddEditorSourceExtraForModelCmd implements Command<Object>, Seriali
     }
 
     public Object execute(CommandContext commandContext) {
-        commandContext.getModelEntityManager().insertEditorSourceExtraForModel(modelId, bytes);
-
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

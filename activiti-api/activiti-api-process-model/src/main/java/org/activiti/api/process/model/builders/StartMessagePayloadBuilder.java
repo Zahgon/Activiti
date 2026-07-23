@@ -23,51 +23,36 @@ import org.activiti.api.process.model.payloads.StartMessagePayload;
 public class StartMessagePayloadBuilder {
 
     private String name;
+
     private String businessKey;
+
     private Map<String, Object> variables;
 
     public static StartMessagePayloadBuilder from(StartMessagePayload messagePayload) {
-        Objects.requireNonNull(messagePayload, "messagePayload must not be null");
-
-        return new StartMessagePayloadBuilder()
-            .withName(messagePayload.getName())
-            .withBusinessKey(messagePayload.getBusinessKey())
-            .withVariables(messagePayload.getVariables());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static StartMessagePayloadBuilder start(String name) {
-        return new StartMessagePayloadBuilder().withName(name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public StartMessagePayloadBuilder withName(String name) {
-        Objects.requireNonNull(name, "name must not be null");
-
-        this.name = name;
-
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public StartMessagePayloadBuilder withVariables(Map<String, Object> variables) {
-        this.variables = variables;
-
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public StartMessagePayloadBuilder withVariable(String name, Object value) {
-        if (this.variables == null) {
-            this.variables = new LinkedHashMap<>();
-        }
-        this.variables.put(name, value);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public StartMessagePayloadBuilder withBusinessKey(String businessKey) {
-        this.businessKey = businessKey;
-
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public StartMessagePayload build() {
-        return new StartMessagePayload(name, businessKey, this.variables);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

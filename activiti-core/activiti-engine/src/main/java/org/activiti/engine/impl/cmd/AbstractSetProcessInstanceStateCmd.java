@@ -32,8 +32,6 @@ import org.activiti.engine.impl.persistence.entity.TimerJobEntity;
 import org.activiti.engine.runtime.Execution;
 
 /**
-
-
  */
 public abstract class AbstractSetProcessInstanceStateCmd implements Command<Void> {
 
@@ -44,79 +42,23 @@ public abstract class AbstractSetProcessInstanceStateCmd implements Command<Void
     }
 
     public Void execute(CommandContext commandContext) {
-        if (processInstanceId == null) {
-            throw new ActivitiIllegalArgumentException("ProcessInstanceId cannot be null.");
-        }
-
-        ExecutionEntity executionEntity = commandContext.getExecutionEntityManager().findById(processInstanceId);
-
-        if (executionEntity == null) {
-            throw new ActivitiObjectNotFoundException(
-                "Cannot find processInstance for id '" + processInstanceId + "'.",
-                Execution.class
-            );
-        }
-        if (!executionEntity.isProcessInstanceType()) {
-            throw new ActivitiException(
-                "Cannot set suspension state for execution '" + processInstanceId + "': not a process instance."
-            );
-        }
-
-        executeInternal(commandContext, executionEntity);
-
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void executeInternal(CommandContext commandContext, ExecutionEntity executionEntity) {
-        SuspensionStateUtil.setSuspensionState(executionEntity, getNewState());
-        commandContext.getExecutionEntityManager().update(executionEntity, false);
-
-        updateChildrenSuspensionState(commandContext);
-        updateTaskSuspensionState(commandContext);
-        suspendAllJobs(commandContext);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void suspendAllJobs(CommandContext commandContext) {
-        if (getNewState() == SuspensionState.ACTIVE) {
-            List<SuspendedJobEntity> suspendedJobs = commandContext
-                .getSuspendedJobEntityManager()
-                .findJobsByProcessInstanceId(processInstanceId);
-            for (SuspendedJobEntity suspendedJob : suspendedJobs) {
-                commandContext.getJobManager().activateSuspendedJob(suspendedJob);
-            }
-        } else {
-            List<TimerJobEntity> timerJobs = commandContext
-                .getTimerJobEntityManager()
-                .findJobsByProcessInstanceId(processInstanceId);
-            for (TimerJobEntity timerJob : timerJobs) {
-                commandContext.getJobManager().moveJobToSuspendedJob(timerJob);
-            }
-
-            List<JobEntity> jobs = commandContext.getJobEntityManager().findJobsByProcessInstanceId(processInstanceId);
-            for (JobEntity job : jobs) {
-                commandContext.getJobManager().moveJobToSuspendedJob(job);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void updateChildrenSuspensionState(CommandContext commandContext) {
-        Collection<ExecutionEntity> childExecutions = commandContext
-            .getExecutionEntityManager()
-            .findChildExecutionsByProcessInstanceId(processInstanceId);
-        for (ExecutionEntity childExecution : childExecutions) {
-            if (!childExecution.getId().equals(processInstanceId)) {
-                SuspensionStateUtil.setSuspensionState(childExecution, getNewState());
-                commandContext.getExecutionEntityManager().update(childExecution, false);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void updateTaskSuspensionState(CommandContext commandContext) {
-        List<TaskEntity> tasks = commandContext.getTaskEntityManager().findTasksByProcessInstanceId(processInstanceId);
-        for (TaskEntity taskEntity : tasks) {
-            SuspensionStateUtil.setSuspensionState(taskEntity, getNewState());
-            commandContext.getTaskEntityManager().update(taskEntity, false);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected abstract SuspensionState getNewState();

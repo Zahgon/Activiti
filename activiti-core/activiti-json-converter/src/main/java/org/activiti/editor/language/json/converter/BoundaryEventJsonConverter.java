@@ -32,109 +32,35 @@ import org.activiti.bpmn.model.MessageEventDefinition;
 import org.activiti.bpmn.model.SignalEventDefinition;
 
 /**
-
  */
 public class BoundaryEventJsonConverter extends BaseBpmnJsonConverter {
 
-    public static void fillTypes(
-        Map<String, Class<? extends BaseBpmnJsonConverter>> convertersToBpmnMap,
-        Map<Class<? extends BaseElement>, Class<? extends BaseBpmnJsonConverter>> convertersToJsonMap
-    ) {
-        fillJsonTypes(convertersToBpmnMap);
-        fillBpmnTypes(convertersToJsonMap);
+    public static void fillTypes(Map<String, Class<? extends BaseBpmnJsonConverter>> convertersToBpmnMap, Map<Class<? extends BaseElement>, Class<? extends BaseBpmnJsonConverter>> convertersToJsonMap) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static void fillJsonTypes(Map<String, Class<? extends BaseBpmnJsonConverter>> convertersToBpmnMap) {
-        convertersToBpmnMap.put(STENCIL_EVENT_BOUNDARY_TIMER, BoundaryEventJsonConverter.class);
-        convertersToBpmnMap.put(STENCIL_EVENT_BOUNDARY_ERROR, BoundaryEventJsonConverter.class);
-        convertersToBpmnMap.put(STENCIL_EVENT_BOUNDARY_SIGNAL, BoundaryEventJsonConverter.class);
-        convertersToBpmnMap.put(STENCIL_EVENT_BOUNDARY_MESSAGE, BoundaryEventJsonConverter.class);
-        convertersToBpmnMap.put(STENCIL_EVENT_BOUNDARY_CANCEL, BoundaryEventJsonConverter.class);
-        convertersToBpmnMap.put(STENCIL_EVENT_BOUNDARY_COMPENSATION, BoundaryEventJsonConverter.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public static void fillBpmnTypes(
-        Map<Class<? extends BaseElement>, Class<? extends BaseBpmnJsonConverter>> convertersToJsonMap
-    ) {
-        convertersToJsonMap.put(BoundaryEvent.class, BoundaryEventJsonConverter.class);
+    public static void fillBpmnTypes(Map<Class<? extends BaseElement>, Class<? extends BaseBpmnJsonConverter>> convertersToJsonMap) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected String getStencilId(BaseElement baseElement) {
-        BoundaryEvent boundaryEvent = (BoundaryEvent) baseElement;
-        List<EventDefinition> eventDefinitions = boundaryEvent.getEventDefinitions();
-        if (eventDefinitions.size() != 1) {
-            // return timer event as default;
-            return STENCIL_EVENT_BOUNDARY_TIMER;
-        }
-
-        EventDefinition eventDefinition = eventDefinitions.getFirst();
-        if (eventDefinition instanceof ErrorEventDefinition) {
-            return STENCIL_EVENT_BOUNDARY_ERROR;
-        } else if (eventDefinition instanceof SignalEventDefinition) {
-            return STENCIL_EVENT_BOUNDARY_SIGNAL;
-        } else if (eventDefinition instanceof MessageEventDefinition) {
-            return STENCIL_EVENT_BOUNDARY_MESSAGE;
-        } else if (eventDefinition instanceof CancelEventDefinition) {
-            return STENCIL_EVENT_BOUNDARY_CANCEL;
-        } else if (eventDefinition instanceof CompensateEventDefinition) {
-            return STENCIL_EVENT_BOUNDARY_COMPENSATION;
-        } else {
-            return STENCIL_EVENT_BOUNDARY_TIMER;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void convertElementToJson(ObjectNode propertiesNode, BaseElement baseElement) {
-        BoundaryEvent boundaryEvent = (BoundaryEvent) baseElement;
-        ArrayNode dockersArrayNode = objectMapper.createArrayNode();
-        ObjectNode dockNode = objectMapper.createObjectNode();
-        GraphicInfo graphicInfo = model.getGraphicInfo(boundaryEvent.getId());
-        GraphicInfo parentGraphicInfo = model.getGraphicInfo(boundaryEvent.getAttachedToRef().getId());
-        dockNode.put(EDITOR_BOUNDS_X, graphicInfo.getX() - parentGraphicInfo.getX());
-        dockNode.put(EDITOR_BOUNDS_Y, graphicInfo.getY() - parentGraphicInfo.getY());
-        dockersArrayNode.add(dockNode);
-        flowElementNode.set("dockers", dockersArrayNode);
-
-        propertiesNode.put(PROPERTY_CANCEL_ACTIVITY, boundaryEvent.isCancelActivity());
-
-        addEventProperties(boundaryEvent, propertiesNode);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    protected FlowElement convertJsonToElement(
-        JsonNode elementNode,
-        JsonNode modelNode,
-        Map<String, JsonNode> shapeMap
-    ) {
-        BoundaryEvent boundaryEvent = new BoundaryEvent();
-        String stencilId = BpmnJsonConverterUtil.getStencilId(elementNode);
-        if (STENCIL_EVENT_BOUNDARY_TIMER.equals(stencilId)) {
-            convertJsonToTimerDefinition(elementNode, boundaryEvent);
-            boundaryEvent.setCancelActivity(getPropertyValueAsBoolean(PROPERTY_CANCEL_ACTIVITY, elementNode));
-        } else if (STENCIL_EVENT_BOUNDARY_ERROR.equals(stencilId)) {
-            convertJsonToErrorDefinition(elementNode, boundaryEvent);
-        } else if (STENCIL_EVENT_BOUNDARY_SIGNAL.equals(stencilId)) {
-            convertJsonToSignalDefinition(elementNode, boundaryEvent);
-            boundaryEvent.setCancelActivity(getPropertyValueAsBoolean(PROPERTY_CANCEL_ACTIVITY, elementNode));
-        } else if (STENCIL_EVENT_BOUNDARY_MESSAGE.equals(stencilId)) {
-            convertJsonToMessageDefinition(elementNode, boundaryEvent);
-            boundaryEvent.setCancelActivity(getPropertyValueAsBoolean(PROPERTY_CANCEL_ACTIVITY, elementNode));
-        } else if (STENCIL_EVENT_BOUNDARY_CANCEL.equals(stencilId)) {
-            CancelEventDefinition cancelEventDefinition = new CancelEventDefinition();
-            boundaryEvent.getEventDefinitions().add(cancelEventDefinition);
-            boundaryEvent.setCancelActivity(getPropertyValueAsBoolean(PROPERTY_CANCEL_ACTIVITY, elementNode));
-        } else if (STENCIL_EVENT_BOUNDARY_COMPENSATION.equals(stencilId)) {
-            CompensateEventDefinition compensateEventDefinition = new CompensateEventDefinition();
-            boundaryEvent.getEventDefinitions().add(compensateEventDefinition);
-            boundaryEvent.setCancelActivity(getPropertyValueAsBoolean(PROPERTY_CANCEL_ACTIVITY, elementNode));
-        }
-        boundaryEvent.setAttachedToRefId(
-            lookForAttachedRef(elementNode.get(EDITOR_SHAPE_ID).asText(), modelNode.get(EDITOR_CHILD_SHAPES))
-        );
-        return boundaryEvent;
+    protected FlowElement convertJsonToElement(JsonNode elementNode, JsonNode modelNode, Map<String, JsonNode> shapeMap) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private String lookForAttachedRef(String boundaryEventId, JsonNode childShapesNode) {
         String attachedRefId = null;
-
         if (childShapesNode != null) {
             for (JsonNode childNode : childShapesNode) {
                 ArrayNode outgoingNode = (ArrayNode) childNode.get("outgoing");
@@ -146,20 +72,16 @@ public class BoundaryEventJsonConverter extends BaseBpmnJsonConverter {
                             break;
                         }
                     }
-
                     if (attachedRefId != null) {
                         break;
                     }
                 }
-
                 attachedRefId = lookForAttachedRef(boundaryEventId, childNode.get(EDITOR_CHILD_SHAPES));
-
                 if (attachedRefId != null) {
                     break;
                 }
             }
         }
-
         return attachedRefId;
     }
 }

@@ -18,12 +18,10 @@ package org.activiti.bpmn.model;
 public class EndEvent extends Event {
 
     public EndEvent clone() {
-        EndEvent clone = new EndEvent();
-        clone.setValues(this);
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setValues(EndEvent otherEvent) {
-        super.setValues(otherEvent);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

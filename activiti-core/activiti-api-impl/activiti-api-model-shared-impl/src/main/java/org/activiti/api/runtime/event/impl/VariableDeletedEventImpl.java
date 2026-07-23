@@ -22,7 +22,8 @@ public class VariableDeletedEventImpl extends VariableEventImpl implements Varia
 
     private boolean isEphemeralVariable;
 
-    public VariableDeletedEventImpl() {}
+    public VariableDeletedEventImpl() {
+    }
 
     public VariableDeletedEventImpl(VariableInstance entity, boolean isEphemeralVariable) {
         super(entity);
@@ -31,11 +32,11 @@ public class VariableDeletedEventImpl extends VariableEventImpl implements Varia
 
     @Override
     public VariableEvents getEventType() {
-        return VariableEvents.VARIABLE_DELETED;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isEphemeralVariable() {
-        return isEphemeralVariable;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

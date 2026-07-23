@@ -34,52 +34,31 @@ import org.activiti.spring.process.ProcessVariablesInitiator;
 public class MappingAwareActivityBehaviorFactory extends DefaultActivityBehaviorFactory {
 
     private VariablesCalculator variablesCalculator;
+
     private ProcessVariablesInitiator processVariablesInitiator;
+
     private final VariablesPropagator variablesPropagator;
 
-    public MappingAwareActivityBehaviorFactory(
-        VariablesCalculator variablesCalculator,
-        ProcessVariablesInitiator processVariablesInitiator,
-        VariablesPropagator variablesPropagator
-    ) {
+    public MappingAwareActivityBehaviorFactory(VariablesCalculator variablesCalculator, ProcessVariablesInitiator processVariablesInitiator, VariablesPropagator variablesPropagator) {
         super();
         this.variablesCalculator = variablesCalculator;
         this.processVariablesInitiator = processVariablesInitiator;
         this.variablesPropagator = variablesPropagator;
-
         this.setMessagePayloadMappingProviderFactory(new JsonMessagePayloadMappingProviderFactory(variablesCalculator));
     }
 
     @Override
     public UserTaskActivityBehavior createUserTaskActivityBehavior(UserTask userTask) {
-        return new MappingAwareUserTaskBehavior(userTask, variablesCalculator, variablesPropagator);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    protected CallActivityBehavior createCallActivityBehavior(
-        Expression expression,
-        List<MapExceptionEntry> mapExceptions
-    ) {
-        return new MappingAwareCallActivityBehavior(
-            expression,
-            mapExceptions,
-            variablesCalculator,
-            processVariablesInitiator,
-            variablesPropagator
-        );
+    protected CallActivityBehavior createCallActivityBehavior(Expression expression, List<MapExceptionEntry> mapExceptions) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    protected CallActivityBehavior createCallActivityBehavior(
-        String calledElement,
-        List<MapExceptionEntry> mapExceptions
-    ) {
-        return new MappingAwareCallActivityBehavior(
-            calledElement,
-            mapExceptions,
-            variablesCalculator,
-            processVariablesInitiator,
-            variablesPropagator
-        );
+    protected CallActivityBehavior createCallActivityBehavior(String calledElement, List<MapExceptionEntry> mapExceptions) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -29,34 +29,26 @@ import org.springframework.orm.jpa.EntityManagerFactoryUtils;
  * <p>
  * Must be used when the {@link EntityManagerFactory} is managed by Spring. This implementation will retrieve the {@link EntityManager} bound to the thread by Spring in case a transaction already
  * started.
- *
-
  */
 public class SpringEntityManagerSessionFactory implements SessionFactory {
 
     protected EntityManagerFactory entityManagerFactory;
+
     protected boolean handleTransactions;
+
     protected boolean closeEntityManager;
 
-    public SpringEntityManagerSessionFactory(
-        Object entityManagerFactory,
-        boolean handleTransactions,
-        boolean closeEntityManager
-    ) {
+    public SpringEntityManagerSessionFactory(Object entityManagerFactory, boolean handleTransactions, boolean closeEntityManager) {
         this.entityManagerFactory = (EntityManagerFactory) entityManagerFactory;
         this.handleTransactions = handleTransactions;
         this.closeEntityManager = closeEntityManager;
     }
 
     public Class<?> getSessionType() {
-        return EntityManagerFactory.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Session openSession(CommandContext commandContext) {
-        EntityManager entityManager = EntityManagerFactoryUtils.getTransactionalEntityManager(entityManagerFactory);
-        if (entityManager == null) {
-            return new EntityManagerSessionImpl(entityManagerFactory, handleTransactions, closeEntityManager);
-        }
-        return new EntityManagerSessionImpl(entityManagerFactory, entityManager, false, false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

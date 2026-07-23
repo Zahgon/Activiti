@@ -17,13 +17,11 @@ package org.activiti.engine.impl;
 
 /**
  * holds the parameters of a page (partial result) for a query.
- *
-
-
  */
 public class Page {
 
     protected int firstResult;
+
     protected int maxResults;
 
     public Page(int firstResult, int maxResults) {
@@ -32,10 +30,10 @@ public class Page {
     }
 
     public int getFirstResult() {
-        return firstResult;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getMaxResults() {
-        return maxResults;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

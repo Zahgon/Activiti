@@ -26,14 +26,15 @@ import org.activiti.engine.impl.persistence.entity.ExecutionEntity;
 import org.activiti.engine.runtime.Execution;
 
 /**
-
-
  */
 public class GetExecutionVariablesCmd implements Command<Map<String, Object>>, Serializable {
 
     private static final long serialVersionUID = 1L;
+
     protected String executionId;
+
     protected Collection<String> variableNames;
+
     protected boolean isLocal;
 
     public GetExecutionVariablesCmd(String executionId, Collection<String> variableNames, boolean isLocal) {
@@ -43,36 +44,10 @@ public class GetExecutionVariablesCmd implements Command<Map<String, Object>>, S
     }
 
     public Map<String, Object> execute(CommandContext commandContext) {
-        // Verify existance of execution
-        if (executionId == null) {
-            throw new ActivitiIllegalArgumentException("executionId is null");
-        }
-
-        ExecutionEntity execution = commandContext.getExecutionEntityManager().findById(executionId);
-
-        if (execution == null) {
-            throw new ActivitiObjectNotFoundException("execution " + executionId + " doesn't exist", Execution.class);
-        }
-
-        return getVariable(execution, commandContext);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Map<String, Object> getVariable(ExecutionEntity execution, CommandContext commandContext) {
-        if (variableNames == null || variableNames.isEmpty()) {
-            // Fetch all
-
-            if (isLocal) {
-                return execution.getVariablesLocal();
-            } else {
-                return execution.getVariables();
-            }
-        } else {
-            // Fetch specific collection of variables
-            if (isLocal) {
-                return execution.getVariablesLocal(variableNames, false);
-            } else {
-                return execution.getVariables(variableNames, false);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

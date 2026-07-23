@@ -23,60 +23,45 @@ public class SignalIconType extends IconType {
 
     @Override
     public String getFillValue() {
-        return "none";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getStrokeValue() {
-        return "#585858";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getDValue() {
-        return " M7.7124971 20.247342  L22.333334 20.247342  L15.022915000000001 7.575951200000001  L7.7124971 20.247342  z";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public void drawIcon(
-        final int imageX,
-        final int imageY,
-        final int iconPadding,
-        final ProcessDiagramSVGGraphics2D svgGenerator
-    ) {
-        Element gTag = svgGenerator.getDOMFactory().createElementNS(null, SVGGraphics2D.SVG_G_TAG);
-        gTag.setAttributeNS(null, "transform", "translate(" + (imageX - 7) + "," + (imageY - 7) + ")");
-
-        Element pathTag = svgGenerator.getDOMFactory().createElementNS(null, SVGGraphics2D.SVG_PATH_TAG);
-        pathTag.setAttributeNS(null, "d", this.getDValue());
-        pathTag.setAttributeNS(null, "style", this.getStyleValue());
-        pathTag.setAttributeNS(null, "fill", this.getFillValue());
-        pathTag.setAttributeNS(null, "stroke", this.getStrokeValue());
-
-        gTag.appendChild(pathTag);
-        svgGenerator.getExtendDOMGroupManager().addElement(gTag);
+    public void drawIcon(final int imageX, final int imageY, final int iconPadding, final ProcessDiagramSVGGraphics2D svgGenerator) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getAnchorValue() {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getStyleValue() {
-        return "fill:none;stroke-width:1.4;stroke-miterlimit:4;stroke-dasharray:none";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Integer getWidth() {
-        return 17;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Integer getHeight() {
-        return 15;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getStrokeWidth() {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

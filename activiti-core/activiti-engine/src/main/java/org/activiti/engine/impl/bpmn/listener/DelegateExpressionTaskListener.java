@@ -27,11 +27,11 @@ import org.activiti.engine.impl.context.Context;
 import org.activiti.engine.impl.delegate.invocation.TaskListenerInvocation;
 
 /**
-
  */
 public class DelegateExpressionTaskListener implements TaskListener {
 
     protected Expression expression;
+
     private final List<FieldDeclaration> fieldDeclarations;
 
     public DelegateExpressionTaskListener(Expression expression, List<FieldDeclaration> fieldDeclarations) {
@@ -40,26 +40,10 @@ public class DelegateExpressionTaskListener implements TaskListener {
     }
 
     public void notify(DelegateTask delegateTask) {
-        Object delegate = DelegateExpressionUtil.resolveDelegateExpression(expression, delegateTask, fieldDeclarations);
-        if (delegate instanceof TaskListener) {
-            try {
-                Context.getProcessEngineConfiguration()
-                    .getDelegateInterceptor()
-                    .handleInvocation(new TaskListenerInvocation((TaskListener) delegate, delegateTask));
-            } catch (Exception e) {
-                throw new ActivitiException("Exception while invoking TaskListener: " + e.getMessage(), e);
-            }
-        } else {
-            throw new ActivitiIllegalArgumentException(
-                "Delegate expression " + expression + " did not resolve to an implementation of " + TaskListener.class
-            );
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * returns the expression text for this task listener. Comes in handy if you want to check which listeners you already have.
-     */
     public String getExpressionText() {
-        return expression.getExpressionText();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

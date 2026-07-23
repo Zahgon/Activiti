@@ -21,43 +21,36 @@ import org.activiti.engine.impl.persistence.entity.data.ByteArrayDataManager;
 import org.activiti.engine.impl.persistence.entity.data.DataManager;
 
 /**
-
-
  */
-public class ByteArrayEntityManagerImpl
-    extends AbstractEntityManager<ByteArrayEntity>
-    implements ByteArrayEntityManager {
+public class ByteArrayEntityManagerImpl extends AbstractEntityManager<ByteArrayEntity> implements ByteArrayEntityManager {
 
     protected ByteArrayDataManager byteArrayDataManager;
 
-    public ByteArrayEntityManagerImpl(
-        ProcessEngineConfigurationImpl processEngineConfiguration,
-        ByteArrayDataManager byteArrayDataManager
-    ) {
+    public ByteArrayEntityManagerImpl(ProcessEngineConfigurationImpl processEngineConfiguration, ByteArrayDataManager byteArrayDataManager) {
         super(processEngineConfiguration);
         this.byteArrayDataManager = byteArrayDataManager;
     }
 
     @Override
     protected DataManager<ByteArrayEntity> getDataManager() {
-        return byteArrayDataManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<ByteArrayEntity> findAll() {
-        return byteArrayDataManager.findAll();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void deleteByteArrayById(String byteArrayEntityId) {
-        byteArrayDataManager.deleteByteArrayNoRevisionCheck(byteArrayEntityId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ByteArrayDataManager getByteArrayDataManager() {
-        return byteArrayDataManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setByteArrayDataManager(ByteArrayDataManager byteArrayDataManager) {
-        this.byteArrayDataManager = byteArrayDataManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

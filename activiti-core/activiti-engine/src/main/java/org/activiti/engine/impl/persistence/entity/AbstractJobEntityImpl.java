@@ -27,19 +27,17 @@ import org.apache.commons.lang3.StringUtils;
 
 /**
  * Abstract job entity class.
- *
-
  */
-public abstract class AbstractJobEntityImpl
-    extends AbstractEntity
-    implements AbstractJobEntity, BulkDeleteable, Serializable {
+public abstract class AbstractJobEntityImpl extends AbstractEntity implements AbstractJobEntity, BulkDeleteable, Serializable {
 
     private static final long serialVersionUID = 1L;
 
     protected Date duedate;
 
     protected String executionId;
+
     protected String processInstanceId;
+
     protected String processDefinitionId;
 
     protected boolean isExclusive = DEFAULT_EXCLUSIVE;
@@ -47,192 +45,162 @@ public abstract class AbstractJobEntityImpl
     protected int retries;
 
     protected int maxIterations;
+
     protected String repeat;
+
     protected Date endDate;
 
     protected String jobHandlerType;
+
     protected String jobHandlerConfiguration;
 
     protected ByteArrayRef exceptionByteArrayRef;
+
     protected String exceptionMessage;
 
     protected String tenantId = ProcessEngineConfiguration.NO_TENANT_ID;
+
     protected String jobType;
 
     public Object getPersistentState() {
-        Map<String, Object> persistentState = new HashMap<String, Object>();
-        persistentState.put("retries", retries);
-        persistentState.put("duedate", duedate);
-        persistentState.put("exceptionMessage", exceptionMessage);
-
-        if (exceptionByteArrayRef != null) {
-            persistentState.put("exceptionByteArrayId", exceptionByteArrayRef.getId());
-        }
-
-        return persistentState;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // getters and setters ////////////////////////////////////////////////////////
-
     public void setExecution(ExecutionEntity execution) {
-        executionId = execution.getId();
-        processInstanceId = execution.getProcessInstanceId();
-        processDefinitionId = execution.getProcessDefinitionId();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Date getDuedate() {
-        return duedate;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDuedate(Date duedate) {
-        this.duedate = duedate;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getExecutionId() {
-        return executionId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setExecutionId(String executionId) {
-        this.executionId = executionId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getRetries() {
-        return retries;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setRetries(int retries) {
-        this.retries = retries;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getProcessInstanceId() {
-        return processInstanceId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setProcessInstanceId(String processInstanceId) {
-        this.processInstanceId = processInstanceId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isExclusive() {
-        return isExclusive;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setExclusive(boolean isExclusive) {
-        this.isExclusive = isExclusive;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getProcessDefinitionId() {
-        return processDefinitionId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setProcessDefinitionId(String processDefinitionId) {
-        this.processDefinitionId = processDefinitionId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getRepeat() {
-        return repeat;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setRepeat(String repeat) {
-        this.repeat = repeat;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Date getEndDate() {
-        return endDate;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setEndDate(Date endDate) {
-        this.endDate = endDate;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getMaxIterations() {
-        return maxIterations;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setMaxIterations(int maxIterations) {
-        this.maxIterations = maxIterations;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getJobHandlerType() {
-        return jobHandlerType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setJobHandlerType(String jobHandlerType) {
-        this.jobHandlerType = jobHandlerType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getJobHandlerConfiguration() {
-        return jobHandlerConfiguration;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setJobHandlerConfiguration(String jobHandlerConfiguration) {
-        this.jobHandlerConfiguration = jobHandlerConfiguration;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getJobType() {
-        return jobType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setJobType(String jobType) {
-        this.jobType = jobType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getTenantId() {
-        return tenantId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setTenantId(String tenantId) {
-        this.tenantId = tenantId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getExceptionStacktrace() {
-        if (exceptionByteArrayRef == null) {
-            return null;
-        }
-
-        byte[] bytes = exceptionByteArrayRef.getBytes();
-        if (bytes == null) {
-            return null;
-        }
-
-        try {
-            return new String(bytes, "UTF-8");
-        } catch (UnsupportedEncodingException e) {
-            throw new ActivitiException("UTF-8 is not a supported encoding");
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setExceptionStacktrace(String exception) {
-        if (exceptionByteArrayRef == null) {
-            exceptionByteArrayRef = new ByteArrayRef();
-        }
-        exceptionByteArrayRef.setValue("stacktrace", getUtf8Bytes(exception));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getExceptionMessage() {
-        return exceptionMessage;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setExceptionMessage(String exceptionMessage) {
-        this.exceptionMessage = StringUtils.abbreviate(exceptionMessage, MAX_EXCEPTION_MESSAGE_LENGTH);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ByteArrayRef getExceptionByteArrayRef() {
-        return exceptionByteArrayRef;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected byte[] getUtf8Bytes(String str) {
-        if (str == null) {
-            return null;
-        }
-        try {
-            return str.getBytes("UTF-8");
-        } catch (UnsupportedEncodingException e) {
-            throw new ActivitiException("UTF-8 is not a supported encoding");
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return getClass().getName() + " [id=" + id + "]";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

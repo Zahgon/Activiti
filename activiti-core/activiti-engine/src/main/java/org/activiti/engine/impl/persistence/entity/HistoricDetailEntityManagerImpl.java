@@ -25,118 +25,65 @@ import org.activiti.engine.impl.history.HistoryLevel;
 import org.activiti.engine.impl.persistence.entity.data.DataManager;
 import org.activiti.engine.impl.persistence.entity.data.HistoricDetailDataManager;
 
-public class HistoricDetailEntityManagerImpl
-    extends AbstractEntityManager<HistoricDetailEntity>
-    implements HistoricDetailEntityManager {
+public class HistoricDetailEntityManagerImpl extends AbstractEntityManager<HistoricDetailEntity> implements HistoricDetailEntityManager {
 
     protected HistoricDetailDataManager historicDetailDataManager;
 
-    public HistoricDetailEntityManagerImpl(
-        ProcessEngineConfigurationImpl processEngineConfiguration,
-        HistoricDetailDataManager historicDetailDataManager
-    ) {
+    public HistoricDetailEntityManagerImpl(ProcessEngineConfigurationImpl processEngineConfiguration, HistoricDetailDataManager historicDetailDataManager) {
         super(processEngineConfiguration);
         this.historicDetailDataManager = historicDetailDataManager;
     }
 
     @Override
     protected DataManager<HistoricDetailEntity> getDataManager() {
-        return historicDetailDataManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public HistoricDetailVariableInstanceUpdateEntity copyAndInsertHistoricDetailVariableInstanceUpdateEntity(
-        VariableInstanceEntity variableInstance
-    ) {
-        HistoricDetailVariableInstanceUpdateEntity historicVariableUpdate =
-            historicDetailDataManager.createHistoricDetailVariableInstanceUpdate();
-        historicVariableUpdate.setProcessInstanceId(variableInstance.getProcessInstanceId());
-        historicVariableUpdate.setExecutionId(variableInstance.getExecutionId());
-        historicVariableUpdate.setTaskId(variableInstance.getTaskId());
-        historicVariableUpdate.setTime(getClock().getCurrentTime());
-        historicVariableUpdate.setRevision(variableInstance.getRevision());
-        historicVariableUpdate.setName(variableInstance.getName());
-        historicVariableUpdate.setVariableType(variableInstance.getType());
-        historicVariableUpdate.setTextValue(variableInstance.getTextValue());
-        historicVariableUpdate.setTextValue2(variableInstance.getTextValue2());
-        historicVariableUpdate.setDoubleValue(variableInstance.getDoubleValue());
-        historicVariableUpdate.setLongValue(variableInstance.getLongValue());
-
-        if (variableInstance.getBytes() != null) {
-            historicVariableUpdate.setBytes(variableInstance.getBytes());
-        }
-
-        insert(historicVariableUpdate);
-        return historicVariableUpdate;
+    public HistoricDetailVariableInstanceUpdateEntity copyAndInsertHistoricDetailVariableInstanceUpdateEntity(VariableInstanceEntity variableInstance) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void delete(HistoricDetailEntity entity, boolean fireDeleteEvent) {
-        super.delete(entity, fireDeleteEvent);
-
-        if (entity instanceof HistoricDetailVariableInstanceUpdateEntity) {
-            HistoricDetailVariableInstanceUpdateEntity historicDetailVariableInstanceUpdateEntity =
-                ((HistoricDetailVariableInstanceUpdateEntity) entity);
-            if (historicDetailVariableInstanceUpdateEntity.getByteArrayRef() != null) {
-                historicDetailVariableInstanceUpdateEntity.getByteArrayRef().delete();
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void deleteHistoricDetailsByProcessInstanceId(String historicProcessInstanceId) {
-        if (getHistoryManager().isHistoryLevelAtLeast(HistoryLevel.AUDIT)) {
-            List<HistoricDetailEntity> historicDetails =
-                historicDetailDataManager.findHistoricDetailsByProcessInstanceId(historicProcessInstanceId);
-
-            for (HistoricDetailEntity historicDetail : historicDetails) {
-                delete(historicDetail);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long findHistoricDetailCountByQueryCriteria(HistoricDetailQueryImpl historicVariableUpdateQuery) {
-        return historicDetailDataManager.findHistoricDetailCountByQueryCriteria(historicVariableUpdateQuery);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public List<HistoricDetail> findHistoricDetailsByQueryCriteria(
-        HistoricDetailQueryImpl historicVariableUpdateQuery,
-        Page page
-    ) {
-        return historicDetailDataManager.findHistoricDetailsByQueryCriteria(historicVariableUpdateQuery, page);
+    public List<HistoricDetail> findHistoricDetailsByQueryCriteria(HistoricDetailQueryImpl historicVariableUpdateQuery, Page page) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void deleteHistoricDetailsByTaskId(String taskId) {
-        if (getHistoryManager().isHistoryLevelAtLeast(HistoryLevel.FULL)) {
-            List<HistoricDetailEntity> details = historicDetailDataManager.findHistoricDetailsByTaskId(taskId);
-            for (HistoricDetail detail : details) {
-                delete((HistoricDetailEntity) detail);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public List<HistoricDetail> findHistoricDetailsByNativeQuery(
-        Map<String, Object> parameterMap,
-        int firstResult,
-        int maxResults
-    ) {
-        return historicDetailDataManager.findHistoricDetailsByNativeQuery(parameterMap, firstResult, maxResults);
+    public List<HistoricDetail> findHistoricDetailsByNativeQuery(Map<String, Object> parameterMap, int firstResult, int maxResults) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long findHistoricDetailCountByNativeQuery(Map<String, Object> parameterMap) {
-        return historicDetailDataManager.findHistoricDetailCountByNativeQuery(parameterMap);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public HistoricDetailDataManager getHistoricDetailDataManager() {
-        return historicDetailDataManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setHistoricDetailDataManager(HistoricDetailDataManager historicDetailDataManager) {
-        this.historicDetailDataManager = historicDetailDataManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

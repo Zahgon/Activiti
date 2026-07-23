@@ -22,11 +22,11 @@ import org.activiti.engine.impl.interceptor.Command;
 import org.activiti.engine.impl.interceptor.CommandContext;
 
 /**
-
  */
 public class GetDeploymentResourceNamesCmd implements Command<List>, Serializable {
 
     private static final long serialVersionUID = 1L;
+
     protected String deploymentId;
 
     public GetDeploymentResourceNamesCmd(String deploymentId) {
@@ -34,10 +34,6 @@ public class GetDeploymentResourceNamesCmd implements Command<List>, Serializabl
     }
 
     public List execute(CommandContext commandContext) {
-        if (deploymentId == null) {
-            throw new ActivitiIllegalArgumentException("deploymentId is null");
-        }
-
-        return commandContext.getDeploymentEntityManager().getDeploymentResourceNames(deploymentId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

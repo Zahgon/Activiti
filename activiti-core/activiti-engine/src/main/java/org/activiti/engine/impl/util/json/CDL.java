@@ -38,7 +38,6 @@ package org.activiti.engine.impl.util.json;
  OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  SOFTWARE.
  */
-
 /**
  * This provides static methods to convert comma delimited text into a JSONArray, and to covert a JSONArray into comma delimited text. Comma delimited text is a very popular format for signalData
  * interchange. It is understood by most database, spreadsheet, and organizer programs.
@@ -50,7 +49,6 @@ package org.activiti.engine.impl.util.json;
  * <p>
  * A comma delimited list can be converted into a JSONArray of JSONObjects. The names for the elements in the JSONObjects can be taken from the names in the first row.
  *
-
  * @version 2009-09-11
  */
 public class CDL {
@@ -71,14 +69,14 @@ public class CDL {
         do {
             c = x.next();
         } while (c == ' ' || c == '\t');
-        switch (c) {
+        switch(c) {
             case 0:
                 return null;
             case '"':
             case '\'':
                 q = c;
                 sb = new StringBuffer();
-                for (;;) {
+                for (; ; ) {
                     c = x.next();
                     if (c == q) {
                         break;
@@ -98,201 +96,39 @@ public class CDL {
         }
     }
 
-    /**
-     * Produce a JSONArray of strings from a row of comma delimited values.
-     *
-     * @param x
-     *          A JSONTokener of the source text.
-     * @return A JSONArray of strings.
-     * @throws JSONException
-     */
     public static JSONArray rowToJSONArray(JSONTokener x) throws JSONException {
-        JSONArray ja = new JSONArray();
-        for (;;) {
-            String value = getValue(x);
-            char c = x.next();
-            if (value == null || (ja.length() == 0 && value.length() == 0 && c != ',')) {
-                return null;
-            }
-            ja.put(value);
-            for (;;) {
-                if (c == ',') {
-                    break;
-                }
-                if (c != ' ') {
-                    if (c == '\n' || c == '\r' || c == 0) {
-                        return ja;
-                    }
-                    throw x.syntaxError("Bad character '" + c + "' (" + (int) c + ").");
-                }
-                c = x.next();
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Produce a JSONObject from a row of comma delimited text, using a parallel JSONArray of strings to provides the names of the elements.
-     *
-     * @param names
-     *          A JSONArray of names. This is commonly obtained from the first row of a comma delimited text file using the rowToJSONArray method.
-     * @param x
-     *          A JSONTokener of the source text.
-     * @return A JSONObject combining the names and values.
-     * @throws JSONException
-     */
     public static JSONObject rowToJSONObject(JSONArray names, JSONTokener x) throws JSONException {
-        JSONArray ja = rowToJSONArray(x);
-        return ja != null ? ja.toJSONObject(names) : null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Produce a JSONArray of JSONObjects from a comma delimited text string, using the first row as a source of names.
-     *
-     * @param string
-     *          The comma delimited text.
-     * @return A JSONArray of JSONObjects.
-     * @throws JSONException
-     */
     public static JSONArray toJSONArray(String string) throws JSONException {
-        return toJSONArray(new JSONTokener(string));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Produce a JSONArray of JSONObjects from a comma delimited text string, using the first row as a source of names.
-     *
-     * @param x
-     *          The JSONTokener containing the comma delimited text.
-     * @return A JSONArray of JSONObjects.
-     * @throws JSONException
-     */
     public static JSONArray toJSONArray(JSONTokener x) throws JSONException {
-        return toJSONArray(rowToJSONArray(x), x);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Produce a JSONArray of JSONObjects from a comma delimited text string using a supplied JSONArray as the source of element names.
-     *
-     * @param names
-     *          A JSONArray of strings.
-     * @param string
-     *          The comma delimited text.
-     * @return A JSONArray of JSONObjects.
-     * @throws JSONException
-     */
     public static JSONArray toJSONArray(JSONArray names, String string) throws JSONException {
-        return toJSONArray(names, new JSONTokener(string));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Produce a JSONArray of JSONObjects from a comma delimited text string using a supplied JSONArray as the source of element names.
-     *
-     * @param names
-     *          A JSONArray of strings.
-     * @param x
-     *          A JSONTokener of the source text.
-     * @return A JSONArray of JSONObjects.
-     * @throws JSONException
-     */
     public static JSONArray toJSONArray(JSONArray names, JSONTokener x) throws JSONException {
-        if (names == null || names.length() == 0) {
-            return null;
-        }
-        JSONArray ja = new JSONArray();
-        for (;;) {
-            JSONObject jo = rowToJSONObject(names, x);
-            if (jo == null) {
-                break;
-            }
-            ja.put(jo);
-        }
-        if (ja.length() == 0) {
-            return null;
-        }
-        return ja;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Produce a comma delimited text row from a JSONArray. Values containing the comma character will be quoted. Troublesome characters may be removed.
-     *
-     * @param ja
-     *          A JSONArray of strings.
-     * @return A string ending in NEWLINE.
-     */
     public static String rowToString(JSONArray ja) {
-        StringBuilder sb = new StringBuilder();
-        for (int i = 0; i < ja.length(); i += 1) {
-            if (i > 0) {
-                sb.append(',');
-            }
-            Object o = ja.opt(i);
-            if (o != null) {
-                String s = o.toString();
-                if (
-                    s.length() > 0 &&
-                    (s.indexOf(',') >= 0 ||
-                        s.indexOf('\n') >= 0 ||
-                        s.indexOf('\r') >= 0 ||
-                        s.indexOf(0) >= 0 ||
-                        s.charAt(0) == '"')
-                ) {
-                    sb.append('"');
-                    int length = s.length();
-                    for (int j = 0; j < length; j += 1) {
-                        char c = s.charAt(j);
-                        if (c >= ' ' && c != '"') {
-                            sb.append(c);
-                        }
-                    }
-                    sb.append('"');
-                } else {
-                    sb.append(s);
-                }
-            }
-        }
-        sb.append('\n');
-        return sb.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Produce a comma delimited text from a JSONArray of JSONObjects. The first row will be a list of names obtained by inspecting the first JSONObject.
-     *
-     * @param ja
-     *          A JSONArray of JSONObjects.
-     * @return A comma delimited text.
-     * @throws JSONException
-     */
     public static String toString(JSONArray ja) throws JSONException {
-        JSONObject jo = ja.optJSONObject(0);
-        if (jo != null) {
-            JSONArray names = jo.names();
-            if (names != null) {
-                return rowToString(names) + toString(names, ja);
-            }
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Produce a comma delimited text from a JSONArray of JSONObjects using a provided list of names. The list of names is not included in the output.
-     *
-     * @param names
-     *          A JSONArray of strings.
-     * @param ja
-     *          A JSONArray of JSONObjects.
-     * @return A comma delimited text.
-     * @throws JSONException
-     */
     public static String toString(JSONArray names, JSONArray ja) throws JSONException {
-        if (names == null || names.length() == 0) {
-            return null;
-        }
-        StringBuilder sb = new StringBuilder();
-        for (int i = 0; i < ja.length(); i += 1) {
-            JSONObject jo = ja.optJSONObject(i);
-            if (jo != null) {
-                sb.append(rowToString(jo.toJSONArray(names)));
-            }
-        }
-        return sb.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

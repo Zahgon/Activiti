@@ -22,8 +22,6 @@ import org.activiti.engine.delegate.event.ActivitiEventType;
 
 /**
  * Base class for all {@link ActivitiEvent} implementations, related to entities.
- *
-
  */
 public class ActivitiEntityEventImpl extends ActivitiEventImpl implements ActivitiEntityEvent {
 
@@ -39,6 +37,6 @@ public class ActivitiEntityEventImpl extends ActivitiEventImpl implements Activi
 
     @Override
     public Object getEntity() {
-        return entity;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

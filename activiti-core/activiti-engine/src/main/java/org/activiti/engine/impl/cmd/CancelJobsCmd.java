@@ -27,12 +27,11 @@ import org.activiti.engine.impl.persistence.entity.TimerJobEntity;
 
 /**
  * Send job cancelled event and delete job
- *
-
  */
 public class CancelJobsCmd implements Command<Void>, Serializable {
 
     private static final long serialVersionUID = 1L;
+
     List<String> jobIds;
 
     public CancelJobsCmd(List<String> jobIds) {
@@ -45,40 +44,6 @@ public class CancelJobsCmd implements Command<Void>, Serializable {
     }
 
     public Void execute(CommandContext commandContext) {
-        JobEntity jobToDelete = null;
-        for (String jobId : jobIds) {
-            jobToDelete = commandContext.getJobEntityManager().findById(jobId);
-
-            if (jobToDelete != null) {
-                // When given job doesn't exist, ignore
-                if (commandContext.getProcessEngineConfiguration().getEventDispatcher().isEnabled()) {
-                    commandContext
-                        .getProcessEngineConfiguration()
-                        .getEventDispatcher()
-                        .dispatchEvent(
-                            ActivitiEventBuilder.createEntityEvent(ActivitiEventType.JOB_CANCELED, jobToDelete)
-                        );
-                }
-
-                commandContext.getJobEntityManager().delete(jobToDelete);
-            } else {
-                TimerJobEntity timerJobToDelete = commandContext.getTimerJobEntityManager().findById(jobId);
-
-                if (timerJobToDelete != null) {
-                    // When given job doesn't exist, ignore
-                    if (commandContext.getProcessEngineConfiguration().getEventDispatcher().isEnabled()) {
-                        commandContext
-                            .getProcessEngineConfiguration()
-                            .getEventDispatcher()
-                            .dispatchEvent(
-                                ActivitiEventBuilder.createEntityEvent(ActivitiEventType.JOB_CANCELED, timerJobToDelete)
-                            );
-                    }
-
-                    commandContext.getTimerJobEntityManager().delete(timerJobToDelete);
-                }
-            }
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

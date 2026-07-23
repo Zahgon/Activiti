@@ -24,32 +24,25 @@ public class ApplicationElementImpl implements ApplicationElement {
 
     @Override
     public String getAppVersion() {
-        return appVersion;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setAppVersion(String appVersion) {
-        this.appVersion = appVersion;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) {
-            return true;
-        }
-        if (o == null || getClass() != o.getClass()) {
-            return false;
-        }
-        ApplicationElementImpl that = (ApplicationElementImpl) o;
-        return Objects.equals(appVersion, that.appVersion);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(appVersion);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "ApplicationElementImpl{" + "appVersion='" + appVersion + '\'' + '}';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

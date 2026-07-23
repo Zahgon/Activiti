@@ -16,7 +16,6 @@
 package org.activiti.runtime.api.conf.impl;
 
 import static java.util.Collections.unmodifiableList;
-
 import java.util.List;
 import org.activiti.api.process.runtime.conf.ProcessRuntimeConfiguration;
 import org.activiti.api.process.runtime.events.listener.ProcessRuntimeEventListener;
@@ -25,23 +24,21 @@ import org.activiti.api.runtime.shared.events.VariableEventListener;
 public class ProcessRuntimeConfigurationImpl implements ProcessRuntimeConfiguration {
 
     private List<ProcessRuntimeEventListener<?>> processRuntimeEventListeners;
+
     private final List<VariableEventListener<?>> variableEventListeners;
 
-    public ProcessRuntimeConfigurationImpl(
-        List<ProcessRuntimeEventListener<?>> processRuntimeEventListeners,
-        List<VariableEventListener<?>> variableEventListeners
-    ) {
+    public ProcessRuntimeConfigurationImpl(List<ProcessRuntimeEventListener<?>> processRuntimeEventListeners, List<VariableEventListener<?>> variableEventListeners) {
         this.processRuntimeEventListeners = processRuntimeEventListeners;
         this.variableEventListeners = variableEventListeners;
     }
 
     @Override
     public List<ProcessRuntimeEventListener<?>> processEventListeners() {
-        return unmodifiableList(processRuntimeEventListeners);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<VariableEventListener<?>> variableEventListeners() {
-        return unmodifiableList(variableEventListeners);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

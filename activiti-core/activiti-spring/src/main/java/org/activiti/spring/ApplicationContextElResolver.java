@@ -23,8 +23,6 @@ import org.activiti.engine.ActivitiException;
 import org.springframework.context.ApplicationContext;
 
 /**
-
-
  */
 public class ApplicationContextElResolver extends ELResolver {
 
@@ -35,45 +33,26 @@ public class ApplicationContextElResolver extends ELResolver {
     }
 
     public Object getValue(ELContext context, Object base, Object property) {
-        if (base == null) {
-            // according to javadoc, can only be a String
-            String key = (String) property;
-
-            if (applicationContext.containsBean(key)) {
-                context.setPropertyResolved(true);
-                return applicationContext.getBean(key);
-            }
-        }
-
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isReadOnly(ELContext context, Object base, Object property) {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setValue(ELContext context, Object base, Object property, Object value) {
-        if (base == null) {
-            String key = (String) property;
-            if (applicationContext.containsBean(key)) {
-                throw new ActivitiException(
-                    "Cannot set value of '" +
-                    property +
-                    "', it resolves to a bean defined in the Spring application-context."
-                );
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Class<?> getCommonPropertyType(ELContext context, Object arg) {
-        return Object.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Iterator<FeatureDescriptor> getFeatureDescriptors(ELContext context, Object arg) {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Class<?> getType(ELContext context, Object arg1, Object arg2) {
-        return Object.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

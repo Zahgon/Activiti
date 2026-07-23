@@ -29,8 +29,6 @@ import org.activiti.engine.impl.interceptor.CommandContextCloseListener;
  * It's important that this happens in the {@link #closing(CommandContext)}, as this happens before
  * the {@link CommandContext#close()} is called and when all the sessions are flushed
  * (including the {@link DbSqlSession} in the relational DB case (the data needs to be ready then).
- *
-
  */
 public class VerifyDeserializedObjectCommandContextCloseListener implements CommandContextCloseListener {
 
@@ -41,12 +39,18 @@ public class VerifyDeserializedObjectCommandContextCloseListener implements Comm
     }
 
     public void closing(CommandContext commandContext) {
-        deserializedObject.verifyIfBytesOfSerializedObjectChanged();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public void closed(CommandContext commandContext) {}
+    public void closed(CommandContext commandContext) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-    public void afterSessionsFlush(CommandContext commandContext) {}
+    public void afterSessionsFlush(CommandContext commandContext) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-    public void closeFailure(CommandContext commandContext) {}
+    public void closeFailure(CommandContext commandContext) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

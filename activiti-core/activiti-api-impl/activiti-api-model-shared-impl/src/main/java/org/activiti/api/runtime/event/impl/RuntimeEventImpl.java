@@ -19,16 +19,22 @@ import java.util.Objects;
 import java.util.UUID;
 import org.activiti.api.model.shared.event.RuntimeEvent;
 
-public abstract class RuntimeEventImpl<ENTITY_TYPE, EVENT_TYPE extends Enum<?>>
-    implements RuntimeEvent<ENTITY_TYPE, EVENT_TYPE> {
+public abstract class RuntimeEventImpl<ENTITY_TYPE, EVENT_TYPE extends Enum<?>> implements RuntimeEvent<ENTITY_TYPE, EVENT_TYPE> {
 
     private String id;
+
     private Long timestamp;
+
     private String processInstanceId;
+
     private String processDefinitionId;
+
     private String processDefinitionKey;
+
     private Integer processDefinitionVersion;
+
     private String businessKey;
+
     private String parentProcessInstanceId;
 
     private ENTITY_TYPE entity;
@@ -51,141 +57,89 @@ public abstract class RuntimeEventImpl<ENTITY_TYPE, EVENT_TYPE extends Enum<?>>
 
     @Override
     public String getId() {
-        return id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ENTITY_TYPE getEntity() {
-        return entity;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Long getTimestamp() {
-        return timestamp;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getProcessInstanceId() {
-        return processInstanceId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getProcessDefinitionId() {
-        return processDefinitionId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getProcessDefinitionKey() {
-        return processDefinitionKey;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Integer getProcessDefinitionVersion() {
-        return processDefinitionVersion;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getBusinessKey() {
-        return businessKey;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getParentProcessInstanceId() {
-        return parentProcessInstanceId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setParentProcessInstanceId(String parentProcessInstanceId) {
-        this.parentProcessInstanceId = parentProcessInstanceId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setProcessDefinitionId(String processDefinitionId) {
-        this.processDefinitionId = processDefinitionId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setProcessDefinitionKey(String processDefinitionKey) {
-        this.processDefinitionKey = processDefinitionKey;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setProcessDefinitionVersion(Integer processDefinitionVersion) {
-        this.processDefinitionVersion = processDefinitionVersion;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setBusinessKey(String businessKey) {
-        this.businessKey = businessKey;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setProcessInstanceId(String processInstanceId) {
-        this.processInstanceId = processInstanceId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void setEntity(ENTITY_TYPE entity) {
-        this.entity = entity;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        StringBuilder builder = new StringBuilder();
-        builder
-            .append("RuntimeEventImpl [id=")
-            .append(id)
-            .append(", timestamp=")
-            .append(timestamp)
-            .append(", processInstanceId=")
-            .append(processInstanceId)
-            .append(", processDefinitionId=")
-            .append(processDefinitionId)
-            .append(", processDefinitionKey=")
-            .append(processDefinitionKey)
-            .append(", processDefinitionVersion=")
-            .append(processDefinitionVersion)
-            .append(", businessKey=")
-            .append(businessKey)
-            .append(", parentProcessInstanceId=")
-            .append(parentProcessInstanceId)
-            .append(", entity=")
-            .append(entity)
-            .append("]");
-        return builder.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(
-            businessKey,
-            entity,
-            id,
-            parentProcessInstanceId,
-            processDefinitionId,
-            processDefinitionKey,
-            processDefinitionVersion,
-            processInstanceId,
-            timestamp,
-            getEventType()
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null) {
-            return false;
-        }
-        if (getClass() != obj.getClass()) {
-            return false;
-        }
-        RuntimeEventImpl other = (RuntimeEventImpl) obj;
-        return (
-            Objects.equals(businessKey, other.businessKey) &&
-            Objects.equals(entity, other.entity) &&
-            Objects.equals(id, other.id) &&
-            Objects.equals(parentProcessInstanceId, other.parentProcessInstanceId) &&
-            Objects.equals(processDefinitionId, other.processDefinitionId) &&
-            Objects.equals(processDefinitionKey, other.processDefinitionKey) &&
-            Objects.equals(processDefinitionVersion, other.processDefinitionVersion) &&
-            Objects.equals(processInstanceId, other.processInstanceId) &&
-            Objects.equals(timestamp, other.timestamp)
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

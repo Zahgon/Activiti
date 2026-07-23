@@ -18,20 +18,10 @@ package org.activiti.runtime.api.model.impl;
 import org.activiti.api.model.shared.model.VariableInstance;
 import org.activiti.api.runtime.model.impl.VariableInstanceImpl;
 
-public class APIVariableInstanceConverter
-    extends ListConverter<org.activiti.engine.impl.persistence.entity.VariableInstance, VariableInstance>
-    implements ModelConverter<org.activiti.engine.impl.persistence.entity.VariableInstance, VariableInstance> {
+public class APIVariableInstanceConverter extends ListConverter<org.activiti.engine.impl.persistence.entity.VariableInstance, VariableInstance> implements ModelConverter<org.activiti.engine.impl.persistence.entity.VariableInstance, VariableInstance> {
 
     @Override
-    public VariableInstance from(
-        org.activiti.engine.impl.persistence.entity.VariableInstance internalVariableInstance
-    ) {
-        return new VariableInstanceImpl<>(
-            internalVariableInstance.getName(),
-            internalVariableInstance.getTypeName(),
-            internalVariableInstance.getValue(),
-            internalVariableInstance.getProcessInstanceId(),
-            internalVariableInstance.getTaskId()
-        );
+    public VariableInstance from(org.activiti.engine.impl.persistence.entity.VariableInstance internalVariableInstance) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

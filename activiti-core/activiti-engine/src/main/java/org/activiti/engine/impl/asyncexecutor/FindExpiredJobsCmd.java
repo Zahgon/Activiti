@@ -22,7 +22,6 @@ import org.activiti.engine.impl.interceptor.CommandContext;
 import org.activiti.engine.impl.persistence.entity.JobEntity;
 
 /**
-
  */
 public class FindExpiredJobsCmd implements Command<List<JobEntity>> {
 
@@ -34,6 +33,6 @@ public class FindExpiredJobsCmd implements Command<List<JobEntity>> {
 
     @Override
     public List<JobEntity> execute(CommandContext commandContext) {
-        return commandContext.getJobEntityManager().findExpiredJobs(new Page(0, pageSize));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

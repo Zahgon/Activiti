@@ -18,12 +18,10 @@ package org.activiti.bpmn.model;
 public class ThrowEvent extends Event {
 
     public ThrowEvent clone() {
-        ThrowEvent clone = new ThrowEvent();
-        clone.setValues(this);
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setValues(ThrowEvent otherEvent) {
-        super.setValues(otherEvent);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -19,11 +19,10 @@ import org.activiti.api.process.model.BPMNTimer;
 import org.activiti.api.process.model.events.BPMNTimerEvent;
 import org.activiti.api.process.model.events.BPMNTimerFailedEvent;
 
-public class BPMNTimerFailedEventImpl
-    extends RuntimeEventImpl<BPMNTimer, BPMNTimerEvent.TimerEvents>
-    implements BPMNTimerFailedEvent {
+public class BPMNTimerFailedEventImpl extends RuntimeEventImpl<BPMNTimer, BPMNTimerEvent.TimerEvents> implements BPMNTimerFailedEvent {
 
-    public BPMNTimerFailedEventImpl() {}
+    public BPMNTimerFailedEventImpl() {
+    }
 
     public BPMNTimerFailedEventImpl(BPMNTimer entity) {
         super(entity);
@@ -31,11 +30,11 @@ public class BPMNTimerFailedEventImpl
 
     @Override
     public TimerEvents getEventType() {
-        return BPMNTimerEvent.TimerEvents.TIMER_FAILED;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "BPMNTimerFailedEventImpl{" + super.toString() + "}";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

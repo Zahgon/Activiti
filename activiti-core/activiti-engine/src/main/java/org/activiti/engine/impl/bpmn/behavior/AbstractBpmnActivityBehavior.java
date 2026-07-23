@@ -31,8 +31,6 @@ import org.activiti.engine.impl.util.ProcessDefinitionUtil;
 
 /**
  * Denotes an 'activity' in the sense of BPMN 2.0: a parent class for all tasks, subprocess and callActivity.
- *
-
  */
 public class AbstractBpmnActivityBehavior extends FlowNodeActivityBehavior {
 
@@ -40,90 +38,35 @@ public class AbstractBpmnActivityBehavior extends FlowNodeActivityBehavior {
 
     protected MultiInstanceActivityBehavior multiInstanceActivityBehavior;
 
-    /**
-     * Subclasses that call leave() will first pass through this method, before the regular {@link FlowNodeActivityBehavior#leave(ActivityExecution)} is called. This way, we can check if the activity
-     * has loop characteristics, and delegate to the behavior if this is the case.
-     */
     public void leave(DelegateExecution execution) {
-        FlowElement currentFlowElement = execution.getCurrentFlowElement();
-        Collection<BoundaryEvent> boundaryEvents = findBoundaryEventsForFlowNode(
-            execution.getProcessDefinitionId(),
-            currentFlowElement
-        );
-        if (CollectionUtil.isNotEmpty(boundaryEvents)) {
-            executeCompensateBoundaryEvents(boundaryEvents, execution);
-        }
-        if (!hasLoopCharacteristics()) {
-            super.leave(execution);
-        } else if (hasMultiInstanceCharacteristics() && !execution.isEnded()) {
-            multiInstanceActivityBehavior.leave(execution);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    protected void executeCompensateBoundaryEvents(
-        Collection<BoundaryEvent> boundaryEvents,
-        DelegateExecution execution
-    ) {
-        // The parent execution becomes a scope, and a child execution is created for each of the boundary events
-        for (BoundaryEvent boundaryEvent : boundaryEvents) {
-            if (CollectionUtil.isEmpty(boundaryEvent.getEventDefinitions())) {
-                continue;
-            }
-
-            if (boundaryEvent.getEventDefinitions().getFirst() instanceof CompensateEventDefinition == false) {
-                continue;
-            }
-
-            ExecutionEntity childExecutionEntity = Context.getCommandContext()
-                .getExecutionEntityManager()
-                .createChildExecution((ExecutionEntity) execution);
-            childExecutionEntity.setParentId(execution.getId());
-            childExecutionEntity.setCurrentFlowElement(boundaryEvent);
-            childExecutionEntity.setScope(false);
-
-            ActivityBehavior boundaryEventBehavior = ((ActivityBehavior) boundaryEvent.getBehavior());
-            boundaryEventBehavior.execute(childExecutionEntity);
-        }
+    protected void executeCompensateBoundaryEvents(Collection<BoundaryEvent> boundaryEvents, DelegateExecution execution) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    protected Collection<BoundaryEvent> findBoundaryEventsForFlowNode(
-        final String processDefinitionId,
-        final FlowElement flowElement
-    ) {
-        Process process = getProcessDefinition(processDefinitionId);
-
-        // This could be cached or could be done at parsing time
-        List<BoundaryEvent> results = new ArrayList<BoundaryEvent>(1);
-        Collection<BoundaryEvent> boundaryEvents = process.findFlowElementsOfType(BoundaryEvent.class, true);
-        for (BoundaryEvent boundaryEvent : boundaryEvents) {
-            if (
-                boundaryEvent.getAttachedToRefId() != null &&
-                boundaryEvent.getAttachedToRefId().equals(flowElement.getId())
-            ) {
-                results.add(boundaryEvent);
-            }
-        }
-        return results;
+    protected Collection<BoundaryEvent> findBoundaryEventsForFlowNode(final String processDefinitionId, final FlowElement flowElement) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected Process getProcessDefinition(String processDefinitionId) {
-        // TODO: must be extracted / cache should be accessed in another way
-        return ProcessDefinitionUtil.getProcess(processDefinitionId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected boolean hasLoopCharacteristics() {
-        return hasMultiInstanceCharacteristics();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected boolean hasMultiInstanceCharacteristics() {
-        return multiInstanceActivityBehavior != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public MultiInstanceActivityBehavior getMultiInstanceActivityBehavior() {
-        return multiInstanceActivityBehavior;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setMultiInstanceActivityBehavior(MultiInstanceActivityBehavior multiInstanceActivityBehavior) {
-        this.multiInstanceActivityBehavior = multiInstanceActivityBehavior;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

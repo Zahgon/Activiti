@@ -20,33 +20,30 @@ import org.activiti.bpmn.model.StartEvent;
 public class AlfrescoStartEvent extends StartEvent {
 
     protected String runAs;
+
     protected String scriptProcessor;
 
     public String getRunAs() {
-        return runAs;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setRunAs(String runAs) {
-        this.runAs = runAs;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getScriptProcessor() {
-        return scriptProcessor;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setScriptProcessor(String scriptProcessor) {
-        this.scriptProcessor = scriptProcessor;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public AlfrescoStartEvent clone() {
-        AlfrescoStartEvent clone = new AlfrescoStartEvent();
-        clone.setValues(this);
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setValues(AlfrescoStartEvent otherElement) {
-        super.setValues(otherElement);
-        setRunAs(otherElement.getRunAs());
-        setScriptProcessor(otherElement.getScriptProcessor());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

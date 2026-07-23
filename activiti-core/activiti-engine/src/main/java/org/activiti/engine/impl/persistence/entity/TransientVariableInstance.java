@@ -23,14 +23,13 @@ import org.activiti.engine.delegate.VariableScope;
  * and not with raw key/values.
  *
  * Nothing more than a thin wrapper around a name and value. All the other methods are not implemented.
- *
-
  */
 public class TransientVariableInstance implements VariableInstance {
 
     public static String TYPE_TRANSIENT = "transient";
 
     protected String variableName;
+
     protected Object variableValue;
 
     public TransientVariableInstance(String variableName, Object variableValue) {
@@ -40,149 +39,181 @@ public class TransientVariableInstance implements VariableInstance {
 
     @Override
     public String getName() {
-        return variableName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getTextValue() {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public void setTextValue(String textValue) {}
+    public void setTextValue(String textValue) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     @Override
     public String getTextValue2() {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public void setTextValue2(String textValue2) {}
+    public void setTextValue2(String textValue2) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     @Override
     public Long getLongValue() {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public void setLongValue(Long longValue) {}
+    public void setLongValue(Long longValue) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     @Override
     public Double getDoubleValue() {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public void setDoubleValue(Double doubleValue) {}
+    public void setDoubleValue(Double doubleValue) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     @Override
     public byte[] getBytes() {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public void setBytes(byte[] bytes) {}
+    public void setBytes(byte[] bytes) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     @Override
     public Object getCachedValue() {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public void setCachedValue(Object cachedValue) {}
+    public void setCachedValue(Object cachedValue) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     @Override
     public String getId() {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public void setId(String id) {}
+    public void setId(String id) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     @Override
     public boolean isInserted() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public void setInserted(boolean inserted) {}
+    public void setInserted(boolean inserted) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     @Override
     public boolean isUpdated() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public void setUpdated(boolean updated) {}
+    public void setUpdated(boolean updated) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     @Override
     public boolean isDeleted() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public void setDeleted(boolean deleted) {}
+    public void setDeleted(boolean deleted) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     @Override
     public Object getPersistentState() {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public void setRevision(int revision) {}
+    public void setRevision(int revision) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     @Override
     public int getRevision() {
-        return 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getRevisionNext() {
-        return 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public void setName(String name) {}
+    public void setName(String name) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     @Override
-    public void setProcessInstanceId(String processInstanceId) {}
+    public void setProcessInstanceId(String processInstanceId) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     @Override
-    public void setExecutionId(String executionId) {}
+    public void setExecutionId(String executionId) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     @Override
     public Object getValue() {
-        return variableValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setValue(Object value) {
-        variableValue = value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getTypeName() {
-        return TYPE_TRANSIENT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public void setTypeName(String typeName) {}
+    public void setTypeName(String typeName) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     @Override
     public String getProcessInstanceId() {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getTaskId() {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public void setTaskId(String taskId) {}
+    public void setTaskId(String taskId) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     @Override
     public String getExecutionId() {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

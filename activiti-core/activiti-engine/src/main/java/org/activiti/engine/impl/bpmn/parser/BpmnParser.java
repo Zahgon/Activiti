@@ -23,9 +23,6 @@ import org.activiti.engine.impl.cfg.BpmnParseFactory;
  * Parser for BPMN 2.0 process models.
  *
  * There is only one instance of this parser in the process engine. This {@link BpmnParser} creates {@link BpmnParse} instances that can be used to actually parse the BPMN 2.0 XML process definitions.
- *
-
-
  */
 public class BpmnParser {
 
@@ -45,46 +42,46 @@ public class BpmnParser {
     public static final String OMG_DI_NS = "http://www.omg.org/spec/DD/20100524/DI";
 
     protected ActivityBehaviorFactory activityBehaviorFactory;
+
     protected ListenerFactory listenerFactory;
+
     protected BpmnParseFactory bpmnParseFactory;
+
     protected BpmnParseHandlers bpmnParserHandlers;
 
-    /**
-     * Creates a new {@link BpmnParse} instance that can be used to parse only one BPMN 2.0 process definition.
-     */
     public BpmnParse createParse() {
-        return bpmnParseFactory.createBpmnParse(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ActivityBehaviorFactory getActivityBehaviorFactory() {
-        return activityBehaviorFactory;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setActivityBehaviorFactory(ActivityBehaviorFactory activityBehaviorFactory) {
-        this.activityBehaviorFactory = activityBehaviorFactory;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ListenerFactory getListenerFactory() {
-        return listenerFactory;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setListenerFactory(ListenerFactory listenerFactory) {
-        this.listenerFactory = listenerFactory;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public BpmnParseFactory getBpmnParseFactory() {
-        return bpmnParseFactory;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setBpmnParseFactory(BpmnParseFactory bpmnParseFactory) {
-        this.bpmnParseFactory = bpmnParseFactory;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public BpmnParseHandlers getBpmnParserHandlers() {
-        return bpmnParserHandlers;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setBpmnParserHandlers(BpmnParseHandlers bpmnParserHandlers) {
-        this.bpmnParserHandlers = bpmnParserHandlers;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -29,11 +29,7 @@ public class SimpleMapExpressionEvaluator implements ExpressionEvaluator {
     }
 
     @Override
-    public Object evaluate(
-        Expression expression,
-        ExpressionManager expressionManager,
-        DelegateInterceptor delegateInterceptor
-    ) {
-        return expression.getValue(expressionManager, delegateInterceptor, context);
+    public Object evaluate(Expression expression, ExpressionManager expressionManager, DelegateInterceptor delegateInterceptor) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

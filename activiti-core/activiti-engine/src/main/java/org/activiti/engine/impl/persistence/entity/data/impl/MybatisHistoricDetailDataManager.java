@@ -32,9 +32,7 @@ import org.activiti.engine.impl.persistence.entity.HistoricDetailVariableInstanc
 import org.activiti.engine.impl.persistence.entity.data.AbstractDataManager;
 import org.activiti.engine.impl.persistence.entity.data.HistoricDetailDataManager;
 
-public class MybatisHistoricDetailDataManager
-    extends AbstractDataManager<HistoricDetailEntity>
-    implements HistoricDetailDataManager {
+public class MybatisHistoricDetailDataManager extends AbstractDataManager<HistoricDetailEntity> implements HistoricDetailDataManager {
 
     public MybatisHistoricDetailDataManager(ProcessEngineConfigurationImpl processEngineConfiguration) {
         super(processEngineConfiguration);
@@ -42,76 +40,60 @@ public class MybatisHistoricDetailDataManager
 
     @Override
     public Class<? extends HistoricDetailEntity> getManagedEntityClass() {
-        return HistoricDetailEntityImpl.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public HistoricDetailEntity create() {
-        // Superclass is abstract
-        throw new UnsupportedOperationException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public HistoricDetailAssignmentEntity createHistoricDetailAssignment() {
-        return new HistoricDetailAssignmentEntityImpl();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public HistoricDetailTransitionInstanceEntity createHistoricDetailTransitionInstance() {
-        return new HistoricDetailTransitionInstanceEntityImpl();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public HistoricDetailVariableInstanceUpdateEntity createHistoricDetailVariableInstanceUpdate() {
-        return new HistoricDetailVariableInstanceUpdateEntityImpl();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("unchecked")
     public List<HistoricDetailEntity> findHistoricDetailsByProcessInstanceId(String processInstanceId) {
-        return getDbSqlSession().selectList("selectHistoricDetailByProcessInstanceId", processInstanceId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("unchecked")
     public List<HistoricDetailEntity> findHistoricDetailsByTaskId(String taskId) {
-        return getDbSqlSession().selectList("selectHistoricDetailByTaskId", taskId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long findHistoricDetailCountByQueryCriteria(HistoricDetailQueryImpl historicVariableUpdateQuery) {
-        return (Long) getDbSqlSession().selectOne(
-            "selectHistoricDetailCountByQueryCriteria",
-            historicVariableUpdateQuery
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("unchecked")
-    public List<HistoricDetail> findHistoricDetailsByQueryCriteria(
-        HistoricDetailQueryImpl historicVariableUpdateQuery,
-        Page page
-    ) {
-        return getDbSqlSession().selectList("selectHistoricDetailsByQueryCriteria", historicVariableUpdateQuery, page);
+    public List<HistoricDetail> findHistoricDetailsByQueryCriteria(HistoricDetailQueryImpl historicVariableUpdateQuery, Page page) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("unchecked")
-    public List<HistoricDetail> findHistoricDetailsByNativeQuery(
-        Map<String, Object> parameterMap,
-        int firstResult,
-        int maxResults
-    ) {
-        return getDbSqlSession().selectListWithRawParameter(
-            "selectHistoricDetailByNativeQuery",
-            parameterMap,
-            firstResult,
-            maxResults
-        );
+    public List<HistoricDetail> findHistoricDetailsByNativeQuery(Map<String, Object> parameterMap, int firstResult, int maxResults) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long findHistoricDetailCountByNativeQuery(Map<String, Object> parameterMap) {
-        return (Long) getDbSqlSession().selectOne("selectHistoricDetailCountByNativeQuery", parameterMap);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

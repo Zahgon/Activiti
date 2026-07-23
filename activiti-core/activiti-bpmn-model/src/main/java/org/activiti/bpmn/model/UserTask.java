@@ -25,218 +25,187 @@ import java.util.Set;
 public class UserTask extends Task {
 
     protected String assignee;
+
     protected String owner;
+
     protected String priority;
+
     protected String formKey;
+
     protected String dueDate;
+
     protected String businessCalendarName;
+
     protected String category;
+
     protected String extensionId;
+
     protected List<String> candidateUsers = new ArrayList<String>();
+
     protected List<String> candidateGroups = new ArrayList<String>();
+
     protected List<FormProperty> formProperties = new ArrayList<FormProperty>();
+
     protected List<ActivitiListener> taskListeners = new ArrayList<ActivitiListener>();
+
     protected String skipExpression;
 
     protected Map<String, Set<String>> customUserIdentityLinks = new HashMap<String, Set<String>>();
+
     protected Map<String, Set<String>> customGroupIdentityLinks = new HashMap<String, Set<String>>();
 
     protected List<CustomProperty> customProperties = new ArrayList<CustomProperty>();
 
     public String getAssignee() {
-        return assignee;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setAssignee(String assignee) {
-        this.assignee = assignee;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getOwner() {
-        return owner;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setOwner(String owner) {
-        this.owner = owner;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getPriority() {
-        return priority;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setPriority(String priority) {
-        this.priority = priority;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getFormKey() {
-        return formKey;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setFormKey(String formKey) {
-        this.formKey = formKey;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getDueDate() {
-        return dueDate;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDueDate(String dueDate) {
-        this.dueDate = dueDate;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getBusinessCalendarName() {
-        return businessCalendarName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setBusinessCalendarName(String businessCalendarName) {
-        this.businessCalendarName = businessCalendarName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getCategory() {
-        return category;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setCategory(String category) {
-        this.category = category;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getExtensionId() {
-        return extensionId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setExtensionId(String extensionId) {
-        this.extensionId = extensionId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isExtended() {
-        return extensionId != null && !extensionId.isEmpty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<String> getCandidateUsers() {
-        return candidateUsers;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setCandidateUsers(List<String> candidateUsers) {
-        this.candidateUsers = candidateUsers;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<String> getCandidateGroups() {
-        return candidateGroups;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setCandidateGroups(List<String> candidateGroups) {
-        this.candidateGroups = candidateGroups;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<FormProperty> getFormProperties() {
-        return formProperties;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setFormProperties(List<FormProperty> formProperties) {
-        this.formProperties = formProperties;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<ActivitiListener> getTaskListeners() {
-        return taskListeners;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setTaskListeners(List<ActivitiListener> taskListeners) {
-        this.taskListeners = taskListeners;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addCustomUserIdentityLink(String userId, String type) {
-        Set<String> userIdentitySet = customUserIdentityLinks.get(type);
-
-        if (userIdentitySet == null) {
-            userIdentitySet = new HashSet<String>();
-            customUserIdentityLinks.put(type, userIdentitySet);
-        }
-
-        userIdentitySet.add(userId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addCustomGroupIdentityLink(String groupId, String type) {
-        Set<String> groupIdentitySet = customGroupIdentityLinks.get(type);
-
-        if (groupIdentitySet == null) {
-            groupIdentitySet = new HashSet<String>();
-            customGroupIdentityLinks.put(type, groupIdentitySet);
-        }
-
-        groupIdentitySet.add(groupId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Map<String, Set<String>> getCustomUserIdentityLinks() {
-        return customUserIdentityLinks;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setCustomUserIdentityLinks(Map<String, Set<String>> customUserIdentityLinks) {
-        this.customUserIdentityLinks = customUserIdentityLinks;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Map<String, Set<String>> getCustomGroupIdentityLinks() {
-        return customGroupIdentityLinks;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setCustomGroupIdentityLinks(Map<String, Set<String>> customGroupIdentityLinks) {
-        this.customGroupIdentityLinks = customGroupIdentityLinks;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<CustomProperty> getCustomProperties() {
-        return customProperties;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setCustomProperties(List<CustomProperty> customProperties) {
-        this.customProperties = customProperties;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getSkipExpression() {
-        return skipExpression;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setSkipExpression(String skipExpression) {
-        this.skipExpression = skipExpression;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public UserTask clone() {
-        UserTask clone = new UserTask();
-        clone.setValues(this);
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setValues(UserTask otherElement) {
-        super.setValues(otherElement);
-        setAssignee(otherElement.getAssignee());
-        setOwner(otherElement.getOwner());
-        setFormKey(otherElement.getFormKey());
-        setDueDate(otherElement.getDueDate());
-        setPriority(otherElement.getPriority());
-        setCategory(otherElement.getCategory());
-        setExtensionId(otherElement.getExtensionId());
-        setSkipExpression(otherElement.getSkipExpression());
-
-        setCandidateGroups(new ArrayList<String>(otherElement.getCandidateGroups()));
-        setCandidateUsers(new ArrayList<String>(otherElement.getCandidateUsers()));
-
-        setCustomGroupIdentityLinks(otherElement.customGroupIdentityLinks);
-        setCustomUserIdentityLinks(otherElement.customUserIdentityLinks);
-
-        formProperties = new ArrayList<FormProperty>();
-        if (otherElement.getFormProperties() != null && !otherElement.getFormProperties().isEmpty()) {
-            for (FormProperty property : otherElement.getFormProperties()) {
-                formProperties.add(property.clone());
-            }
-        }
-
-        taskListeners = new ArrayList<ActivitiListener>();
-        if (otherElement.getTaskListeners() != null && !otherElement.getTaskListeners().isEmpty()) {
-            for (ActivitiListener listener : otherElement.getTaskListeners()) {
-                taskListeners.add(listener.clone());
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void accept(ReferenceOverrider referenceOverrider) {
-        referenceOverrider.override(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

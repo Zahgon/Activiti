@@ -27,11 +27,8 @@ import org.activiti.engine.impl.persistence.entity.data.DeploymentDataManager;
 import org.activiti.engine.repository.Deployment;
 
 /**
-
  */
-public class MybatisDeploymentDataManager
-    extends AbstractDataManager<DeploymentEntity>
-    implements DeploymentDataManager {
+public class MybatisDeploymentDataManager extends AbstractDataManager<DeploymentEntity> implements DeploymentDataManager {
 
     public MybatisDeploymentDataManager(ProcessEngineConfigurationImpl processEngineConfiguration) {
         super(processEngineConfiguration);
@@ -39,67 +36,53 @@ public class MybatisDeploymentDataManager
 
     @Override
     public Class<? extends DeploymentEntity> getManagedEntityClass() {
-        return DeploymentEntityImpl.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public DeploymentEntity create() {
-        return new DeploymentEntityImpl();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public DeploymentEntity findLatestDeploymentByName(String deploymentName) {
-        List<?> list = getDbSqlSession().selectList("selectDeploymentsByName", deploymentName, 0, 1);
-        if (list != null && !list.isEmpty()) {
-            return (DeploymentEntity) list.getFirst();
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public DeploymentEntity findDeploymentByVersion(Integer version) {
-        return getDbSqlSession().getSqlSession().selectOne("selectDeploymentByVersion", version);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long findDeploymentCountByQueryCriteria(DeploymentQueryImpl deploymentQuery) {
-        return (Long) getDbSqlSession().selectOne("selectDeploymentCountByQueryCriteria", deploymentQuery);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("unchecked")
     public List<Deployment> findDeploymentsByQueryCriteria(DeploymentQueryImpl deploymentQuery, Page page) {
-        final String query = "selectDeploymentsByQueryCriteria";
-        return getDbSqlSession().selectList(query, deploymentQuery, page);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<String> getDeploymentResourceNames(String deploymentId) {
-        return getDbSqlSession().getSqlSession().selectList("selectResourceNamesByDeploymentId", deploymentId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("unchecked")
-    public List<Deployment> findDeploymentsByNativeQuery(
-        Map<String, Object> parameterMap,
-        int firstResult,
-        int maxResults
-    ) {
-        return getDbSqlSession().selectListWithRawParameter(
-            "selectDeploymentByNativeQuery",
-            parameterMap,
-            firstResult,
-            maxResults
-        );
+    public List<Deployment> findDeploymentsByNativeQuery(Map<String, Object> parameterMap, int firstResult, int maxResults) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long findDeploymentCountByNativeQuery(Map<String, Object> parameterMap) {
-        return (Long) getDbSqlSession().selectOne("selectDeploymentCountByNativeQuery", parameterMap);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Deployment selectLatestDeployment(String deploymentName) {
-        return (Deployment) getDbSqlSession().selectOne("selectLatestDeployment", deploymentName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

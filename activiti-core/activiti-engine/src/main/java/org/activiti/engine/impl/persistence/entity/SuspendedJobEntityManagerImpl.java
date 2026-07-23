@@ -27,127 +27,68 @@ import org.activiti.engine.runtime.Job;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-public class SuspendedJobEntityManagerImpl
-    extends AbstractEntityManager<SuspendedJobEntity>
-    implements SuspendedJobEntityManager {
+public class SuspendedJobEntityManagerImpl extends AbstractEntityManager<SuspendedJobEntity> implements SuspendedJobEntityManager {
 
     protected SuspendedJobDataManager jobDataManager;
 
-    public SuspendedJobEntityManagerImpl(
-        ProcessEngineConfigurationImpl processEngineConfiguration,
-        SuspendedJobDataManager jobDataManager
-    ) {
+    public SuspendedJobEntityManagerImpl(ProcessEngineConfigurationImpl processEngineConfiguration, SuspendedJobDataManager jobDataManager) {
         super(processEngineConfiguration);
         this.jobDataManager = jobDataManager;
     }
 
     @Override
     public List<SuspendedJobEntity> findJobsByExecutionId(String id) {
-        return jobDataManager.findJobsByExecutionId(id);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<SuspendedJobEntity> findJobsByProcessInstanceId(String id) {
-        return jobDataManager.findJobsByProcessInstanceId(id);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<Job> findJobsByQueryCriteria(SuspendedJobQueryImpl jobQuery, Page page) {
-        return jobDataManager.findJobsByQueryCriteria(jobQuery, page);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long findJobCountByQueryCriteria(SuspendedJobQueryImpl jobQuery) {
-        return jobDataManager.findJobCountByQueryCriteria(jobQuery);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void updateJobTenantIdForDeployment(String deploymentId, String newTenantId) {
-        jobDataManager.updateJobTenantIdForDeployment(deploymentId, newTenantId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void insert(SuspendedJobEntity jobEntity, boolean fireCreateEvent) {
-        // add link to execution
-        if (jobEntity.getExecutionId() != null) {
-            ExecutionEntity execution = getExecutionEntityManager().findById(jobEntity.getExecutionId());
-
-            // Inherit tenant if (if applicable)
-            if (execution.getTenantId() != null) {
-                jobEntity.setTenantId(execution.getTenantId());
-            }
-
-            if (isExecutionRelatedEntityCountEnabled(execution)) {
-                CountingExecutionEntity countingExecutionEntity = (CountingExecutionEntity) execution;
-                countingExecutionEntity.setSuspendedJobCount(countingExecutionEntity.getSuspendedJobCount() + 1);
-            }
-        }
-
-        super.insert(jobEntity, fireCreateEvent);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void insert(SuspendedJobEntity jobEntity) {
-        insert(jobEntity, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void delete(SuspendedJobEntity jobEntity) {
-        super.delete(jobEntity);
-
-        deleteExceptionByteArrayRef(jobEntity);
-
-        if (jobEntity.getExecutionId() != null && isExecutionRelatedEntityCountEnabledGlobally()) {
-            CountingExecutionEntity executionEntity = (CountingExecutionEntity) getExecutionEntityManager().findById(
-                jobEntity.getExecutionId()
-            );
-            if (isExecutionRelatedEntityCountEnabled(executionEntity)) {
-                executionEntity.setSuspendedJobCount(executionEntity.getSuspendedJobCount() - 1);
-            }
-        }
-
-        // Send event
-        if (getEventDispatcher().isEnabled()) {
-            getEventDispatcher().dispatchEvent(
-                ActivitiEventBuilder.createEntityEvent(ActivitiEventType.ENTITY_DELETED, this)
-            );
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Deletes a the byte array used to store the exception information.  Subclasses may override
-     * to provide custom implementations.
-     */
     protected void deleteExceptionByteArrayRef(SuspendedJobEntity jobEntity) {
-        ByteArrayRef exceptionByteArrayRef = jobEntity.getExceptionByteArrayRef();
-        if (exceptionByteArrayRef != null) {
-            exceptionByteArrayRef.delete();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected SuspendedJobEntity createSuspendedJob(AbstractJobEntity job) {
-        SuspendedJobEntity newSuspendedJobEntity = create();
-        newSuspendedJobEntity.setJobHandlerConfiguration(job.getJobHandlerConfiguration());
-        newSuspendedJobEntity.setJobHandlerType(job.getJobHandlerType());
-        newSuspendedJobEntity.setExclusive(job.isExclusive());
-        newSuspendedJobEntity.setRepeat(job.getRepeat());
-        newSuspendedJobEntity.setRetries(job.getRetries());
-        newSuspendedJobEntity.setEndDate(job.getEndDate());
-        newSuspendedJobEntity.setExecutionId(job.getExecutionId());
-        newSuspendedJobEntity.setProcessInstanceId(job.getProcessInstanceId());
-        newSuspendedJobEntity.setProcessDefinitionId(job.getProcessDefinitionId());
-
-        // Inherit tenant
-        newSuspendedJobEntity.setTenantId(job.getTenantId());
-        newSuspendedJobEntity.setJobType(job.getJobType());
-        return newSuspendedJobEntity;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected SuspendedJobDataManager getDataManager() {
-        return jobDataManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setJobDataManager(SuspendedJobDataManager jobDataManager) {
-        this.jobDataManager = jobDataManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

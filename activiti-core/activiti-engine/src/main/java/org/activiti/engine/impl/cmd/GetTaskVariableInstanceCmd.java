@@ -27,8 +27,11 @@ import org.activiti.engine.task.Task;
 public class GetTaskVariableInstanceCmd implements Command<VariableInstance>, Serializable {
 
     private static final long serialVersionUID = 1L;
+
     protected String taskId;
+
     protected String variableName;
+
     protected boolean isLocal;
 
     public GetTaskVariableInstanceCmd(String taskId, String variableName, boolean isLocal) {
@@ -39,31 +42,6 @@ public class GetTaskVariableInstanceCmd implements Command<VariableInstance>, Se
 
     @Override
     public VariableInstance execute(CommandContext commandContext) {
-        if (taskId == null) {
-            throw new ActivitiIllegalArgumentException("taskId is null");
-        }
-        if (variableName == null) {
-            throw new ActivitiIllegalArgumentException("variableName is null");
-        }
-
-        TaskEntity task = commandContext.getTaskEntityManager().findById(taskId);
-
-        if (task == null) {
-            throw new ActivitiObjectNotFoundException("task " + taskId + " doesn't exist", Task.class);
-        }
-
-        VariableInstance variableEntity;
-
-        if (isLocal) {
-            variableEntity = task.getVariableInstanceLocal(variableName, false);
-        } else {
-            variableEntity = task.getVariableInstance(variableName, false);
-        }
-
-        if (variableEntity != null) {
-            variableEntity.getValue();
-        }
-
-        return variableEntity;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

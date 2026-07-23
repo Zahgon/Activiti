@@ -34,66 +34,66 @@ public class ProjectManifest {
     private String version;
 
     public String getCreatedBy() {
-        return createdBy;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setCreatedBy(String createdBy) {
-        this.createdBy = createdBy;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getCreationDate() {
-        return creationDate;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setCreationDate(String creationDate) {
-        this.creationDate = creationDate;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getLastModifiedBy() {
-        return lastModifiedBy;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setLastModifiedBy(String lastModifiedBy) {
-        this.lastModifiedBy = lastModifiedBy;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getLastModifiedDate() {
-        return lastModifiedDate;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setLastModifiedDate(String lastModifiedDate) {
-        this.lastModifiedDate = lastModifiedDate;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getId() {
-        return id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setId(String id) {
-        this.id = id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setName(String name) {
-        this.name = name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getDescription() {
-        return description;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDescription(String description) {
-        this.description = description;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getVersion() {
-        return version;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setVersion(String version) {
-        this.version = version;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

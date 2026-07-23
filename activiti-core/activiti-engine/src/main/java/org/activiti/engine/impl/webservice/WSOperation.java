@@ -43,43 +43,25 @@ public class WSOperation implements OperationImplementation {
         this.service = service;
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public String getId() {
-        return this.id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public String getName() {
-        return this.name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
-    public MessageInstance sendFor(
-        MessageInstance message,
-        Operation operation,
-        ConcurrentMap<QName, URL> overridenEndpointAddresses
-    ) throws Exception {
-        Object[] arguments = this.getArguments(message);
-        Object[] results = this.safeSend(arguments, overridenEndpointAddresses);
-        return this.createResponseMessage(results, operation);
+    public MessageInstance sendFor(MessageInstance message, Operation operation, ConcurrentMap<QName, URL> overridenEndpointAddresses) throws Exception {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Object[] getArguments(MessageInstance message) {
         return message.getStructureInstance().toArray();
     }
 
-    private Object[] safeSend(Object[] arguments, ConcurrentMap<QName, URL> overridenEndpointAddresses)
-        throws Exception {
+    private Object[] safeSend(Object[] arguments, ConcurrentMap<QName, URL> overridenEndpointAddresses) throws Exception {
         Object[] results = null;
-
         results = this.service.getClient().send(this.name, arguments, overridenEndpointAddresses);
-
         if (results == null) {
             results = new Object[] {};
         }
@@ -97,6 +79,6 @@ public class WSOperation implements OperationImplementation {
     }
 
     public WSService getService() {
-        return this.service;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

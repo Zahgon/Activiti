@@ -26,43 +26,36 @@ public class TaskTemplateDefinition {
     private boolean isEmailNotificationEnabled = true;
 
     public TemplateDefinition getAssignee() {
-        return assignee;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isEmailNotificationEnabled() {
-        return isEmailNotificationEnabled;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setAssignee(TemplateDefinition assignee) {
-        this.assignee = assignee;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public TemplateDefinition getCandidate() {
-        return candidate;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setCandidate(TemplateDefinition candidate) {
-        this.candidate = candidate;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setEmailNotificationEnabled(boolean emailNotificationEnabled) {
-        this.isEmailNotificationEnabled = emailNotificationEnabled;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
-        TaskTemplateDefinition that = (TaskTemplateDefinition) o;
-        return (
-            Objects.equals(assignee, that.assignee) &&
-            Objects.equals(candidate, that.candidate) &&
-            isEmailNotificationEnabled == that.isEmailNotificationEnabled
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(assignee, candidate, isEmailNotificationEnabled);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

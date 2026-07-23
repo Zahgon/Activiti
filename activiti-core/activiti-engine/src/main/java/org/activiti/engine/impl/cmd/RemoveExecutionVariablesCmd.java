@@ -20,14 +20,13 @@ import org.activiti.engine.impl.interceptor.CommandContext;
 import org.activiti.engine.impl.persistence.entity.ExecutionEntity;
 
 /**
-
-
  */
 public class RemoveExecutionVariablesCmd extends NeedsActiveExecutionCmd<Void> {
 
     private static final long serialVersionUID = 1L;
 
     private Collection<String> variableNames;
+
     private boolean isLocal;
 
     public RemoveExecutionVariablesCmd(String executionId, Collection<String> variableNames, boolean isLocal) {
@@ -37,17 +36,11 @@ public class RemoveExecutionVariablesCmd extends NeedsActiveExecutionCmd<Void> {
     }
 
     protected Void execute(CommandContext commandContext, ExecutionEntity execution) {
-        if (isLocal) {
-            execution.removeVariablesLocal(variableNames);
-        } else {
-            execution.removeVariables(variableNames);
-        }
-
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected String getSuspendedExceptionMessage() {
-        return "Cannot remove variables because execution '" + executionId + "' is suspended";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

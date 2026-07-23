@@ -23,194 +23,133 @@ import org.activiti.engine.impl.context.Context;
 import org.activiti.engine.impl.db.BulkDeleteable;
 
 /**
-
  */
-public class IdentityLinkEntityImpl
-    extends AbstractEntityNoRevision
-    implements IdentityLinkEntity, Serializable, BulkDeleteable {
+public class IdentityLinkEntityImpl extends AbstractEntityNoRevision implements IdentityLinkEntity, Serializable, BulkDeleteable {
 
     private static final long serialVersionUID = 1L;
 
     protected String type;
+
     protected String userId;
+
     protected String groupId;
+
     protected String taskId;
+
     protected String processInstanceId;
+
     protected String processDefId;
+
     protected TaskEntity task;
+
     protected ExecutionEntity processInstance;
+
     protected ProcessDefinitionEntity processDef;
+
     protected byte[] details;
 
-    public IdentityLinkEntityImpl() {}
+    public IdentityLinkEntityImpl() {
+    }
 
     public Object getPersistentState() {
-        Map<String, Object> persistentState = new HashMap<String, Object>();
-        persistentState.put("id", this.id);
-        persistentState.put("type", this.type);
-
-        if (this.userId != null) {
-            persistentState.put("userId", this.userId);
-        }
-
-        if (this.groupId != null) {
-            persistentState.put("groupId", this.groupId);
-        }
-
-        if (this.taskId != null) {
-            persistentState.put("taskId", this.taskId);
-        }
-
-        if (this.processInstanceId != null) {
-            persistentState.put("processInstanceId", this.processInstanceId);
-        }
-
-        if (this.processDefId != null) {
-            persistentState.put("processDefId", this.processDefId);
-        }
-
-        if (this.details != null) {
-            persistentState.put("details", this.details);
-        }
-
-        return persistentState;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isUser() {
-        return userId != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isGroup() {
-        return groupId != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getType() {
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setType(String type) {
-        this.type = type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getUserId() {
-        return userId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setUserId(String userId) {
-        if (this.groupId != null && userId != null) {
-            throw new ActivitiException("Cannot assign a userId to a task assignment that already has a groupId");
-        }
-        this.userId = userId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getGroupId() {
-        return groupId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setGroupId(String groupId) {
-        if (this.userId != null && groupId != null) {
-            throw new ActivitiException("Cannot assign a groupId to a task assignment that already has a userId");
-        }
-        this.groupId = groupId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getTaskId() {
-        return taskId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setTaskId(String taskId) {
-        this.taskId = taskId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getProcessInstanceId() {
-        return processInstanceId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setProcessInstanceId(String processInstanceId) {
-        this.processInstanceId = processInstanceId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getProcessDefId() {
-        return processDefId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setProcessDefId(String processDefId) {
-        this.processDefId = processDefId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public TaskEntity getTask() {
-        if ((task == null) && (taskId != null)) {
-            this.task = Context.getCommandContext().getTaskEntityManager().findById(taskId);
-        }
-        return task;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setTask(TaskEntity task) {
-        this.task = task;
-        this.taskId = task.getId();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ExecutionEntity getProcessInstance() {
-        if ((processInstance == null) && (processInstanceId != null)) {
-            this.processInstance = Context.getCommandContext().getExecutionEntityManager().findById(processInstanceId);
-        }
-        return processInstance;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setProcessInstance(ExecutionEntity processInstance) {
-        this.processInstance = processInstance;
-        this.processInstanceId = processInstance.getId();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessDefinitionEntity getProcessDef() {
-        if ((processDef == null) && (processDefId != null)) {
-            this.processDef = Context.getCommandContext().getProcessDefinitionEntityManager().findById(processDefId);
-        }
-        return processDef;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setProcessDef(ProcessDefinitionEntity processDef) {
-        this.processDef = processDef;
-        this.processDefId = processDef.getId();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getProcessDefinitionId() {
-        return this.processDefId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDetails(byte[] details) {
-        this.details = details;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public byte[] getDetails() {
-        return this.details;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        StringBuilder sb = new StringBuilder();
-        sb.append("IdentityLinkEntity[id=").append(id);
-        sb.append(", type=").append(type);
-        if (userId != null) {
-            sb.append(", userId=").append(userId);
-        }
-        if (groupId != null) {
-            sb.append(", groupId=").append(groupId);
-        }
-        if (taskId != null) {
-            sb.append(", taskId=").append(taskId);
-        }
-        if (processInstanceId != null) {
-            sb.append(", processInstanceId=").append(processInstanceId);
-        }
-        if (processDefId != null) {
-            sb.append(", processDefId=").append(processDefId);
-        }
-        if (details != null) {
-            sb.append(", details=").append(new String(details));
-        }
-        sb.append("]");
-        return sb.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -20,31 +20,25 @@ import org.activiti.engine.impl.asyncexecutor.ResetExpiredJobsRunnable;
 import org.activiti.engine.impl.cfg.multitenant.TenantInfoHolder;
 
 /**
-
  */
 public class TenantAwareResetExpiredJobsRunnable extends ResetExpiredJobsRunnable {
 
     protected TenantInfoHolder tenantInfoHolder;
+
     protected String tenantId;
 
-    public TenantAwareResetExpiredJobsRunnable(
-        final AsyncExecutor asyncExecutor,
-        TenantInfoHolder tenantInfoHolder,
-        String tenantId
-    ) {
+    public TenantAwareResetExpiredJobsRunnable(final AsyncExecutor asyncExecutor, TenantInfoHolder tenantInfoHolder, String tenantId) {
         super(asyncExecutor);
         this.tenantInfoHolder = tenantInfoHolder;
         this.tenantId = tenantId;
     }
 
     protected ExecutorPerTenantAsyncExecutor getTenantAwareAsyncExecutor() {
-        return (ExecutorPerTenantAsyncExecutor) asyncExecutor;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public synchronized void run() {
-        tenantInfoHolder.setCurrentTenantId(tenantId);
-        super.run();
-        tenantInfoHolder.clearCurrentTenantId();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

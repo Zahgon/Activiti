@@ -22,15 +22,19 @@ import org.activiti.engine.impl.interceptor.Command;
 import org.activiti.engine.impl.interceptor.CommandContext;
 
 /**
-
  */
 public class DeleteTaskCmd implements Command<Void>, Serializable {
 
     private static final long serialVersionUID = 1L;
+
     protected String taskId;
+
     protected Collection<String> taskIds;
+
     protected boolean cascade;
+
     protected String deleteReason;
+
     protected boolean cancel;
 
     public DeleteTaskCmd(String taskId, String deleteReason, boolean cascade) {
@@ -56,20 +60,10 @@ public class DeleteTaskCmd implements Command<Void>, Serializable {
     }
 
     public Void execute(CommandContext commandContext) {
-        if (taskId != null) {
-            deleteTask(commandContext, taskId);
-        } else if (taskIds != null) {
-            for (String taskId : taskIds) {
-                deleteTask(commandContext, taskId);
-            }
-        } else {
-            throw new ActivitiIllegalArgumentException("taskId and taskIds are null");
-        }
-
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void deleteTask(CommandContext commandContext, String taskId) {
-        commandContext.getTaskEntityManager().deleteTask(taskId, deleteReason, cascade, cancel);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

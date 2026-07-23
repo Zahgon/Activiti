@@ -31,77 +31,61 @@ public final class AstText extends AstNode {
     }
 
     public boolean isLiteralText() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isLeftValue() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isMethodInvocation() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Class<?> getType(Bindings bindings, ELContext context) {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isReadOnly(Bindings bindings, ELContext context) {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setValue(Bindings bindings, ELContext context, Object value) {
-        throw new ELException(LocalMessages.get("error.value.set.rvalue", getStructuralId(bindings)));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ValueReference getValueReference(Bindings bindings, ELContext context) {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Object eval(Bindings bindings, ELContext context) {
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public MethodInfo getMethodInfo(Bindings bindings, ELContext context, Class<?> returnType, Class<?>[] paramTypes) {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public Object invoke(
-        Bindings bindings,
-        ELContext context,
-        Class<?> returnType,
-        Class<?>[] paramTypes,
-        Object[] paramValues
-    ) {
-        return returnType == null ? value : bindings.convert(value, returnType);
+    public Object invoke(Bindings bindings, ELContext context, Class<?> returnType, Class<?>[] paramTypes, Object[] paramValues) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "\"" + value + "\"";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void appendStructure(StringBuilder b, Bindings bindings) {
-        int end = value.length() - 1;
-        for (int i = 0; i < end; i++) {
-            char c = value.charAt(i);
-            if ((c == '#' || c == '$') && value.charAt(i + 1) == '{') {
-                b.append('\\');
-            }
-            b.append(c);
-        }
-        if (end >= 0) {
-            b.append(value.charAt(end));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getCardinality() {
-        return 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public AstNode getChild(int i) {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

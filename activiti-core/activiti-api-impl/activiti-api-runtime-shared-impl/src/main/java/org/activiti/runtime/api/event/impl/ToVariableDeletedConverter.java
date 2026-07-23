@@ -31,10 +31,6 @@ public class ToVariableDeletedConverter implements EventConverter<VariableDelete
 
     @Override
     public Optional<VariableDeletedEvent> from(ActivitiVariableEvent internalEvent) {
-        boolean isEphemeral = ephemeralVariableResolver.isEphemeralVariable(internalEvent);
-
-        VariableInstanceImpl<Object> variableInstance = createVariableInstance(internalEvent, isEphemeral);
-
-        return Optional.of(new VariableDeletedEventImpl(variableInstance, isEphemeral));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

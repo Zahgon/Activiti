@@ -27,8 +27,6 @@ import org.activiti.engine.task.Comment;
 import org.activiti.engine.task.Event;
 
 /**
-
-
  */
 @Internal
 @Deprecated
@@ -36,163 +34,90 @@ public class CommentEntityManagerImpl extends AbstractEntityManager<CommentEntit
 
     protected CommentDataManager commentDataManager;
 
-    public CommentEntityManagerImpl(
-        ProcessEngineConfigurationImpl processEngineConfiguration,
-        CommentDataManager commentDataManager
-    ) {
+    public CommentEntityManagerImpl(ProcessEngineConfigurationImpl processEngineConfiguration, CommentDataManager commentDataManager) {
         super(processEngineConfiguration);
         this.commentDataManager = commentDataManager;
     }
 
     @Override
     protected DataManager<CommentEntity> getDataManager() {
-        return commentDataManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void insert(CommentEntity commentEntity) {
-        checkHistoryEnabled();
-
-        insert(commentEntity, false);
-
-        Comment comment = (Comment) commentEntity;
-        if (getEventDispatcher().isEnabled()) {
-            // Forced to fetch the process-instance to associate the right
-            // process definition
-            String processDefinitionId = null;
-            String processInstanceId = comment.getProcessInstanceId();
-            if (comment.getProcessInstanceId() != null) {
-                ExecutionEntity process = getExecutionEntityManager().findById(comment.getProcessInstanceId());
-                if (process != null) {
-                    processDefinitionId = process.getProcessDefinitionId();
-                }
-            }
-            getEventDispatcher().dispatchEvent(
-                ActivitiEventBuilder.createEntityEvent(
-                    ActivitiEventType.ENTITY_CREATED,
-                    commentEntity,
-                    processInstanceId,
-                    processInstanceId,
-                    processDefinitionId
-                )
-            );
-            getEventDispatcher().dispatchEvent(
-                ActivitiEventBuilder.createEntityEvent(
-                    ActivitiEventType.ENTITY_INITIALIZED,
-                    commentEntity,
-                    processInstanceId,
-                    processInstanceId,
-                    processDefinitionId
-                )
-            );
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<Comment> findCommentsByTaskId(String taskId) {
-        checkHistoryEnabled();
-        return commentDataManager.findCommentsByTaskId(taskId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<Comment> findCommentsByTaskIdAndType(String taskId, String type) {
-        checkHistoryEnabled();
-        return commentDataManager.findCommentsByTaskIdAndType(taskId, type);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<Comment> findCommentsByType(String type) {
-        checkHistoryEnabled();
-        return commentDataManager.findCommentsByType(type);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<Event> findEventsByTaskId(String taskId) {
-        checkHistoryEnabled();
-        return commentDataManager.findEventsByTaskId(taskId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<Event> findEventsByProcessInstanceId(String processInstanceId) {
-        checkHistoryEnabled();
-        return commentDataManager.findEventsByProcessInstanceId(processInstanceId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void deleteCommentsByTaskId(String taskId) {
-        checkHistoryEnabled();
-        commentDataManager.deleteCommentsByTaskId(taskId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void deleteCommentsByProcessInstanceId(String processInstanceId) {
-        checkHistoryEnabled();
-        commentDataManager.deleteCommentsByProcessInstanceId(processInstanceId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<Comment> findCommentsByProcessInstanceId(String processInstanceId) {
-        checkHistoryEnabled();
-        return commentDataManager.findCommentsByProcessInstanceId(processInstanceId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<Comment> findCommentsByProcessInstanceId(String processInstanceId, String type) {
-        checkHistoryEnabled();
-        return commentDataManager.findCommentsByProcessInstanceId(processInstanceId, type);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Comment findComment(String commentId) {
-        return commentDataManager.findComment(commentId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Event findEvent(String commentId) {
-        return commentDataManager.findEvent(commentId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void delete(CommentEntity commentEntity) {
-        checkHistoryEnabled();
-
-        delete(commentEntity, false);
-
-        Comment comment = (Comment) commentEntity;
-        if (getEventDispatcher().isEnabled()) {
-            // Forced to fetch the process-instance to associate the right
-            // process definition
-            String processDefinitionId = null;
-            String processInstanceId = comment.getProcessInstanceId();
-            if (comment.getProcessInstanceId() != null) {
-                ExecutionEntity process = getExecutionEntityManager().findById(comment.getProcessInstanceId());
-                if (process != null) {
-                    processDefinitionId = process.getProcessDefinitionId();
-                }
-            }
-            getEventDispatcher().dispatchEvent(
-                ActivitiEventBuilder.createEntityEvent(
-                    ActivitiEventType.ENTITY_DELETED,
-                    commentEntity,
-                    processInstanceId,
-                    processInstanceId,
-                    processDefinitionId
-                )
-            );
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void checkHistoryEnabled() {
-        if (!getHistoryManager().isHistoryEnabled()) {
-            throw new ActivitiException("In order to use comments, history should be enabled");
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CommentDataManager getCommentDataManager() {
-        return commentDataManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setCommentDataManager(CommentDataManager commentDataManager) {
-        this.commentDataManager = commentDataManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

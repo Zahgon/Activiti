@@ -20,45 +20,39 @@ import java.util.Map;
 
 /**
  * TimerJob entity, necessary for persistence.
- *
-
  */
 public class TimerJobEntityImpl extends AbstractJobEntityImpl implements TimerJobEntity {
 
     private static final long serialVersionUID = 1L;
 
     protected String lockOwner;
+
     protected Date lockExpirationTime;
 
     @SuppressWarnings("unchecked")
     public Object getPersistentState() {
-        Map<String, Object> persistentState = (Map<String, Object>) super.getPersistentState();
-        persistentState.put("lockOwner", lockOwner);
-        persistentState.put("lockExpirationTime", lockExpirationTime);
-
-        return persistentState;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // getters and setters ////////////////////////////////////////////////////////
-
     public String getLockOwner() {
-        return lockOwner;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setLockOwner(String claimedBy) {
-        this.lockOwner = claimedBy;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Date getLockExpirationTime() {
-        return lockExpirationTime;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setLockExpirationTime(Date claimedUntil) {
-        this.lockExpirationTime = claimedUntil;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "TimerJobEntity [id=" + id + "]";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

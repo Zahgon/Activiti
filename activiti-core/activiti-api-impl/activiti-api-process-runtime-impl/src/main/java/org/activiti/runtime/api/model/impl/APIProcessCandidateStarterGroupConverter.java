@@ -19,12 +19,10 @@ import org.activiti.api.process.model.ProcessCandidateStarterGroup;
 import org.activiti.api.runtime.model.impl.ProcessCandidateStarterGroupImpl;
 import org.activiti.engine.task.IdentityLink;
 
-public class APIProcessCandidateStarterGroupConverter
-    extends ListConverter<IdentityLink, ProcessCandidateStarterGroup>
-    implements ModelConverter<IdentityLink, ProcessCandidateStarterGroup> {
+public class APIProcessCandidateStarterGroupConverter extends ListConverter<IdentityLink, ProcessCandidateStarterGroup> implements ModelConverter<IdentityLink, ProcessCandidateStarterGroup> {
 
     @Override
     public ProcessCandidateStarterGroup from(IdentityLink identityLink) {
-        return new ProcessCandidateStarterGroupImpl(identityLink.getProcessDefinitionId(), identityLink.getGroupId());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

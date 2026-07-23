@@ -19,7 +19,6 @@ import static org.activiti.api.runtime.model.impl.ProcessVariablesMapTypeRegistr
 import static org.activiti.api.runtime.model.impl.ProcessVariablesMapTypeRegistry.forClass;
 import static org.activiti.api.runtime.model.impl.ProcessVariablesMapTypeRegistry.getContainerType;
 import static org.activiti.api.runtime.model.impl.ProcessVariablesMapTypeRegistry.isScalarType;
-
 import com.fasterxml.jackson.core.JsonGenerator;
 import com.fasterxml.jackson.databind.SerializerProvider;
 import com.fasterxml.jackson.databind.ser.std.StdSerializer;
@@ -31,6 +30,7 @@ import org.springframework.core.convert.ConversionService;
 public class ProcessVariablesMapSerializer extends StdSerializer<ProcessVariablesMap<String, Object>> {
 
     private static final long serialVersionUID = 1L;
+
     private final ConversionService conversionService;
 
     public ProcessVariablesMapSerializer(ConversionService conversionService) {
@@ -39,49 +39,31 @@ public class ProcessVariablesMapSerializer extends StdSerializer<ProcessVariable
     }
 
     @Override
-    public void serialize(
-        ProcessVariablesMap<String, Object> processVariablesMap,
-        JsonGenerator gen,
-        SerializerProvider serializers
-    ) throws IOException {
-        HashMap<String, ProcessVariableValue> map = new HashMap<>();
-        for (Map.Entry<String, Object> entry : processVariablesMap.entrySet()) {
-            String name = entry.getKey();
-            Object value = entry.getValue();
-            map.put(name, buildProcessVariableValue(value));
-        }
-
-        gen.writeObject(map);
+    public void serialize(ProcessVariablesMap<String, Object> processVariablesMap, JsonGenerator gen, SerializerProvider serializers) throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private ProcessVariableValue buildProcessVariableValue(Object value) {
         ProcessVariableValue variableValue = null;
-
         if (value != null) {
             Class<?> entryValueClass = value.getClass();
             String entryType = resolveEntryType(entryValueClass, value);
-
             if (OBJECT_TYPE_KEY.equals(entryType)) {
                 value = new ObjectValue(value);
             }
-
             String entryValue = conversionService.convert(value, String.class);
-
             variableValue = new ProcessVariableValue(entryType, entryValue);
         }
-
         return variableValue;
     }
 
     private String resolveEntryType(Class<?> clazz, Object value) {
         Class<?> entryType;
-
         if (isScalarType(clazz)) {
             entryType = clazz;
         } else {
             entryType = getContainerType(clazz, value).orElse(ObjectValue.class);
         }
-
         return forClass(entryType);
     }
 }

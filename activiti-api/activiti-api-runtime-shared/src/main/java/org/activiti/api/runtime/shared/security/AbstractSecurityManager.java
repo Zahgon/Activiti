@@ -22,16 +22,14 @@ public abstract class AbstractSecurityManager implements SecurityManager {
     private static final String INVALID_AUTHENTICATED_PRINCIPAL = "Invalid authenticated principal";
 
     private final SecurityContextPrincipalProvider securityContextPrincipalProvider;
+
     private final PrincipalIdentityProvider principalIdentityProvider;
+
     private final PrincipalGroupsProvider principalGroupsProvider;
+
     private final PrincipalRolesProvider principalRolesProvider;
 
-    public AbstractSecurityManager(
-        SecurityContextPrincipalProvider securityContextPrincipalProvider,
-        PrincipalIdentityProvider principalIdentityProvider,
-        PrincipalGroupsProvider principalGroupsProvider,
-        PrincipalRolesProvider principalRolesProvider
-    ) {
+    public AbstractSecurityManager(SecurityContextPrincipalProvider securityContextPrincipalProvider, PrincipalIdentityProvider principalIdentityProvider, PrincipalGroupsProvider principalGroupsProvider, PrincipalRolesProvider principalRolesProvider) {
         this.securityContextPrincipalProvider = securityContextPrincipalProvider;
         this.principalIdentityProvider = principalIdentityProvider;
         this.principalGroupsProvider = principalGroupsProvider;
@@ -40,29 +38,20 @@ public abstract class AbstractSecurityManager implements SecurityManager {
 
     @Override
     public String getAuthenticatedUserId() {
-        return securityContextPrincipalProvider
-            .getCurrentPrincipal()
-            .map(principalIdentityProvider::getUserId)
-            .orElseThrow(this::securityException);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<String> getAuthenticatedUserGroups() {
-        return securityContextPrincipalProvider
-            .getCurrentPrincipal()
-            .map(principalGroupsProvider::getGroups)
-            .orElseThrow(this::securityException);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<String> getAuthenticatedUserRoles() {
-        return securityContextPrincipalProvider
-            .getCurrentPrincipal()
-            .map(principalRolesProvider::getRoles)
-            .orElseThrow(this::securityException);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected SecurityException securityException() {
-        return new SecurityException(INVALID_AUTHENTICATED_PRINCIPAL);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

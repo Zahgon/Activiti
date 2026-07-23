@@ -23,40 +23,30 @@ import org.activiti.bpmn.model.ExclusiveGateway;
 import org.activiti.bpmn.model.FlowElement;
 
 /**
-
  */
 public class ExclusiveGatewayJsonConverter extends BaseBpmnJsonConverter {
 
-    public static void fillTypes(
-        Map<String, Class<? extends BaseBpmnJsonConverter>> convertersToBpmnMap,
-        Map<Class<? extends BaseElement>, Class<? extends BaseBpmnJsonConverter>> convertersToJsonMap
-    ) {
-        fillJsonTypes(convertersToBpmnMap);
-        fillBpmnTypes(convertersToJsonMap);
+    public static void fillTypes(Map<String, Class<? extends BaseBpmnJsonConverter>> convertersToBpmnMap, Map<Class<? extends BaseElement>, Class<? extends BaseBpmnJsonConverter>> convertersToJsonMap) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static void fillJsonTypes(Map<String, Class<? extends BaseBpmnJsonConverter>> convertersToBpmnMap) {
-        convertersToBpmnMap.put(STENCIL_GATEWAY_EXCLUSIVE, ExclusiveGatewayJsonConverter.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public static void fillBpmnTypes(
-        Map<Class<? extends BaseElement>, Class<? extends BaseBpmnJsonConverter>> convertersToJsonMap
-    ) {
-        convertersToJsonMap.put(ExclusiveGateway.class, ExclusiveGatewayJsonConverter.class);
+    public static void fillBpmnTypes(Map<Class<? extends BaseElement>, Class<? extends BaseBpmnJsonConverter>> convertersToJsonMap) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected String getStencilId(BaseElement baseElement) {
-        return STENCIL_GATEWAY_EXCLUSIVE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    protected void convertElementToJson(ObjectNode propertiesNode, BaseElement baseElement) {}
+    protected void convertElementToJson(ObjectNode propertiesNode, BaseElement baseElement) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-    protected FlowElement convertJsonToElement(
-        JsonNode elementNode,
-        JsonNode modelNode,
-        Map<String, JsonNode> shapeMap
-    ) {
-        ExclusiveGateway gateway = new ExclusiveGateway();
-        return gateway;
+    protected FlowElement convertJsonToElement(JsonNode elementNode, JsonNode modelNode, Map<String, JsonNode> shapeMap) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

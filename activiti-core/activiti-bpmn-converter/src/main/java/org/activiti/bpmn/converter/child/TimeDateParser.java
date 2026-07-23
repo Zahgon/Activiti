@@ -23,15 +23,10 @@ import org.activiti.bpmn.model.TimerEventDefinition;
 public class TimeDateParser extends BaseChildElementParser {
 
     public String getElementName() {
-        return ATTRIBUTE_TIMER_DATE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void parseChildElement(XMLStreamReader xtr, BaseElement parentElement, BpmnModel model) throws Exception {
-        if (!(parentElement instanceof TimerEventDefinition)) {
-            return;
-        }
-
-        TimerEventDefinition eventDefinition = (TimerEventDefinition) parentElement;
-        eventDefinition.setTimeDate(xtr.getElementText());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

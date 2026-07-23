@@ -20,24 +20,18 @@ public class DataObject extends FlowElement {
     protected ItemDefinition itemSubjectRef;
 
     public ItemDefinition getItemSubjectRef() {
-        return itemSubjectRef;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setItemSubjectRef(ItemDefinition itemSubjectRef) {
-        this.itemSubjectRef = itemSubjectRef;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public DataObject clone() {
-        DataObject clone = new DataObject();
-        clone.setValues(this);
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setValues(DataObject otherElement) {
-        super.setValues(otherElement);
-
-        setId(otherElement.getId());
-        setName(otherElement.getName());
-        setItemSubjectRef(otherElement.getItemSubjectRef());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

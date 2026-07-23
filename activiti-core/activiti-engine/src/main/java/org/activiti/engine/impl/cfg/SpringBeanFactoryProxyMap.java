@@ -22,7 +22,6 @@ import org.activiti.engine.ActivitiException;
 import org.springframework.beans.factory.BeanFactory;
 
 /**
-
  */
 public class SpringBeanFactoryProxyMap implements Map<Object, Object> {
 
@@ -33,59 +32,50 @@ public class SpringBeanFactoryProxyMap implements Map<Object, Object> {
     }
 
     public Object get(Object key) {
-        if ((key == null) || (!String.class.isAssignableFrom(key.getClass()))) {
-            return null;
-        }
-        return beanFactory.getBean((String) key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean containsKey(Object key) {
-        if ((key == null) || (!String.class.isAssignableFrom(key.getClass()))) {
-            return false;
-        }
-        return beanFactory.containsBean((String) key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Set<Object> keySet() {
-        throw new ActivitiException("unsupported operation on configuration beans");
-        // List<String> beanNames =
-        // asList(beanFactory.getBeanDefinitionNames());
-        // return new HashSet<Object>(beanNames);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void clear() {
-        throw new ActivitiException("can't clear configuration beans");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean containsValue(Object value) {
-        throw new ActivitiException("can't search values in configuration beans");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Set<Map.Entry<Object, Object>> entrySet() {
-        throw new ActivitiException("unsupported operation on configuration beans");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isEmpty() {
-        throw new ActivitiException("unsupported operation on configuration beans");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Object put(Object key, Object value) {
-        throw new ActivitiException("unsupported operation on configuration beans");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void putAll(Map<? extends Object, ? extends Object> m) {
-        throw new ActivitiException("unsupported operation on configuration beans");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Object remove(Object key) {
-        throw new ActivitiException("unsupported operation on configuration beans");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int size() {
-        throw new ActivitiException("unsupported operation on configuration beans");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Collection<Object> values() {
-        throw new ActivitiException("unsupported operation on configuration beans");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

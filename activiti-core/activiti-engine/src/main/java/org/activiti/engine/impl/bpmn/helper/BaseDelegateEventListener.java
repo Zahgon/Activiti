@@ -21,30 +21,16 @@ import org.activiti.engine.delegate.event.ActivitiEventListener;
 
 /**
  * Base implementation of a {@link ActivitiEventListener}, used when creating event-listeners that are part of a BPMN definition.
- *
-
  */
 public abstract class BaseDelegateEventListener implements ActivitiEventListener {
 
     protected Class<?> entityClass;
 
     public void setEntityClass(Class<?> entityClass) {
-        this.entityClass = entityClass;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected boolean isValidEvent(ActivitiEvent event) {
-        boolean valid = false;
-        if (entityClass != null) {
-            if (event instanceof ActivitiEntityEvent) {
-                Object entity = ((ActivitiEntityEvent) event).getEntity();
-                if (entity != null) {
-                    valid = entityClass.isAssignableFrom(entity.getClass());
-                }
-            }
-        } else {
-            // If no class is specified, all events are valid
-            valid = true;
-        }
-        return valid;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -23,16 +23,14 @@ public class SuspendProcessPayloadBuilder {
     private String processInstanceId;
 
     public SuspendProcessPayloadBuilder withProcessInstanceId(String processDefinitionId) {
-        this.processInstanceId = processDefinitionId;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public SuspendProcessPayloadBuilder withProcessInstance(ProcessInstance processInstance) {
-        this.processInstanceId = processInstance.getId();
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public SuspendProcessPayload build() {
-        return new SuspendProcessPayload(processInstanceId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

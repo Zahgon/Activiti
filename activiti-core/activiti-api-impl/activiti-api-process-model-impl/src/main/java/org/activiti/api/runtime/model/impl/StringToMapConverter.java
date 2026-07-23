@@ -31,14 +31,6 @@ public class StringToMapConverter implements Converter<String, Map<String, Objec
 
     @Override
     public Map<String, Object> convert(String source) {
-        JavaType javaType = objectMapper
-            .getTypeFactory()
-            .constructParametricType(Map.class, String.class, Object.class);
-
-        try {
-            return objectMapper.readValue(source, javaType);
-        } catch (Exception cause) {
-            throw new RuntimeException(cause);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

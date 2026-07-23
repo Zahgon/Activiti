@@ -27,13 +27,13 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
-
  */
 public class AsyncJobAddedNotification implements CommandContextCloseListener {
 
     private static Logger log = LoggerFactory.getLogger(AsyncJobAddedNotification.class);
 
     protected JobEntity job;
+
     protected AsyncExecutor asyncExecutor;
 
     public AsyncJobAddedNotification(JobEntity job, AsyncExecutor asyncExecutor) {
@@ -43,28 +43,21 @@ public class AsyncJobAddedNotification implements CommandContextCloseListener {
 
     @Override
     public void closed(CommandContext commandContext) {
-        CommandExecutor commandExecutor = commandContext.getProcessEngineConfiguration().getCommandExecutor();
-        CommandConfig commandConfig = new CommandConfig(false, TransactionPropagation.REQUIRES_NEW);
-        commandExecutor.execute(
-            commandConfig,
-            new Command<Void>() {
-                public Void execute(CommandContext commandContext) {
-                    if (log.isTraceEnabled()) {
-                        log.trace("notifying job executor of new job");
-                    }
-                    asyncExecutor.executeAsyncJob(job);
-                    return null;
-                }
-            }
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public void closing(CommandContext commandContext) {}
+    public void closing(CommandContext commandContext) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     @Override
-    public void afterSessionsFlush(CommandContext commandContext) {}
+    public void afterSessionsFlush(CommandContext commandContext) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     @Override
-    public void closeFailure(CommandContext commandContext) {}
+    public void closeFailure(CommandContext commandContext) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

@@ -16,7 +16,6 @@
 package org.activiti.engine.impl.db;
 
 import static java.util.Collections.singletonList;
-
 import java.util.List;
 
 /**
@@ -25,12 +24,11 @@ import java.util.List;
  * The idea is that instances of this class are put in a sequential order, and that the current version is determined from the ACT_GE_PROPERTY table.
  *
  * Since sometimes in the past, a version is ambiguous (eg. 5.12 => 5.12, 5.12.1, 5.12T) this class act as a wrapper with a smarter matches() method.
- *
-
  */
 public class ActivitiVersion {
 
     protected String mainVersion;
+
     protected List<String> alternativeVersionStrings;
 
     public ActivitiVersion(String mainVersion) {
@@ -44,33 +42,14 @@ public class ActivitiVersion {
     }
 
     public String getMainVersion() {
-        return mainVersion;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean matches(String version) {
-        if (version.equals(mainVersion)) {
-            return true;
-        } else if (!alternativeVersionStrings.isEmpty()) {
-            return alternativeVersionStrings.contains(version);
-        } else {
-            return false;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean equals(Object obj) {
-        if (!(obj instanceof ActivitiVersion)) {
-            return false;
-        }
-        ActivitiVersion other = (ActivitiVersion) obj;
-        boolean mainVersionEqual = mainVersion.equals(other.mainVersion);
-        if (!mainVersionEqual) {
-            return false;
-        } else {
-            if (alternativeVersionStrings != null) {
-                return alternativeVersionStrings.equals(other.alternativeVersionStrings);
-            } else {
-                return other.alternativeVersionStrings == null;
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

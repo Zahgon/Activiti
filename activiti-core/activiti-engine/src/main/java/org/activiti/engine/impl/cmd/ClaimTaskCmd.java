@@ -20,7 +20,6 @@ import org.activiti.engine.impl.interceptor.CommandContext;
 import org.activiti.engine.impl.persistence.entity.TaskEntity;
 
 /**
-
  */
 public class ClaimTaskCmd extends NeedsActiveTaskCmd<Void> {
 
@@ -34,35 +33,11 @@ public class ClaimTaskCmd extends NeedsActiveTaskCmd<Void> {
     }
 
     protected Void execute(CommandContext commandContext, TaskEntity task) {
-        if (userId != null) {
-            task.setClaimTime(commandContext.getProcessEngineConfiguration().getClock().getCurrentTime());
-
-            if (task.getAssignee() != null) {
-                if (!task.getAssignee().equals(userId)) {
-                    // When the task is already claimed by another user, throw
-                    // exception. Otherwise, ignore
-                    // this, post-conditions of method already met.
-                    throw new ActivitiTaskAlreadyClaimedException(task.getId(), task.getAssignee());
-                }
-            } else {
-                commandContext.getTaskEntityManager().changeTaskAssignee(task, userId);
-            }
-        } else {
-            // Task claim time should be null
-            task.setClaimTime(null);
-
-            // Task should be assigned to no one
-            commandContext.getTaskEntityManager().changeTaskAssignee(task, null);
-        }
-
-        // Add claim time to historic task instance
-        commandContext.getHistoryManager().recordTaskClaim(task);
-
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected String getSuspendedTaskException() {
-        return "Cannot claim a suspended task";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

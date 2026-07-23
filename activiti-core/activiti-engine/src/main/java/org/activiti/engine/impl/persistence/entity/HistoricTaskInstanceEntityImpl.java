@@ -24,35 +24,49 @@ import org.activiti.engine.impl.context.Context;
 import org.activiti.engine.impl.db.BulkDeleteable;
 
 /**
-
-
  */
-public class HistoricTaskInstanceEntityImpl
-    extends HistoricScopeInstanceEntityImpl
-    implements HistoricTaskInstanceEntity, BulkDeleteable {
+public class HistoricTaskInstanceEntityImpl extends HistoricScopeInstanceEntityImpl implements HistoricTaskInstanceEntity, BulkDeleteable {
 
     private static final long serialVersionUID = 1L;
 
     protected String executionId;
+
     protected String name;
+
     protected String localizedName;
+
     protected String parentTaskId;
+
     protected String description;
+
     protected String localizedDescription;
+
     protected String owner;
+
     protected String assignee;
+
     protected String taskDefinitionKey;
+
     protected String formKey;
+
     protected int priority;
+
     protected Date dueDate;
+
     protected Date claimTime;
+
     protected String category;
+
     protected String tenantId = ProcessEngineConfiguration.NO_TENANT_ID;
+
     protected List<HistoricVariableInstanceEntity> queryVariables;
+
     protected String businessKey;
+
     protected String taskProcessRootProcessInstanceId;
 
-    public HistoricTaskInstanceEntityImpl() {}
+    public HistoricTaskInstanceEntityImpl() {
+    }
 
     public HistoricTaskInstanceEntityImpl(TaskEntity task, ExecutionEntity execution) {
         this.id = task.getId();
@@ -69,11 +83,9 @@ public class HistoricTaskInstanceEntityImpl
         this.startTime = Context.getProcessEngineConfiguration().getClock().getCurrentTime();
         this.taskDefinitionKey = task.getTaskDefinitionKey();
         this.businessKey = task.getBusinessKey();
-
         this.setPriority(task.getPriority());
         this.setDueDate(task.getDueDate());
         this.setCategory(task.getCategory());
-
         // Inherit tenant id (if applicable)
         if (task.getTenantId() != null) {
             tenantId = task.getTenantId();
@@ -81,218 +93,163 @@ public class HistoricTaskInstanceEntityImpl
     }
 
     // persistence //////////////////////////////////////////////////////////////
-
     public Object getPersistentState() {
-        Map<String, Object> persistentState = new HashMap<String, Object>();
-        persistentState.put("name", name);
-        persistentState.put("owner", owner);
-        persistentState.put("assignee", assignee);
-        persistentState.put("endTime", endTime);
-        persistentState.put("durationInMillis", durationInMillis);
-        persistentState.put("description", description);
-        persistentState.put("deleteReason", deleteReason);
-        persistentState.put("taskDefinitionKey", taskDefinitionKey);
-        persistentState.put("formKey", formKey);
-        persistentState.put("priority", priority);
-        persistentState.put("category", category);
-        persistentState.put("processDefinitionId", processDefinitionId);
-        persistentState.put("taskProcessRootProcessInstanceId", taskProcessRootProcessInstanceId);
-        if (parentTaskId != null) {
-            persistentState.put("parentTaskId", parentTaskId);
-        }
-        if (dueDate != null) {
-            persistentState.put("dueDate", dueDate);
-        }
-        if (claimTime != null) {
-            persistentState.put("claimTime", claimTime);
-        }
-        return persistentState;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // getters and setters ////////////////////////////////////////////////////////
-
     public String getExecutionId() {
-        return executionId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setExecutionId(String executionId) {
-        this.executionId = executionId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getName() {
-        if (localizedName != null && localizedName.length() > 0) {
-            return localizedName;
-        } else {
-            return name;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setName(String name) {
-        this.name = name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setLocalizedName(String name) {
-        this.localizedName = name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getDescription() {
-        if (localizedDescription != null && localizedDescription.length() > 0) {
-            return localizedDescription;
-        } else {
-            return description;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDescription(String description) {
-        this.description = description;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setLocalizedDescription(String description) {
-        this.localizedDescription = description;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getAssignee() {
-        return assignee;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getTaskProcessRootProcessInstanceId() {
-        return taskProcessRootProcessInstanceId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setAssignee(String assignee) {
-        this.assignee = assignee;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getTaskDefinitionKey() {
-        return taskDefinitionKey;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setTaskDefinitionKey(String taskDefinitionKey) {
-        this.taskDefinitionKey = taskDefinitionKey;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Date getCreateTime() {
-        return getStartTime(); // For backwards compatible reason implemented with createTime and startTime
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getFormKey() {
-        return formKey;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setFormKey(String formKey) {
-        this.formKey = formKey;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getPriority() {
-        return priority;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setPriority(int priority) {
-        this.priority = priority;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Date getDueDate() {
-        return dueDate;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDueDate(Date dueDate) {
-        this.dueDate = dueDate;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getCategory() {
-        return category;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setCategory(String category) {
-        this.category = category;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getOwner() {
-        return owner;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setOwner(String owner) {
-        this.owner = owner;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getParentTaskId() {
-        return parentTaskId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setParentTaskId(String parentTaskId) {
-        this.parentTaskId = parentTaskId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Date getClaimTime() {
-        return claimTime;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setClaimTime(Date claimTime) {
-        this.claimTime = claimTime;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getTenantId() {
-        return tenantId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setTenantId(String tenantId) {
-        this.tenantId = tenantId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Date getTime() {
-        return getStartTime();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getBusinessKey() {
-        return businessKey;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setBusinessKey(String businessKey) {
-        this.businessKey = businessKey;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Long getWorkTimeInMillis() {
-        if (endTime == null || claimTime == null) {
-            return null;
-        }
-        return endTime.getTime() - claimTime.getTime();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Map<String, Object> getTaskLocalVariables() {
-        Map<String, Object> variables = new HashMap<String, Object>();
-        if (queryVariables != null) {
-            for (HistoricVariableInstanceEntity variableInstance : queryVariables) {
-                if (variableInstance.getId() != null && variableInstance.getTaskId() != null) {
-                    variables.put(variableInstance.getName(), variableInstance.getValue());
-                }
-            }
-        }
-        return variables;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Map<String, Object> getProcessVariables() {
-        Map<String, Object> variables = new HashMap<String, Object>();
-        if (queryVariables != null) {
-            for (HistoricVariableInstanceEntity variableInstance : queryVariables) {
-                if (variableInstance.getId() != null && variableInstance.getTaskId() == null) {
-                    variables.put(variableInstance.getName(), variableInstance.getValue());
-                }
-            }
-        }
-        return variables;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<HistoricVariableInstanceEntity> getQueryVariables() {
-        if (queryVariables == null && Context.getCommandContext() != null) {
-            queryVariables = new HistoricVariableInitializingList();
-        }
-        return queryVariables;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setQueryVariables(List<HistoricVariableInstanceEntity> queryVariables) {
-        this.queryVariables = queryVariables;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

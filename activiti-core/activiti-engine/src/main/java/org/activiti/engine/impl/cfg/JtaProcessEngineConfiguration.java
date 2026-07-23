@@ -22,7 +22,6 @@ import org.activiti.engine.impl.interceptor.CommandInterceptor;
 import org.activiti.engine.impl.interceptor.JtaTransactionInterceptor;
 
 /**
-
  */
 public class JtaProcessEngineConfiguration extends ProcessEngineConfigurationImpl {
 
@@ -34,29 +33,19 @@ public class JtaProcessEngineConfiguration extends ProcessEngineConfigurationImp
 
     @Override
     public CommandInterceptor createTransactionInterceptor() {
-        if (transactionManager == null) {
-            throw new ActivitiException(
-                "transactionManager is required property for JtaProcessEngineConfiguration, use " +
-                StandaloneProcessEngineConfiguration.class.getName() +
-                " otherwise"
-            );
-        }
-
-        return new JtaTransactionInterceptor(transactionManager);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void initTransactionContextFactory() {
-        if (transactionContextFactory == null) {
-            transactionContextFactory = new JtaTransactionContextFactory(transactionManager);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public TransactionManager getTransactionManager() {
-        return transactionManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setTransactionManager(TransactionManager transactionManager) {
-        this.transactionManager = transactionManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

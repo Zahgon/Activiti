@@ -120,162 +120,90 @@ public class ProcessModelAutoConfiguration {
     @Bean
     @Order(Ordered.HIGHEST_PRECEDENCE)
     public Module customizeProcessModelObjectMapper(ObjectProvider<ConversionService> conversionServiceProvider) {
-        SimpleModule module = new SimpleModule("mapProcessModelInterfaces", Version.unknownVersion());
-        SimpleAbstractTypeResolver resolver = new SimpleAbstractTypeResolver() {
-            //this is a workaround for https://github.com/FasterXML/jackson-databind/issues/2019
-            //once version 2.9.6 is related we can remove this @override method
-            @Override
-            public JavaType resolveAbstractType(DeserializationConfig config, BeanDescription typeDesc) {
-                return findTypeMapping(config, typeDesc.getType());
-            }
-        };
-
-        resolver.addMapping(BPMNActivity.class, BPMNActivityImpl.class);
-        resolver.addMapping(ProcessInstance.class, ProcessInstanceImpl.class);
-        resolver.addMapping(ProcessDefinition.class, ProcessDefinitionImpl.class);
-        resolver.addMapping(BPMNSequenceFlow.class, BPMNSequenceFlowImpl.class);
-        resolver.addMapping(IntegrationContext.class, IntegrationContextImpl.class);
-        resolver.addMapping(BPMNSignal.class, BPMNSignalImpl.class);
-        resolver.addMapping(BPMNTimer.class, BPMNTimerImpl.class);
-        resolver.addMapping(BPMNMessage.class, BPMNMessageImpl.class);
-        resolver.addMapping(BPMNError.class, BPMNErrorImpl.class);
-        resolver.addMapping(MessageSubscription.class, MessageSubscriptionImpl.class);
-        resolver.addMapping(StartMessageSubscription.class, StartMessageSubscriptionImpl.class);
-        resolver.addMapping(StartMessageDeployedEvent.class, StartMessageDeployedEventImpl.class);
-        resolver.addMapping(StartMessageDeploymentDefinition.class, StartMessageDeploymentDefinitionImpl.class);
-        resolver.addMapping(ProcessCandidateStarterUser.class, ProcessCandidateStarterUserImpl.class);
-        resolver.addMapping(ProcessCandidateStarterGroup.class, ProcessCandidateStarterGroupImpl.class);
-
-        module.registerSubtypes(
-            new NamedType(ProcessInstanceResult.class, ProcessInstanceResult.class.getSimpleName())
-        );
-
-        module.registerSubtypes(new NamedType(DeleteProcessPayload.class, DeleteProcessPayload.class.getSimpleName()));
-        module.registerSubtypes(
-            new NamedType(GetProcessDefinitionsPayload.class, GetProcessDefinitionsPayload.class.getSimpleName())
-        );
-        module.registerSubtypes(
-            new NamedType(GetProcessInstancesPayload.class, GetProcessInstancesPayload.class.getSimpleName())
-        );
-        module.registerSubtypes(new NamedType(GetVariablesPayload.class, GetVariablesPayload.class.getSimpleName()));
-        module.registerSubtypes(
-            new NamedType(RemoveProcessVariablesPayload.class, RemoveProcessVariablesPayload.class.getSimpleName())
-        );
-        module.registerSubtypes(
-            new NamedType(SetProcessVariablesPayload.class, SetProcessVariablesPayload.class.getSimpleName())
-        );
-        module.registerSubtypes(new NamedType(SignalPayload.class, SignalPayload.class.getSimpleName()));
-        module.registerSubtypes(new NamedType(TimerPayload.class, TimerPayload.class.getSimpleName()));
-        module.registerSubtypes(new NamedType(StartProcessPayload.class, StartProcessPayload.class.getSimpleName()));
-        module.registerSubtypes(
-            new NamedType(CreateProcessInstancePayload.class, CreateProcessInstancePayload.class.getSimpleName())
-        );
-        module.registerSubtypes(
-            new NamedType(SuspendProcessPayload.class, SuspendProcessPayload.class.getSimpleName())
-        );
-        module.registerSubtypes(new NamedType(ResumeProcessPayload.class, ResumeProcessPayload.class.getSimpleName()));
-        module.registerSubtypes(new NamedType(UpdateProcessPayload.class, UpdateProcessPayload.class.getSimpleName()));
-        module.registerSubtypes(new NamedType(StartMessagePayload.class, StartMessagePayload.class.getSimpleName()));
-        module.registerSubtypes(
-            new NamedType(ReceiveMessagePayload.class, ReceiveMessagePayload.class.getSimpleName())
-        );
-        module.registerSubtypes(new NamedType(MessageEventPayload.class, MessageEventPayload.class.getSimpleName()));
-        module.setAbstractTypes(resolver);
-
-        ConversionService conversionService = conversionServiceProvider.getIfUnique(this::conversionService);
-
-        module.addSerializer(new ProcessVariablesMapSerializer(conversionService));
-
-        module.addDeserializer(ProcessVariablesMap.class, new ProcessVariablesMapDeserializer(conversionService));
-
-        return module;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public FormattingConversionService conversionService() {
-        ApplicationConversionService conversionService = new ApplicationConversionService();
-
-        converters.forEach(conversionService::addConverter);
-
-        return conversionService;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Bean
     public StringToMapConverter stringToMapConverter(@Lazy ObjectMapper objectMapper) {
-        return new StringToMapConverter(objectMapper);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Bean
     public MapToStringConverter mapToStringConverter(@Lazy ObjectMapper objectMapper) {
-        return new MapToStringConverter(objectMapper);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Bean
     public StringToJsonNodeConverter stringToJsonNodeConverter(@Lazy ObjectMapper objectMapper) {
-        return new StringToJsonNodeConverter(objectMapper);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Bean
     public JsonNodeToStringConverter jsonNodeToStringConverter(@Lazy ObjectMapper objectMapper) {
-        return new JsonNodeToStringConverter(objectMapper);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Bean
     public StringToDateConverter stringToDateConverter() {
-        return new StringToDateConverter();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Bean
     public DateToStringConverter dateToStringConverter() {
-        return new DateToStringConverter();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Bean
     public StringToLocalDateTimeConverter stringToLocalDateTimeConverter() {
-        return new StringToLocalDateTimeConverter();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Bean
     public LocalDateTimeToStringConverter localDateTimeToStringConverter() {
-        return new LocalDateTimeToStringConverter();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Bean
     public StringToLocalDateConverter stringToLocalDateConverter() {
-        return new StringToLocalDateConverter();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Bean
     public LocalDateToStringConverter localDateToStringConverter() {
-        return new LocalDateToStringConverter();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Bean
     public StringToListConverter sringToListConverter(@Lazy ObjectMapper objectMapper) {
-        return new StringToListConverter(objectMapper);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Bean
     public ListToStringConverter listToStringConverter(@Lazy ObjectMapper objectMapper) {
-        return new ListToStringConverter(objectMapper);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Bean
     public StringToSetConverter stringToSetConverter(@Lazy ObjectMapper objectMapper) {
-        return new StringToSetConverter(objectMapper);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Bean
     public SetToStringConverter setToStringConverter(@Lazy ObjectMapper objectMapper) {
-        return new SetToStringConverter(objectMapper);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Bean
     public StringToObjectValueConverter stringToObjectValueConverter(@Lazy ObjectMapper objectMapper) {
-        return new StringToObjectValueConverter(objectMapper);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Bean
     public ObjectValueToStringConverter objectValueToStringConverter(@Lazy ObjectMapper objectMapper) {
-        return new ObjectValueToStringConverter(objectMapper);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

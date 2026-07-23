@@ -16,7 +16,6 @@
 package org.activiti.engine.impl.delegate;
 
 import static java.util.Collections.unmodifiableMap;
-
 import java.util.AbstractMap;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -37,27 +36,10 @@ public class BpmnMessagePayloadMappingProvider implements MessagePayloadMappingP
 
     @Override
     public Optional<Map<String, Object>> getMessagePayload(DelegateExecution execution) {
-        Map<String, Object> payload = new LinkedHashMap<>();
-
-        fieldDeclarations
-            .stream()
-            .map(field -> applyFieldDeclaration(execution, field))
-            .forEach(entry -> payload.put(entry.getKey(), entry.getValue()));
-
-        return Optional.of(payload)
-            .filter(map -> !map.isEmpty())
-            .map(map -> unmodifiableMap(map));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected Map.Entry<String, Object> applyFieldDeclaration(DelegateExecution execution, FieldDeclaration field) {
-        return Optional.of(field)
-            .map(f -> {
-                Object value = Optional.ofNullable(f.getValue())
-                    .map(v -> (Expression.class.isInstance(v)) ? Expression.class.cast(v).getValue(execution) : v)
-                    .orElse(null);
-
-                return new AbstractMap.SimpleImmutableEntry<>(field.getName(), value);
-            })
-            .get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

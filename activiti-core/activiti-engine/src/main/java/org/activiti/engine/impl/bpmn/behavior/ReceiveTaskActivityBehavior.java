@@ -22,18 +22,16 @@ import org.activiti.engine.delegate.DelegateExecution;
  * A receive task is a wait state that waits for the receival of some message.
  *
  * Currently, the only message that is supported is the external trigger, given by calling the {@link RuntimeService#signal(String)} operation.
- *
-
  */
 public class ReceiveTaskActivityBehavior extends TaskActivityBehavior {
 
     private static final long serialVersionUID = 1L;
 
     public void execute(DelegateExecution execution) {
-        // Do nothing: waitstate behavior
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void trigger(DelegateExecution execution, String signalName, Object data) {
-        leave(execution);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

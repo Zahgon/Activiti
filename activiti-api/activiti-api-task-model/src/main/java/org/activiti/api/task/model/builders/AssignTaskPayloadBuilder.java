@@ -20,19 +20,18 @@ import org.activiti.api.task.model.payloads.AssignTaskPayload;
 public class AssignTaskPayloadBuilder {
 
     private String taskId;
+
     private String assignee;
 
     public AssignTaskPayloadBuilder withAssignee(String assignee) {
-        this.assignee = assignee;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public AssignTaskPayloadBuilder withTaskId(String taskId) {
-        this.taskId = taskId;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public AssignTaskPayload build() {
-        return new AssignTaskPayload(taskId, assignee);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -22,52 +22,46 @@ import org.activiti.engine.impl.persistence.entity.data.DataManager;
 import org.activiti.engine.impl.persistence.entity.data.EventLogEntryDataManager;
 
 /**
-
  */
-public class EventLogEntryEntityManagerImpl
-    extends AbstractEntityManager<EventLogEntryEntity>
-    implements EventLogEntryEntityManager {
+public class EventLogEntryEntityManagerImpl extends AbstractEntityManager<EventLogEntryEntity> implements EventLogEntryEntityManager {
 
     protected EventLogEntryDataManager eventLogEntryDataManager;
 
-    public EventLogEntryEntityManagerImpl(
-        ProcessEngineConfigurationImpl processEngineConfiguration,
-        EventLogEntryDataManager eventLogEntryDataManager
-    ) {
+    public EventLogEntryEntityManagerImpl(ProcessEngineConfigurationImpl processEngineConfiguration, EventLogEntryDataManager eventLogEntryDataManager) {
         super(processEngineConfiguration);
         this.eventLogEntryDataManager = eventLogEntryDataManager;
     }
 
     @Override
     protected DataManager<EventLogEntryEntity> getDataManager() {
-        return eventLogEntryDataManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<EventLogEntry> findAllEventLogEntries() {
-        return eventLogEntryDataManager.findAllEventLogEntries();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<EventLogEntry> findEventLogEntries(long startLogNr, long pageSize) {
-        return eventLogEntryDataManager.findEventLogEntries(startLogNr, pageSize);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<EventLogEntry> findEventLogEntriesByProcessInstanceId(String processInstanceId) {
-        return eventLogEntryDataManager.findEventLogEntriesByProcessInstanceId(processInstanceId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void deleteEventLogEntry(long logNr) {
-        eventLogEntryDataManager.deleteEventLogEntry(logNr);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public EventLogEntryDataManager getEventLogEntryDataManager() {
-        return eventLogEntryDataManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setEventLogEntryDataManager(EventLogEntryDataManager eventLogEntryDataManager) {
-        this.eventLogEntryDataManager = eventLogEntryDataManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

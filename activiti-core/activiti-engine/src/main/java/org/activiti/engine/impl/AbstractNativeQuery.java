@@ -30,28 +30,28 @@ import org.apache.commons.lang3.StringUtils;
 
 /**
  * Abstract superclass for all native query types.
- *
  */
-public abstract class AbstractNativeQuery<T extends NativeQuery<?, ?>, U>
-    implements Command<Object>, NativeQuery<T, U>, Serializable {
+public abstract class AbstractNativeQuery<T extends NativeQuery<?, ?>, U> implements Command<Object>, NativeQuery<T, U>, Serializable {
 
     private static final long serialVersionUID = 1L;
 
     private static enum ResultType {
-        LIST,
-        LIST_PAGE,
-        SINGLE_RESULT,
-        COUNT,
+
+        LIST, LIST_PAGE, SINGLE_RESULT, COUNT
     }
 
     protected transient CommandExecutor commandExecutor;
+
     protected transient CommandContext commandContext;
 
     protected int maxResults = Integer.MAX_VALUE;
+
     protected int firstResult;
+
     protected ResultType resultType;
 
     private Map<String, Object> parameters = new HashMap<String, Object>();
+
     private String sqlStatement;
 
     protected AbstractNativeQuery(CommandExecutor commandExecutor) {
@@ -63,88 +63,40 @@ public abstract class AbstractNativeQuery<T extends NativeQuery<?, ?>, U>
     }
 
     public AbstractNativeQuery<T, U> setCommandExecutor(CommandExecutor commandExecutor) {
-        this.commandExecutor = commandExecutor;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
     public T sql(String sqlStatement) {
-        this.sqlStatement = sqlStatement;
-        return (T) this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
     public T parameter(String name, Object value) {
-        parameters.put(name, value);
-        return (T) this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
     public U singleResult() {
-        this.resultType = ResultType.SINGLE_RESULT;
-        if (commandExecutor != null) {
-            return (U) commandExecutor.execute(this);
-        }
-        return executeSingleResult(Context.getCommandContext());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
     public List<U> list() {
-        this.resultType = ResultType.LIST;
-        if (commandExecutor != null) {
-            return (List<U>) commandExecutor.execute(this);
-        }
-        return executeList(Context.getCommandContext(), getParameterMap(), 0, Integer.MAX_VALUE);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
     public List<U> listPage(int firstResult, int maxResults) {
-        this.firstResult = firstResult;
-        this.maxResults = maxResults;
-        this.resultType = ResultType.LIST_PAGE;
-        if (commandExecutor != null) {
-            return (List<U>) commandExecutor.execute(this);
-        }
-        return executeList(Context.getCommandContext(), getParameterMap(), firstResult, maxResults);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public long count() {
-        this.resultType = ResultType.COUNT;
-        if (commandExecutor != null) {
-            return (Long) commandExecutor.execute(this);
-        }
-        return executeCount(Context.getCommandContext(), getParameterMap());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Object execute(CommandContext commandContext) {
-        if (resultType == ResultType.LIST) {
-            return executeList(commandContext, getParameterMap(), 0, Integer.MAX_VALUE);
-        } else if (resultType == ResultType.LIST_PAGE) {
-            Map<String, Object> parameterMap = getParameterMap();
-            parameterMap.put("resultType", "LIST_PAGE");
-            parameterMap.put("firstResult", firstResult);
-            parameterMap.put("maxResults", maxResults);
-            if (StringUtils.isNotBlank(Objects.toString(parameterMap.get("orderBy")))) {
-                parameterMap.put("orderByColumns", "RES." + parameterMap.get("orderBy"));
-            } else {
-                parameterMap.put("orderByColumns", "RES.ID_ asc");
-            }
-
-            int firstRow = firstResult + 1;
-            parameterMap.put("firstRow", firstRow);
-            int lastRow = 0;
-            if (maxResults == Integer.MAX_VALUE) {
-                lastRow = maxResults;
-            } else {
-                lastRow = firstResult + maxResults + 1;
-            }
-            parameterMap.put("lastRow", lastRow);
-            return executeList(commandContext, parameterMap, firstResult, maxResults);
-        } else if (resultType == ResultType.SINGLE_RESULT) {
-            return executeSingleResult(commandContext);
-        } else {
-            return executeCount(commandContext, getParameterMap());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public abstract long executeCount(CommandContext commandContext, Map<String, Object> parameterMap);
@@ -158,21 +110,10 @@ public abstract class AbstractNativeQuery<T extends NativeQuery<?, ?>, U>
      * @param page
      *          used if the results must be paged. If null, no paging will be applied.
      */
-    public abstract List<U> executeList(
-        CommandContext commandContext,
-        Map<String, Object> parameterMap,
-        int firstResult,
-        int maxResults
-    );
+    public abstract List<U> executeList(CommandContext commandContext, Map<String, Object> parameterMap, int firstResult, int maxResults);
 
     public U executeSingleResult(CommandContext commandContext) {
-        List<U> results = executeList(commandContext, getParameterMap(), 0, Integer.MAX_VALUE);
-        if (results.size() == 1) {
-            return results.getFirst();
-        } else if (results.size() > 1) {
-            throw new ActivitiException("Query return " + results.size() + " results instead of max 1");
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Map<String, Object> getParameterMap() {
@@ -183,6 +124,6 @@ public abstract class AbstractNativeQuery<T extends NativeQuery<?, ?>, U>
     }
 
     public Map<String, Object> getParameters() {
-        return parameters;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

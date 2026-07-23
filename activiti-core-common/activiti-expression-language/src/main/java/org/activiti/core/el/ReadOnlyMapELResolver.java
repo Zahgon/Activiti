@@ -24,8 +24,6 @@ import java.util.Map;
 /**
  * An {@link ELResolver} that exposed object values in the map, under the name of the entry's key. The values in the map are only returned when requested property has no 'base', meaning it's a
  * root-object.
- *
-
  */
 public class ReadOnlyMapELResolver extends ELResolver {
 
@@ -36,36 +34,26 @@ public class ReadOnlyMapELResolver extends ELResolver {
     }
 
     public Object getValue(ELContext context, Object base, Object property) {
-        if (base == null) {
-            if (wrappedMap.containsKey(property)) {
-                context.setPropertyResolved(true);
-                return wrappedMap.get(property);
-            }
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isReadOnly(ELContext context, Object base, Object property) {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setValue(ELContext context, Object base, Object property, Object value) {
-        if (base == null) {
-            if (wrappedMap.containsKey(property)) {
-                throw new IllegalArgumentException("Cannot set value of '" + property + "', it's readonly!");
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Class<?> getCommonPropertyType(ELContext context, Object arg) {
-        return Object.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Iterator<FeatureDescriptor> getFeatureDescriptors(ELContext context, Object arg) {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Class<?> getType(ELContext context, Object arg1, Object arg2) {
-        return Object.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

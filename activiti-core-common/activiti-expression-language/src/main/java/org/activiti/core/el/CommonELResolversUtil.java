@@ -32,22 +32,22 @@ public final class CommonELResolversUtil {
     }
 
     public static ELResolver arrayResolver() {
-        return new ArrayELResolver();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static ELResolver listResolver() {
-        return new ListELResolver();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static ELResolver mapResolver() {
-        return new MapELResolver();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static ELResolver jsonNodeResolver() {
-        return new JsonNodeELResolver();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static ELResolver beanResolver() {
-        return new ELResolverReflectionBlockerDecorator(new BeanELResolver());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

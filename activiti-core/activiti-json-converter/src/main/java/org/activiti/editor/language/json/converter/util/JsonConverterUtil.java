@@ -30,51 +30,23 @@ import org.activiti.editor.language.json.converter.BpmnJsonConverterUtil;
 public class JsonConverterUtil implements EditorJsonConstants, StencilConstants {
 
     public static String getPropertyValueAsString(String name, JsonNode objectNode) {
-        String propertyValue = null;
-        JsonNode propertyNode = getProperty(name, objectNode);
-        if (propertyNode != null && "null".equalsIgnoreCase(propertyNode.asText()) == false) {
-            propertyValue = propertyNode.asText();
-        }
-        return propertyValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static boolean getPropertyValueAsBoolean(String name, JsonNode objectNode) {
-        return getPropertyValueAsBoolean(name, objectNode, false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static boolean getPropertyValueAsBoolean(String name, JsonNode objectNode, boolean defaultValue) {
-        boolean result = defaultValue;
-        String stringValue = getPropertyValueAsString(name, objectNode);
-
-        if (PROPERTY_VALUE_YES.equalsIgnoreCase(stringValue) || "true".equalsIgnoreCase(stringValue)) {
-            result = true;
-        } else if (PROPERTY_VALUE_NO.equalsIgnoreCase(stringValue) || "false".equalsIgnoreCase(stringValue)) {
-            result = false;
-        }
-
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static List<String> getPropertyValueAsList(String name, JsonNode objectNode) {
-        List<String> resultList = new ArrayList<String>();
-        JsonNode propertyNode = getProperty(name, objectNode);
-        if (propertyNode != null && !"null".equalsIgnoreCase(propertyNode.asText())) {
-            String propertyValue = propertyNode.asText();
-            String[] valueList = propertyValue.split(",");
-            for (String value : valueList) {
-                resultList.add(value.trim());
-            }
-        }
-        return resultList;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static JsonNode getProperty(String name, JsonNode objectNode) {
-        JsonNode propertyNode = null;
-        if (objectNode.get(EDITOR_SHAPE_PROPERTIES) != null) {
-            JsonNode propertiesNode = objectNode.get(EDITOR_SHAPE_PROPERTIES);
-            propertyNode = propertiesNode.get(name);
-        }
-        return propertyNode;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -84,149 +56,51 @@ public class JsonConverterUtil implements EditorJsonConstants, StencilConstants 
      *
      * Returns a map with said json nodes, with the key the name of the childshape.
      */
-
-    protected static List<JsonLookupResult> getBpmnProcessModelChildShapesPropertyValues(
-        JsonNode editorJsonNode,
-        String propertyName,
-        List<String> allowedStencilTypes
-    ) {
-        List<JsonLookupResult> result = new ArrayList<JsonLookupResult>();
-        internalGetBpmnProcessChildShapePropertyValues(editorJsonNode, propertyName, allowedStencilTypes, result);
-        return result;
+    protected static List<JsonLookupResult> getBpmnProcessModelChildShapesPropertyValues(JsonNode editorJsonNode, String propertyName, List<String> allowedStencilTypes) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    protected static void internalGetBpmnProcessChildShapePropertyValues(
-        JsonNode editorJsonNode,
-        String propertyName,
-        List<String> allowedStencilTypes,
-        List<JsonLookupResult> result
-    ) {
-        JsonNode childShapesNode = editorJsonNode.get("childShapes");
-        if (childShapesNode != null && childShapesNode.isArray()) {
-            ArrayNode childShapesArrayNode = (ArrayNode) childShapesNode;
-            Iterator<JsonNode> childShapeNodeIterator = childShapesArrayNode.iterator();
-            while (childShapeNodeIterator.hasNext()) {
-                JsonNode childShapeNode = childShapeNodeIterator.next();
-
-                String childShapeNodeStencilId = BpmnJsonConverterUtil.getStencilId(childShapeNode);
-                boolean readPropertiesNode = allowedStencilTypes.contains(childShapeNodeStencilId);
-
-                if (readPropertiesNode) {
-                    // Properties
-                    JsonNode properties = childShapeNode.get("properties");
-                    if (properties != null && properties.has(propertyName)) {
-                        JsonNode nameNode = properties.get("name");
-                        JsonNode propertyNode = properties.get(propertyName);
-                        result.add(
-                            new JsonLookupResult(
-                                BpmnJsonConverterUtil.getElementId(childShapeNode),
-                                nameNode != null ? nameNode.asText() : null,
-                                propertyNode
-                            )
-                        );
-                    }
-                }
-
-                // Potential nested child shapes
-                if (childShapeNode.has("childShapes")) {
-                    internalGetBpmnProcessChildShapePropertyValues(
-                        childShapeNode,
-                        propertyName,
-                        allowedStencilTypes,
-                        result
-                    );
-                }
-            }
-        }
+    protected static void internalGetBpmnProcessChildShapePropertyValues(JsonNode editorJsonNode, String propertyName, List<String> allowedStencilTypes, List<JsonLookupResult> result) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static List<JsonLookupResult> getBpmnProcessModelFormReferences(JsonNode editorJsonNode) {
-        List<String> allowedStencilTypes = new ArrayList<String>();
-        allowedStencilTypes.add(STENCIL_TASK_USER);
-        allowedStencilTypes.add(STENCIL_EVENT_START_NONE);
-        return getBpmnProcessModelChildShapesPropertyValues(editorJsonNode, "formreference", allowedStencilTypes);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static List<JsonLookupResult> getBpmnProcessModelDecisionTableReferences(JsonNode editorJsonNode) {
-        List<String> allowedStencilTypes = new ArrayList<String>();
-        allowedStencilTypes.add(STENCIL_TASK_DECISION);
-        return getBpmnProcessModelChildShapesPropertyValues(
-            editorJsonNode,
-            "decisiontaskdecisiontablereference",
-            allowedStencilTypes
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // APP MODEL
-
     public static List<JsonNode> getAppModelReferencedProcessModels(JsonNode appModelJson) {
-        List<JsonNode> result = new ArrayList<JsonNode>();
-        if (appModelJson.has("models")) {
-            ArrayNode modelsArrayNode = (ArrayNode) appModelJson.get("models");
-            Iterator<JsonNode> modelArrayIterator = modelsArrayNode.iterator();
-            while (modelArrayIterator.hasNext()) {
-                result.add(modelArrayIterator.next());
-            }
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Set<String> getAppModelReferencedModelIds(JsonNode appModelJson) {
-        if (appModelJson.has("models")) {
-            return JsonConverterUtil.gatherStringPropertyFromJsonNodes(appModelJson.get("models"), "id");
-        }
-        return Collections.emptySet();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // GENERIC
-
-    /**
-     * Loops through a list of {@link JsonNode} instances, and stores the given property with given type in the returned list.
-     *
-     * In Java 8, this probably could be done a lot cooler.
-     */
     public static Set<Long> gatherLongPropertyFromJsonNodes(Iterable<JsonNode> jsonNodes, String propertyName) {
-        Set<Long> result = new HashSet<Long>(); // Using a Set to filter out doubles
-        for (JsonNode node : jsonNodes) {
-            if (node.has(propertyName)) {
-                Long propertyValue = node.get(propertyName).asLong();
-                if (propertyValue > 0) {
-                    // Just to be safe
-                    result.add(propertyValue);
-                }
-            }
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Set<String> gatherStringPropertyFromJsonNodes(Iterable<JsonNode> jsonNodes, String propertyName) {
-        Set<String> result = new HashSet<String>(); // Using a Set to filter out doubles
-        for (JsonNode node : jsonNodes) {
-            if (node.has(propertyName)) {
-                String propertyValue = node.get(propertyName).asText();
-                if (propertyValue != null) {
-                    // Just to be safe
-                    result.add(propertyValue);
-                }
-            }
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static List<JsonNode> filterOutJsonNodes(List<JsonLookupResult> lookupResults) {
-        List<JsonNode> jsonNodes = new ArrayList<JsonNode>(lookupResults.size());
-        for (JsonLookupResult lookupResult : lookupResults) {
-            jsonNodes.add(lookupResult.getJsonNode());
-        }
-        return jsonNodes;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // Helper classes
-
     public static class JsonLookupResult {
 
         private String id;
+
         private String name;
+
         private JsonNode jsonNode;
 
         public JsonLookupResult(String id, String name, JsonNode jsonNode) {
@@ -240,27 +114,27 @@ public class JsonConverterUtil implements EditorJsonConstants, StencilConstants 
         }
 
         public String getId() {
-            return id;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void setId(String id) {
-            this.id = id;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public String getName() {
-            return name;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void setName(String name) {
-            this.name = name;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public JsonNode getJsonNode() {
-            return jsonNode;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void setJsonNode(JsonNode jsonNode) {
-            this.jsonNode = jsonNode;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

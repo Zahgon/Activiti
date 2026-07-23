@@ -26,8 +26,6 @@ import org.activiti.engine.impl.bpmn.parser.Error;
  * by other exception types.
  *
  * This class represents an actual instance of a BPMN Error, whereas {@link Error} represents an Error definition.
- *
-
  */
 public class BpmnError extends ActivitiException {
 
@@ -46,16 +44,10 @@ public class BpmnError extends ActivitiException {
     }
 
     protected void setErrorCode(String errorCode) {
-        if (errorCode == null) {
-            throw new ActivitiIllegalArgumentException("Error Code must not be null.");
-        }
-        if (errorCode.length() < 1) {
-            throw new ActivitiIllegalArgumentException("Error Code must not be empty.");
-        }
-        this.errorCode = errorCode;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getErrorCode() {
-        return errorCode;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

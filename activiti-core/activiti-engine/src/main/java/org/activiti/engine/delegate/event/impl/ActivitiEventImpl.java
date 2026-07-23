@@ -21,16 +21,19 @@ import org.activiti.engine.delegate.event.ActivitiEventType;
 
 /**
  * Base class for all {@link ActivitiEvent} implementations.
- *
-
  */
 public class ActivitiEventImpl implements ActivitiEvent {
 
     protected ActivitiEventType type;
+
     protected String executionId;
+
     protected String processInstanceId;
+
     protected String processDefinitionId;
+
     private String reason;
+
     private String actor;
 
     /**
@@ -43,12 +46,7 @@ public class ActivitiEventImpl implements ActivitiEvent {
     /**
      * Creates a new event implementation, part of an execution context.
      */
-    public ActivitiEventImpl(
-        ActivitiEventType type,
-        String executionId,
-        String processInstanceId,
-        String processDefinitionId
-    ) {
+    public ActivitiEventImpl(ActivitiEventType type, String executionId, String processInstanceId, String processDefinitionId) {
         if (type == null) {
             throw new ActivitiIllegalArgumentException("type is null");
         }
@@ -59,55 +57,55 @@ public class ActivitiEventImpl implements ActivitiEvent {
     }
 
     public ActivitiEventType getType() {
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setType(ActivitiEventType type) {
-        this.type = type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getExecutionId() {
-        return executionId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setExecutionId(String executionId) {
-        this.executionId = executionId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getProcessDefinitionId() {
-        return processDefinitionId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setProcessDefinitionId(String processDefinitionId) {
-        this.processDefinitionId = processDefinitionId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getProcessInstanceId() {
-        return processInstanceId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setProcessInstanceId(String processInstanceId) {
-        this.processInstanceId = processInstanceId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return getClass() + " - " + type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getReason() {
-        return reason;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setReason(String reason) {
-        this.reason = reason;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getActor() {
-        return actor;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setActor(String actor) {
-        this.actor = actor;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

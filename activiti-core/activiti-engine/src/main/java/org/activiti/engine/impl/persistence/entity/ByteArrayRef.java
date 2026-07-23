@@ -22,19 +22,21 @@ import org.activiti.engine.impl.context.Context;
  * <p>
  * Encapsulates the logic for transparently working with {@link ByteArrayEntity} .
  * </p>
- *
-
  */
 public class ByteArrayRef implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
     private String id;
+
     private String name;
+
     private ByteArrayEntity entity;
+
     protected boolean deleted;
 
-    public ByteArrayRef() {}
+    public ByteArrayRef() {
+    }
 
     // Only intended to be used by ByteArrayRefTypeHandler
     public ByteArrayRef(String id) {
@@ -42,21 +44,19 @@ public class ByteArrayRef implements Serializable {
     }
 
     public String getId() {
-        return id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public byte[] getBytes() {
-        ensureInitialized();
-        return (entity != null ? entity.getBytes() : null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setValue(String name, byte[] bytes) {
-        this.name = name;
-        setBytes(bytes);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void setBytes(byte[] bytes) {
@@ -76,23 +76,11 @@ public class ByteArrayRef implements Serializable {
     }
 
     public ByteArrayEntity getEntity() {
-        ensureInitialized();
-        return entity;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void delete() {
-        if (!deleted && id != null) {
-            if (entity != null) {
-                // if the entity has been loaded already,
-                // we might as well use the safer optimistic locking delete.
-                Context.getCommandContext().getByteArrayEntityManager().delete(entity);
-            } else {
-                Context.getCommandContext().getByteArrayEntityManager().deleteByteArrayById(id);
-            }
-            entity = null;
-            id = null;
-            deleted = true;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void ensureInitialized() {
@@ -103,11 +91,11 @@ public class ByteArrayRef implements Serializable {
     }
 
     public boolean isDeleted() {
-        return deleted;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "ByteArrayRef[id=" + id + ", name=" + name + ", entity=" + entity + (deleted ? ", deleted]" : "]");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

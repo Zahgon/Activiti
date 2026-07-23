@@ -40,53 +40,36 @@ public class ConnectorsAutoConfiguration {
     @Bean
     @ConditionalOnMissingBean
     public ExpressionManager expressionManager(List<CustomFunctionProvider> customFunctionProviders) {
-        ExpressionManager expressionManager = new ExpressionManager();
-        expressionManager.setCustomFunctionProviders(customFunctionProviders);
-        return expressionManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Bean
     @ConditionalOnMissingBean
     public ExpressionResolver expressionResolver(ExpressionManager expressionManager, ObjectMapper objectMapper) {
-        return new ExpressionResolver(expressionManager, objectMapper, new DefaultDelegateInterceptor());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Bean
     @ConditionalOnMissingBean
-    public IntegrationContextBuilder integrationContextBuilder(
-        ExtensionsVariablesMappingProvider variablesMappingProvider,
-        ExpressionManager expressionManager
-    ) {
-        return new IntegrationContextBuilder(variablesMappingProvider, expressionManager);
+    public IntegrationContextBuilder integrationContextBuilder(ExtensionsVariablesMappingProvider variablesMappingProvider, ExpressionManager expressionManager) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Bean(name = DefaultActivityBehaviorFactory.DEFAULT_SERVICE_TASK_BEAN_NAME)
     @ConditionalOnMissingBean(name = DefaultActivityBehaviorFactory.DEFAULT_SERVICE_TASK_BEAN_NAME)
-    public DefaultServiceTaskBehavior defaultServiceTaskBehavior(
-        ApplicationContext applicationContext,
-        IntegrationContextBuilder integrationContextBuilder,
-        VariablesPropagator variablesPropagator
-    ) {
-        return new DefaultServiceTaskBehavior(applicationContext, integrationContextBuilder, variablesPropagator);
+    public DefaultServiceTaskBehavior defaultServiceTaskBehavior(ApplicationContext applicationContext, IntegrationContextBuilder integrationContextBuilder, VariablesPropagator variablesPropagator) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Bean
     @ConditionalOnMissingBean
-    public ExtensionsVariablesMappingProvider variablesMappingProvider(
-        ProcessExtensionService processExtensionService,
-        ExpressionResolver expressionResolver,
-        VariableParsingService variableParsingService
-    ) {
-        return new ExtensionsVariablesMappingProvider(
-            processExtensionService,
-            expressionResolver,
-            variableParsingService
-        );
+    public ExtensionsVariablesMappingProvider variablesMappingProvider(ProcessExtensionService processExtensionService, ExpressionResolver expressionResolver, VariableParsingService variableParsingService) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Bean
     @ConditionalOnMissingBean
     public VariablesPropagator variablesPropagator(VariablesCalculator variablesCalculator) {
-        return new VariablesPropagator(variablesCalculator);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

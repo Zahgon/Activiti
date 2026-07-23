@@ -23,93 +23,57 @@ import org.activiti.api.process.model.payloads.MessageEventPayload;
 public class MessageEventPayloadBuilder {
 
     private String name;
+
     private String correlationKey;
+
     private String businessKey;
+
     private Map<String, Object> variables;
 
     public static MessageEventPayloadBuilder from(MessageEventPayload messagePayload) {
-        Objects.requireNonNull(messagePayload, "messagePayload must not be null");
-
-        return new MessageEventPayloadBuilder()
-            .withName(messagePayload.getName())
-            .withBusinessKey(messagePayload.getBusinessKey())
-            .withCorrelationKey(messagePayload.getCorrelationKey())
-            .withVariables(messagePayload.getVariables());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static MessageEventPayloadBuilder messageEvent(String name) {
-        return new MessageEventPayloadBuilder().withName(name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public MessageEventPayloadBuilder withName(String name) {
-        Objects.requireNonNull(name, "name must not be null");
-
-        this.name = name;
-
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public MessageEventPayloadBuilder withVariables(Map<String, Object> variables) {
-        this.variables = variables;
-
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public MessageEventPayloadBuilder withVariable(String name, Object value) {
-        if (this.variables == null) {
-            this.variables = new LinkedHashMap<>();
-        }
-        this.variables.put(name, value);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public MessageEventPayloadBuilder withCorrelationKey(String correlationKey) {
-        this.correlationKey = correlationKey;
-
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public MessageEventPayloadBuilder withBusinessKey(String businessKey) {
-        this.businessKey = businessKey;
-
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public MessageEventPayload build() {
-        return new MessageEventPayload(name, correlationKey, businessKey, variables);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        StringBuilder builder = new StringBuilder();
-        builder.append("MessageEventPayloadBuilder [name=");
-        builder.append(name);
-        builder.append(", correlationKey=");
-        builder.append(correlationKey);
-        builder.append(", businessKey=");
-        builder.append(businessKey);
-        builder.append(", variables=");
-        builder.append(variables);
-        builder.append("]");
-        return builder.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(correlationKey, name, variables);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object obj) {
-        if (this == obj) return true;
-        if (obj == null) return false;
-        if (getClass() != obj.getClass()) return false;
-        MessageEventPayloadBuilder other = (MessageEventPayloadBuilder) obj;
-        return (
-            Objects.equals(correlationKey, other.correlationKey) &&
-            Objects.equals(businessKey, other.businessKey) &&
-            Objects.equals(name, other.name) &&
-            Objects.equals(variables, other.variables)
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

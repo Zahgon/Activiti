@@ -16,7 +16,6 @@
 package org.activiti.engine.impl.persistence.entity;
 
 import static java.util.Collections.emptyList;
-
 import java.util.List;
 import java.util.Map;
 import org.activiti.engine.history.HistoricTaskInstance;
@@ -28,125 +27,71 @@ import org.activiti.engine.impl.persistence.entity.data.HistoricTaskInstanceData
 
 /**
  */
-public class HistoricTaskInstanceEntityManagerImpl
-    extends AbstractEntityManager<HistoricTaskInstanceEntity>
-    implements HistoricTaskInstanceEntityManager {
+public class HistoricTaskInstanceEntityManagerImpl extends AbstractEntityManager<HistoricTaskInstanceEntity> implements HistoricTaskInstanceEntityManager {
 
     protected HistoricTaskInstanceDataManager historicTaskInstanceDataManager;
 
-    public HistoricTaskInstanceEntityManagerImpl(
-        ProcessEngineConfigurationImpl processEngineConfiguration,
-        HistoricTaskInstanceDataManager historicTaskInstanceDataManager
-    ) {
+    public HistoricTaskInstanceEntityManagerImpl(ProcessEngineConfigurationImpl processEngineConfiguration, HistoricTaskInstanceDataManager historicTaskInstanceDataManager) {
         super(processEngineConfiguration);
         this.historicTaskInstanceDataManager = historicTaskInstanceDataManager;
     }
 
     @Override
     protected DataManager<HistoricTaskInstanceEntity> getDataManager() {
-        return historicTaskInstanceDataManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public HistoricTaskInstanceEntity create(TaskEntity task, ExecutionEntity execution) {
-        return historicTaskInstanceDataManager.create(task, execution);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void deleteHistoricTaskInstancesByProcessInstanceId(String processInstanceId) {
-        if (getHistoryManager().isHistoryLevelAtLeast(HistoryLevel.AUDIT)) {
-            List<HistoricTaskInstanceEntity> taskInstances =
-                historicTaskInstanceDataManager.findHistoricTaskInstanceByProcessInstanceId(processInstanceId);
-            for (HistoricTaskInstanceEntity historicTaskInstanceEntity : taskInstances) {
-                delete(historicTaskInstanceEntity.getId()); // Needs to be by id (since that method is overridden, see below !)
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long findHistoricTaskInstanceCountByQueryCriteria(HistoricTaskInstanceQueryImpl historicTaskInstanceQuery) {
-        if (getHistoryManager().isHistoryEnabled()) {
-            return historicTaskInstanceDataManager.findHistoricTaskInstanceCountByQueryCriteria(
-                historicTaskInstanceQuery
-            );
-        }
-        return 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("unchecked")
-    public List<HistoricTaskInstance> findHistoricTaskInstancesByQueryCriteria(
-        HistoricTaskInstanceQueryImpl historicTaskInstanceQuery
-    ) {
-        if (getHistoryManager().isHistoryEnabled()) {
-            return historicTaskInstanceDataManager.findHistoricTaskInstancesByQueryCriteria(historicTaskInstanceQuery);
-        }
-        return emptyList();
+    public List<HistoricTaskInstance> findHistoricTaskInstancesByQueryCriteria(HistoricTaskInstanceQueryImpl historicTaskInstanceQuery) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("unchecked")
-    public List<HistoricTaskInstance> findHistoricTaskInstancesAndVariablesByQueryCriteria(
-        HistoricTaskInstanceQueryImpl historicTaskInstanceQuery
-    ) {
-        if (getHistoryManager().isHistoryEnabled()) {
-            return historicTaskInstanceDataManager.findHistoricTaskInstancesAndVariablesByQueryCriteria(
-                historicTaskInstanceQuery
-            );
-        }
-        return emptyList();
+    public List<HistoricTaskInstance> findHistoricTaskInstancesAndVariablesByQueryCriteria(HistoricTaskInstanceQueryImpl historicTaskInstanceQuery) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void delete(String id) {
-        if (getHistoryManager().isHistoryEnabled()) {
-            HistoricTaskInstanceEntity historicTaskInstance = findById(id);
-            if (historicTaskInstance != null) {
-                deleteInternal(id, historicTaskInstance);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void deleteInternal(String id, HistoricTaskInstanceEntity historicTaskInstance) {
-        List<HistoricTaskInstanceEntity> subTasks = historicTaskInstanceDataManager.findHistoricTasksByParentTaskId(
-            historicTaskInstance.getId()
-        );
-        for (HistoricTaskInstance subTask : subTasks) {
-            delete(subTask.getId());
-        }
-
-        getHistoricDetailEntityManager().deleteHistoricDetailsByTaskId(id);
-        getHistoricVariableInstanceEntityManager().deleteHistoricVariableInstancesByTaskId(id);
-        getCommentEntityManager().deleteCommentsByTaskId(id);
-        getAttachmentEntityManager().deleteAttachmentsByTaskId(id);
-        getHistoricIdentityLinkEntityManager().deleteHistoricIdentityLinksByTaskId(id);
-
-        delete(historicTaskInstance);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public List<HistoricTaskInstance> findHistoricTaskInstancesByNativeQuery(
-        Map<String, Object> parameterMap,
-        int firstResult,
-        int maxResults
-    ) {
-        return historicTaskInstanceDataManager.findHistoricTaskInstancesByNativeQuery(
-            parameterMap,
-            firstResult,
-            maxResults
-        );
+    public List<HistoricTaskInstance> findHistoricTaskInstancesByNativeQuery(Map<String, Object> parameterMap, int firstResult, int maxResults) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long findHistoricTaskInstanceCountByNativeQuery(Map<String, Object> parameterMap) {
-        return historicTaskInstanceDataManager.findHistoricTaskInstanceCountByNativeQuery(parameterMap);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public HistoricTaskInstanceDataManager getHistoricTaskInstanceDataManager() {
-        return historicTaskInstanceDataManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setHistoricTaskInstanceDataManager(HistoricTaskInstanceDataManager historicTaskInstanceDataManager) {
-        this.historicTaskInstanceDataManager = historicTaskInstanceDataManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

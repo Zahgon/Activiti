@@ -17,7 +17,6 @@ package org.activiti.engine.impl.cmd;
 
 import java.io.Serializable;
 import java.util.*;
-
 import org.activiti.engine.ProcessEngineConfiguration;
 import org.activiti.engine.delegate.event.ActivitiEventType;
 import org.activiti.engine.delegate.event.impl.ActivitiEventBuilder;
@@ -34,7 +33,9 @@ import org.slf4j.LoggerFactory;
 public class DeployCmd<T> implements Command<Deployment>, Serializable {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(DeployCmd.class);
+
     private static final long serialVersionUID = 1L;
+
     protected DeploymentBuilderImpl deploymentBuilder;
 
     public DeployCmd(DeploymentBuilderImpl deploymentBuilder) {
@@ -42,122 +43,33 @@ public class DeployCmd<T> implements Command<Deployment>, Serializable {
     }
 
     public Deployment execute(CommandContext commandContext) {
-        return executeDeploy(commandContext);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected Deployment executeDeploy(CommandContext commandContext) {
-        DeploymentEntity newDeployment = setUpNewDeploymentFromContext(commandContext);
-
-        if (deploymentBuilder.isDuplicateFilterEnabled()) {
-            List<Deployment> existingDeployments = new ArrayList<>();
-
-            if (
-                newDeployment.getTenantId() == null ||
-                    ProcessEngineConfiguration.NO_TENANT_ID.equals(newDeployment.getTenantId())
-            ) {
-                DeploymentEntity latestDeployment = getLatestDeployment(commandContext, newDeployment);
-
-                if (latestDeployment != null) {
-                    existingDeployments.add(latestDeployment);
-                }
-            } else {
-                List<Deployment> deploymentList = commandContext
-                    .getProcessEngineConfiguration()
-                    .getRepositoryService()
-                    .createDeploymentQuery()
-                    .deploymentName(newDeployment.getName())
-                    .deploymentTenantId(newDeployment.getTenantId())
-                    .orderByDeploymentId()
-                    .desc()
-                    .list();
-
-                if (!deploymentList.isEmpty()) {
-                    existingDeployments.addAll(deploymentList);
-                }
-            }
-
-            if (!existingDeployments.isEmpty()) {
-                DeploymentEntity existingDeployment = (DeploymentEntity) existingDeployments.getFirst();
-
-                if (existingDeployment.getVersion() > newDeployment.getVersion()) {
-                    newDeployment.setVersion(existingDeployment.getVersion());
-                }
-
-                if (deploymentsDiffer(newDeployment, existingDeployment)) {
-                    applyUpgradeLogic(newDeployment, existingDeployment);
-                } else {
-                    LOGGER.info(
-                        "An existing deployment of version {} matching the current one was found, no need to deploy again.",
-                        existingDeployment.getVersion()
-                    );
-                    return existingDeployment;
-                }
-            }
-        }
-
-        persistDeploymentInDatabase(commandContext, newDeployment);
-
-        Map<String, Object> deploymentSettings = new HashMap<>();
-        deploymentSettings.put(
-            DeploymentSettings.IS_BPMN20_XSD_VALIDATION_ENABLED,
-            deploymentBuilder.isBpmn20XsdValidationEnabled()
-        );
-        deploymentSettings.put(
-            DeploymentSettings.IS_PROCESS_VALIDATION_ENABLED,
-            deploymentBuilder.isProcessValidationEnabled()
-        );
-
-        LOGGER.info("Launching new deployment with version: " + newDeployment.getVersion());
-        commandContext.getProcessEngineConfiguration().getDeploymentManager().deploy(newDeployment, deploymentSettings);
-
-        if (deploymentBuilder.getProcessDefinitionsActivationDate() != null) {
-            scheduleProcessDefinitionActivation(commandContext, newDeployment);
-        }
-
-        if (commandContext.getProcessEngineConfiguration().getEventDispatcher().isEnabled()) {
-            commandContext
-                .getProcessEngineConfiguration()
-                .getEventDispatcher()
-                .dispatchEvent(
-                    ActivitiEventBuilder.createEntityEvent(ActivitiEventType.ENTITY_INITIALIZED, newDeployment)
-                );
-        }
-
-        return newDeployment;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static void persistDeploymentInDatabase(CommandContext commandContext, DeploymentEntity newDeployment) {
         commandContext.getDeploymentEntityManager().insert(newDeployment);
-
         if (commandContext.getProcessEngineConfiguration().getEventDispatcher().isEnabled()) {
-            commandContext
-                .getProcessEngineConfiguration()
-                .getEventDispatcher()
-                .dispatchEvent(ActivitiEventBuilder.createEntityEvent(ActivitiEventType.ENTITY_CREATED, newDeployment));
+            commandContext.getProcessEngineConfiguration().getEventDispatcher().dispatchEvent(ActivitiEventBuilder.createEntityEvent(ActivitiEventType.ENTITY_CREATED, newDeployment));
         }
     }
 
     private DeploymentEntity getLatestDeployment(CommandContext commandContext, DeploymentEntity newDeployment) {
-        DeploymentEntity latestDeployment = commandContext
-            .getDeploymentEntityManager()
-            .findLatestDeploymentByName(newDeployment.getName());
-
+        DeploymentEntity latestDeployment = commandContext.getDeploymentEntityManager().findLatestDeploymentByName(newDeployment.getName());
         if (latestDeployment != null) {
             latestDeployment = checkForRollback(commandContext, latestDeployment);
         }
-
         return latestDeployment;
     }
 
     private DeploymentEntity checkForRollback(CommandContext commandContext, DeploymentEntity latestDeployment) {
-        if (
-            commandContext.getProcessEngineConfiguration().isRollbackDeployment() &&
-                latestDeployment.getVersion() > deploymentBuilder.getEnforcedAppVersion()
-        ) {
+        if (commandContext.getProcessEngineConfiguration().isRollbackDeployment() && latestDeployment.getVersion() > deploymentBuilder.getEnforcedAppVersion()) {
             LOGGER.info("Rollback detected: Previous rolled back deployment will be deleted");
             DeleteDeploymentCmd deleteDeploymentCmd = new DeleteDeploymentCmd(latestDeployment.getId(), false);
             deleteDeploymentCmd.execute(commandContext);
-
             return getDeploymentEntityForCurrentEnforcedAppVersion(commandContext);
         } else {
             return latestDeployment;
@@ -165,9 +77,7 @@ public class DeployCmd<T> implements Command<Deployment>, Serializable {
     }
 
     private DeploymentEntity getDeploymentEntityForCurrentEnforcedAppVersion(CommandContext commandContext) {
-        return commandContext
-            .getDeploymentEntityManager()
-            .findDeploymentByVersion(deploymentBuilder.getEnforcedAppVersion());
+        return commandContext.getDeploymentEntityManager().findDeploymentByVersion(deploymentBuilder.getEnforcedAppVersion());
     }
 
     private DeploymentEntity setUpNewDeploymentFromContext(CommandContext commandContext) {
@@ -194,13 +104,7 @@ public class DeployCmd<T> implements Command<Deployment>, Serializable {
     }
 
     protected boolean deploymentsDiffer(DeploymentEntity deployment, DeploymentEntity saved) {
-        if (deploymentBuilder.hasEnforcedAppVersion()) {
-            return deploymentsDifferWhenEnforcedAppVersionIsSet(saved);
-        } else if (deploymentBuilder.hasProjectManifestSet()) {
-            return deploymentsDifferWhenProjectManifestIsSet(deployment, saved);
-        } else {
-            return deploymentsDifferDefault(deployment, saved);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private boolean deploymentsDifferWhenEnforcedAppVersionIsSet(DeploymentEntity saved) {
@@ -217,17 +121,13 @@ public class DeployCmd<T> implements Command<Deployment>, Serializable {
         }
         Map<String, ResourceEntity> resources = deployment.getResources();
         Map<String, ResourceEntity> savedResources = saved.getResources();
-
         for (String resourceName : resources.keySet()) {
             ResourceEntity savedResource = savedResources.get(resourceName);
-
             if (savedResource == null) {
                 return true;
             }
-
             if (!savedResource.isGenerated()) {
                 ResourceEntity resource = resources.get(resourceName);
-
                 byte[] bytes = resource.getBytes();
                 byte[] savedBytes = savedResource.getBytes();
                 if (!Arrays.equals(bytes, savedBytes)) {
@@ -239,27 +139,6 @@ public class DeployCmd<T> implements Command<Deployment>, Serializable {
     }
 
     protected void scheduleProcessDefinitionActivation(CommandContext commandContext, DeploymentEntity deployment) {
-        for (ProcessDefinitionEntity processDefinitionEntity : deployment.getDeployedArtifacts(
-            ProcessDefinitionEntity.class
-        )) {
-            // If activation date is set, we first suspend all the process
-            // definition
-            SuspendProcessDefinitionCmd suspendProcessDefinitionCmd = new SuspendProcessDefinitionCmd(
-                processDefinitionEntity,
-                false,
-                null,
-                deployment.getTenantId()
-            );
-            suspendProcessDefinitionCmd.execute(commandContext);
-
-            // And we schedule an activation at the provided date
-            ActivateProcessDefinitionCmd activateProcessDefinitionCmd = new ActivateProcessDefinitionCmd(
-                processDefinitionEntity,
-                false,
-                deploymentBuilder.getProcessDefinitionsActivationDate(),
-                deployment.getTenantId()
-            );
-            activateProcessDefinitionCmd.execute(commandContext);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

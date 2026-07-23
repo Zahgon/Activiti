@@ -24,7 +24,6 @@ import org.activiti.engine.impl.persistence.entity.ProcessDefinitionEntity;
 import org.activiti.engine.repository.ProcessDefinition;
 
 /**
-
  */
 public class AddIdentityLinkForProcessDefinitionCmd implements Command<Void>, Serializable {
 
@@ -44,33 +43,14 @@ public class AddIdentityLinkForProcessDefinitionCmd implements Command<Void>, Se
     }
 
     protected void validateParams(String userId, String groupId, String processDefinitionId) {
-        if (processDefinitionId == null) {
-            throw new ActivitiIllegalArgumentException("processDefinitionId is null");
-        }
-
-        if (userId == null && groupId == null) {
-            throw new ActivitiIllegalArgumentException("userId and groupId cannot both be null");
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Void execute(CommandContext commandContext) {
-        ProcessDefinitionEntity processDefinition = commandContext
-            .getProcessDefinitionEntityManager()
-            .findById(processDefinitionId);
-
-        if (processDefinition == null) {
-            throw new ActivitiObjectNotFoundException(
-                "Cannot find process definition with id " + processDefinitionId,
-                ProcessDefinition.class
-            );
-        }
-
-        executeInternal(commandContext, processDefinition);
-
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void executeInternal(CommandContext commandContext, ProcessDefinitionEntity processDefinition) {
-        commandContext.getIdentityLinkEntityManager().addIdentityLink(processDefinition, userId, groupId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

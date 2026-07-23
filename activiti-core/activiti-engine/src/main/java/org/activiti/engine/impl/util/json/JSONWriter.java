@@ -41,7 +41,6 @@ import java.io.Writer;
  OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  SOFTWARE.
  */
-
 /**
  * JSONWriter provides a quick and convenient way of producing JSON text. The texts produced strictly conform to JSON syntax rules. No whitespace is added, so the results are ready for transmission or
  * storage. Each instance of JSONWriter can produce one JSON text.
@@ -65,7 +64,6 @@ import java.io.Writer;
  * <p>
  * This can sometimes be easier than using a JSONObject to build a string.
  *
-
  * @version 2010-03-11
  */
 public class JSONWriter {
@@ -85,7 +83,7 @@ public class JSONWriter {
     /**
      * The object/array stack.
      */
-    private JSONObject stack[];
+    private JSONObject[] stack;
 
     /**
      * The stack top index. A value of 0 indicates that the stack is empty.
@@ -139,21 +137,8 @@ public class JSONWriter {
         throw new JSONException("Value out of sequence.");
     }
 
-    /**
-     * Begin appending a new array. All values until the balancing <code>endArray</code> will be appended to this array. The <code>endArray</code> method must be called to mark the array's end.
-     *
-     * @return this
-     * @throws JSONException
-     *           If the nesting is too deep, or if the object is started in the wrong place (for example as a key or after the end of the outermost array or object).
-     */
     public JSONWriter array() throws JSONException {
-        if (this.mode == 'i' || this.mode == 'o' || this.mode == 'a') {
-            this.push(null);
-            this.append("[");
-            this.comma = false;
-            return this;
-        }
-        throw new JSONException("Misplaced array.");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -181,78 +166,20 @@ public class JSONWriter {
         return this;
     }
 
-    /**
-     * End an array. This method most be called to balance calls to <code>array</code>.
-     *
-     * @return this
-     * @throws JSONException
-     *           If incorrectly nested.
-     */
     public JSONWriter endArray() throws JSONException {
-        return this.end('a', ']');
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * End an object. This method most be called to balance calls to <code>object</code>.
-     *
-     * @return this
-     * @throws JSONException
-     *           If incorrectly nested.
-     */
     public JSONWriter endObject() throws JSONException {
-        return this.end('k', '}');
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Append a key. The key will be associated with the next value. In an object, every value must be preceded by a key.
-     *
-     * @param s
-     *          A key string.
-     * @return this
-     * @throws JSONException
-     *           If the key is out of place. For example, keys do not belong in arrays or if the key is null.
-     */
     public JSONWriter key(String s) throws JSONException {
-        if (s == null) {
-            throw new JSONException("Null key.");
-        }
-        if (this.mode == 'k') {
-            try {
-                stack[top - 1].putOnce(s, Boolean.TRUE);
-                if (this.comma) {
-                    this.writer.write(',');
-                }
-                this.writer.write(JSONObject.quote(s));
-                this.writer.write(':');
-                this.comma = false;
-                this.mode = 'o';
-                return this;
-            } catch (IOException e) {
-                throw new JSONException(e);
-            }
-        }
-        throw new JSONException("Misplaced key.");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Begin appending a new object. All keys and values until the balancing <code>endObject</code> will be appended to this object. The <code>endObject</code> method must be called to mark the object's
-     * end.
-     *
-     * @return this
-     * @throws JSONException
-     *           If the nesting is too deep, or if the object is started in the wrong place (for example as a key or after the end of the outermost array or object).
-     */
     public JSONWriter object() throws JSONException {
-        if (this.mode == 'i') {
-            this.mode = 'o';
-        }
-        if (this.mode == 'o' || this.mode == 'a') {
-            this.append("{");
-            this.push(new JSONObject());
-            this.comma = false;
-            return this;
-        }
-        throw new JSONException("Misplaced object.");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -290,53 +217,19 @@ public class JSONWriter {
         this.top += 1;
     }
 
-    /**
-     * Append either the value <code>true</code> or the value <code>false</code> .
-     *
-     * @param b
-     *          A boolean.
-     * @return this
-     * @throws JSONException
-     */
     public JSONWriter value(boolean b) throws JSONException {
-        return this.append(b ? "true" : "false");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Append a double value.
-     *
-     * @param d
-     *          A double.
-     * @return this
-     * @throws JSONException
-     *           If the number is not finite.
-     */
     public JSONWriter value(double d) throws JSONException {
-        return this.value(Double.valueOf(d));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Append a long value.
-     *
-     * @param l
-     *          A long.
-     * @return this
-     * @throws JSONException
-     */
     public JSONWriter value(long l) throws JSONException {
-        return this.append(Long.toString(l));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Append an object value.
-     *
-     * @param o
-     *          The object to append. It can be null, or a Boolean, Number, String, JSONObject, or JSONArray, or an object with a toJSONString() method.
-     * @return this
-     * @throws JSONException
-     *           If the value is out of sequence.
-     */
     public JSONWriter value(Object o) throws JSONException {
-        return this.append(JSONObject.valueToString(o));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

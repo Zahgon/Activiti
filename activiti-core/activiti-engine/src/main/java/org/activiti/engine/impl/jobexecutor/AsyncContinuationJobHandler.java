@@ -21,18 +21,16 @@ import org.activiti.engine.impl.persistence.entity.ExecutionEntity;
 import org.activiti.engine.impl.persistence.entity.JobEntity;
 
 /**
- *
-
  */
 public class AsyncContinuationJobHandler implements JobHandler {
 
     public static final String TYPE = "async-continuation";
 
     public String getType() {
-        return TYPE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void execute(JobEntity job, String configuration, ExecutionEntity execution, CommandContext commandContext) {
-        Context.getAgenda().planContinueProcessSynchronousOperation(execution);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

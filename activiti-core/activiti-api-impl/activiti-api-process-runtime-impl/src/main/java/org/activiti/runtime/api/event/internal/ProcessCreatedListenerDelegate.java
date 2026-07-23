@@ -29,29 +29,18 @@ public class ProcessCreatedListenerDelegate implements ActivitiEventListener {
 
     private ToAPIProcessCreatedEventConverter entityCreatedEventConverter;
 
-    public ProcessCreatedListenerDelegate(
-        List<ProcessRuntimeEventListener<ProcessCreatedEvent>> listeners,
-        ToAPIProcessCreatedEventConverter entityCreatedEventConverter
-    ) {
+    public ProcessCreatedListenerDelegate(List<ProcessRuntimeEventListener<ProcessCreatedEvent>> listeners, ToAPIProcessCreatedEventConverter entityCreatedEventConverter) {
         this.listeners = listeners;
         this.entityCreatedEventConverter = entityCreatedEventConverter;
     }
 
     @Override
     public void onEvent(ActivitiEvent event) {
-        if (event instanceof ActivitiEntityEvent) {
-            entityCreatedEventConverter
-                .from((ActivitiEntityEvent) event)
-                .ifPresent(convertedEvent -> {
-                    for (ProcessRuntimeEventListener<ProcessCreatedEvent> listener : listeners) {
-                        listener.onEvent(convertedEvent);
-                    }
-                });
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isFailOnException() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

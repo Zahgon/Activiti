@@ -23,33 +23,43 @@ import org.activiti.engine.impl.context.Context;
 import org.activiti.engine.impl.db.BulkDeleteable;
 
 /**
-
-
-
  */
-public class HistoricProcessInstanceEntityImpl
-    extends HistoricScopeInstanceEntityImpl
-    implements HistoricProcessInstanceEntity, BulkDeleteable {
+public class HistoricProcessInstanceEntityImpl extends HistoricScopeInstanceEntityImpl implements HistoricProcessInstanceEntity, BulkDeleteable {
 
     private static final long serialVersionUID = 1L;
 
     protected String endActivityId;
+
     protected String businessKey;
+
     protected String startUserId;
+
     protected String startActivityId;
+
     protected String superProcessInstanceId;
+
     protected String tenantId = ProcessEngineConfiguration.NO_TENANT_ID;
+
     protected String name;
+
     protected String localizedName;
+
     protected String description;
+
     protected String localizedDescription;
+
     protected String processDefinitionKey;
+
     protected String processDefinitionName;
+
     protected Integer processDefinitionVersion;
+
     protected String deploymentId;
+
     protected List<HistoricVariableInstanceEntity> queryVariables;
 
-    public HistoricProcessInstanceEntityImpl() {}
+    public HistoricProcessInstanceEntityImpl() {
+    }
 
     public HistoricProcessInstanceEntityImpl(ExecutionEntity processInstance) {
         id = processInstance.getId();
@@ -64,10 +74,7 @@ public class HistoricProcessInstanceEntityImpl
         startTime = processInstance.getStartTime();
         startUserId = processInstance.getStartUserId();
         startActivityId = processInstance.getActivityId();
-        superProcessInstanceId = processInstance.getSuperExecution() != null
-            ? processInstance.getSuperExecution().getProcessInstanceId()
-            : null;
-
+        superProcessInstanceId = processInstance.getSuperExecution() != null ? processInstance.getSuperExecution().getProcessInstanceId() : null;
         // Inherit tenant id (if applicable)
         if (processInstance.getTenantId() != null) {
             tenantId = processInstance.getTenantId();
@@ -75,171 +82,137 @@ public class HistoricProcessInstanceEntityImpl
     }
 
     public Object getPersistentState() {
-        Map<String, Object> persistentState = (Map<String, Object>) new HashMap<String, Object>();
-        persistentState.put("endTime", endTime);
-        persistentState.put("businessKey", businessKey);
-        persistentState.put("name", name);
-        persistentState.put("durationInMillis", durationInMillis);
-        persistentState.put("deleteReason", deleteReason);
-        persistentState.put("endStateName", endActivityId);
-        persistentState.put("superProcessInstanceId", superProcessInstanceId);
-        persistentState.put("processDefinitionId", processDefinitionId);
-        persistentState.put("processDefinitionKey", processDefinitionKey);
-        persistentState.put("processDefinitionName", processDefinitionName);
-        persistentState.put("processDefinitionVersion", processDefinitionVersion);
-        persistentState.put("deploymentId", deploymentId);
-        return persistentState;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // getters and setters ////////////////////////////////////////////////////////
-
     public String getEndActivityId() {
-        return endActivityId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setEndActivityId(String endActivityId) {
-        this.endActivityId = endActivityId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getBusinessKey() {
-        return businessKey;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setBusinessKey(String businessKey) {
-        this.businessKey = businessKey;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getStartUserId() {
-        return startUserId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setStartUserId(String startUserId) {
-        this.startUserId = startUserId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getStartActivityId() {
-        return startActivityId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setStartActivityId(String startUserId) {
-        this.startActivityId = startUserId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getSuperProcessInstanceId() {
-        return superProcessInstanceId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setSuperProcessInstanceId(String superProcessInstanceId) {
-        this.superProcessInstanceId = superProcessInstanceId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getTenantId() {
-        return tenantId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setTenantId(String tenantId) {
-        this.tenantId = tenantId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getName() {
-        if (localizedName != null && localizedName.length() > 0) {
-            return localizedName;
-        } else {
-            return name;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setName(String name) {
-        this.name = name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getLocalizedName() {
-        return localizedName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setLocalizedName(String localizedName) {
-        this.localizedName = localizedName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getDescription() {
-        if (localizedDescription != null && localizedDescription.length() > 0) {
-            return localizedDescription;
-        } else {
-            return description;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDescription(String description) {
-        this.description = description;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getLocalizedDescription() {
-        return localizedDescription;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setLocalizedDescription(String localizedDescription) {
-        this.localizedDescription = localizedDescription;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getProcessDefinitionKey() {
-        return processDefinitionKey;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setProcessDefinitionKey(String processDefinitionKey) {
-        this.processDefinitionKey = processDefinitionKey;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getProcessDefinitionName() {
-        return processDefinitionName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setProcessDefinitionName(String processDefinitionName) {
-        this.processDefinitionName = processDefinitionName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Integer getProcessDefinitionVersion() {
-        return processDefinitionVersion;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setProcessDefinitionVersion(Integer processDefinitionVersion) {
-        this.processDefinitionVersion = processDefinitionVersion;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getDeploymentId() {
-        return deploymentId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDeploymentId(String deploymentId) {
-        this.deploymentId = deploymentId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Map<String, Object> getProcessVariables() {
-        Map<String, Object> variables = new HashMap<String, Object>();
-        if (queryVariables != null) {
-            for (HistoricVariableInstanceEntity variableInstance : queryVariables) {
-                if (variableInstance.getId() != null && variableInstance.getTaskId() == null) {
-                    variables.put(variableInstance.getName(), variableInstance.getValue());
-                }
-            }
-        }
-        return variables;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<HistoricVariableInstanceEntity> getQueryVariables() {
-        if (queryVariables == null && Context.getCommandContext() != null) {
-            queryVariables = new HistoricVariableInitializingList();
-        }
-        return queryVariables;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setQueryVariables(List<HistoricVariableInstanceEntity> queryVariables) {
-        this.queryVariables = queryVariables;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // common methods //////////////////////////////////////////////////////////
-
     @Override
     public String toString() {
-        return "HistoricProcessInstanceEntity[superProcessInstanceId=" + superProcessInstanceId + "]";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

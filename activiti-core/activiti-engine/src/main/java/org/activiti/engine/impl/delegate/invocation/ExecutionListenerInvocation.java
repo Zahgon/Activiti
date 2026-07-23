@@ -20,12 +20,11 @@ import org.activiti.engine.delegate.ExecutionListener;
 
 /**
  * Class handling invocations of ExecutionListeners
- *
-
  */
 public class ExecutionListenerInvocation extends DelegateInvocation {
 
     protected final ExecutionListener executionListenerInstance;
+
     protected final DelegateExecution execution;
 
     public ExecutionListenerInvocation(ExecutionListener executionListenerInstance, DelegateExecution execution) {
@@ -34,10 +33,10 @@ public class ExecutionListenerInvocation extends DelegateInvocation {
     }
 
     protected void invoke() {
-        executionListenerInstance.notify(execution);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Object getTarget() {
-        return executionListenerInstance;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

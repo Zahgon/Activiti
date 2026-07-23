@@ -37,30 +37,26 @@ public class TerminateEventDefinition extends EventDefinition {
     protected boolean terminateMultiInstance;
 
     public TerminateEventDefinition clone() {
-        TerminateEventDefinition clone = new TerminateEventDefinition();
-        clone.setValues(this);
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setValues(TerminateEventDefinition otherDefinition) {
-        super.setValues(otherDefinition);
-        this.terminateAll = otherDefinition.isTerminateAll();
-        this.terminateMultiInstance = otherDefinition.isTerminateMultiInstance();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isTerminateAll() {
-        return terminateAll;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setTerminateAll(boolean terminateAll) {
-        this.terminateAll = terminateAll;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isTerminateMultiInstance() {
-        return terminateMultiInstance;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setTerminateMultiInstance(boolean terminateMultiInstance) {
-        this.terminateMultiInstance = terminateMultiInstance;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

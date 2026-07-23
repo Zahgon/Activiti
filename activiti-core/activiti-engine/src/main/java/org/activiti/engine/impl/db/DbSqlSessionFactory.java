@@ -29,15 +29,10 @@ import org.activiti.engine.impl.persistence.entity.EventLogEntryEntityImpl;
 import org.apache.ibatis.session.SqlSessionFactory;
 
 /**
-
-
  */
 public class DbSqlSessionFactory implements SessionFactory {
 
-    protected static final Map<String, Map<String, String>> databaseSpecificStatements = new HashMap<
-        String,
-        Map<String, String>
-    >();
+    protected static final Map<String, Map<String, String>> databaseSpecificStatements = new HashMap<String, Map<String, String>>();
 
     /**
      * A map {class, boolean}, to indicate whether or not a certain {@link Entity} class can be bulk inserted.
@@ -45,10 +40,13 @@ public class DbSqlSessionFactory implements SessionFactory {
     protected static Map<Class<? extends Entity>, Boolean> bulkInsertableMap;
 
     protected String databaseType;
+
     protected String databaseTablePrefix = "";
+
     private boolean tablePrefixIsSchema;
 
     protected String databaseCatalog;
+
     /**
      * In some situations you want to set the schema to use for table checks /
      * generation if the database metadata doesn't return that correctly, see
@@ -56,74 +54,67 @@ public class DbSqlSessionFactory implements SessionFactory {
      * https://activiti.atlassian.net/browse/ACT-1062
      */
     protected String databaseSchema;
+
     protected SqlSessionFactory sqlSessionFactory;
+
     protected IdGenerator idGenerator;
+
     protected Map<String, String> statementMappings;
 
     // Caches, filled while executing processes
     protected Map<Class<?>, String> insertStatements = new ConcurrentHashMap<Class<?>, String>();
+
     protected Map<Class<?>, String> bulkInsertStatements = new ConcurrentHashMap<Class<?>, String>();
+
     protected Map<Class<?>, String> updateStatements = new ConcurrentHashMap<Class<?>, String>();
+
     protected Map<Class<?>, String> deleteStatements = new ConcurrentHashMap<Class<?>, String>();
+
     protected Map<Class<?>, String> bulkDeleteStatements = new ConcurrentHashMap<Class<?>, String>();
+
     protected Map<Class<?>, String> selectStatements = new ConcurrentHashMap<Class<?>, String>();
 
     protected boolean isDbHistoryUsed = true;
+
     protected int maxNrOfStatementsInBulkInsert = 100;
 
     public Class<?> getSessionType() {
-        return DbSqlSession.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Session openSession(CommandContext commandContext) {
-        DbSqlSession dbSqlSession = new DbSqlSession(this, commandContext.getEntityCache());
-        if (getDatabaseSchema() != null && getDatabaseSchema().length() > 0) {
-            try {
-                dbSqlSession.getSqlSession().getConnection().setSchema(getDatabaseSchema());
-            } catch (SQLException e) {
-                throw new ActivitiException("Could not set database schema on connection", e);
-            }
-        }
-        if (getDatabaseCatalog() != null && getDatabaseCatalog().length() > 0) {
-            try {
-                dbSqlSession.getSqlSession().getConnection().setCatalog(getDatabaseCatalog());
-            } catch (SQLException e) {
-                throw new ActivitiException("Could not set database catalog on connection", e);
-            }
-        }
-        return dbSqlSession;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // insert, update and delete statements
     // /////////////////////////////////////
-
     public String getInsertStatement(Entity object) {
-        return getStatement(object.getClass(), insertStatements, "insert");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getInsertStatement(Class<? extends Entity> clazz) {
-        return getStatement(clazz, insertStatements, "insert");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("rawtypes")
     public String getBulkInsertStatement(Class clazz) {
-        return getStatement(clazz, bulkInsertStatements, "bulkInsert");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getUpdateStatement(Entity object) {
-        return getStatement(object.getClass(), updateStatements, "update");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getDeleteStatement(Class<?> entityClass) {
-        return getStatement(entityClass, deleteStatements, "delete");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getBulkDeleteStatement(Class<?> entityClass) {
-        return getStatement(entityClass, bulkDeleteStatements, "bulkDelete");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getSelectStatement(Class<?> entityClass) {
-        return getStatement(entityClass, selectStatements, "select");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private String getStatement(Class<?> entityClass, Map<Class<?>, String> cachedStatements, String prefix) {
@@ -133,9 +124,11 @@ public class DbSqlSessionFactory implements SessionFactory {
         }
         statement = prefix + entityClass.getSimpleName();
         if (statement.endsWith("Impl")) {
-            statement = statement.substring(0, statement.length() - 10); // removing 'entityImpl'
+            // removing 'entityImpl'
+            statement = statement.substring(0, statement.length() - 10);
         } else {
-            statement = statement.substring(0, statement.length() - 6); // removing 'entity'
+            // removing 'entity'
+            statement = statement.substring(0, statement.length() - 6);
         }
         cachedStatements.put(entityClass, statement);
         return statement;
@@ -143,187 +136,154 @@ public class DbSqlSessionFactory implements SessionFactory {
 
     // db specific mappings
     // /////////////////////////////////////////////////////
-
-    protected static void addDatabaseSpecificStatement(
-        String databaseType,
-        String activitiStatement,
-        String ibatisStatement
-    ) {
-        Map<String, String> specificStatements = databaseSpecificStatements.get(databaseType);
-        if (specificStatements == null) {
-            specificStatements = new HashMap<String, String>();
-            databaseSpecificStatements.put(databaseType, specificStatements);
-        }
-        specificStatements.put(activitiStatement, ibatisStatement);
+    protected static void addDatabaseSpecificStatement(String databaseType, String activitiStatement, String ibatisStatement) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String mapStatement(String statement) {
-        if (statementMappings == null) {
-            return statement;
-        }
-        String mappedStatement = statementMappings.get(statement);
-        return (mappedStatement != null ? mappedStatement : statement);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // customized getters and setters
     // ///////////////////////////////////////////
-
     public void setDatabaseType(String databaseType) {
-        this.databaseType = databaseType;
-        this.statementMappings = databaseSpecificStatements.get(databaseType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setBulkInsertEnabled(boolean isBulkInsertEnabled, String databaseType) {
-        // If false, just keep don't initialize the map. Memory saved.
-        if (isBulkInsertEnabled) {
-            initBulkInsertEnabledMap(databaseType);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void initBulkInsertEnabledMap(String databaseType) {
-        bulkInsertableMap = new HashMap<Class<? extends Entity>, Boolean>();
-
-        for (Class<? extends Entity> clazz : EntityDependencyOrder.INSERT_ORDER) {
-            bulkInsertableMap.put(clazz, Boolean.TRUE);
-        }
-
-        // Only Oracle is making a fuss in one specific case right now
-        if ("oracle".equals(databaseType)) {
-            bulkInsertableMap.put(EventLogEntryEntityImpl.class, Boolean.FALSE);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Boolean isBulkInsertable(Class<? extends Entity> entityClass) {
-        return (
-            bulkInsertableMap != null &&
-            bulkInsertableMap.containsKey(entityClass) &&
-            bulkInsertableMap.get(entityClass)
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // getters and setters //////////////////////////////////////////////////////
-
     public SqlSessionFactory getSqlSessionFactory() {
-        return sqlSessionFactory;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setSqlSessionFactory(SqlSessionFactory sqlSessionFactory) {
-        this.sqlSessionFactory = sqlSessionFactory;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public IdGenerator getIdGenerator() {
-        return idGenerator;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setIdGenerator(IdGenerator idGenerator) {
-        this.idGenerator = idGenerator;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getDatabaseType() {
-        return databaseType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Map<String, String> getStatementMappings() {
-        return statementMappings;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setStatementMappings(Map<String, String> statementMappings) {
-        this.statementMappings = statementMappings;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Map<Class<?>, String> getInsertStatements() {
-        return insertStatements;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setInsertStatements(Map<Class<?>, String> insertStatements) {
-        this.insertStatements = insertStatements;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Map<Class<?>, String> getBulkInsertStatements() {
-        return bulkInsertStatements;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setBulkInsertStatements(Map<Class<?>, String> bulkInsertStatements) {
-        this.bulkInsertStatements = bulkInsertStatements;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Map<Class<?>, String> getUpdateStatements() {
-        return updateStatements;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setUpdateStatements(Map<Class<?>, String> updateStatements) {
-        this.updateStatements = updateStatements;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Map<Class<?>, String> getDeleteStatements() {
-        return deleteStatements;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDeleteStatements(Map<Class<?>, String> deleteStatements) {
-        this.deleteStatements = deleteStatements;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Map<Class<?>, String> getBulkDeleteStatements() {
-        return bulkDeleteStatements;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setBulkDeleteStatements(Map<Class<?>, String> bulkDeleteStatements) {
-        this.bulkDeleteStatements = bulkDeleteStatements;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Map<Class<?>, String> getSelectStatements() {
-        return selectStatements;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setSelectStatements(Map<Class<?>, String> selectStatements) {
-        this.selectStatements = selectStatements;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isDbHistoryUsed() {
-        return isDbHistoryUsed;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDbHistoryUsed(boolean isDbHistoryUsed) {
-        this.isDbHistoryUsed = isDbHistoryUsed;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDatabaseTablePrefix(String databaseTablePrefix) {
-        this.databaseTablePrefix = databaseTablePrefix;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getDatabaseTablePrefix() {
-        return databaseTablePrefix;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getDatabaseCatalog() {
-        return databaseCatalog;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDatabaseCatalog(String databaseCatalog) {
-        this.databaseCatalog = databaseCatalog;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getDatabaseSchema() {
-        return databaseSchema;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDatabaseSchema(String databaseSchema) {
-        this.databaseSchema = databaseSchema;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setTablePrefixIsSchema(boolean tablePrefixIsSchema) {
-        this.tablePrefixIsSchema = tablePrefixIsSchema;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isTablePrefixIsSchema() {
-        return tablePrefixIsSchema;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getMaxNrOfStatementsInBulkInsert() {
-        return maxNrOfStatementsInBulkInsert;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setMaxNrOfStatementsInBulkInsert(int maxNrOfStatementsInBulkInsert) {
-        this.maxNrOfStatementsInBulkInsert = maxNrOfStatementsInBulkInsert;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

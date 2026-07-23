@@ -18,43 +18,40 @@ package org.activiti.bpmn.model;
 public class DataStoreReference extends FlowElement {
 
     protected String dataState;
+
     protected String itemSubjectRef;
+
     protected String dataStoreRef;
 
     public String getDataState() {
-        return dataState;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDataState(String dataState) {
-        this.dataState = dataState;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getItemSubjectRef() {
-        return itemSubjectRef;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setItemSubjectRef(String itemSubjectRef) {
-        this.itemSubjectRef = itemSubjectRef;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getDataStoreRef() {
-        return dataStoreRef;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDataStoreRef(String dataStoreRef) {
-        this.dataStoreRef = dataStoreRef;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public DataStoreReference clone() {
-        DataStoreReference clone = new DataStoreReference();
-        clone.setValues(this);
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setValues(DataStoreReference otherElement) {
-        super.setValues(otherElement);
-        setDataState(otherElement.getDataState());
-        setItemSubjectRef(otherElement.getItemSubjectRef());
-        setDataStoreRef(otherElement.getDataStoreRef());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

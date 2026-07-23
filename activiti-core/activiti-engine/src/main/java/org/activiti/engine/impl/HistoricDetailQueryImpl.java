@@ -27,24 +27,29 @@ import org.activiti.engine.impl.variable.JPAEntityListVariableType;
 import org.activiti.engine.impl.variable.JPAEntityVariableType;
 
 /**
-
-
  */
-public class HistoricDetailQueryImpl
-    extends AbstractQuery<HistoricDetailQuery, HistoricDetail>
-    implements HistoricDetailQuery {
+public class HistoricDetailQueryImpl extends AbstractQuery<HistoricDetailQuery, HistoricDetail> implements HistoricDetailQuery {
 
     private static final long serialVersionUID = 1L;
+
     protected String id;
+
     protected String taskId;
+
     protected String processInstanceId;
+
     protected String executionId;
+
     protected String activityId;
+
     protected String activityInstanceId;
+
     protected String type;
+
     protected boolean excludeTaskRelated;
 
-    public HistoricDetailQueryImpl() {}
+    public HistoricDetailQueryImpl() {
+    }
 
     public HistoricDetailQueryImpl(CommandContext commandContext) {
         super(commandContext);
@@ -55,157 +60,106 @@ public class HistoricDetailQueryImpl
     }
 
     public HistoricDetailQueryImpl id(String id) {
-        this.id = id;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public HistoricDetailQueryImpl processInstanceId(String processInstanceId) {
-        this.processInstanceId = processInstanceId;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public HistoricDetailQueryImpl executionId(String executionId) {
-        this.executionId = executionId;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public HistoricDetailQueryImpl activityId(String activityId) {
-        this.activityId = activityId;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public HistoricDetailQueryImpl activityInstanceId(String activityInstanceId) {
-        this.activityInstanceId = activityInstanceId;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public HistoricDetailQueryImpl taskId(String taskId) {
-        this.taskId = taskId;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public HistoricDetailQueryImpl formProperties() {
-        this.type = "FormProperty";
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public HistoricDetailQueryImpl variableUpdates() {
-        this.type = "VariableUpdate";
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public HistoricDetailQueryImpl excludeTaskDetails() {
-        this.excludeTaskRelated = true;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public long executeCount(CommandContext commandContext) {
-        checkQueryOk();
-        return commandContext.getHistoricDetailEntityManager().findHistoricDetailCountByQueryCriteria(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<HistoricDetail> executeList(CommandContext commandContext, Page page) {
-        checkQueryOk();
-        List<HistoricDetail> historicDetails = commandContext
-            .getHistoricDetailEntityManager()
-            .findHistoricDetailsByQueryCriteria(this, page);
-
-        HistoricDetailVariableInstanceUpdateEntity varUpdate = null;
-        if (historicDetails != null) {
-            for (HistoricDetail historicDetail : historicDetails) {
-                if (historicDetail instanceof HistoricDetailVariableInstanceUpdateEntity) {
-                    varUpdate = (HistoricDetailVariableInstanceUpdateEntity) historicDetail;
-
-                    // Touch byte-array to ensure initialized inside context
-                    // TODO there should be a generic way to initialize variable
-                    // values
-                    varUpdate.getBytes();
-
-                    // ACT-863: EntityManagerFactorySession instance needed for
-                    // fetching value, touch while inside context to store
-                    // cached value
-                    if (varUpdate.getVariableType() instanceof JPAEntityVariableType) {
-                        // Use HistoricJPAEntityVariableType to force caching of
-                        // value to return from query
-                        varUpdate.setVariableType(HistoricJPAEntityVariableType.getSharedInstance());
-                        varUpdate.getValue();
-                    } else if (varUpdate.getVariableType() instanceof JPAEntityListVariableType) {
-                        // Use HistoricJPAEntityListVariableType to force
-                        // caching of list to return from query
-                        varUpdate.setVariableType(HistoricJPAEntityListVariableType.getSharedInstance());
-                        varUpdate.getValue();
-                    }
-                }
-            }
-        }
-        return historicDetails;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // order by
     // /////////////////////////////////////////////////////////////////
-
     public HistoricDetailQueryImpl orderByProcessInstanceId() {
-        orderBy(HistoricDetailQueryProperty.PROCESS_INSTANCE_ID);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public HistoricDetailQueryImpl orderByTime() {
-        orderBy(HistoricDetailQueryProperty.TIME);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public HistoricDetailQueryImpl orderByVariableName() {
-        orderBy(HistoricDetailQueryProperty.VARIABLE_NAME);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public HistoricDetailQueryImpl orderByFormPropertyId() {
-        orderBy(HistoricDetailQueryProperty.VARIABLE_NAME);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public HistoricDetailQueryImpl orderByVariableRevision() {
-        orderBy(HistoricDetailQueryProperty.VARIABLE_REVISION);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public HistoricDetailQueryImpl orderByVariableType() {
-        orderBy(HistoricDetailQueryProperty.VARIABLE_TYPE);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // getters and setters
     // //////////////////////////////////////////////////////
-
     public String getId() {
-        return id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getProcessInstanceId() {
-        return processInstanceId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getTaskId() {
-        return taskId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getActivityId() {
-        return activityId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getType() {
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean getExcludeTaskRelated() {
-        return excludeTaskRelated;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getExecutionId() {
-        return executionId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getActivityInstanceId() {
-        return activityInstanceId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

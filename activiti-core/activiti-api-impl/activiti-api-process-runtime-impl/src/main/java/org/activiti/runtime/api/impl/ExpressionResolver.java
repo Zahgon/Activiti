@@ -35,23 +35,24 @@ import org.slf4j.LoggerFactory;
 
 public class ExpressionResolver {
 
-    private static final TypeReference<Map<String, ?>> MAP_STRING_OBJECT_TYPE = new TypeReference<Map<String, ?>>() {};
+    private static final TypeReference<Map<String, ?>> MAP_STRING_OBJECT_TYPE = new TypeReference<Map<String, ?>>() {
+    };
+
     private final Logger logger = LoggerFactory.getLogger(ExpressionResolver.class);
 
     private static final String EXPRESSION_PATTERN_STRING = "([\\$]\\{([^\\}]*)\\})";
+
     private static final Pattern EXPRESSION_PATTERN = Pattern.compile(EXPRESSION_PATTERN_STRING);
+
     private static final int EXPRESSION_KEY_INDEX = 1;
 
     private ObjectMapper mapper;
+
     private final DelegateInterceptor delegateInterceptor;
 
     private ExpressionManager expressionManager;
 
-    public ExpressionResolver(
-        ExpressionManager expressionManager,
-        ObjectMapper mapper,
-        DelegateInterceptor delegateInterceptor
-    ) {
+    public ExpressionResolver(ExpressionManager expressionManager, ObjectMapper mapper, DelegateInterceptor delegateInterceptor) {
         this.expressionManager = expressionManager;
         this.mapper = mapper;
         this.delegateInterceptor = delegateInterceptor;
@@ -71,22 +72,14 @@ public class ExpressionResolver {
         }
     }
 
-    private List<Object> resolveExpressionsList(
-        final ExpressionEvaluator expressionEvaluator,
-        final List<?> sourceList
-    ) {
+    private List<Object> resolveExpressionsList(final ExpressionEvaluator expressionEvaluator, final List<?> sourceList) {
         final List<Object> result = new LinkedList<>();
         sourceList.forEach(value -> result.add(resolveExpressions(expressionEvaluator, value)));
         return result;
     }
 
-    public Map<String, Object> resolveExpressionsMap(
-        final ExpressionEvaluator expressionEvaluator,
-        final Map<String, ?> sourceMap
-    ) {
-        final Map<String, Object> result = new LinkedHashMap<>();
-        sourceMap.forEach((key, value) -> result.put(key, resolveExpressions(expressionEvaluator, value)));
-        return result;
+    public Map<String, Object> resolveExpressionsMap(final ExpressionEvaluator expressionEvaluator, final Map<String, ?> sourceMap) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Object resolveExpressionsString(final ExpressionEvaluator expressionEvaluator, final String sourceString) {
@@ -102,21 +95,14 @@ public class ExpressionResolver {
 
     private Object resolveObjectPlaceHolder(ExpressionEvaluator expressionEvaluator, String sourceString) {
         try {
-            return expressionEvaluator.evaluate(
-                expressionManager.createExpression(sourceString),
-                expressionManager,
-                delegateInterceptor
-            );
+            return expressionEvaluator.evaluate(expressionManager.createExpression(sourceString), expressionManager, delegateInterceptor);
         } catch (final Exception e) {
             logger.warn("Unable to resolve expression in variables", e);
             return null;
         }
     }
 
-    private String resolveInStringPlaceHolder(
-        final ExpressionEvaluator expressionEvaluator,
-        final String sourceString
-    ) {
+    private String resolveInStringPlaceHolder(final ExpressionEvaluator expressionEvaluator, final String sourceString) {
         final Matcher matcher = EXPRESSION_PATTERN.matcher(sourceString);
         final StringBuffer sb = new StringBuffer();
         while (matcher.find()) {
@@ -135,19 +121,7 @@ public class ExpressionResolver {
     }
 
     public boolean containsExpression(final Object source) {
-        if (source == null) {
-            return false;
-        } else if (source instanceof String) {
-            return containsExpressionString((String) source);
-        } else if (source instanceof ObjectNode) {
-            return containsExpressionMap(mapper.convertValue(source, MAP_STRING_OBJECT_TYPE));
-        } else if (source instanceof Map<?, ?>) {
-            return containsExpressionMap((Map<String, ?>) source);
-        } else if (source instanceof List<?>) {
-            return containsExpressionList((List<?>) source);
-        } else {
-            return false;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private boolean containsExpressionString(final String sourceString) {

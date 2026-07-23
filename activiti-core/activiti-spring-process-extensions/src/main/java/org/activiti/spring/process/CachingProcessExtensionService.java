@@ -27,6 +27,6 @@ public class CachingProcessExtensionService {
     }
 
     public Extension getExtensionsForId(String processDefinitionId) {
-        return processExtensionService.getExtensionsForId(processDefinitionId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -33,67 +33,55 @@ public class IntegrationContextEntityImpl extends AbstractEntity implements Inte
 
     @Override
     public String getExecutionId() {
-        return executionId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setExecutionId(String executionId) {
-        this.executionId = executionId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getProcessDefinitionId() {
-        return processDefinitionId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setProcessDefinitionId(String processDefinitionId) {
-        this.processDefinitionId = processDefinitionId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getProcessInstanceId() {
-        return processInstanceId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setProcessInstanceId(String processInstanceId) {
-        this.processInstanceId = processInstanceId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getFlowNodeId() {
-        return flowNodeId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setFlowNodeId(String flowNodeId) {
-        this.flowNodeId = flowNodeId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Date getCreatedDate() {
-        return createdDate;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setCreatedDate(Date createdDate) {
-        this.createdDate = createdDate;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Object getPersistentState() {
-        return new HashMap<>();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return (
-            "IntegrationContext[ " +
-            "executionId='" +
-            executionId +
-            '\'' +
-            ", processInstanceId='" +
-            processInstanceId +
-            '\'' +
-            ", flowNodeId='" +
-            flowNodeId +
-            '\'' +
-            " ]"
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

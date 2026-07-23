@@ -31,31 +31,12 @@ import java.util.stream.Stream;
 public class ProcessVariablesMapTypeRegistry {
 
     public static final String OBJECT_TYPE_KEY = "object";
+
     private static Map<String, Class<?>> typeRegistry = new HashMap<>();
+
     private static Map<Class<?>, String> classRegistry = new HashMap<>();
-    private static List<Class<?>> scalarTypes = Arrays.asList(
-        int.class,
-        byte.class,
-        short.class,
-        boolean.class,
-        long.class,
-        double.class,
-        float.class,
-        char.class,
-        Character.class,
-        Integer.class,
-        Byte.class,
-        Short.class,
-        Boolean.class,
-        Long.class,
-        Double.class,
-        Float.class,
-        BigDecimal.class,
-        Date.class,
-        String.class,
-        LocalDateTime.class,
-        LocalDate.class
-    );
+
+    private static List<Class<?>> scalarTypes = Arrays.asList(int.class, byte.class, short.class, boolean.class, long.class, double.class, float.class, char.class, Character.class, Integer.class, Byte.class, Short.class, Boolean.class, Long.class, Double.class, Float.class, BigDecimal.class, Date.class, String.class, LocalDateTime.class, LocalDate.class);
 
     private static Class<?>[] containerTypes = { Map.class, JsonNode.class, List.class, Set.class };
 
@@ -78,7 +59,6 @@ public class ProcessVariablesMapTypeRegistry {
         typeRegistry.put("set", Set.class);
         typeRegistry.put("list", List.class);
         typeRegistry.put(OBJECT_TYPE_KEY, ObjectValue.class);
-
         classRegistry.put(Byte.class, "byte");
         classRegistry.put(Character.class, "character");
         classRegistry.put(Short.class, "short");
@@ -100,34 +80,30 @@ public class ProcessVariablesMapTypeRegistry {
     }
 
     public static Class<?> forType(String type) {
-        return forType(type, ObjectValue.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Class<?> forType(String type, Class<?> defaultType) {
-        return typeRegistry.getOrDefault(type, defaultType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static String forClass(Class<?> clazz) {
-        return classRegistry.getOrDefault(clazz, OBJECT_TYPE_KEY);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static boolean isScalarType(Class<?> clazz) {
-        return scalarTypes.contains(clazz);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Optional<Class<?>> getContainerType(Class<?> clazz, Object value) {
-        return Stream.of(containerTypes)
-            .filter(type -> type.isInstance(value))
-            .findFirst();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static boolean canConvert(Object value) {
-        Class<?> clazz = value.getClass();
-
-        return scalarTypes.contains(clazz) || getContainerType(clazz, value).isPresent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static boolean containsType(String type) {
-        return typeRegistry.containsKey(type);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

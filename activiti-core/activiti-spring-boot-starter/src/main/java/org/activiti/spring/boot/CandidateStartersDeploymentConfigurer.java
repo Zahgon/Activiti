@@ -28,29 +28,14 @@ public class CandidateStartersDeploymentConfigurer implements ProcessEngineConfi
 
     @Override
     public void configure(SpringProcessEngineConfiguration processEngineConfiguration) {
-        processEngineConfiguration.setBpmnDeploymentHelper(new CandidateStartersDeploymentHelper());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public class CandidateStartersDeploymentHelper extends BpmnDeploymentHelper {
 
         @Override
-        public void addAuthorizationsForNewProcessDefinition(
-            Process process,
-            ProcessDefinitionEntity processDefinition
-        ) {
-            super.addAuthorizationsForNewProcessDefinition(process, processDefinition);
-            if (
-                process != null &&
-                !process.isCandidateStarterUsersDefined() &&
-                !process.isCandidateStarterGroupsDefined()
-            ) {
-                addAuthorizationsFromIterator(
-                    Context.getCommandContext(),
-                    List.of(EVERYONE_GROUP),
-                    processDefinition,
-                    ExpressionType.GROUP
-                );
-            }
+        public void addAuthorizationsForNewProcessDefinition(Process process, ProcessDefinitionEntity processDefinition) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

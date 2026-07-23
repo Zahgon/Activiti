@@ -21,9 +21,11 @@ import org.activiti.api.process.model.ProcessInstanceMeta;
 public class ProcessInstanceMetaImpl implements ProcessInstanceMeta {
 
     private String processInstanceId;
+
     private List<String> activeActivitiesIds;
 
-    public ProcessInstanceMetaImpl() {}
+    public ProcessInstanceMetaImpl() {
+    }
 
     public ProcessInstanceMetaImpl(String processInstanceId) {
         this.processInstanceId = processInstanceId;
@@ -31,19 +33,19 @@ public class ProcessInstanceMetaImpl implements ProcessInstanceMeta {
 
     @Override
     public String getProcessInstanceId() {
-        return processInstanceId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setProcessInstanceId(String processInstanceId) {
-        this.processInstanceId = processInstanceId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<String> getActiveActivitiesIds() {
-        return activeActivitiesIds;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setActiveActivitiesIds(List<String> activeActivitiesIds) {
-        this.activeActivitiesIds = activeActivitiesIds;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

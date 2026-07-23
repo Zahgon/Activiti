@@ -16,12 +16,9 @@
 package org.activiti.engine.delegate.event.impl;
 
 import static org.activiti.engine.delegate.event.ActivitiEventType.VARIABLE_UPDATED;
-
 import org.activiti.engine.delegate.event.ActivitiVariableUpdatedEvent;
 
-public class ActivitiVariableUpdatedEventImpl
-    extends ActivitiVariableEventImpl
-    implements ActivitiVariableUpdatedEvent {
+public class ActivitiVariableUpdatedEventImpl extends ActivitiVariableEventImpl implements ActivitiVariableUpdatedEvent {
 
     private Object variablePreviousValue;
 
@@ -31,10 +28,10 @@ public class ActivitiVariableUpdatedEventImpl
 
     @Override
     public Object getVariablePreviousValue() {
-        return variablePreviousValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setVariablePreviousValue(Object variablePreviousValue) {
-        this.variablePreviousValue = variablePreviousValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

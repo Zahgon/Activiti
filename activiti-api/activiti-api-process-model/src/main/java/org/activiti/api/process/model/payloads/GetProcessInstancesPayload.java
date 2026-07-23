@@ -23,10 +23,15 @@ import org.activiti.api.model.shared.Payload;
 public class GetProcessInstancesPayload implements Payload {
 
     private String id;
+
     private Set<String> processDefinitionKeys = new HashSet<>();
+
     private String businessKey;
+
     private boolean suspendedOnly;
+
     private boolean activeOnly;
+
     private String parentProcessInstanceId;
 
     public GetProcessInstancesPayload() {
@@ -35,46 +40,46 @@ public class GetProcessInstancesPayload implements Payload {
 
     @Override
     public String getId() {
-        return id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getBusinessKey() {
-        return businessKey;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setBusinessKey(String businessKey) {
-        this.businessKey = businessKey;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Set<String> getProcessDefinitionKeys() {
-        return processDefinitionKeys;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setProcessDefinitionKeys(Set<String> processDefinitionKeys) {
-        this.processDefinitionKeys = processDefinitionKeys;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isSuspendedOnly() {
-        return suspendedOnly;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setSuspendedOnly(boolean suspendedOnly) {
-        this.suspendedOnly = suspendedOnly;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isActiveOnly() {
-        return activeOnly;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setActiveOnly(boolean activeOnly) {
-        this.activeOnly = activeOnly;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getParentProcessInstanceId() {
-        return parentProcessInstanceId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setParentProcessInstanceId(String parentProcessInstanceId) {
-        this.parentProcessInstanceId = parentProcessInstanceId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

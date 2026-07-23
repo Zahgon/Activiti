@@ -27,10 +27,10 @@ public class ApplicationEntry {
     }
 
     public String getType() {
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public FileContent getFileContent() {
-        return fileContent;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

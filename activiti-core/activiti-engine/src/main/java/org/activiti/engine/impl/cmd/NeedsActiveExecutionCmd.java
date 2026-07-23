@@ -25,7 +25,6 @@ import org.activiti.engine.impl.persistence.entity.ExecutionEntity;
 import org.activiti.engine.runtime.Execution;
 
 /**
-
  */
 public abstract class NeedsActiveExecutionCmd<T> implements Command<T>, Serializable {
 
@@ -38,21 +37,7 @@ public abstract class NeedsActiveExecutionCmd<T> implements Command<T>, Serializ
     }
 
     public T execute(CommandContext commandContext) {
-        if (executionId == null) {
-            throw new ActivitiIllegalArgumentException("executionId is null");
-        }
-
-        ExecutionEntity execution = commandContext.getExecutionEntityManager().findById(executionId);
-
-        if (execution == null) {
-            throw new ActivitiObjectNotFoundException("execution " + executionId + " doesn't exist", Execution.class);
-        }
-
-        if (execution.isSuspended()) {
-            throw new ActivitiException(getSuspendedExceptionMessage());
-        }
-
-        return execute(commandContext, execution);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -60,10 +45,7 @@ public abstract class NeedsActiveExecutionCmd<T> implements Command<T>, Serializ
      */
     protected abstract T execute(CommandContext commandContext, ExecutionEntity execution);
 
-    /**
-     * Subclasses can override this to provide a more detailed exception message that will be thrown when the execution is suspended.
-     */
     protected String getSuspendedExceptionMessage() {
-        return "Cannot execution operation because execution '" + executionId + "' is suspended";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

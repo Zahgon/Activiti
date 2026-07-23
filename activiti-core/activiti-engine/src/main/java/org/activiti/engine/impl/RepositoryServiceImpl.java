@@ -64,263 +64,203 @@ import org.activiti.engine.task.IdentityLink;
 import org.activiti.validation.ValidationError;
 
 /**
-
-
-
  */
 public class RepositoryServiceImpl extends ServiceImpl implements RepositoryService {
 
     public DeploymentBuilder createDeployment() {
-        return commandExecutor.execute(
-            new Command<DeploymentBuilder>() {
-                @Override
-                public DeploymentBuilder execute(CommandContext commandContext) {
-                    return new DeploymentBuilderImpl(RepositoryServiceImpl.this);
-                }
-            }
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Deployment deploy(DeploymentBuilderImpl deploymentBuilder) {
-        return commandExecutor.execute(new DeployCmd<Deployment>(deploymentBuilder));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void deleteDeployment(String deploymentId) {
-        commandExecutor.execute(new DeleteDeploymentCmd(deploymentId, false));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void deleteDeploymentCascade(String deploymentId) {
-        commandExecutor.execute(new DeleteDeploymentCmd(deploymentId, true));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void deleteDeployment(String deploymentId, boolean cascade) {
-        commandExecutor.execute(new DeleteDeploymentCmd(deploymentId, cascade));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDeploymentCategory(String deploymentId, String category) {
-        commandExecutor.execute(new SetDeploymentCategoryCmd(deploymentId, category));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDeploymentKey(String deploymentId, String key) {
-        commandExecutor.execute(new SetDeploymentKeyCmd(deploymentId, key));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessDefinitionQuery createProcessDefinitionQuery() {
-        return new ProcessDefinitionQueryImpl(commandExecutor);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public NativeProcessDefinitionQuery createNativeProcessDefinitionQuery() {
-        return new NativeProcessDefinitionQueryImpl(commandExecutor);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
     public List<String> getDeploymentResourceNames(String deploymentId) {
-        return commandExecutor.execute(new GetDeploymentResourceNamesCmd(deploymentId));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public InputStream getResourceAsStream(String deploymentId, String resourceName) {
-        return commandExecutor.execute(new GetDeploymentResourceCmd(deploymentId, resourceName));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void changeDeploymentTenantId(String deploymentId, String newTenantId) {
-        commandExecutor.execute(new ChangeDeploymentTenantIdCmd(deploymentId, newTenantId));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public DeploymentQuery createDeploymentQuery() {
-        return new DeploymentQueryImpl(commandExecutor);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public NativeDeploymentQuery createNativeDeploymentQuery() {
-        return new NativeDeploymentQueryImpl(commandExecutor);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessDefinition getProcessDefinition(String processDefinitionId) {
-        return commandExecutor.execute(new GetDeploymentProcessDefinitionCmd(processDefinitionId));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public BpmnModel getBpmnModel(String processDefinitionId) {
-        return commandExecutor.execute(new GetBpmnModelCmd(processDefinitionId));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessDefinition getDeployedProcessDefinition(String processDefinitionId) {
-        return commandExecutor.execute(new GetDeploymentProcessDefinitionCmd(processDefinitionId));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isProcessDefinitionSuspended(String processDefinitionId) {
-        return commandExecutor.execute(new IsProcessDefinitionSuspendedCmd(processDefinitionId));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void suspendProcessDefinitionById(String processDefinitionId) {
-        commandExecutor.execute(new SuspendProcessDefinitionCmd(processDefinitionId, null, false, null, null));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public void suspendProcessDefinitionById(
-        String processDefinitionId,
-        boolean suspendProcessInstances,
-        Date suspensionDate
-    ) {
-        commandExecutor.execute(
-            new SuspendProcessDefinitionCmd(processDefinitionId, null, suspendProcessInstances, suspensionDate, null)
-        );
+    public void suspendProcessDefinitionById(String processDefinitionId, boolean suspendProcessInstances, Date suspensionDate) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void suspendProcessDefinitionByKey(String processDefinitionKey) {
-        commandExecutor.execute(new SuspendProcessDefinitionCmd(null, processDefinitionKey, false, null, null));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public void suspendProcessDefinitionByKey(
-        String processDefinitionKey,
-        boolean suspendProcessInstances,
-        Date suspensionDate
-    ) {
-        commandExecutor.execute(
-            new SuspendProcessDefinitionCmd(null, processDefinitionKey, suspendProcessInstances, suspensionDate, null)
-        );
+    public void suspendProcessDefinitionByKey(String processDefinitionKey, boolean suspendProcessInstances, Date suspensionDate) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void suspendProcessDefinitionByKey(String processDefinitionKey, String tenantId) {
-        commandExecutor.execute(new SuspendProcessDefinitionCmd(null, processDefinitionKey, false, null, tenantId));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public void suspendProcessDefinitionByKey(
-        String processDefinitionKey,
-        boolean suspendProcessInstances,
-        Date suspensionDate,
-        String tenantId
-    ) {
-        commandExecutor.execute(
-            new SuspendProcessDefinitionCmd(
-                null,
-                processDefinitionKey,
-                suspendProcessInstances,
-                suspensionDate,
-                tenantId
-            )
-        );
+    public void suspendProcessDefinitionByKey(String processDefinitionKey, boolean suspendProcessInstances, Date suspensionDate, String tenantId) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void activateProcessDefinitionById(String processDefinitionId) {
-        commandExecutor.execute(new ActivateProcessDefinitionCmd(processDefinitionId, null, false, null, null));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public void activateProcessDefinitionById(
-        String processDefinitionId,
-        boolean activateProcessInstances,
-        Date activationDate
-    ) {
-        commandExecutor.execute(
-            new ActivateProcessDefinitionCmd(processDefinitionId, null, activateProcessInstances, activationDate, null)
-        );
+    public void activateProcessDefinitionById(String processDefinitionId, boolean activateProcessInstances, Date activationDate) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void activateProcessDefinitionByKey(String processDefinitionKey) {
-        commandExecutor.execute(new ActivateProcessDefinitionCmd(null, processDefinitionKey, false, null, null));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public void activateProcessDefinitionByKey(
-        String processDefinitionKey,
-        boolean activateProcessInstances,
-        Date activationDate
-    ) {
-        commandExecutor.execute(
-            new ActivateProcessDefinitionCmd(null, processDefinitionKey, activateProcessInstances, activationDate, null)
-        );
+    public void activateProcessDefinitionByKey(String processDefinitionKey, boolean activateProcessInstances, Date activationDate) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void activateProcessDefinitionByKey(String processDefinitionKey, String tenantId) {
-        commandExecutor.execute(new ActivateProcessDefinitionCmd(null, processDefinitionKey, false, null, tenantId));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public void activateProcessDefinitionByKey(
-        String processDefinitionKey,
-        boolean activateProcessInstances,
-        Date activationDate,
-        String tenantId
-    ) {
-        commandExecutor.execute(
-            new ActivateProcessDefinitionCmd(
-                null,
-                processDefinitionKey,
-                activateProcessInstances,
-                activationDate,
-                tenantId
-            )
-        );
+    public void activateProcessDefinitionByKey(String processDefinitionKey, boolean activateProcessInstances, Date activationDate, String tenantId) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setProcessDefinitionCategory(String processDefinitionId, String category) {
-        commandExecutor.execute(new SetProcessDefinitionCategoryCmd(processDefinitionId, category));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public InputStream getProcessModel(String processDefinitionId) {
-        return commandExecutor.execute(new GetDeploymentProcessModelCmd(processDefinitionId));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Model newModel() {
-        return commandExecutor.execute(new CreateModelCmd());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void saveModel(Model model) {
-        commandExecutor.execute(new SaveModelCmd((ModelEntity) model));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void deleteModel(String modelId) {
-        commandExecutor.execute(new DeleteModelCmd(modelId));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addModelEditorSource(String modelId, byte[] bytes) {
-        commandExecutor.execute(new AddEditorSourceForModelCmd(modelId, bytes));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addModelEditorSourceExtra(String modelId, byte[] bytes) {
-        commandExecutor.execute(new AddEditorSourceExtraForModelCmd(modelId, bytes));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ModelQuery createModelQuery() {
-        return new ModelQueryImpl(commandExecutor);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public NativeModelQuery createNativeModelQuery() {
-        return new NativeModelQueryImpl(commandExecutor);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Model getModel(String modelId) {
-        return commandExecutor.execute(new GetModelCmd(modelId));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public byte[] getModelEditorSource(String modelId) {
-        return commandExecutor.execute(new GetModelEditorSourceCmd(modelId));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public byte[] getModelEditorSourceExtra(String modelId) {
-        return commandExecutor.execute(new GetModelEditorSourceExtraCmd(modelId));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addCandidateStarterUser(String processDefinitionId, String userId) {
-        commandExecutor.execute(new AddIdentityLinkForProcessDefinitionCmd(processDefinitionId, userId, null));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addCandidateStarterGroup(String processDefinitionId, String groupId) {
-        commandExecutor.execute(new AddIdentityLinkForProcessDefinitionCmd(processDefinitionId, null, groupId));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void deleteCandidateStarterGroup(String processDefinitionId, String groupId) {
-        commandExecutor.execute(new DeleteIdentityLinkForProcessDefinitionCmd(processDefinitionId, null, groupId));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void deleteCandidateStarterUser(String processDefinitionId, String userId) {
-        commandExecutor.execute(new DeleteIdentityLinkForProcessDefinitionCmd(processDefinitionId, userId, null));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<IdentityLink> getIdentityLinksForProcessDefinition(String processDefinitionId) {
-        return commandExecutor.execute(new GetIdentityLinksForProcessDefinitionCmd(processDefinitionId));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<ValidationError> validateProcess(BpmnModel bpmnModel) {
-        return commandExecutor.execute(new ValidateBpmnModelCmd(bpmnModel));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

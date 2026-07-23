@@ -19,23 +19,20 @@ import java.util.Map;
 import org.activiti.bpmn.model.Task;
 
 /**
-
  */
 public class TransactionDependentTaskListenerExecutionScope {
 
     protected final String processInstanceId;
+
     protected final String executionId;
+
     protected final Task task;
+
     protected final Map<String, Object> executionVariables;
+
     protected final Map<String, Object> customPropertiesMap;
 
-    public TransactionDependentTaskListenerExecutionScope(
-        String processInstanceId,
-        String executionId,
-        Task task,
-        Map<String, Object> executionVariables,
-        Map<String, Object> customPropertiesMap
-    ) {
+    public TransactionDependentTaskListenerExecutionScope(String processInstanceId, String executionId, Task task, Map<String, Object> executionVariables, Map<String, Object> customPropertiesMap) {
         this.processInstanceId = processInstanceId;
         this.executionId = executionId;
         this.task = task;
@@ -44,22 +41,22 @@ public class TransactionDependentTaskListenerExecutionScope {
     }
 
     public String getProcessInstanceId() {
-        return processInstanceId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getExecutionId() {
-        return executionId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Task getTask() {
-        return task;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Map<String, Object> getExecutionVariables() {
-        return executionVariables;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Map<String, Object> getCustomPropertiesMap() {
-        return customPropertiesMap;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

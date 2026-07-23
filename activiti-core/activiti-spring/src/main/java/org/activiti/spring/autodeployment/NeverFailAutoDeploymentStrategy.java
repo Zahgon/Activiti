@@ -34,35 +34,11 @@ public class NeverFailAutoDeploymentStrategy extends AbstractAutoDeploymentStrat
 
     @Override
     protected String getDeploymentMode() {
-        return DEPLOYMENT_MODE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void deployResources(String deploymentNameHint, Resource[] resources, RepositoryService repositoryService) {
-        DeploymentBuilder deploymentBuilder = repositoryService
-            .createDeployment()
-            .enableDuplicateFiltering()
-            .name(deploymentNameHint);
-
-        int validProcessCount = 0;
-        for (final Resource resource : resources) {
-            final String resourceName = determineResourceName(resource);
-
-            if (validateModel(resource, repositoryService)) {
-                validProcessCount++;
-                deploymentBuilder.addInputStream(resourceName, resource);
-            } else {
-                LOGGER.error(
-                    "The following resource wasn't included in the deployment since it is invalid:\n{}",
-                    resourceName
-                );
-            }
-        }
-
-        deploymentBuilder = loadApplicationUpgradeContext(deploymentBuilder);
-
-        if (validProcessCount != 0) {
-            deploymentBuilder.deploy();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -23,17 +23,17 @@ import org.activiti.engine.impl.context.Context;
 
 /**
  * Execution used in {@link JavaDelegate}s and {@link ExecutionListener}s.
- *
-
-
  */
 public interface DelegateExecution extends VariableScope {
+
     /**
      * Unique id of this path of execution that can be used as a handle to provide external signals back into the engine after wait states.
      */
     String getId();
 
-    /** Reference to the overall process instance */
+    /**
+     * Reference to the overall process instance
+     */
     String getProcessInstanceId();
 
     /**
@@ -111,7 +111,6 @@ public interface DelegateExecution extends VariableScope {
     void setCurrentActivitiListener(ActivitiListener currentActivitiListener);
 
     /* Execution management */
-
     /**
      * returns the parent of this execution, or null if there's no parent.
      */
@@ -123,7 +122,6 @@ public interface DelegateExecution extends VariableScope {
     List<? extends DelegateExecution> getExecutions();
 
     /* State management */
-
     /**
      * makes this execution active or inactive.
      */
@@ -181,6 +179,6 @@ public interface DelegateExecution extends VariableScope {
     void setMultiInstanceRoot(boolean isMultiInstanceRoot);
 
     default ProcessEngineConfiguration getEngineServices() {
-        return Context.getProcessEngineConfiguration();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

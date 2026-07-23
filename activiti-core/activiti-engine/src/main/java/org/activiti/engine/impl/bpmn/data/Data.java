@@ -17,8 +17,6 @@ package org.activiti.engine.impl.bpmn.data;
 
 /**
  * Implementation of the BPMN 2.0 'dataInput' and 'dataOutput'
- *
-
  */
 public class Data {
 
@@ -35,14 +33,14 @@ public class Data {
     }
 
     public String getId() {
-        return this.id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getName() {
-        return this.name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ItemDefinition getDefinition() {
-        return this.definition;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

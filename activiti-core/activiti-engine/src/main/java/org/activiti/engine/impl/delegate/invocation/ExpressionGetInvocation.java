@@ -20,8 +20,6 @@ import jakarta.el.ValueExpression;
 
 /**
  * Class responsible for handling Expression.getValue invocations
- *
-
  */
 public class ExpressionGetInvocation extends ExpressionInvocation {
 
@@ -33,6 +31,6 @@ public class ExpressionGetInvocation extends ExpressionInvocation {
     }
 
     protected void invoke() {
-        invocationResult = valueExpression.getValue(elContext);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

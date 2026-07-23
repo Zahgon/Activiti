@@ -19,11 +19,11 @@ import org.activiti.engine.impl.interceptor.Command;
 import org.activiti.engine.impl.interceptor.CommandContext;
 
 /**
-
  */
 public class ExecuteCustomSqlCmd<Mapper, ResultType> implements Command<ResultType> {
 
     protected Class<Mapper> mapperClass;
+
     protected CustomSqlExecution<Mapper, ResultType> customSqlExecution;
 
     public ExecuteCustomSqlCmd(Class<Mapper> mapperClass, CustomSqlExecution<Mapper, ResultType> customSqlExecution) {
@@ -33,7 +33,6 @@ public class ExecuteCustomSqlCmd<Mapper, ResultType> implements Command<ResultTy
 
     @Override
     public ResultType execute(CommandContext commandContext) {
-        Mapper mapper = commandContext.getDbSqlSession().getSqlSession().getMapper(mapperClass);
-        return customSqlExecution.execute(mapper);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -20,7 +20,6 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
-
  */
 public class ValidatorSet {
 
@@ -33,31 +32,26 @@ public class ValidatorSet {
     }
 
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setName(String name) {
-        this.name = name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Collection<Validator> getValidators() {
-        return validators.values();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setValidators(Collection<? extends Validator> validators) {
-        for (Validator validator : validators) {
-            addValidator(validator);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void removeValidator(Class<? extends Validator> validatorClass) {
-        validators.remove(validatorClass);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addValidator(Validator validator) {
-        if (validators == null) {
-            validators = new HashMap<Class<? extends Validator>, Validator>();
-        }
-        validators.put(validator.getClass(), validator);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

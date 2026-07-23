@@ -16,7 +16,6 @@
 package org.activiti.engine.impl.cmd;
 
 /**
-
  */
 public abstract class AbstractCustomSqlExecution<Mapper, ResultType> implements CustomSqlExecution<Mapper, ResultType> {
 
@@ -28,6 +27,6 @@ public abstract class AbstractCustomSqlExecution<Mapper, ResultType> implements 
 
     @Override
     public Class<Mapper> getMapperClass() {
-        return mapperClass;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

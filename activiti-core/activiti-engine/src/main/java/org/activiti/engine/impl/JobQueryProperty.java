@@ -22,8 +22,6 @@ import org.activiti.engine.runtime.JobQuery;
 
 /**
  * Contains the possible properties that can be used in a {@link JobQuery}.
- *
-
  */
 public class JobQueryProperty implements QueryProperty {
 
@@ -32,10 +30,15 @@ public class JobQueryProperty implements QueryProperty {
     private static final Map<String, JobQueryProperty> properties = new HashMap<String, JobQueryProperty>();
 
     public static final JobQueryProperty JOB_ID = new JobQueryProperty("ID_");
+
     public static final JobQueryProperty PROCESS_INSTANCE_ID = new JobQueryProperty("RES.PROCESS_INSTANCE_ID_");
+
     public static final JobQueryProperty EXECUTION_ID = new JobQueryProperty("RES.EXECUTION_ID_");
+
     public static final JobQueryProperty DUEDATE = new JobQueryProperty("RES.DUEDATE_");
+
     public static final JobQueryProperty RETRIES = new JobQueryProperty("RES.RETRIES_");
+
     public static final JobQueryProperty TENANT_ID = new JobQueryProperty("RES.TENANT_ID_");
 
     private String name;
@@ -46,10 +49,10 @@ public class JobQueryProperty implements QueryProperty {
     }
 
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static JobQueryProperty findByName(String propertyName) {
-        return properties.get(propertyName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

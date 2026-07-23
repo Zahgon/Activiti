@@ -31,7 +31,9 @@ public final class ObjectValueExpression extends ValueExpression {
     private static final long serialVersionUID = 1L;
 
     private final TypeConverter converter;
+
     private final Object object;
+
     private final Class<?> type;
 
     /**
@@ -45,87 +47,58 @@ public final class ObjectValueExpression extends ValueExpression {
         this.converter = converter;
         this.object = object;
         this.type = type;
-
         if (type == null) {
             throw new NullPointerException(LocalMessages.get("error.value.notype"));
         }
     }
 
-    /**
-     * Two object value expressions are equal if and only if their wrapped objects are equal.
-     */
     @Override
     public boolean equals(Object obj) {
-        if (obj != null && obj.getClass() == getClass()) {
-            ObjectValueExpression other = (ObjectValueExpression) obj;
-            if (type != other.type) {
-                return false;
-            }
-            return (object == other.object || (object != null && object.equals(other.object)));
-        }
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return object == null ? 0 : object.hashCode();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Answer the wrapped object, coerced to the expected type.
-     */
     @Override
     public Object getValue(ELContext context) {
-        return converter.convert(object, type);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Answer <code>null</code>.
-     */
     @Override
     public String getExpressionString() {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Answer <code>false</code>.
-     */
     @Override
     public boolean isLiteralText() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Answer <code>null</code>.
-     */
     @Override
     public Class<?> getType(ELContext context) {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Answer <code>true</code>.
-     */
     @Override
     public boolean isReadOnly(ELContext context) {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Throw an exception.
-     */
     @Override
     public void setValue(ELContext context, Object value) {
-        throw new ELException(LocalMessages.get("error.value.set.rvalue", "<object value expression>"));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "ValueExpression(" + object + ")";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Class<?> getExpectedType() {
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

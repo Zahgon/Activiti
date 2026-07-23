@@ -16,7 +16,6 @@
 package org.activiti.bpmn.converter.child;
 
 import static org.activiti.bpmn.converter.LinkEventDefinitionXMLConverter.ELEMENT_EVENT_LINK_DEFINITION;
-
 import javax.xml.stream.XMLStreamReader;
 import org.activiti.bpmn.converter.util.BpmnXMLUtil;
 import org.activiti.bpmn.model.BaseElement;
@@ -27,20 +26,10 @@ import org.activiti.bpmn.model.LinkEventDefinition;
 public class LinkEventDefinitionParser extends BaseChildElementParser {
 
     public String getElementName() {
-        return ELEMENT_EVENT_LINK_DEFINITION;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void parseChildElement(XMLStreamReader xtr, BaseElement parentElement, BpmnModel model) throws Exception {
-        if (parentElement instanceof Event event) {
-            LinkEventDefinition eventDefinition = new LinkEventDefinition();
-            BpmnXMLUtil.addXMLLocation(eventDefinition, xtr);
-
-            eventDefinition.setName(xtr.getAttributeValue(null, ATTRIBUTE_NAME));
-            eventDefinition.setId(xtr.getAttributeValue(null, ATTRIBUTE_ID));
-
-            BpmnXMLUtil.parseChildElements(ELEMENT_EVENT_LINK_DEFINITION, eventDefinition, xtr, model);
-
-            event.addEventDefinition(eventDefinition);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

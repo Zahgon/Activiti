@@ -21,28 +21,26 @@ import java.util.List;
 import java.util.Set;
 
 /**
-
-
  */
 public class AcquiredJobs {
 
     protected List<List<String>> acquiredJobBatches = new ArrayList<List<String>>();
+
     protected Set<String> acquiredJobs = new HashSet<String>();
 
     public List<List<String>> getJobIdBatches() {
-        return acquiredJobBatches;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addJobIdBatch(List<String> jobIds) {
-        acquiredJobBatches.add(jobIds);
-        acquiredJobs.addAll(jobIds);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean contains(String jobId) {
-        return acquiredJobs.contains(jobId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int size() {
-        return acquiredJobs.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

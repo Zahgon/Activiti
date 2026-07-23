@@ -21,8 +21,11 @@ import java.util.Optional;
 public class ThrowMessage {
 
     private String name;
+
     private Optional<Map<String, Object>> payload = Optional.empty();
+
     private Optional<String> businessKey = Optional.empty();
+
     private Optional<String> correlationKey = Optional.empty();
 
     private ThrowMessage(ThrowMessagBuilder builder) {
@@ -32,40 +35,38 @@ public class ThrowMessage {
         this.correlationKey = builder.correlationKey;
     }
 
-    ThrowMessage() {}
+    ThrowMessage() {
+    }
 
     public ThrowMessage(String name) {
         this.name = name;
     }
 
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Optional<Map<String, Object>> getPayload() {
-        return payload;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Optional<String> getBusinessKey() {
-        return businessKey;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Optional<String> getCorrelationKey() {
-        return correlationKey;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates builder to build {@link ThrowMessage}.
-     * @return created builder
-     */
     public static INameStage builder() {
-        return new ThrowMessagBuilder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Definition of a stage for staged builder.
      */
     public interface INameStage {
+
         /**
          * Builder method for name parameter.
          * @param name field to set
@@ -78,6 +79,7 @@ public class ThrowMessage {
      * Definition of a stage for staged builder.
      */
     public interface IBuildStage {
+
         /**
          * Builder method for payload parameter.
          * @param payload field to set
@@ -112,39 +114,39 @@ public class ThrowMessage {
     public static final class ThrowMessagBuilder implements INameStage, IBuildStage {
 
         private String name;
+
         private Optional<Map<String, Object>> payload = Optional.empty();
+
         private Optional<String> businessKey = Optional.empty();
+
         private Optional<String> correlationKey = Optional.empty();
 
-        private ThrowMessagBuilder() {}
+        private ThrowMessagBuilder() {
+        }
 
         @Override
         public IBuildStage name(String name) {
-            this.name = name;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public IBuildStage payload(Optional<Map<String, Object>> payload) {
-            this.payload = payload;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public IBuildStage businessKey(Optional<String> businessKey) {
-            this.businessKey = businessKey;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public IBuildStage correlationKey(Optional<String> correlationKey) {
-            this.correlationKey = correlationKey;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public ThrowMessage build() {
-            return new ThrowMessage(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

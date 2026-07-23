@@ -22,8 +22,6 @@ import org.activiti.engine.impl.cfg.IdGenerator;
 
 /**
  * {@link IdGenerator} implementation based on the current time and the ethernet address of the machine it is running on.
- *
-
  */
 public class StrongUuidGenerator implements IdGenerator {
 
@@ -35,16 +33,10 @@ public class StrongUuidGenerator implements IdGenerator {
     }
 
     protected void ensureGeneratorInitialized() {
-        if (timeBasedGenerator == null) {
-            synchronized (StrongUuidGenerator.class) {
-                if (timeBasedGenerator == null) {
-                    timeBasedGenerator = Generators.timeBasedGenerator(EthernetAddress.fromInterface());
-                }
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getNextId() {
-        return timeBasedGenerator.generate().toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -21,25 +21,26 @@ import java.util.Map;
 public class ProcessExtensionModel {
 
     private String id;
+
     private Map<String, Extension> extensions = new HashMap<>();
 
     public String getId() {
-        return id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setId(String id) {
-        this.id = id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Extension getExtensions(String processDefinitionKey) {
-        return extensions.get(processDefinitionKey);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Map<String, Extension> getAllExtensions() {
-        return extensions;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setExtensions(Map<String, Extension> extensions) {
-        this.extensions = extensions;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

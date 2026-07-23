@@ -24,26 +24,14 @@ import org.activiti.bpmn.model.TimerEventDefinition;
 import org.apache.commons.lang3.StringUtils;
 
 /**
-
  */
 public class TimerEventDefinitionParser extends BaseChildElementParser {
 
     public String getElementName() {
-        return ELEMENT_EVENT_TIMERDEFINITION;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void parseChildElement(XMLStreamReader xtr, BaseElement parentElement, BpmnModel model) throws Exception {
-        if (!(parentElement instanceof Event)) {
-            return;
-        }
-        TimerEventDefinition eventDefinition = new TimerEventDefinition();
-        String calendarName = xtr.getAttributeValue(ACTIVITI_EXTENSIONS_NAMESPACE, ATTRIBUTE_CALENDAR_NAME);
-        if (StringUtils.isNotEmpty(calendarName)) {
-            eventDefinition.setCalendarName(calendarName);
-        }
-        BpmnXMLUtil.addXMLLocation(eventDefinition, xtr);
-        BpmnXMLUtil.parseChildElements(ELEMENT_EVENT_TIMERDEFINITION, eventDefinition, xtr, model);
-
-        ((Event) parentElement).getEventDefinitions().add(eventDefinition);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

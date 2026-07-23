@@ -25,73 +25,68 @@ import org.apache.commons.lang3.StringUtils;
 public class TaskComparatorImpl implements TaskComparator {
 
     private TaskInfo originalTask;
+
     private TaskInfo updatedTask;
 
     public void setOriginalTask(TaskInfo task) {
-        this.originalTask = copyInformationFromTaskInfo(task);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setUpdatedTask(TaskInfo task) {
-        if (originalTask == null) {
-            throw new IllegalArgumentException("an originalTask is needed before setting an updatedTask");
-        }
-        this.updatedTask = copyInformationFromTaskInfo(task);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public TaskInfo getOriginalTask() {
-        return originalTask;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public TaskInfo getUpdatedTask() {
-        return updatedTask;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean hasTaskNameChanged() {
-        return hasStringFieldChanged(TaskInfo::getName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean hasTaskDefinitionKeyChanged() {
-        return hasStringFieldChanged(TaskInfo::getTaskDefinitionKey);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean hasTaskAssigneeChanged() {
-        return hasStringFieldChanged(TaskInfo::getAssignee);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean hasTaskDueDateChanged() {
-        return hasDateFieldChanged(TaskInfo::getDueDate);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean hasTaskDescriptionChanged() {
-        return hasStringFieldChanged(TaskInfo::getDescription);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean hasTaskOwnerChanged() {
-        return hasStringFieldChanged(TaskInfo::getOwner);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean hasTaskPriorityChanged() {
-        return hasIntegerFieldChanged(TaskInfo::getPriority);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean hasTaskCategoryChanged() {
-        return hasStringFieldChanged(TaskInfo::getCategory);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean hasTaskFormKeyChanged() {
-        return hasStringFieldChanged(TaskInfo::getFormKey);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean hasTaskParentIdChanged() {
-        return hasStringFieldChanged(TaskInfo::getParentTaskId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private boolean hasStringFieldChanged(Function<TaskInfo, String> comparableTaskGetter) {
         if (originalTask != null && updatedTask != null) {
-            return !StringUtils.equals(
-                comparableTaskGetter.apply(originalTask),
-                comparableTaskGetter.apply(updatedTask)
-            );
+            return !StringUtils.equals(comparableTaskGetter.apply(originalTask), comparableTaskGetter.apply(updatedTask));
         }
         return false;
     }
@@ -107,12 +102,7 @@ public class TaskComparatorImpl implements TaskComparator {
         if (originalTask != null && updatedTask != null) {
             Date originalDate = comparableTaskGetter.apply(originalTask);
             Date newDate = comparableTaskGetter.apply(updatedTask);
-
-            return (
-                (originalDate == null && newDate != null) ||
-                (originalDate != null && newDate == null) ||
-                (originalDate != null && !originalDate.equals(newDate))
-            );
+            return ((originalDate == null && newDate != null) || (originalDate != null && newDate == null) || (originalDate != null && !originalDate.equals(newDate)));
         }
         return false;
     }
@@ -120,7 +110,6 @@ public class TaskComparatorImpl implements TaskComparator {
     private TaskInfo copyInformationFromTaskInfo(TaskInfo task) {
         if (task != null) {
             TaskEntityImpl duplicatedTask = new TaskEntityImpl();
-
             duplicatedTask.setName(task.getName());
             duplicatedTask.setDueDate(task.getDueDate());
             duplicatedTask.setDescription(task.getDescription());
@@ -132,7 +121,6 @@ public class TaskComparatorImpl implements TaskComparator {
             duplicatedTask.setAssignee(task.getAssignee());
             duplicatedTask.setTaskDefinitionKey(task.getTaskDefinitionKey());
             duplicatedTask.setParentTaskId(task.getParentTaskId());
-
             return duplicatedTask;
         }
         throw new IllegalArgumentException("task must be non-null");

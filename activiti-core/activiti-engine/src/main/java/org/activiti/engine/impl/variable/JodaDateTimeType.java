@@ -18,38 +18,26 @@ package org.activiti.engine.impl.variable;
 import org.joda.time.DateTime;
 
 /**
-
  */
 public class JodaDateTimeType implements VariableType {
 
     public String getTypeName() {
-        return "jodadatetime";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isCachable() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isAbleToStore(Object value) {
-        if (value == null) {
-            return true;
-        }
-        return DateTime.class.isAssignableFrom(value.getClass());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Object getValue(ValueFields valueFields) {
-        Long longValue = valueFields.getLongValue();
-        if (longValue != null) {
-            return new DateTime(longValue);
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setValue(Object value, ValueFields valueFields) {
-        if (value != null) {
-            valueFields.setLongValue(((DateTime) value).getMillis());
-        } else {
-            valueFields.setLongValue(null);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

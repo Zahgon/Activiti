@@ -23,25 +23,26 @@ import org.activiti.api.model.shared.Payload;
 public class StartProcessPayload implements Payload {
 
     private String id;
+
     private String processDefinitionId;
+
     private String processDefinitionKey;
+
     private String name;
+
     private String businessKey;
+
     private Map<String, Object> variables = new HashMap<>();
+
     private String linkedProcessInstanceId;
+
     private String linkedProcessInstanceType;
 
     public StartProcessPayload() {
         this.id = UUID.randomUUID().toString();
     }
 
-    public StartProcessPayload(
-        String processDefinitionId,
-        String processDefinitionKey,
-        String name,
-        String businessKey,
-        Map<String, Object> variables
-    ) {
+    public StartProcessPayload(String processDefinitionId, String processDefinitionKey, String name, String businessKey, Map<String, Object> variables) {
         this();
         this.processDefinitionId = processDefinitionId;
         this.processDefinitionKey = processDefinitionKey;
@@ -52,46 +53,46 @@ public class StartProcessPayload implements Payload {
 
     @Override
     public String getId() {
-        return id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getProcessDefinitionId() {
-        return processDefinitionId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getProcessDefinitionKey() {
-        return processDefinitionKey;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getBusinessKey() {
-        return businessKey;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Map<String, Object> getVariables() {
-        return variables;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setName(String name) {
-        this.name = name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getLinkedProcessInstanceId() {
-        return linkedProcessInstanceId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setLinkedProcessInstanceId(String linkedProcessInstanceId) {
-        this.linkedProcessInstanceId = linkedProcessInstanceId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getLinkedProcessInstanceType() {
-        return linkedProcessInstanceType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setLinkedProcessInstanceType(String linkedProcessInstanceType) {
-        this.linkedProcessInstanceType = linkedProcessInstanceType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

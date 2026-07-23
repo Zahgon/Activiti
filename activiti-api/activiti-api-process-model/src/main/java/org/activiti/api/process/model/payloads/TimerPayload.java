@@ -22,11 +22,17 @@ import org.activiti.api.model.shared.Payload;
 public class TimerPayload implements Payload {
 
     private String id;
+
     private Date dueDate;
+
     private Date endDate;
+
     private int retries;
+
     private int maxIterations;
+
     private String repeat;
+
     private String exceptionMessage;
 
     public TimerPayload() {
@@ -35,94 +41,64 @@ public class TimerPayload implements Payload {
 
     @Override
     public String getId() {
-        return id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Date getDuedate() {
-        return dueDate;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDuedate(Date dueDate) {
-        this.dueDate = dueDate;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Date getEndDate() {
-        return endDate;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setEndDate(Date endDate) {
-        this.endDate = endDate;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getRetries() {
-        return retries;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setRetries(int retries) {
-        this.retries = retries;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getMaxIterations() {
-        return maxIterations;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setMaxIterations(int maxIterations) {
-        this.maxIterations = maxIterations;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getRepeat() {
-        return repeat;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setRepeat(String repeat) {
-        this.repeat = repeat;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getExceptionMessage() {
-        return exceptionMessage;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setExceptionMessage(String exceptionMessage) {
-        this.exceptionMessage = exceptionMessage;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        final int prime = 31;
-        int result = 1;
-        result = prime * result + ((dueDate == null) ? 0 : dueDate.hashCode());
-        result = prime * result + ((endDate == null) ? 0 : endDate.hashCode());
-        result = prime * result + ((exceptionMessage == null) ? 0 : exceptionMessage.hashCode());
-        result = prime * result + ((id == null) ? 0 : id.hashCode());
-        result = prime * result + maxIterations;
-        result = prime * result + ((repeat == null) ? 0 : repeat.hashCode());
-        result = prime * result + retries;
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object obj) {
-        if (this == obj) return true;
-        if (obj == null) return false;
-        if (getClass() != obj.getClass()) return false;
-        TimerPayload other = (TimerPayload) obj;
-        if (dueDate == null) {
-            if (other.dueDate != null) return false;
-        } else if (!dueDate.equals(other.dueDate)) return false;
-        if (endDate == null) {
-            if (other.endDate != null) return false;
-        } else if (!endDate.equals(other.endDate)) return false;
-        if (exceptionMessage == null) {
-            if (other.exceptionMessage != null) return false;
-        } else if (!exceptionMessage.equals(other.exceptionMessage)) return false;
-        if (id == null) {
-            if (other.id != null) return false;
-        } else if (!id.equals(other.id)) return false;
-        if (maxIterations != other.maxIterations) return false;
-        if (repeat == null) {
-            if (other.repeat != null) return false;
-        } else if (!repeat.equals(other.repeat)) return false;
-        if (retries != other.retries) return false;
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -23,8 +23,11 @@ import org.activiti.api.model.shared.Payload;
 public class GetProcessDefinitionsPayload implements Payload {
 
     private String id;
+
     private Set<String> processDefinitionIds;
+
     private Set<String> processDefinitionKeys;
+
     private boolean latestVersionOnly;
 
     public GetProcessDefinitionsPayload() {
@@ -37,11 +40,7 @@ public class GetProcessDefinitionsPayload implements Payload {
         this.processDefinitionKeys = processDefinitionKeys;
     }
 
-    public GetProcessDefinitionsPayload(
-        Set<String> processDefinitionIds,
-        Set<String> processDefinitionKeys,
-        boolean latestVersionOnly
-    ) {
+    public GetProcessDefinitionsPayload(Set<String> processDefinitionIds, Set<String> processDefinitionKeys, boolean latestVersionOnly) {
         this();
         this.processDefinitionIds = processDefinitionIds;
         this.processDefinitionKeys = processDefinitionKeys;
@@ -52,20 +51,14 @@ public class GetProcessDefinitionsPayload implements Payload {
         this(new HashSet<>(Set.of(processDefinitionId)), processDefinitionKeys);
     }
 
-    public GetProcessDefinitionsPayload(
-        String processDefinitionId,
-        Set<String> processDefinitionKeys,
-        boolean latestVersionOnly
-    ) {
+    public GetProcessDefinitionsPayload(String processDefinitionId, Set<String> processDefinitionKeys, boolean latestVersionOnly) {
         this(new HashSet<>(Set.of(processDefinitionId)), processDefinitionKeys, latestVersionOnly);
     }
 
     @Override
     public String getId() {
-        return id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
-
 
     /**
      * @deprecated Use {@link #getProcessDefinitionIds()} instead
@@ -79,34 +72,34 @@ public class GetProcessDefinitionsPayload implements Payload {
     }
 
     public Set<String> getProcessDefinitionIds() {
-        return processDefinitionIds;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setProcessDefinitionIds(Set<String> processDefinitionIds) {
-        this.processDefinitionIds = processDefinitionIds;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Set<String> getProcessDefinitionKeys() {
-        return processDefinitionKeys;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean hasDefinitionKeys() {
-        return processDefinitionKeys != null && !processDefinitionKeys.isEmpty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean hasDefinitionIds() {
-        return processDefinitionIds != null && !processDefinitionIds.isEmpty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setProcessDefinitionKeys(Set<String> processDefinitionKeys) {
-        this.processDefinitionKeys = processDefinitionKeys;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isLatestVersionOnly() {
-        return latestVersionOnly;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setLatestVersionOnly(boolean latestVersionOnly) {
-        this.latestVersionOnly = latestVersionOnly;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

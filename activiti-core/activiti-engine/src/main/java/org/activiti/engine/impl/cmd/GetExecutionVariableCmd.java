@@ -24,14 +24,15 @@ import org.activiti.engine.impl.persistence.entity.ExecutionEntity;
 import org.activiti.engine.runtime.Execution;
 
 /**
-
-
  */
 public class GetExecutionVariableCmd implements Command<Object>, Serializable {
 
     private static final long serialVersionUID = 1L;
+
     protected String executionId;
+
     protected String variableName;
+
     protected boolean isLocal;
 
     public GetExecutionVariableCmd(String executionId, String variableName, boolean isLocal) {
@@ -41,29 +42,10 @@ public class GetExecutionVariableCmd implements Command<Object>, Serializable {
     }
 
     public Object execute(CommandContext commandContext) {
-        if (executionId == null) {
-            throw new ActivitiIllegalArgumentException("executionId is null");
-        }
-        if (variableName == null) {
-            throw new ActivitiIllegalArgumentException("variableName is null");
-        }
-
-        ExecutionEntity execution = commandContext.getExecutionEntityManager().findById(executionId);
-
-        if (execution == null) {
-            throw new ActivitiObjectNotFoundException("execution " + executionId + " doesn't exist", Execution.class);
-        }
-        return executeInternal(execution, commandContext);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected Object executeInternal(ExecutionEntity execution, CommandContext commandContext) {
-        Object value;
-
-        if (isLocal) {
-            value = execution.getVariableLocal(variableName, false);
-        } else {
-            value = execution.getVariable(variableName, false);
-        }
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

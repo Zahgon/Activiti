@@ -21,7 +21,9 @@ import org.activiti.engine.delegate.DelegateExecution;
 public class MappingExecutionContext {
 
     private String processDefinitionId;
+
     private String activityId;
+
     private DelegateExecution execution;
 
     public MappingExecutionContext(DelegateExecution delegateExecution) {
@@ -36,45 +38,36 @@ public class MappingExecutionContext {
     }
 
     public String getProcessDefinitionId() {
-        return processDefinitionId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getActivityId() {
-        return activityId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean hasExecution() {
-        return this.execution != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public DelegateExecution getExecution() {
-        return execution;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static MappingExecutionContext buildMappingExecutionContext(DelegateExecution delegateExecution) {
-        return new MappingExecutionContext(delegateExecution);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static MappingExecutionContext buildMappingExecutionContext(String processDefinitionId, String activityId) {
-        return new MappingExecutionContext(processDefinitionId, activityId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) {
-            return true;
-        }
-        if (o == null || getClass() != o.getClass()) {
-            return false;
-        }
-        MappingExecutionContext that = (MappingExecutionContext) o;
-        return (
-            Objects.equals(processDefinitionId, that.processDefinitionId) && Objects.equals(activityId, that.activityId)
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(processDefinitionId, activityId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

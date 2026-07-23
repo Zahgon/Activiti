@@ -21,7 +21,8 @@ import org.activiti.api.process.model.events.BPMNActivityStartedEvent;
 
 public class BPMNActivityStartedEventImpl extends BPMNActivityEventImpl implements BPMNActivityStartedEvent {
 
-    public BPMNActivityStartedEventImpl() {}
+    public BPMNActivityStartedEventImpl() {
+    }
 
     public BPMNActivityStartedEventImpl(BPMNActivity entity) {
         super(entity);
@@ -29,11 +30,11 @@ public class BPMNActivityStartedEventImpl extends BPMNActivityEventImpl implemen
 
     @Override
     public BPMNActivityEvent.ActivityEvents getEventType() {
-        return BPMNActivityEvent.ActivityEvents.ACTIVITY_STARTED;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "BPMNActivityStartedEventImpl{" + super.toString() + "}";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

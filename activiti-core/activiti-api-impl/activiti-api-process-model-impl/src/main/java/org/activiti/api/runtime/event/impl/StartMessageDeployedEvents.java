@@ -29,6 +29,6 @@ public class StartMessageDeployedEvents extends ApplicationEvent {
 
     @SuppressWarnings("unchecked")
     public final List<StartMessageDeployedEvent> getStartMessageDeployedEvents() {
-        return (List<StartMessageDeployedEvent>) getSource();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

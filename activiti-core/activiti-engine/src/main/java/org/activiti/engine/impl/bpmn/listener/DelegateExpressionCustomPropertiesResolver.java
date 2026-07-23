@@ -22,7 +22,6 @@ import org.activiti.engine.delegate.DelegateExecution;
 import org.activiti.engine.delegate.Expression;
 
 /**
-
  */
 public class DelegateExpressionCustomPropertiesResolver implements CustomPropertiesResolver {
 
@@ -34,27 +33,10 @@ public class DelegateExpressionCustomPropertiesResolver implements CustomPropert
 
     @Override
     public Map<String, Object> getCustomPropertiesMap(DelegateExecution execution) {
-        // Note: we can't cache the result of the expression, because the
-        // execution can change: eg.
-        // delegateExpression='${mySpringBeanFactory.randomSpringBean()}'
-        Object delegate = expression.getValue(execution);
-
-        if (delegate instanceof CustomPropertiesResolver) {
-            return ((CustomPropertiesResolver) delegate).getCustomPropertiesMap(execution);
-        } else {
-            throw new ActivitiIllegalArgumentException(
-                "Custom properties resolver delegate expression " +
-                expression +
-                " did not resolve to an implementation of " +
-                CustomPropertiesResolver.class
-            );
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * returns the expression text for this execution listener. Comes in handy if you want to check which listeners you already have.
-     */
     public String getExpressionText() {
-        return expression.getExpressionText();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

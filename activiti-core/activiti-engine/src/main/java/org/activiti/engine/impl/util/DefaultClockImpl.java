@@ -21,7 +21,6 @@ import java.util.GregorianCalendar;
 import java.util.TimeZone;
 
 /**
-
  */
 public class DefaultClockImpl implements org.activiti.engine.runtime.Clock {
 
@@ -29,43 +28,36 @@ public class DefaultClockImpl implements org.activiti.engine.runtime.Clock {
 
     @Override
     public void setCurrentTime(Date currentTime) {
-        Calendar time = null;
-
-        if (currentTime != null) {
-            time = new GregorianCalendar();
-            time.setTime(currentTime);
-        }
-
-        setCurrentCalendar(time);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setCurrentCalendar(Calendar currentTime) {
-        CURRENT_TIME = currentTime;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void reset() {
-        CURRENT_TIME = null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Date getCurrentTime() {
-        return CURRENT_TIME == null ? new Date() : CURRENT_TIME.getTime();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Calendar getCurrentCalendar() {
-        return CURRENT_TIME == null ? new GregorianCalendar() : (Calendar) CURRENT_TIME.clone();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Calendar getCurrentCalendar(TimeZone timeZone) {
-        return TimeZoneUtil.convertToTimeZone(getCurrentCalendar(), timeZone);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public TimeZone getCurrentTimeZone() {
-        return getCurrentCalendar().getTimeZone();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

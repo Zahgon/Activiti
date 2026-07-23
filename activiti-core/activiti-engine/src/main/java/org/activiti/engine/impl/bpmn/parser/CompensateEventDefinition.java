@@ -18,26 +18,26 @@ package org.activiti.engine.impl.bpmn.parser;
 import java.io.Serializable;
 
 /**
-
  */
 public class CompensateEventDefinition implements Serializable {
 
     protected String activityRef;
+
     protected boolean waitForCompletion;
 
     public String getActivityRef() {
-        return activityRef;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setActivityRef(String activityRef) {
-        this.activityRef = activityRef;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isWaitForCompletion() {
-        return waitForCompletion;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setWaitForCompletion(boolean waitForCompletion) {
-        this.waitForCompletion = waitForCompletion;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

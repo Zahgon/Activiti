@@ -19,37 +19,33 @@ import org.activiti.bpmn.model.UserTask;
 
 public class AlfrescoUserTask extends UserTask {
 
-    public static final String ALFRESCO_SCRIPT_TASK_LISTENER =
-        "org.alfresco.repo.workflow.activiti.tasklistener.ScriptTaskListener";
+    public static final String ALFRESCO_SCRIPT_TASK_LISTENER = "org.alfresco.repo.workflow.activiti.tasklistener.ScriptTaskListener";
 
     protected String runAs;
+
     protected String scriptProcessor;
 
     public String getRunAs() {
-        return runAs;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setRunAs(String runAs) {
-        this.runAs = runAs;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getScriptProcessor() {
-        return scriptProcessor;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setScriptProcessor(String scriptProcessor) {
-        this.scriptProcessor = scriptProcessor;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public AlfrescoUserTask clone() {
-        AlfrescoUserTask clone = new AlfrescoUserTask();
-        clone.setValues(this);
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setValues(AlfrescoUserTask otherElement) {
-        super.setValues(otherElement);
-        setRunAs(otherElement.getRunAs());
-        setScriptProcessor(otherElement.getScriptProcessor());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

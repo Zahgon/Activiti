@@ -20,7 +20,6 @@ import org.activiti.engine.delegate.Expression;
 import org.activiti.engine.delegate.TaskListener;
 
 /**
-
  */
 public class ExpressionTaskListener implements TaskListener {
 
@@ -31,13 +30,10 @@ public class ExpressionTaskListener implements TaskListener {
     }
 
     public void notify(DelegateTask delegateTask) {
-        expression.getValue(delegateTask);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * returns the expression text for this task listener. Comes in handy if you want to check which listeners you already have.
-     */
     public String getExpressionText() {
-        return expression.getExpressionText();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

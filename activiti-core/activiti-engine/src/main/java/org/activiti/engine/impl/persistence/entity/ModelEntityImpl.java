@@ -22,137 +22,134 @@ import java.util.Map;
 import org.activiti.engine.ProcessEngineConfiguration;
 
 /**
-
-
  */
 public class ModelEntityImpl extends AbstractEntity implements ModelEntity, Serializable {
 
     private static final long serialVersionUID = 1L;
 
     protected String name;
+
     protected String key;
+
     protected String category;
+
     protected Date createTime;
+
     protected Date lastUpdateTime;
+
     protected Integer version = 1;
+
     protected String metaInfo;
+
     protected String deploymentId;
+
     protected String editorSourceValueId;
+
     protected String editorSourceExtraValueId;
+
     protected String tenantId = ProcessEngineConfiguration.NO_TENANT_ID;
 
-    public ModelEntityImpl() {}
+    public ModelEntityImpl() {
+    }
 
     public Object getPersistentState() {
-        Map<String, Object> persistentState = new HashMap<String, Object>();
-        persistentState.put("name", this.name);
-        persistentState.put("key", key);
-        persistentState.put("category", this.category);
-        persistentState.put("createTime", this.createTime);
-        persistentState.put("lastUpdateTime", lastUpdateTime);
-        persistentState.put("version", this.version);
-        persistentState.put("metaInfo", this.metaInfo);
-        persistentState.put("deploymentId", deploymentId);
-        persistentState.put("editorSourceValueId", this.editorSourceValueId);
-        persistentState.put("editorSourceExtraValueId", this.editorSourceExtraValueId);
-        return persistentState;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // getters and setters ////////////////////////////////////////////////////////
-
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setName(String name) {
-        this.name = name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getKey() {
-        return key;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setKey(String key) {
-        this.key = key;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getCategory() {
-        return category;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setCategory(String category) {
-        this.category = category;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Date getCreateTime() {
-        return createTime;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setCreateTime(Date createTime) {
-        this.createTime = createTime;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Date getLastUpdateTime() {
-        return lastUpdateTime;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setLastUpdateTime(Date lastUpdateTime) {
-        this.lastUpdateTime = lastUpdateTime;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Integer getVersion() {
-        return version;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setVersion(Integer version) {
-        this.version = version;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getMetaInfo() {
-        return metaInfo;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setMetaInfo(String metaInfo) {
-        this.metaInfo = metaInfo;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getDeploymentId() {
-        return deploymentId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDeploymentId(String deploymentId) {
-        this.deploymentId = deploymentId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getEditorSourceValueId() {
-        return editorSourceValueId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setEditorSourceValueId(String editorSourceValueId) {
-        this.editorSourceValueId = editorSourceValueId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getEditorSourceExtraValueId() {
-        return editorSourceExtraValueId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setEditorSourceExtraValueId(String editorSourceExtraValueId) {
-        this.editorSourceExtraValueId = editorSourceExtraValueId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getTenantId() {
-        return tenantId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setTenantId(String tenantId) {
-        this.tenantId = tenantId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean hasEditorSource() {
-        return this.editorSourceValueId != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean hasEditorSourceExtra() {
-        return this.editorSourceExtraValueId != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

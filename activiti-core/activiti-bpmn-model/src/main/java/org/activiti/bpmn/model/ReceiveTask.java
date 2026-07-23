@@ -18,12 +18,10 @@ package org.activiti.bpmn.model;
 public class ReceiveTask extends Task {
 
     public ReceiveTask clone() {
-        ReceiveTask clone = new ReceiveTask();
-        clone.setValues(this);
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setValues(ManualTask otherElement) {
-        super.setValues(otherElement);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

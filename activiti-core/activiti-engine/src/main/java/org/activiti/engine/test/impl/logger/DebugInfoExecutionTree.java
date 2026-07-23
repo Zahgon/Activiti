@@ -20,114 +20,92 @@ import java.util.List;
 import org.slf4j.Logger;
 
 /**
-
  */
 public class DebugInfoExecutionTree {
 
     protected DebugInfoExecutionTreeNode processInstance;
 
     public DebugInfoExecutionTreeNode getProcessInstance() {
-        return processInstance;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setProcessInstance(DebugInfoExecutionTreeNode processInstance) {
-        this.processInstance = processInstance;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class DebugInfoExecutionTreeNode {
 
         protected String id;
+
         protected String processDefinitionId;
+
         protected String activityId;
+
         protected String activityName;
+
         protected DebugInfoExecutionTreeNode parentNode;
+
         protected List<DebugInfoExecutionTreeNode> childNodes = new ArrayList<DebugInfoExecutionTreeNode>();
 
         /* See http://stackoverflow.com/questions/4965335/how-to-print-binary-tree-diagram */
         public void print(Logger logger) {
-            logger.info("");
-            logger.info(id);
-            for (DebugInfoExecutionTreeNode childNode : childNodes) {
-                childNode.print(logger, "", true);
-            }
-            logger.info("");
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         protected void print(Logger logger, String prefix, boolean isTail) {
-            logger.info(prefix + (isTail ? "└── " : "├── ") + getCurrentFlowElementInfo());
-            for (int i = 0; i < childNodes.size() - 1; i++) {
-                childNodes.get(i).print(logger, prefix + (isTail ? "    " : "│   "), false);
-            }
-            if (childNodes.size() > 0) {
-                childNodes.getLast().print(logger, prefix + (isTail ? "    " : "│   "), true);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         protected String getCurrentFlowElementInfo() {
-            StringBuilder strb = new StringBuilder(30);
-            strb.append(id);
-
-            if (activityId != null || activityName != null) {
-                strb.append(" in flow element ");
-
-                if (activityId != null) {
-                    strb.append("'").append(activityId).append("'");
-                }
-
-                if (activityName != null) {
-                    strb.append(" with name ").append(activityName);
-                }
-            }
-
-            return strb.toString();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public String getId() {
-            return id;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void setId(String id) {
-            this.id = id;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public String getProcessDefinitionId() {
-            return processDefinitionId;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void setProcessDefinitionId(String processDefinitionId) {
-            this.processDefinitionId = processDefinitionId;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public String getActivityId() {
-            return activityId;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void setActivityId(String activityId) {
-            this.activityId = activityId;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public String getActivityName() {
-            return activityName;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void setActivityName(String activityName) {
-            this.activityName = activityName;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public DebugInfoExecutionTreeNode getParentNode() {
-            return parentNode;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void setParentNode(DebugInfoExecutionTreeNode parentNode) {
-            this.parentNode = parentNode;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public List<DebugInfoExecutionTreeNode> getChildNodes() {
-            return childNodes;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void setChildNodes(List<DebugInfoExecutionTreeNode> childNodes) {
-            this.childNodes = childNodes;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

@@ -19,8 +19,6 @@ import jakarta.el.ValueExpression;
 
 /**
  * Baseclass responsible for handling invocations of Expressions
- *
-
  */
 public abstract class ExpressionInvocation extends DelegateInvocation {
 
@@ -31,6 +29,6 @@ public abstract class ExpressionInvocation extends DelegateInvocation {
     }
 
     public Object getTarget() {
-        return valueExpression;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -16,7 +16,6 @@
 package org.activiti.engine.impl.cfg;
 
 /**
-
  */
 public class PerformanceSettings {
 
@@ -54,36 +53,34 @@ public class PerformanceSettings {
     protected boolean enableLocalization = true;
 
     public boolean isEnableEagerExecutionTreeFetching() {
-        return enableEagerExecutionTreeFetching;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setEnableEagerExecutionTreeFetching(boolean enableEagerExecutionTreeFetching) {
-        this.enableEagerExecutionTreeFetching = enableEagerExecutionTreeFetching;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isEnableExecutionRelationshipCounts() {
-        return enableExecutionRelationshipCounts;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setEnableExecutionRelationshipCounts(boolean enableExecutionRelationshipCounts) {
-        this.enableExecutionRelationshipCounts = enableExecutionRelationshipCounts;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isValidateExecutionRelationshipCountConfigOnBoot() {
-        return validateExecutionRelationshipCountConfigOnBoot;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public void setValidateExecutionRelationshipCountConfigOnBoot(
-        boolean validateExecutionRelationshipCountConfigOnBoot
-    ) {
-        this.validateExecutionRelationshipCountConfigOnBoot = validateExecutionRelationshipCountConfigOnBoot;
+    public void setValidateExecutionRelationshipCountConfigOnBoot(boolean validateExecutionRelationshipCountConfigOnBoot) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isEnableLocalization() {
-        return enableLocalization;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setEnableLocalization(boolean enableLocalization) {
-        this.enableLocalization = enableLocalization;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

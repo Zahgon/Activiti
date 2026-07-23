@@ -16,7 +16,6 @@
 package org.activiti.engine.impl.persistence.entity.data.impl;
 
 import static java.util.Collections.emptyList;
-
 import java.util.List;
 import java.util.Map;
 import org.activiti.engine.history.HistoricTaskInstance;
@@ -30,11 +29,8 @@ import org.activiti.engine.impl.persistence.entity.data.AbstractDataManager;
 import org.activiti.engine.impl.persistence.entity.data.HistoricTaskInstanceDataManager;
 
 /**
-
  */
-public class MybatisHistoricTaskInstanceDataManager
-    extends AbstractDataManager<HistoricTaskInstanceEntity>
-    implements HistoricTaskInstanceDataManager {
+public class MybatisHistoricTaskInstanceDataManager extends AbstractDataManager<HistoricTaskInstanceEntity> implements HistoricTaskInstanceDataManager {
 
     public MybatisHistoricTaskInstanceDataManager(ProcessEngineConfigurationImpl processEngineConfiguration) {
         super(processEngineConfiguration);
@@ -42,109 +38,55 @@ public class MybatisHistoricTaskInstanceDataManager
 
     @Override
     public Class<? extends HistoricTaskInstanceEntity> getManagedEntityClass() {
-        return HistoricTaskInstanceEntityImpl.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public HistoricTaskInstanceEntity create() {
-        return new HistoricTaskInstanceEntityImpl();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public HistoricTaskInstanceEntity create(TaskEntity task, ExecutionEntity execution) {
-        return new HistoricTaskInstanceEntityImpl(task, execution);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
     @Override
     public List<HistoricTaskInstanceEntity> findHistoricTasksByParentTaskId(String parentTaskId) {
-        return getDbSqlSession().selectList("selectHistoricTasksByParentTaskId", parentTaskId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("unchecked")
     public List<HistoricTaskInstanceEntity> findHistoricTaskInstanceByProcessInstanceId(String processInstanceId) {
-        return getDbSqlSession().selectList("selectHistoricTaskInstancesByProcessInstanceId", processInstanceId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long findHistoricTaskInstanceCountByQueryCriteria(HistoricTaskInstanceQueryImpl historicTaskInstanceQuery) {
-        return (Long) getDbSqlSession().selectOne(
-            "selectHistoricTaskInstanceCountByQueryCriteria",
-            historicTaskInstanceQuery
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("unchecked")
-    public List<HistoricTaskInstance> findHistoricTaskInstancesByQueryCriteria(
-        HistoricTaskInstanceQueryImpl historicTaskInstanceQuery
-    ) {
-        return getDbSqlSession().selectList("selectHistoricTaskInstancesByQueryCriteria", historicTaskInstanceQuery);
+    public List<HistoricTaskInstance> findHistoricTaskInstancesByQueryCriteria(HistoricTaskInstanceQueryImpl historicTaskInstanceQuery) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public List<HistoricTaskInstance> findHistoricTaskInstancesAndVariablesByQueryCriteria(
-        HistoricTaskInstanceQueryImpl historicTaskInstanceQuery
-    ) {
-        // paging doesn't work for combining task instances and variables
-        // due to an outer join, so doing it in-memory
-        if (historicTaskInstanceQuery.getFirstResult() < 0 || historicTaskInstanceQuery.getMaxResults() <= 0) {
-            return emptyList();
-        }
-
-        int firstResult = historicTaskInstanceQuery.getFirstResult();
-        int maxResults = historicTaskInstanceQuery.getMaxResults();
-
-        // setting max results, limit to 20000 results for performance reasons
-        if (historicTaskInstanceQuery.getTaskVariablesLimit() != null) {
-            historicTaskInstanceQuery.setMaxResults(historicTaskInstanceQuery.getTaskVariablesLimit());
-        } else {
-            historicTaskInstanceQuery.setMaxResults(getProcessEngineConfiguration().getHistoricTaskQueryLimit());
-        }
-        historicTaskInstanceQuery.setFirstResult(0);
-
-        List<HistoricTaskInstance> instanceList = getDbSqlSession().selectListWithRawParameterWithoutFilter(
-            "selectHistoricTaskInstancesWithVariablesByQueryCriteria",
-            historicTaskInstanceQuery,
-            historicTaskInstanceQuery.getFirstResult(),
-            historicTaskInstanceQuery.getMaxResults()
-        );
-
-        if (instanceList != null && !instanceList.isEmpty()) {
-            if (firstResult > 0) {
-                if (firstResult <= instanceList.size()) {
-                    int toIndex = firstResult + Math.min(maxResults, instanceList.size() - firstResult);
-                    return instanceList.subList(firstResult, toIndex);
-                } else {
-                    return emptyList();
-                }
-            } else {
-                int toIndex = Math.min(maxResults, instanceList.size());
-                return instanceList.subList(0, toIndex);
-            }
-        }
-
-        return instanceList;
+    public List<HistoricTaskInstance> findHistoricTaskInstancesAndVariablesByQueryCriteria(HistoricTaskInstanceQueryImpl historicTaskInstanceQuery) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("unchecked")
-    public List<HistoricTaskInstance> findHistoricTaskInstancesByNativeQuery(
-        Map<String, Object> parameterMap,
-        int firstResult,
-        int maxResults
-    ) {
-        return getDbSqlSession().selectListWithRawParameter(
-            "selectHistoricTaskInstanceByNativeQuery",
-            parameterMap,
-            firstResult,
-            maxResults
-        );
+    public List<HistoricTaskInstance> findHistoricTaskInstancesByNativeQuery(Map<String, Object> parameterMap, int firstResult, int maxResults) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long findHistoricTaskInstanceCountByNativeQuery(Map<String, Object> parameterMap) {
-        return (Long) getDbSqlSession().selectOne("selectHistoricTaskInstanceCountByNativeQuery", parameterMap);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

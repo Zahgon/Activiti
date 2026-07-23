@@ -55,176 +55,127 @@ import org.activiti.engine.runtime.SuspendedJobQuery;
 import org.activiti.engine.runtime.TimerJobQuery;
 
 /**
-
-
-
-
  */
 public class ManagementServiceImpl extends ServiceImpl implements ManagementService {
 
     public Map<String, Long> getTableCount() {
-        return commandExecutor.execute(new GetTableCountCmd());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getTableName(Class<?> activitiEntityClass) {
-        return commandExecutor.execute(new GetTableNameCmd(activitiEntityClass));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public TableMetaData getTableMetaData(String tableName) {
-        return commandExecutor.execute(new GetTableMetaDataCmd(tableName));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void executeJob(String jobId) {
-        if (jobId == null) {
-            throw new ActivitiIllegalArgumentException("JobId is null");
-        }
-
-        try {
-            commandExecutor.execute(new ExecuteJobCmd(jobId));
-        } catch (RuntimeException e) {
-            if (e instanceof ActivitiException) {
-                throw e;
-            } else {
-                throw new ActivitiException("Job " + jobId + " failed", e);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Job moveTimerToExecutableJob(String jobId) {
-        return commandExecutor.execute(new MoveTimerToExecutableJobCmd(jobId));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Job moveJobToDeadLetterJob(String jobId) {
-        return commandExecutor.execute(new MoveJobToDeadLetterJobCmd(jobId));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Job moveDeadLetterJobToExecutableJob(String jobId, int retries) {
-        return commandExecutor.execute(new MoveDeadLetterJobToExecutableJobCmd(jobId, retries));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void deleteJob(String jobId) {
-        commandExecutor.execute(new DeleteJobCmd(jobId));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void deleteTimerJob(String jobId) {
-        commandExecutor.execute(new DeleteTimerJobCmd(jobId));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void deleteDeadLetterJob(String jobId) {
-        commandExecutor.execute(new DeleteDeadLetterJobCmd(jobId));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setJobRetries(String jobId, int retries) {
-        commandExecutor.execute(new SetJobRetriesCmd(jobId, retries));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setTimerJobRetries(String jobId, int retries) {
-        commandExecutor.execute(new SetTimerJobRetriesCmd(jobId, retries));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public TablePageQuery createTablePageQuery() {
-        return new TablePageQueryImpl(commandExecutor);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public JobQuery createJobQuery() {
-        return new JobQueryImpl(commandExecutor);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public TimerJobQuery createTimerJobQuery() {
-        return new TimerJobQueryImpl(commandExecutor);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public SuspendedJobQuery createSuspendedJobQuery() {
-        return new SuspendedJobQueryImpl(commandExecutor);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public DeadLetterJobQuery createDeadLetterJobQuery() {
-        return new DeadLetterJobQueryImpl(commandExecutor);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getJobExceptionStacktrace(String jobId) {
-        return commandExecutor.execute(new GetJobExceptionStacktraceCmd(jobId, JobType.ASYNC));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getTimerJobExceptionStacktrace(String jobId) {
-        return commandExecutor.execute(new GetJobExceptionStacktraceCmd(jobId, JobType.TIMER));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getSuspendedJobExceptionStacktrace(String jobId) {
-        return commandExecutor.execute(new GetJobExceptionStacktraceCmd(jobId, JobType.SUSPENDED));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getDeadLetterJobExceptionStacktrace(String jobId) {
-        return commandExecutor.execute(new GetJobExceptionStacktraceCmd(jobId, JobType.DEADLETTER));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Map<String, String> getProperties() {
-        return commandExecutor.execute(new GetPropertiesCmd());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String databaseSchemaUpgrade(final Connection connection, final String catalog, final String schema) {
-        CommandConfig config = commandExecutor.getDefaultConfig().transactionNotSupported();
-        return commandExecutor.execute(
-            config,
-            new Command<String>() {
-                public String execute(CommandContext commandContext) {
-                    DbSqlSessionFactory dbSqlSessionFactory = (DbSqlSessionFactory) commandContext
-                        .getSessionFactories()
-                        .get(DbSqlSession.class);
-                    DbSqlSession dbSqlSession = new DbSqlSession(
-                        dbSqlSessionFactory,
-                        commandContext.getEntityCache(),
-                        connection,
-                        catalog,
-                        schema
-                    );
-                    commandContext.getSessions().put(DbSqlSession.class, dbSqlSession);
-                    return dbSqlSession.dbSchemaUpdate();
-                }
-            }
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public <T> T executeCommand(Command<T> command) {
-        if (command == null) {
-            throw new ActivitiIllegalArgumentException("The command is null");
-        }
-        return commandExecutor.execute(command);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public <T> T executeCommand(CommandConfig config, Command<T> command) {
-        if (config == null) {
-            throw new ActivitiIllegalArgumentException("The config is null");
-        }
-        if (command == null) {
-            throw new ActivitiIllegalArgumentException("The command is null");
-        }
-        return commandExecutor.execute(config, command);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public <MapperType, ResultType> ResultType executeCustomSql(
-        CustomSqlExecution<MapperType, ResultType> customSqlExecution
-    ) {
-        Class<MapperType> mapperClass = customSqlExecution.getMapperClass();
-        return commandExecutor.execute(
-            new ExecuteCustomSqlCmd<MapperType, ResultType>(mapperClass, customSqlExecution)
-        );
+    public <MapperType, ResultType> ResultType executeCustomSql(CustomSqlExecution<MapperType, ResultType> customSqlExecution) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<EventLogEntry> getEventLogEntries(Long startLogNr, Long pageSize) {
-        return commandExecutor.execute(new GetEventLogEntriesCmd(startLogNr, pageSize));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<EventLogEntry> getEventLogEntriesByProcessInstanceId(String processInstanceId) {
-        return commandExecutor.execute(new GetEventLogEntriesCmd(processInstanceId));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void deleteEventLogEntry(long logNr) {
-        commandExecutor.execute(new DeleteEventLogEntry(logNr));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

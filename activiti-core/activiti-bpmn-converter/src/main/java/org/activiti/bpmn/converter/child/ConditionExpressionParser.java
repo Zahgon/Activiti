@@ -21,19 +21,14 @@ import org.activiti.bpmn.model.BpmnModel;
 import org.activiti.bpmn.model.SequenceFlow;
 
 /**
-
  */
 public class ConditionExpressionParser extends BaseChildElementParser {
 
     public String getElementName() {
-        return ELEMENT_FLOW_CONDITION;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void parseChildElement(XMLStreamReader xtr, BaseElement parentElement, BpmnModel model) throws Exception {
-        if (!(parentElement instanceof SequenceFlow)) {
-            return;
-        }
-
-        ((SequenceFlow) parentElement).setConditionExpression(xtr.getElementText().trim());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

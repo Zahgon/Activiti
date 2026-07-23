@@ -77,615 +77,451 @@ import org.activiti.engine.task.IdentityLinkType;
 public class RuntimeServiceImpl extends ServiceImpl implements RuntimeService {
 
     public ProcessInstance startProcessInstanceByKey(String processDefinitionKey) {
-        return commandExecutor.execute(
-            new StartProcessInstanceCmd<ProcessInstance>(processDefinitionKey, null, null, null)
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessInstance startProcessInstanceByKey(String processDefinitionKey, String businessKey) {
-        return commandExecutor.execute(
-            new StartProcessInstanceCmd<ProcessInstance>(processDefinitionKey, null, businessKey, null)
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessInstance startProcessInstanceByKey(String processDefinitionKey, Map<String, Object> variables) {
-        return commandExecutor.execute(
-            new StartProcessInstanceCmd<ProcessInstance>(processDefinitionKey, null, null, variables)
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public ProcessInstance startProcessInstanceByKey(
-        String processDefinitionKey,
-        String businessKey,
-        Map<String, Object> variables
-    ) {
-        return commandExecutor.execute(
-            new StartProcessInstanceCmd<ProcessInstance>(processDefinitionKey, null, businessKey, variables)
-        );
+    public ProcessInstance startProcessInstanceByKey(String processDefinitionKey, String businessKey, Map<String, Object> variables) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessInstance startProcessInstanceByKeyAndTenantId(String processDefinitionKey, String tenantId) {
-        return commandExecutor.execute(
-            new StartProcessInstanceCmd<ProcessInstance>(processDefinitionKey, null, null, null, tenantId)
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public ProcessInstance startProcessInstanceByKeyAndTenantId(
-        String processDefinitionKey,
-        String businessKey,
-        String tenantId
-    ) {
-        return commandExecutor.execute(
-            new StartProcessInstanceCmd<ProcessInstance>(processDefinitionKey, null, businessKey, null, tenantId)
-        );
+    public ProcessInstance startProcessInstanceByKeyAndTenantId(String processDefinitionKey, String businessKey, String tenantId) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public ProcessInstance startProcessInstanceByKeyAndTenantId(
-        String processDefinitionKey,
-        Map<String, Object> variables,
-        String tenantId
-    ) {
-        return commandExecutor.execute(
-            new StartProcessInstanceCmd<ProcessInstance>(processDefinitionKey, null, null, variables, tenantId)
-        );
+    public ProcessInstance startProcessInstanceByKeyAndTenantId(String processDefinitionKey, Map<String, Object> variables, String tenantId) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public ProcessInstance startProcessInstanceByKeyAndTenantId(
-        String processDefinitionKey,
-        String businessKey,
-        Map<String, Object> variables,
-        String tenantId
-    ) {
-        return commandExecutor.execute(
-            new StartProcessInstanceCmd<ProcessInstance>(processDefinitionKey, null, businessKey, variables, tenantId)
-        );
+    public ProcessInstance startProcessInstanceByKeyAndTenantId(String processDefinitionKey, String businessKey, Map<String, Object> variables, String tenantId) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessInstance startProcessInstanceById(String processDefinitionId) {
-        return commandExecutor.execute(
-            new StartProcessInstanceCmd<ProcessInstance>(null, processDefinitionId, null, null)
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessInstance startProcessInstanceById(String processDefinitionId, String businessKey) {
-        return commandExecutor.execute(
-            new StartProcessInstanceCmd<ProcessInstance>(null, processDefinitionId, businessKey, null)
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessInstance startProcessInstanceById(String processDefinitionId, Map<String, Object> variables) {
-        return commandExecutor.execute(
-            new StartProcessInstanceCmd<ProcessInstance>(null, processDefinitionId, null, variables)
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public ProcessInstance startProcessInstanceById(
-        String processDefinitionId,
-        String businessKey,
-        Map<String, Object> variables
-    ) {
-        return commandExecutor.execute(
-            new StartProcessInstanceCmd<ProcessInstance>(null, processDefinitionId, businessKey, variables)
-        );
+    public ProcessInstance startProcessInstanceById(String processDefinitionId, String businessKey, Map<String, Object> variables) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void deleteProcessInstance(String processInstanceId, String deleteReason) {
-        commandExecutor.execute(new DeleteProcessInstanceCmd(processInstanceId, deleteReason));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ExecutionQuery createExecutionQuery() {
-        return new ExecutionQueryImpl(commandExecutor);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public NativeExecutionQuery createNativeExecutionQuery() {
-        return new NativeExecutionQueryImpl(commandExecutor);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public NativeProcessInstanceQuery createNativeProcessInstanceQuery() {
-        return new NativeProcessInstanceQueryImpl(commandExecutor);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void updateBusinessKey(String processInstanceId, String businessKey) {
-        commandExecutor.execute(new SetProcessInstanceBusinessKeyCmd(processInstanceId, businessKey));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Map<String, Object> getVariables(String executionId) {
-        return commandExecutor.execute(new GetExecutionVariablesCmd(executionId, null, false));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Map<String, VariableInstance> getVariableInstances(String executionId) {
-        return commandExecutor.execute(new GetExecutionVariableInstancesCmd(executionId, null, false));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<VariableInstance> getVariableInstancesByExecutionIds(Set<String> executionIds) {
-        return commandExecutor.execute(new GetExecutionsVariablesCmd(executionIds));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Map<String, Object> getVariablesLocal(String executionId) {
-        return commandExecutor.execute(new GetExecutionVariablesCmd(executionId, null, true));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Map<String, VariableInstance> getVariableInstancesLocal(String executionId) {
-        return commandExecutor.execute(new GetExecutionVariableInstancesCmd(executionId, null, true));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Map<String, Object> getVariables(String executionId, Collection<String> variableNames) {
-        return commandExecutor.execute(new GetExecutionVariablesCmd(executionId, variableNames, false));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Map<String, VariableInstance> getVariableInstances(String executionId, Collection<String> variableNames) {
-        return commandExecutor.execute(new GetExecutionVariableInstancesCmd(executionId, variableNames, false));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Map<String, Object> getVariablesLocal(String executionId, Collection<String> variableNames) {
-        return commandExecutor.execute(new GetExecutionVariablesCmd(executionId, variableNames, true));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public Map<String, VariableInstance> getVariableInstancesLocal(
-        String executionId,
-        Collection<String> variableNames
-    ) {
-        return commandExecutor.execute(new GetExecutionVariableInstancesCmd(executionId, variableNames, true));
+    public Map<String, VariableInstance> getVariableInstancesLocal(String executionId, Collection<String> variableNames) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Object getVariable(String executionId, String variableName) {
-        return commandExecutor.execute(new GetExecutionVariableCmd(executionId, variableName, false));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public VariableInstance getVariableInstance(String executionId, String variableName) {
-        return commandExecutor.execute(new GetExecutionVariableInstanceCmd(executionId, variableName, false));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public <T> T getVariable(String executionId, String variableName, Class<T> variableClass) {
-        return variableClass.cast(getVariable(executionId, variableName));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean hasVariable(String executionId, String variableName) {
-        return commandExecutor.execute(new HasExecutionVariableCmd(executionId, variableName, false));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Object getVariableLocal(String executionId, String variableName) {
-        return commandExecutor.execute(new GetExecutionVariableCmd(executionId, variableName, true));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public VariableInstance getVariableInstanceLocal(String executionId, String variableName) {
-        return commandExecutor.execute(new GetExecutionVariableInstanceCmd(executionId, variableName, true));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public <T> T getVariableLocal(String executionId, String variableName, Class<T> variableClass) {
-        return variableClass.cast(getVariableLocal(executionId, variableName));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean hasVariableLocal(String executionId, String variableName) {
-        return commandExecutor.execute(new HasExecutionVariableCmd(executionId, variableName, true));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setVariable(String executionId, String variableName, Object value) {
-        if (variableName == null) {
-            throw new ActivitiIllegalArgumentException("variableName is null");
-        }
-        Map<String, Object> variables = new HashMap<String, Object>();
-        variables.put(variableName, value);
-        commandExecutor.execute(new SetExecutionVariablesCmd(executionId, variables, false));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setVariableLocal(String executionId, String variableName, Object value) {
-        if (variableName == null) {
-            throw new ActivitiIllegalArgumentException("variableName is null");
-        }
-        Map<String, Object> variables = new HashMap<String, Object>();
-        variables.put(variableName, value);
-        commandExecutor.execute(new SetExecutionVariablesCmd(executionId, variables, true));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setVariables(String executionId, Map<String, ? extends Object> variables) {
-        commandExecutor.execute(new SetExecutionVariablesCmd(executionId, variables, false));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setVariablesLocal(String executionId, Map<String, ? extends Object> variables) {
-        commandExecutor.execute(new SetExecutionVariablesCmd(executionId, variables, true));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void removeVariable(String executionId, String variableName) {
-        Collection<String> variableNames = new ArrayList<String>(1);
-        variableNames.add(variableName);
-        commandExecutor.execute(new RemoveExecutionVariablesCmd(executionId, variableNames, false));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void removeVariableLocal(String executionId, String variableName) {
-        Collection<String> variableNames = new ArrayList<String>();
-        variableNames.add(variableName);
-        commandExecutor.execute(new RemoveExecutionVariablesCmd(executionId, variableNames, true));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void removeVariables(String executionId, Collection<String> variableNames) {
-        commandExecutor.execute(new RemoveExecutionVariablesCmd(executionId, variableNames, false));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void removeVariablesLocal(String executionId, Collection<String> variableNames) {
-        commandExecutor.execute(new RemoveExecutionVariablesCmd(executionId, variableNames, true));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Map<String, DataObject> getDataObjects(String executionId) {
-        return commandExecutor.execute(new GetDataObjectsCmd(executionId, null, false));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Map<String, DataObject> getDataObjects(String executionId, String locale, boolean withLocalizationFallback) {
-        return commandExecutor.execute(
-            new GetDataObjectsCmd(executionId, null, false, locale, withLocalizationFallback)
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Map<String, DataObject> getDataObjectsLocal(String executionId) {
-        return commandExecutor.execute(new GetDataObjectsCmd(executionId, null, true));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public Map<String, DataObject> getDataObjectsLocal(
-        String executionId,
-        String locale,
-        boolean withLocalizationFallback
-    ) {
-        return commandExecutor.execute(
-            new GetDataObjectsCmd(executionId, null, true, locale, withLocalizationFallback)
-        );
+    public Map<String, DataObject> getDataObjectsLocal(String executionId, String locale, boolean withLocalizationFallback) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Map<String, DataObject> getDataObjects(String executionId, Collection<String> dataObjectNames) {
-        return commandExecutor.execute(new GetDataObjectsCmd(executionId, dataObjectNames, false));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public Map<String, DataObject> getDataObjects(
-        String executionId,
-        Collection<String> dataObjectNames,
-        String locale,
-        boolean withLocalizationFallback
-    ) {
-        return commandExecutor.execute(
-            new GetDataObjectsCmd(executionId, dataObjectNames, false, locale, withLocalizationFallback)
-        );
+    public Map<String, DataObject> getDataObjects(String executionId, Collection<String> dataObjectNames, String locale, boolean withLocalizationFallback) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Map<String, DataObject> getDataObjectsLocal(String executionId, Collection<String> dataObjects) {
-        return commandExecutor.execute(new GetDataObjectsCmd(executionId, dataObjects, true));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public Map<String, DataObject> getDataObjectsLocal(
-        String executionId,
-        Collection<String> dataObjectNames,
-        String locale,
-        boolean withLocalizationFallback
-    ) {
-        return commandExecutor.execute(
-            new GetDataObjectsCmd(executionId, dataObjectNames, true, locale, withLocalizationFallback)
-        );
+    public Map<String, DataObject> getDataObjectsLocal(String executionId, Collection<String> dataObjectNames, String locale, boolean withLocalizationFallback) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public DataObject getDataObject(String executionId, String dataObject) {
-        return commandExecutor.execute(new GetDataObjectCmd(executionId, dataObject, false));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public DataObject getDataObject(
-        String executionId,
-        String dataObjectName,
-        String locale,
-        boolean withLocalizationFallback
-    ) {
-        return commandExecutor.execute(
-            new GetDataObjectCmd(executionId, dataObjectName, false, locale, withLocalizationFallback)
-        );
+    public DataObject getDataObject(String executionId, String dataObjectName, String locale, boolean withLocalizationFallback) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public DataObject getDataObjectLocal(String executionId, String dataObjectName) {
-        return commandExecutor.execute(new GetDataObjectCmd(executionId, dataObjectName, true));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public DataObject getDataObjectLocal(
-        String executionId,
-        String dataObjectName,
-        String locale,
-        boolean withLocalizationFallback
-    ) {
-        return commandExecutor.execute(
-            new GetDataObjectCmd(executionId, dataObjectName, true, locale, withLocalizationFallback)
-        );
+    public DataObject getDataObjectLocal(String executionId, String dataObjectName, String locale, boolean withLocalizationFallback) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void signal(String executionId) {
-        commandExecutor.execute(new TriggerCmd(executionId, null));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void trigger(String executionId) {
-        commandExecutor.execute(new TriggerCmd(executionId, null));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void signal(String executionId, Map<String, Object> processVariables) {
-        commandExecutor.execute(new TriggerCmd(executionId, processVariables));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void trigger(String executionId, Map<String, Object> processVariables) {
-        commandExecutor.execute(new TriggerCmd(executionId, processVariables));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public void trigger(
-        String executionId,
-        Map<String, Object> processVariables,
-        Map<String, Object> transientVariables
-    ) {
-        commandExecutor.execute(new TriggerCmd(executionId, processVariables, transientVariables));
+    public void trigger(String executionId, Map<String, Object> processVariables, Map<String, Object> transientVariables) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addUserIdentityLink(String processInstanceId, String userId, String identityLinkType) {
-        commandExecutor.execute(
-            new AddIdentityLinkForProcessInstanceCmd(processInstanceId, userId, null, identityLinkType)
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addUserIdentityLink(String processInstanceId, String userId, String identityLinkType, byte[] details) {
-        commandExecutor.execute(
-            new AddIdentityLinkForProcessInstanceCmd(processInstanceId, userId, null, identityLinkType, details)
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addGroupIdentityLink(String processInstanceId, String groupId, String identityLinkType) {
-        commandExecutor.execute(
-            new AddIdentityLinkForProcessInstanceCmd(processInstanceId, null, groupId, identityLinkType)
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addParticipantUser(String processInstanceId, String userId) {
-        commandExecutor.execute(
-            new AddIdentityLinkForProcessInstanceCmd(processInstanceId, userId, null, IdentityLinkType.PARTICIPANT)
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addParticipantGroup(String processInstanceId, String groupId) {
-        commandExecutor.execute(
-            new AddIdentityLinkForProcessInstanceCmd(processInstanceId, null, groupId, IdentityLinkType.PARTICIPANT)
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void deleteParticipantUser(String processInstanceId, String userId) {
-        commandExecutor.execute(
-            new DeleteIdentityLinkForProcessInstanceCmd(processInstanceId, userId, null, IdentityLinkType.PARTICIPANT)
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void deleteParticipantGroup(String processInstanceId, String groupId) {
-        commandExecutor.execute(
-            new DeleteIdentityLinkForProcessInstanceCmd(processInstanceId, null, groupId, IdentityLinkType.PARTICIPANT)
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void deleteUserIdentityLink(String processInstanceId, String userId, String identityLinkType) {
-        commandExecutor.execute(
-            new DeleteIdentityLinkForProcessInstanceCmd(processInstanceId, userId, null, identityLinkType)
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void deleteGroupIdentityLink(String processInstanceId, String groupId, String identityLinkType) {
-        commandExecutor.execute(
-            new DeleteIdentityLinkForProcessInstanceCmd(processInstanceId, null, groupId, identityLinkType)
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<IdentityLink> getIdentityLinksForProcessInstance(String processInstanceId) {
-        return commandExecutor.execute(new GetIdentityLinksForProcessInstanceCmd(processInstanceId));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessInstanceQuery createProcessInstanceQuery() {
-        return new ProcessInstanceQueryImpl(commandExecutor);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<String> getActiveActivityIds(String executionId) {
-        return commandExecutor.execute(new FindActiveActivityIdsCmd(executionId));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void suspendProcessInstanceById(String processInstanceId) {
-        commandExecutor.execute(new SuspendProcessInstanceCmd(processInstanceId));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void activateProcessInstanceById(String processInstanceId) {
-        commandExecutor.execute(new ActivateProcessInstanceCmd(processInstanceId));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessInstance startProcessInstanceByMessage(String messageName) {
-        return commandExecutor.execute(new StartProcessInstanceByMessageCmd(messageName, null, null, null));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessInstance startProcessInstanceByMessageAndTenantId(String messageName, String tenantId) {
-        return commandExecutor.execute(new StartProcessInstanceByMessageCmd(messageName, null, null, tenantId));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessInstance startProcessInstanceByMessage(String messageName, String businessKey) {
-        return commandExecutor.execute(new StartProcessInstanceByMessageCmd(messageName, businessKey, null, null));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public ProcessInstance startProcessInstanceByMessageAndTenantId(
-        String messageName,
-        String businessKey,
-        String tenantId
-    ) {
-        return commandExecutor.execute(new StartProcessInstanceByMessageCmd(messageName, businessKey, null, tenantId));
+    public ProcessInstance startProcessInstanceByMessageAndTenantId(String messageName, String businessKey, String tenantId) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessInstance startProcessInstanceByMessage(String messageName, Map<String, Object> processVariables) {
-        return commandExecutor.execute(new StartProcessInstanceByMessageCmd(messageName, null, processVariables, null));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public ProcessInstance startProcessInstanceByMessageAndTenantId(
-        String messageName,
-        Map<String, Object> processVariables,
-        String tenantId
-    ) {
-        return commandExecutor.execute(
-            new StartProcessInstanceByMessageCmd(messageName, null, processVariables, tenantId)
-        );
+    public ProcessInstance startProcessInstanceByMessageAndTenantId(String messageName, Map<String, Object> processVariables, String tenantId) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public ProcessInstance startProcessInstanceByMessage(
-        String messageName,
-        String businessKey,
-        Map<String, Object> processVariables
-    ) {
-        return commandExecutor.execute(
-            new StartProcessInstanceByMessageCmd(messageName, businessKey, processVariables, null)
-        );
+    public ProcessInstance startProcessInstanceByMessage(String messageName, String businessKey, Map<String, Object> processVariables) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public ProcessInstance startProcessInstanceByMessageAndTenantId(
-        String messageName,
-        String businessKey,
-        Map<String, Object> processVariables,
-        String tenantId
-    ) {
-        return commandExecutor.execute(
-            new StartProcessInstanceByMessageCmd(messageName, businessKey, processVariables, tenantId)
-        );
+    public ProcessInstance startProcessInstanceByMessageAndTenantId(String messageName, String businessKey, Map<String, Object> processVariables, String tenantId) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void signalEventReceived(String signalName) {
-        commandExecutor.execute(new SignalEventReceivedCmd(signalName, null, null, null));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void signalEventReceivedWithTenantId(String signalName, String tenantId) {
-        commandExecutor.execute(new SignalEventReceivedCmd(signalName, null, null, tenantId));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void signalEventReceivedAsync(String signalName) {
-        commandExecutor.execute(new SignalEventReceivedCmd(signalName, null, true, null));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void signalEventReceivedAsyncWithTenantId(String signalName, String tenantId) {
-        commandExecutor.execute(new SignalEventReceivedCmd(signalName, null, true, tenantId));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void signalEventReceived(String signalName, Map<String, Object> processVariables) {
-        commandExecutor.execute(new SignalEventReceivedCmd(signalName, null, processVariables, null));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public void signalEventReceivedWithTenantId(
-        String signalName,
-        Map<String, Object> processVariables,
-        String tenantId
-    ) {
-        commandExecutor.execute(new SignalEventReceivedCmd(signalName, null, processVariables, tenantId));
+    public void signalEventReceivedWithTenantId(String signalName, Map<String, Object> processVariables, String tenantId) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void signalEventReceived(String signalName, String executionId) {
-        commandExecutor.execute(new SignalEventReceivedCmd(signalName, executionId, null, null));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void signalEventReceived(String signalName, String executionId, Map<String, Object> processVariables) {
-        commandExecutor.execute(new SignalEventReceivedCmd(signalName, executionId, processVariables, null));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void signalEventReceivedAsync(String signalName, String executionId) {
-        commandExecutor.execute(new SignalEventReceivedCmd(signalName, executionId, true, null));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void messageEventReceived(String messageName, String executionId) {
-        commandExecutor.execute(new MessageEventReceivedCmd(messageName, executionId, null));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void messageEventReceived(String messageName, String executionId, Map<String, Object> processVariables) {
-        commandExecutor.execute(new MessageEventReceivedCmd(messageName, executionId, processVariables));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void messageEventReceivedAsync(String messageName, String executionId) {
-        commandExecutor.execute(new MessageEventReceivedCmd(messageName, executionId, true));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void addEventListener(ActivitiEventListener listenerToAdd) {
-        commandExecutor.execute(new AddEventListenerCommand(listenerToAdd));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void addEventListener(ActivitiEventListener listenerToAdd, ActivitiEventType... types) {
-        commandExecutor.execute(new AddEventListenerCommand(listenerToAdd, types));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void removeEventListener(ActivitiEventListener listenerToRemove) {
-        commandExecutor.execute(new RemoveEventListenerCommand(listenerToRemove));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void dispatchEvent(ActivitiEvent event) {
-        commandExecutor.execute(new DispatchEventCommand(event));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setProcessInstanceName(String processInstanceId, String name) {
-        commandExecutor.execute(new SetProcessInstanceNameCmd(processInstanceId, name));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<Event> getProcessInstanceEvents(String processInstanceId) {
-        return commandExecutor.execute(new GetProcessInstanceEventsCmd(processInstanceId));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<FlowNode> getEnabledActivitiesFromAdhocSubProcess(String executionId) {
-        return commandExecutor.execute(new GetEnabledActivitiesForAdhocSubProcessCmd(executionId));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Execution executeActivityInAdhocSubProcess(String executionId, String activityId) {
-        return commandExecutor.execute(new ExecuteActivityForAdhocSubProcessCmd(executionId, activityId));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void completeAdhocSubProcess(String executionId) {
-        commandExecutor.execute(new CompleteAdhocSubProcessCmd(executionId));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ProcessInstanceBuilder createProcessInstanceBuilder() {
-        return new ProcessInstanceBuilderImpl(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public ProcessInstance startCreatedProcessInstance(
-        ProcessInstance createdProcessInstance,
-        Map<String, Object> variables
-    ) {
-        return commandExecutor.execute(new StartCreatedProcessInstanceCmd<>(createdProcessInstance, variables));
+    public ProcessInstance startCreatedProcessInstance(ProcessInstance createdProcessInstance, Map<String, Object> variables) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessInstance startProcessInstance(ProcessInstanceBuilderImpl processInstanceBuilder) {
-        if (processInstanceBuilder.hasProcessDefinitionIdOrKey()) {
-            return commandExecutor.execute(new StartProcessInstanceCmd<ProcessInstance>(processInstanceBuilder));
-        } else if (processInstanceBuilder.getMessageName() != null) {
-            return commandExecutor.execute(new StartProcessInstanceByMessageCmd(processInstanceBuilder));
-        } else {
-            throw new ActivitiIllegalArgumentException(
-                "No processDefinitionId, processDefinitionKey nor messageName provided"
-            );
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessInstance createProcessInstance(ProcessInstanceBuilderImpl processInstanceBuilder) {
-        if (processInstanceBuilder.hasProcessDefinitionIdOrKey()) {
-            return commandExecutor.execute(new CreateProcessInstanceCmd(processInstanceBuilder));
-        } else {
-            throw new ActivitiIllegalArgumentException(
-                "No processDefinitionId, processDefinitionKey nor messageName provided"
-            );
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

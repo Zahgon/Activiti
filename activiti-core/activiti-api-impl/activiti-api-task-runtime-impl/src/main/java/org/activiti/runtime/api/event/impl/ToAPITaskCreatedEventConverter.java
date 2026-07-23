@@ -30,10 +30,6 @@ public class ToAPITaskCreatedEventConverter implements EventConverter<TaskCreate
 
     @Override
     public Optional<TaskCreatedEvent> from(ActivitiEntityEvent internalEvent) {
-        return Optional.of(
-            new TaskCreatedEventImpl(
-                taskConverter.fromWithCandidates((org.activiti.engine.task.Task) internalEvent.getEntity())
-            )
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

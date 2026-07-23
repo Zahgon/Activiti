@@ -19,24 +19,25 @@ import org.activiti.engine.impl.variable.VariableType;
 import org.apache.commons.lang3.StringUtils;
 
 /**
-
-
  */
-public class HistoricDetailVariableInstanceUpdateEntityImpl
-    extends HistoricDetailEntityImpl
-    implements HistoricDetailVariableInstanceUpdateEntity {
+public class HistoricDetailVariableInstanceUpdateEntityImpl extends HistoricDetailEntityImpl implements HistoricDetailVariableInstanceUpdateEntity {
 
     private static final long serialVersionUID = 1L;
 
     protected int revision;
 
     protected String name;
+
     protected VariableType variableType;
 
     protected Long longValue;
+
     protected Double doubleValue;
+
     protected String textValue;
+
     protected String textValue2;
+
     protected ByteArrayRef byteArrayRef;
 
     protected Object cachedValue;
@@ -46,143 +47,107 @@ public class HistoricDetailVariableInstanceUpdateEntityImpl
     }
 
     public Object getPersistentState() {
-        // HistoricDetailVariableInstanceUpdateEntity is immutable, so always
-        // the same object is returned
-        return HistoricDetailVariableInstanceUpdateEntityImpl.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Object getValue() {
-        if (!variableType.isCachable() || cachedValue == null) {
-            cachedValue = variableType.getValue(this);
-        }
-        return cachedValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getVariableTypeName() {
-        return (variableType != null ? variableType.getTypeName() : null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getRevisionNext() {
-        return revision + 1;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // byte array value /////////////////////////////////////////////////////////
-
     @Override
     public byte[] getBytes() {
-        if (byteArrayRef != null) {
-            return byteArrayRef.getBytes();
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ByteArrayRef getByteArrayRef() {
-        return byteArrayRef;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setBytes(byte[] bytes) {
-        String byteArrayName = "hist.detail.var-" + name;
-        if (byteArrayRef == null) {
-            byteArrayRef = new ByteArrayRef();
-        }
-        byteArrayRef.setValue(byteArrayName, bytes);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // getters and setters ////////////////////////////////////////////////////////
-
     public int getRevision() {
-        return revision;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setRevision(int revision) {
-        this.revision = revision;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getVariableName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setName(String name) {
-        this.name = name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public VariableType getVariableType() {
-        return variableType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setVariableType(VariableType variableType) {
-        this.variableType = variableType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Long getLongValue() {
-        return longValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setLongValue(Long longValue) {
-        this.longValue = longValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Double getDoubleValue() {
-        return doubleValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDoubleValue(Double doubleValue) {
-        this.doubleValue = doubleValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getTextValue() {
-        return textValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setTextValue(String textValue) {
-        this.textValue = textValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getTextValue2() {
-        return textValue2;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setTextValue2(String textValue2) {
-        this.textValue2 = textValue2;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Object getCachedValue() {
-        return cachedValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setCachedValue(Object cachedValue) {
-        this.cachedValue = cachedValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // common methods ///////////////////////////////////////////////////////////////
-
     @Override
     public String toString() {
-        StringBuilder sb = new StringBuilder();
-        sb.append("HistoricDetailVariableInstanceUpdateEntity[");
-        sb.append("id=").append(id);
-        sb.append(", name=").append(name);
-        sb.append(", type=").append(variableType != null ? variableType.getTypeName() : "null");
-        if (longValue != null) {
-            sb.append(", longValue=").append(longValue);
-        }
-        if (doubleValue != null) {
-            sb.append(", doubleValue=").append(doubleValue);
-        }
-        if (textValue != null) {
-            sb.append(", textValue=").append(StringUtils.abbreviate(textValue, 40));
-        }
-        if (textValue2 != null) {
-            sb.append(", textValue2=").append(StringUtils.abbreviate(textValue2, 40));
-        }
-        if (byteArrayRef != null && byteArrayRef.getId() != null) {
-            sb.append(", byteArrayValueId=").append(byteArrayRef.getId());
-        }
-        sb.append("]");
-        return sb.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

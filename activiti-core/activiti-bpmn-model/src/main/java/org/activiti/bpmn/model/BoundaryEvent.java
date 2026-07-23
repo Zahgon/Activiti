@@ -23,51 +23,42 @@ public class BoundaryEvent extends Event {
     protected Activity attachedToRef;
 
     protected String attachedToRefId;
+
     protected boolean cancelActivity = true;
 
     public Activity getAttachedToRef() {
-        return attachedToRef;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setAttachedToRef(Activity attachedToRef) {
-        this.attachedToRef = attachedToRef;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getAttachedToRefId() {
-        return attachedToRefId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setAttachedToRefId(String attachedToRefId) {
-        this.attachedToRefId = attachedToRefId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isCancelActivity() {
-        return cancelActivity;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setCancelActivity(boolean cancelActivity) {
-        this.cancelActivity = cancelActivity;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean hasErrorEventDefinition() {
-        if (this.eventDefinitions != null && !this.eventDefinitions.isEmpty()) {
-            return this.eventDefinitions.stream().anyMatch(eventDefinition ->
-                ErrorEventDefinition.class.isInstance(eventDefinition)
-            );
-        }
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public BoundaryEvent clone() {
-        BoundaryEvent clone = new BoundaryEvent();
-        clone.setValues(this);
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setValues(BoundaryEvent otherEvent) {
-        super.setValues(otherEvent);
-        setAttachedToRefId(otherEvent.getAttachedToRefId());
-        setAttachedToRef(otherEvent.getAttachedToRef());
-        setCancelActivity(otherEvent.isCancelActivity());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

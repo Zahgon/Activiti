@@ -21,120 +21,102 @@ import java.util.List;
 public class ServiceTask extends TaskWithFieldExtensions {
 
     public static final String DMN_TASK = "dmn";
+
     public static final String MAIL_TASK = "mail";
 
     protected String implementation;
+
     protected String implementationType;
+
     protected String resultVariableName;
+
     protected String type;
+
     protected String operationRef;
+
     protected String extensionId;
+
     protected List<CustomProperty> customProperties = new ArrayList<CustomProperty>();
+
     protected String skipExpression;
 
     public String getImplementation() {
-        return implementation;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setImplementation(String implementation) {
-        this.implementation = implementation;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getImplementationType() {
-        return implementationType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setImplementationType(String implementationType) {
-        this.implementationType = implementationType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getResultVariableName() {
-        return resultVariableName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setResultVariableName(String resultVariableName) {
-        this.resultVariableName = resultVariableName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getType() {
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setType(String type) {
-        this.type = type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<CustomProperty> getCustomProperties() {
-        return customProperties;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setCustomProperties(List<CustomProperty> customProperties) {
-        this.customProperties = customProperties;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getOperationRef() {
-        return operationRef;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setOperationRef(String operationRef) {
-        this.operationRef = operationRef;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getExtensionId() {
-        return extensionId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setExtensionId(String extensionId) {
-        this.extensionId = extensionId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isExtended() {
-        return extensionId != null && !extensionId.isEmpty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getSkipExpression() {
-        return skipExpression;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setSkipExpression(String skipExpression) {
-        this.skipExpression = skipExpression;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean hasBoundaryErrorEvents() {
-        if (this.boundaryEvents != null && !this.boundaryEvents.isEmpty()) {
-            return this.boundaryEvents.stream().anyMatch(boundaryEvent -> boundaryEvent.hasErrorEventDefinition());
-        }
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ServiceTask clone() {
-        ServiceTask clone = new ServiceTask();
-        clone.setValues(this);
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setValues(ServiceTask otherElement) {
-        super.setValues(otherElement);
-        setImplementation(otherElement.getImplementation());
-        setImplementationType(otherElement.getImplementationType());
-        setResultVariableName(otherElement.getResultVariableName());
-        setType(otherElement.getType());
-        setOperationRef(otherElement.getOperationRef());
-        setExtensionId(otherElement.getExtensionId());
-        setSkipExpression(otherElement.getSkipExpression());
-
-        fieldExtensions = new ArrayList<FieldExtension>();
-        if (otherElement.getFieldExtensions() != null && !otherElement.getFieldExtensions().isEmpty()) {
-            for (FieldExtension extension : otherElement.getFieldExtensions()) {
-                fieldExtensions.add(extension.clone());
-            }
-        }
-
-        customProperties = new ArrayList<CustomProperty>();
-        if (otherElement.getCustomProperties() != null && !otherElement.getCustomProperties().isEmpty()) {
-            for (CustomProperty property : otherElement.getCustomProperties()) {
-                customProperties.add(property.clone());
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -28,21 +28,37 @@ import org.activiti.api.process.model.IntegrationContext;
 public class IntegrationContextImpl implements IntegrationContext {
 
     private String id;
+
     private ProcessVariablesMap<String, Object> inBoundVariables = new ProcessVariablesMap<>();
+
     private ProcessVariablesMap<String, Object> outBoundVariables = new ProcessVariablesMap<>();
+
     private String processInstanceId;
+
     private String parentProcessInstanceId;
+
     private String rootProcessInstanceId;
+
     private String processDefinitionId;
+
     private String executionId;
+
     private String processDefinitionKey;
+
     private Integer processDefinitionVersion;
+
     private String businessKey;
+
     private String clientId;
+
     private String clientName;
+
     private String clientType;
+
     private String appVersion;
+
     private String connectorType;
+
     private Boolean ephemeralVariables;
 
     public IntegrationContextImpl() {
@@ -71,257 +87,175 @@ public class IntegrationContextImpl implements IntegrationContext {
 
     @Override
     public String getId() {
-        return id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setId(String id) {
-        this.id = id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getRootProcessInstanceId() {
-        return rootProcessInstanceId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setRootProcessInstanceId(String rootProcessInstanceId) {
-        this.rootProcessInstanceId = rootProcessInstanceId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getProcessInstanceId() {
-        return processInstanceId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setProcessInstanceId(String processInstanceId) {
-        this.processInstanceId = processInstanceId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getProcessDefinitionId() {
-        return processDefinitionId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setProcessDefinitionId(String processDefinitionId) {
-        this.processDefinitionId = processDefinitionId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getClientId() {
-        return clientId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setClientId(String clientId) {
-        this.clientId = clientId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getConnectorType() {
-        return connectorType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setConnectorType(String connectorType) {
-        this.connectorType = connectorType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Map<String, Object> getInBoundVariables() {
-        return inBoundVariables;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addInBoundVariables(Map<String, Object> inboundVariables) {
-        this.inBoundVariables.putAll(inboundVariables);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addInBoundVariable(String name, Object value) {
-        this.inBoundVariables.put(name, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Map<String, Object> getOutBoundVariables() {
-        return outBoundVariables;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void addOutBoundVariable(String name, Object value) {
-        outBoundVariables.put(name, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void addOutBoundVariables(Map<String, Object> variables) {
-        outBoundVariables.putAll(variables);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getProcessDefinitionKey() {
-        return processDefinitionKey;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setProcessDefinitionKey(String processDefinitionKey) {
-        this.processDefinitionKey = processDefinitionKey;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Integer getProcessDefinitionVersion() {
-        return processDefinitionVersion;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setProcessDefinitionVersion(Integer processDefinitionVersion) {
-        this.processDefinitionVersion = processDefinitionVersion;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getClientName() {
-        return clientName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setClientName(String clientName) {
-        this.clientName = clientName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getClientType() {
-        return clientType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setClientType(String clientType) {
-        this.clientType = clientType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getBusinessKey() {
-        return businessKey;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setBusinessKey(String businessKey) {
-        this.businessKey = businessKey;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getParentProcessInstanceId() {
-        return parentProcessInstanceId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setParentProcessInstanceId(String parentProcessInstanceId) {
-        this.parentProcessInstanceId = parentProcessInstanceId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getAppVersion() {
-        return appVersion;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setAppVersion(String appVersion) {
-        this.appVersion = appVersion;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getExecutionId() {
-        return executionId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setExecutionId(String executionId) {
-        this.executionId = executionId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setEphemeralVariables(Boolean ephemeralVariables) {
-        this.ephemeralVariables = ephemeralVariables;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(
-            appVersion,
-            businessKey,
-            clientId,
-            clientName,
-            clientType,
-            connectorType,
-            executionId,
-            id,
-            inBoundVariables,
-            outBoundVariables,
-            parentProcessInstanceId,
-            processDefinitionId,
-            processDefinitionKey,
-            processDefinitionVersion,
-            processInstanceId,
-            rootProcessInstanceId,
-            ephemeralVariables
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null) {
-            return false;
-        }
-        if (getClass() != obj.getClass()) {
-            return false;
-        }
-        IntegrationContextImpl other = (IntegrationContextImpl) obj;
-        return (
-            Objects.equals(appVersion, other.appVersion) &&
-            Objects.equals(businessKey, other.businessKey) &&
-            Objects.equals(clientId, other.clientId) &&
-            Objects.equals(clientName, other.clientName) &&
-            Objects.equals(clientType, other.clientType) &&
-            Objects.equals(connectorType, other.connectorType) &&
-            Objects.equals(executionId, other.executionId) &&
-            Objects.equals(id, other.id) &&
-            Objects.equals(inBoundVariables, other.inBoundVariables) &&
-            Objects.equals(outBoundVariables, other.outBoundVariables) &&
-            Objects.equals(parentProcessInstanceId, other.parentProcessInstanceId) &&
-            Objects.equals(processDefinitionId, other.processDefinitionId) &&
-            Objects.equals(processDefinitionKey, other.processDefinitionKey) &&
-            Objects.equals(processDefinitionVersion, other.processDefinitionVersion) &&
-            Objects.equals(processInstanceId, other.processInstanceId) &&
-            Objects.equals(rootProcessInstanceId, other.rootProcessInstanceId) &&
-            Objects.equals(ephemeralVariables, other.ephemeralVariables)
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        StringBuilder builder = new StringBuilder();
-        builder.append("IntegrationContextImpl [id=")
-            .append(id)
-            .append(", inboundVariablesKeys=")
-            .append(inBoundVariables != null ? printKeys(inBoundVariables.keySet()) : null)
-            .append(", outBoundVariableKeys=")
-            .append(outBoundVariables != null ? printKeys(outBoundVariables.keySet()) : null)
-            .append(", rootProcessInstanceId=")
-            .append(rootProcessInstanceId)
-            .append(", processInstanceId=")
-            .append(processInstanceId)
-            .append(", parentProcessInstanceId=")
-            .append(parentProcessInstanceId)
-            .append(", processDefinitionId=")
-            .append(processDefinitionId)
-            .append(", executionId=")
-            .append(executionId)
-            .append(", processDefinitionKey=")
-            .append(processDefinitionKey)
-            .append(", processDefinitionVersion=")
-            .append(processDefinitionVersion)
-            .append(", businessKey=")
-            .append(businessKey)
-            .append(", clientId=")
-            .append(clientId)
-            .append(", clientName=")
-            .append(clientName)
-            .append(", clientType=")
-            .append(clientType)
-            .append(", appVersion=")
-            .append(appVersion)
-            .append(", connectorType=")
-            .append(connectorType)
-            .append(", ephemeralVariables=")
-            .append(ephemeralVariables)
-            .append("]");
-        return builder.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private String printKeys(Set<String> keys) {
@@ -331,46 +265,38 @@ public class IntegrationContextImpl implements IntegrationContext {
     @SuppressWarnings("unchecked")
     @Override
     public <T> T getInBoundVariable(String name) {
-        return Optional.ofNullable(inBoundVariables)
-            .map(it -> (T) inBoundVariables.get(name))
-            .orElse(null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
     @Override
     public <T> T getInBoundVariable(String name, Class<T> type) {
-        return Optional.ofNullable(inBoundVariables)
-            .map(it -> (T) inBoundVariables.get(name))
-            .orElse(null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
     @Override
     public <T> T getOutBoundVariable(String name) {
-        return Optional.ofNullable(outBoundVariables)
-            .map(it -> (T) it.get(name))
-            .orElse(null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
     @Override
     public <T> T getOutBoundVariable(String name, Class<T> type) {
-        return Optional.ofNullable(outBoundVariables)
-            .map(it -> (T) it.get(name))
-            .orElse(null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @JsonProperty("ephemeralVariables")
     public boolean hasEphemeralVariables() {
-        return Boolean.TRUE.equals(this.ephemeralVariables);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void clearOutBoundVariables() {
-        this.outBoundVariables.clear();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void clearInBoundVariables() {
-        this.inBoundVariables.clear();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

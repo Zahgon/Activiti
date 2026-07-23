@@ -24,18 +24,11 @@ import org.activiti.validation.validator.ValidatorImpl;
 import org.apache.commons.lang3.StringUtils;
 
 /**
-
  */
 public class ErrorValidator extends ValidatorImpl {
 
     @Override
     public void validate(BpmnModel bpmnModel, List<ValidationError> errors) {
-        Optional.ofNullable(bpmnModel.getErrors()).ifPresent(errorMap ->
-                errorMap
-                    .values()
-                    .stream()
-                    .filter(error -> StringUtils.isBlank(error.getErrorCode()))
-                    .forEach(error -> addError(errors, Problems.ERROR_MISSING_ERROR_CODE, null, error.getId()))
-            );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

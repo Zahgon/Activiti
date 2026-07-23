@@ -24,11 +24,11 @@ import org.activiti.engine.impl.interceptor.Command;
 import org.activiti.engine.impl.interceptor.CommandContext;
 
 /**
-
  */
 public class DeleteHistoricProcessInstanceCmd implements Command<Object>, Serializable {
 
     private static final long serialVersionUID = 1L;
+
     protected String processInstanceId;
 
     public DeleteHistoricProcessInstanceCmd(String processInstanceId) {
@@ -36,31 +36,10 @@ public class DeleteHistoricProcessInstanceCmd implements Command<Object>, Serial
     }
 
     public Object execute(CommandContext commandContext) {
-        if (processInstanceId == null) {
-            throw new ActivitiIllegalArgumentException("processInstanceId is null");
-        }
-        // Check if process instance is still running
-        HistoricProcessInstance instance = commandContext
-            .getHistoricProcessInstanceEntityManager()
-            .findById(processInstanceId);
-
-        if (instance == null) {
-            throw new ActivitiObjectNotFoundException(
-                "No historic process instance found with id: " + processInstanceId,
-                HistoricProcessInstance.class
-            );
-        }
-        if (instance.getEndTime() == null) {
-            throw new ActivitiException(
-                "Process instance is still running, cannot delete historic process instance: " + processInstanceId
-            );
-        }
-
-        executeInternal(commandContext, instance);
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void executeInternal(CommandContext commandContext, HistoricProcessInstance instance) {
-        commandContext.getHistoricProcessInstanceEntityManager().delete(processInstanceId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

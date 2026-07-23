@@ -16,27 +16,28 @@
 package org.activiti.engine.impl.variable;
 
 /**
-
  */
 public class NullType implements VariableType {
 
     private static final long serialVersionUID = 1L;
 
     public String getTypeName() {
-        return "null";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isCachable() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Object getValue(ValueFields valueFields) {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isAbleToStore(Object value) {
-        return (value == null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public void setValue(Object value, ValueFields valueFields) {}
+    public void setValue(Object value, ValueFields valueFields) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

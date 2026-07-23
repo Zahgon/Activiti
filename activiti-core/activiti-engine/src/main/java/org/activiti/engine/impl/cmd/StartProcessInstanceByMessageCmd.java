@@ -30,25 +30,24 @@ import org.activiti.engine.repository.ProcessDefinition;
 import org.activiti.engine.runtime.ProcessInstance;
 
 /**
-
-
  */
 public class StartProcessInstanceByMessageCmd implements Command<ProcessInstance> {
 
     protected String messageName;
+
     protected String businessKey;
+
     protected Map<String, Object> processVariables;
+
     protected Map<String, Object> transientVariables;
+
     protected String tenantId;
+
     protected String linkedProcessInstanceId;
+
     protected String linkedProcessInstanceType;
 
-    public StartProcessInstanceByMessageCmd(
-        String messageName,
-        String businessKey,
-        Map<String, Object> processVariables,
-        String tenantId
-    ) {
+    public StartProcessInstanceByMessageCmd(String messageName, String businessKey, Map<String, Object> processVariables, String tenantId) {
         this.messageName = messageName;
         this.businessKey = businessKey;
         this.processVariables = processVariables;
@@ -63,68 +62,17 @@ public class StartProcessInstanceByMessageCmd implements Command<ProcessInstance
         this.tenantId = processInstanceBuilder.getTenantId();
         this.linkedProcessInstanceId = processInstanceBuilder.getLinkedProcessInstanceId();
         this.linkedProcessInstanceType = processInstanceBuilder.getLinkedProcessInstanceType();
-  }
+    }
 
     public ProcessInstance execute(CommandContext commandContext) {
-        if (messageName == null) {
-            throw new ActivitiIllegalArgumentException(
-                "Cannot start process instance by message: message name is null"
-            );
-        }
-
-        MessageEventSubscriptionEntity messageEventSubscription = commandContext
-            .getEventSubscriptionEntityManager()
-            .findMessageStartEventSubscriptionByName(messageName, tenantId);
-
-        if (messageEventSubscription == null) {
-            throw new ActivitiObjectNotFoundException(
-                "Cannot start process instance by message: no subscription to message with name '" +
-                messageName +
-                "' found.",
-                MessageEventSubscriptionEntity.class
-            );
-        }
-
-        String processDefinitionId = messageEventSubscription.getConfiguration();
-        if (processDefinitionId == null) {
-            throw new ActivitiException(
-                "Cannot start process instance by message: subscription to message with name '" +
-                messageName +
-                "' is not a message start event."
-            );
-        }
-
-        DeploymentManager deploymentCache = commandContext.getProcessEngineConfiguration().getDeploymentManager();
-
-        ProcessDefinition processDefinition = deploymentCache.findDeployedProcessDefinitionById(processDefinitionId);
-        if (processDefinition == null) {
-            throw new ActivitiObjectNotFoundException(
-                "No process definition found for id '" + processDefinitionId + "'",
-                ProcessDefinition.class
-            );
-        }
-
-        ProcessInstanceHelper processInstanceHelper = commandContext
-            .getProcessEngineConfiguration()
-            .getProcessInstanceHelper();
-
-        ProcessInstanceCreationOptions options = ProcessInstanceCreationOptions
-            .builder(processDefinition)
-            .businessKey(businessKey)
-            .variables(processVariables)
-            .transientVariables(transientVariables)
-            .linkedProcessInstanceId(linkedProcessInstanceId)
-            .linkedProcessInstanceType(linkedProcessInstanceType)
-            .build();
-
-        return processInstanceHelper.createAndStartProcessInstanceByMessage(options, messageName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getLinkedProcessInstanceId() {
-        return linkedProcessInstanceId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getLinkedProcessInstanceType() {
-        return linkedProcessInstanceType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

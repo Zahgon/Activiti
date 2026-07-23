@@ -18,7 +18,6 @@ package org.activiti.engine.impl.persistence.cache;
 import org.activiti.engine.impl.persistence.entity.Entity;
 
 /**
-
  */
 public class CachedEntity {
 
@@ -42,22 +41,22 @@ public class CachedEntity {
     }
 
     public Entity getEntity() {
-        return entity;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setEntity(Entity entity) {
-        this.entity = entity;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Object getOriginalPersistentState() {
-        return originalPersistentState;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setOriginalPersistentState(Object originalPersistentState) {
-        this.originalPersistentState = originalPersistentState;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean hasChanged() {
-        return entity.getPersistentState() != null && !entity.getPersistentState().equals(originalPersistentState);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

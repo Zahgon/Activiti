@@ -27,40 +27,16 @@ import org.activiti.engine.impl.persistence.entity.ExecutionEntity;
 
 /**
  * Implementation of the BPMN 2.0 event subprocess start event.
- *
-
  */
 public class EventSubProcessErrorStartEventActivityBehavior extends AbstractBpmnActivityBehavior {
 
     private static final long serialVersionUID = 1L;
 
     public void execute(DelegateExecution execution) {
-        StartEvent startEvent = (StartEvent) execution.getCurrentFlowElement();
-        EventSubProcess eventSubProcess = (EventSubProcess) startEvent.getSubProcess();
-        execution.setCurrentFlowElement(eventSubProcess);
-        execution.setScope(true);
-
-        // initialize the template-defined data objects as variables
-        Map<String, Object> dataObjectVars = processDataObjects(eventSubProcess.getDataObjects());
-        if (dataObjectVars != null) {
-            execution.setVariablesLocal(dataObjectVars);
-        }
-
-        ExecutionEntity startSubProcessExecution = Context.getCommandContext()
-            .getExecutionEntityManager()
-            .createChildExecution((ExecutionEntity) execution);
-        startSubProcessExecution.setCurrentFlowElement(startEvent);
-        Context.getAgenda().planTakeOutgoingSequenceFlowsOperation(startSubProcessExecution, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected Map<String, Object> processDataObjects(Collection<ValuedDataObject> dataObjects) {
-        Map<String, Object> variablesMap = new HashMap<String, Object>();
-        // convert data objects to process variables
-        if (dataObjects != null) {
-            for (ValuedDataObject dataObject : dataObjects) {
-                variablesMap.put(dataObject.getName(), dataObject.getValue());
-            }
-        }
-        return variablesMap;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

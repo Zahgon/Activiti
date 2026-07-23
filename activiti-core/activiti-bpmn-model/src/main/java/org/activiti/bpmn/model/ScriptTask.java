@@ -18,55 +18,52 @@ package org.activiti.bpmn.model;
 public class ScriptTask extends Task {
 
     protected String scriptFormat;
+
     protected String script;
+
     protected String resultVariable;
-    protected boolean autoStoreVariables = false; // see
+
+    // see
+    protected boolean autoStoreVariables = false;
 
     // https://activiti.atlassian.net/browse/ACT-1626
-
     public String getScriptFormat() {
-        return scriptFormat;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setScriptFormat(String scriptFormat) {
-        this.scriptFormat = scriptFormat;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getScript() {
-        return script;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setScript(String script) {
-        this.script = script;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getResultVariable() {
-        return resultVariable;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setResultVariable(String resultVariable) {
-        this.resultVariable = resultVariable;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isAutoStoreVariables() {
-        return autoStoreVariables;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setAutoStoreVariables(boolean autoStoreVariables) {
-        this.autoStoreVariables = autoStoreVariables;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ScriptTask clone() {
-        ScriptTask clone = new ScriptTask();
-        clone.setValues(this);
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setValues(ScriptTask otherElement) {
-        super.setValues(otherElement);
-        setScriptFormat(otherElement.getScriptFormat());
-        setScript(otherElement.getScript());
-        setResultVariable(otherElement.getResultVariable());
-        setAutoStoreVariables(otherElement.isAutoStoreVariables());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

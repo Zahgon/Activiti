@@ -16,7 +16,6 @@
 package org.activiti.bpmn.converter.child.multi.instance;
 
 import static java.util.Arrays.asList;
-
 import java.util.List;
 import javax.xml.stream.XMLStreamReader;
 import org.activiti.bpmn.converter.child.BaseChildElementParser;
@@ -32,17 +31,7 @@ public class MultiInstanceParser extends BaseChildElementParser {
     private final List<ElementParser<MultiInstanceLoopCharacteristics>> multiInstanceElementParsers;
 
     public MultiInstanceParser() {
-        this(
-            asList(
-                new LoopCardinalityParser(),
-                new MultiInstanceDataInputParser(),
-                new MultiInstanceInputDataItemParser(),
-                new MultiInstanceCompletionConditionParser(),
-                new LoopDataOutputRefParser(),
-                new MultiInstanceOutputDataItemParser(),
-                new MultiInstanceAttributesParser()
-            )
-        );
+        this(asList(new LoopCardinalityParser(), new MultiInstanceDataInputParser(), new MultiInstanceInputDataItemParser(), new MultiInstanceCompletionConditionParser(), new LoopDataOutputRefParser(), new MultiInstanceOutputDataItemParser(), new MultiInstanceAttributesParser()));
     }
 
     public MultiInstanceParser(List<ElementParser<MultiInstanceLoopCharacteristics>> multiInstanceElementParsers) {
@@ -50,30 +39,18 @@ public class MultiInstanceParser extends BaseChildElementParser {
     }
 
     public String getElementName() {
-        return ELEMENT_MULTIINSTANCE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void parseChildElement(XMLStreamReader xtr, BaseElement parentElement, BpmnModel model) throws Exception {
-        if (!(parentElement instanceof Activity)) {
-            return;
-        }
-        MultiInstanceLoopCharacteristics multiInstanceDef = new MultiInstanceLoopCharacteristics();
-        BpmnXMLUtil.addXMLLocation(multiInstanceDef, xtr);
-
-        parseMultiInstanceProperties(xtr, multiInstanceDef);
-
-        ((Activity) parentElement).setLoopCharacteristics(multiInstanceDef);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void parseMultiInstanceProperties(XMLStreamReader xtr, MultiInstanceLoopCharacteristics multiInstanceDef) {
         boolean readyWithMultiInstance = false;
         try {
             do {
-                ElementParser<MultiInstanceLoopCharacteristics> matchingParser = multiInstanceElementParsers
-                    .stream()
-                    .filter(elementParser -> elementParser.canParseCurrentElement(xtr))
-                    .findFirst()
-                    .orElse(null);
+                ElementParser<MultiInstanceLoopCharacteristics> matchingParser = multiInstanceElementParsers.stream().filter(elementParser -> elementParser.canParseCurrentElement(xtr)).findFirst().orElse(null);
                 if (matchingParser != null) {
                     matchingParser.setInformation(xtr, multiInstanceDef);
                 }

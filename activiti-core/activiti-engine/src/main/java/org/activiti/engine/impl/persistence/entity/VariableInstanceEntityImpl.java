@@ -24,229 +24,174 @@ import org.activiti.engine.impl.variable.VariableType;
 import org.apache.commons.lang3.StringUtils;
 
 /**
-
-
-
  */
-public class VariableInstanceEntityImpl
-    extends AbstractEntity
-    implements VariableInstanceEntity, ValueFields, BulkDeleteable, Serializable {
+public class VariableInstanceEntityImpl extends AbstractEntity implements VariableInstanceEntity, ValueFields, BulkDeleteable, Serializable {
 
     private static final long serialVersionUID = 1L;
 
     protected String name;
+
     protected VariableType type;
+
     protected String typeName;
 
     protected String processInstanceId;
+
     protected String executionId;
+
     protected String taskId;
 
     protected Long longValue;
+
     protected Double doubleValue;
+
     protected String textValue;
+
     protected String textValue2;
+
     protected ByteArrayRef byteArrayRef;
 
     protected Object cachedValue;
+
     protected boolean forcedUpdate;
+
     protected boolean deleted;
 
-    public VariableInstanceEntityImpl() {}
+    public VariableInstanceEntityImpl() {
+    }
 
     public Object getPersistentState() {
-        Map<String, Object> persistentState = new HashMap<String, Object>();
-        if (longValue != null) {
-            persistentState.put("longValue", longValue);
-        }
-        if (doubleValue != null) {
-            persistentState.put("doubleValue", doubleValue);
-        }
-        if (textValue != null) {
-            persistentState.put("textValue", textValue);
-        }
-        if (textValue2 != null) {
-            persistentState.put("textValue2", textValue2);
-        }
-        if (byteArrayRef != null && byteArrayRef.getId() != null) {
-            persistentState.put("byteArrayValueId", byteArrayRef.getId());
-        }
-        if (forcedUpdate) {
-            persistentState.put("forcedUpdate", Boolean.TRUE);
-        }
-        return persistentState;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setExecution(ExecutionEntity execution) {
-        this.executionId = execution.getId();
-        this.processInstanceId = execution.getProcessInstanceId();
-        forceUpdate();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void forceUpdate() {
-        forcedUpdate = true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setProcessInstanceId(String processInstanceId) {
-        this.processInstanceId = processInstanceId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setExecutionId(String executionId) {
-        this.executionId = executionId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // byte array value ///////////////////////////////////////////////////////////
-
     @Override
     public byte[] getBytes() {
-        ensureByteArrayRefInitialized();
-        return byteArrayRef.getBytes();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setBytes(byte[] bytes) {
-        ensureByteArrayRefInitialized();
-        byteArrayRef.setValue("var-" + name, bytes);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ByteArrayRef getByteArrayRef() {
-        return byteArrayRef;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void ensureByteArrayRefInitialized() {
-        if (byteArrayRef == null) {
-            byteArrayRef = new ByteArrayRef();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // value //////////////////////////////////////////////////////////////////////
-
     public Object getValue() {
-        if (!type.isCachable() || cachedValue == null) {
-            cachedValue = type.getValue(this);
-        }
-        return cachedValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setValue(Object value) {
-        type.setValue(value, this);
-        typeName = type.getTypeName();
-        cachedValue = value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // getters and setters ////////////////////////////////////////////////////////
-
     public void setName(String name) {
-        this.name = name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getTypeName() {
-        if (typeName != null) {
-            return typeName;
-        } else if (type != null) {
-            return type.getTypeName();
-        } else {
-            return typeName;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setTypeName(String typeName) {
-        this.typeName = typeName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public VariableType getType() {
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setType(VariableType type) {
-        this.type = type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getProcessInstanceId() {
-        return processInstanceId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getTaskId() {
-        return taskId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setTaskId(String taskId) {
-        this.taskId = taskId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getExecutionId() {
-        return executionId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Long getLongValue() {
-        return longValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setLongValue(Long longValue) {
-        this.longValue = longValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Double getDoubleValue() {
-        return doubleValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDoubleValue(Double doubleValue) {
-        this.doubleValue = doubleValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getTextValue() {
-        return textValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setTextValue(String textValue) {
-        this.textValue = textValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getTextValue2() {
-        return textValue2;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setTextValue2(String textValue2) {
-        this.textValue2 = textValue2;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Object getCachedValue() {
-        return cachedValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setCachedValue(Object cachedValue) {
-        this.cachedValue = cachedValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // misc methods ///////////////////////////////////////////////////////////////
-
     @Override
     public String toString() {
-        StringBuilder sb = new StringBuilder();
-        sb.append("VariableInstanceEntity[");
-        sb.append("id=").append(id);
-        sb.append(", name=").append(name);
-        sb.append(", type=").append(type != null ? type.getTypeName() : "null");
-        if (longValue != null) {
-            sb.append(", longValue=").append(longValue);
-        }
-        if (doubleValue != null) {
-            sb.append(", doubleValue=").append(doubleValue);
-        }
-        if (textValue != null) {
-            sb.append(", textValue=").append(StringUtils.abbreviate(textValue, 40));
-        }
-        if (textValue2 != null) {
-            sb.append(", textValue2=").append(StringUtils.abbreviate(textValue2, 40));
-        }
-        if (byteArrayRef != null && byteArrayRef.getId() != null) {
-            sb.append(", byteArrayValueId=").append(byteArrayRef.getId());
-        }
-        sb.append("]");
-        return sb.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -31,34 +31,22 @@ public class MessageSubscriptionCancelledListenerDelegate implements ActivitiEve
 
     private ToMessageSubscriptionCancelledConverter converter;
 
-    public MessageSubscriptionCancelledListenerDelegate(
-        List<ProcessRuntimeEventListener<MessageSubscriptionCancelledEvent>> processRuntimeEventListeners,
-        ToMessageSubscriptionCancelledConverter converter
-    ) {
+    public MessageSubscriptionCancelledListenerDelegate(List<ProcessRuntimeEventListener<MessageSubscriptionCancelledEvent>> processRuntimeEventListeners, ToMessageSubscriptionCancelledConverter converter) {
         this.processRuntimeEventListeners = processRuntimeEventListeners;
         this.converter = converter;
     }
 
     @Override
     public void onEvent(ActivitiEvent event) {
-        if (isValidEvent(event)) {
-            converter
-                .from((ActivitiEntityEvent) event)
-                .ifPresent(convertedEvent -> {
-                    processRuntimeEventListeners.forEach(listener -> listener.onEvent(convertedEvent));
-                });
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isFailOnException() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected boolean isValidEvent(ActivitiEvent event) {
-        return Optional.ofNullable(event)
-            .filter(ActivitiEntityEvent.class::isInstance)
-            .map(e -> ((ActivitiEntityEvent) event).getEntity() instanceof MessageEventSubscriptionEntity)
-            .orElse(false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

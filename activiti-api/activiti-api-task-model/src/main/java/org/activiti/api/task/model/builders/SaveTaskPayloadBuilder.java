@@ -22,27 +22,22 @@ import org.activiti.api.task.model.payloads.SaveTaskPayload;
 public class SaveTaskPayloadBuilder {
 
     private String taskId;
+
     private Map<String, Object> variables;
 
     public SaveTaskPayloadBuilder withTaskId(String taskId) {
-        this.taskId = taskId;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public SaveTaskPayloadBuilder withVariables(Map<String, Object> variables) {
-        this.variables = variables;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public SaveTaskPayloadBuilder withVariable(String name, Object value) {
-        if (this.variables == null) {
-            this.variables = new HashMap<>();
-        }
-        this.variables.put(name, value);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public SaveTaskPayload build() {
-        return new SaveTaskPayload(taskId, variables);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

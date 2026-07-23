@@ -24,87 +24,64 @@ import org.apache.commons.lang3.StringUtils;
 public class ExtensionElement extends BaseElement {
 
     protected String name;
+
     protected String namespacePrefix;
+
     protected String namespace;
+
     protected String elementText;
+
     protected Map<String, List<ExtensionElement>> childElements = new LinkedHashMap<String, List<ExtensionElement>>();
 
     public String getElementText() {
-        return elementText;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setElementText(String elementText) {
-        this.elementText = elementText;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setName(String name) {
-        this.name = name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getNamespacePrefix() {
-        return namespacePrefix;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setNamespacePrefix(String namespacePrefix) {
-        this.namespacePrefix = namespacePrefix;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getNamespace() {
-        return namespace;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setNamespace(String namespace) {
-        this.namespace = namespace;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Map<String, List<ExtensionElement>> getChildElements() {
-        return childElements;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addChildElement(ExtensionElement childElement) {
-        if (childElement != null && StringUtils.isNotEmpty(childElement.getName())) {
-            List<ExtensionElement> elementList = null;
-            if (!this.childElements.containsKey(childElement.getName())) {
-                elementList = new ArrayList<ExtensionElement>();
-                this.childElements.put(childElement.getName(), elementList);
-            }
-            this.childElements.get(childElement.getName()).add(childElement);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setChildElements(Map<String, List<ExtensionElement>> childElements) {
-        this.childElements = childElements;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ExtensionElement clone() {
-        ExtensionElement clone = new ExtensionElement();
-        clone.setValues(this);
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setValues(ExtensionElement otherElement) {
-        setName(otherElement.getName());
-        setNamespacePrefix(otherElement.getNamespacePrefix());
-        setNamespace(otherElement.getNamespace());
-        setElementText(otherElement.getElementText());
-        setAttributes(otherElement.getAttributes());
-
-        childElements = new LinkedHashMap<String, List<ExtensionElement>>();
-        if (otherElement.getChildElements() != null && !otherElement.getChildElements().isEmpty()) {
-            for (String key : otherElement.getChildElements().keySet()) {
-                List<ExtensionElement> otherElementList = otherElement.getChildElements().get(key);
-                if (otherElementList != null && !otherElementList.isEmpty()) {
-                    List<ExtensionElement> elementList = new ArrayList<ExtensionElement>();
-                    for (ExtensionElement extensionElement : otherElementList) {
-                        elementList.add(extensionElement.clone());
-                    }
-                    childElements.put(key, elementList);
-                }
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

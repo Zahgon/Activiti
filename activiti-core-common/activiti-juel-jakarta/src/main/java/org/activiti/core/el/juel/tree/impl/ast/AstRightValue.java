@@ -27,62 +27,39 @@ import org.activiti.core.el.juel.tree.Bindings;
  */
 public abstract class AstRightValue extends AstNode {
 
-    /**
-     * Answer <code>false</code>
-     */
     public final boolean isLiteralText() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * according to the spec, the result is undefined for rvalues, so answer <code>null</code>
-     */
     public final Class<?> getType(Bindings bindings, ELContext context) {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * non-lvalues are always readonly, so answer <code>true</code>
-     */
     public final boolean isReadOnly(Bindings bindings, ELContext context) {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * non-lvalues are always readonly, so throw an exception
-     */
     public final void setValue(Bindings bindings, ELContext context, Object value) {
-        throw new ELException(LocalMessages.get("error.value.set.rvalue", getStructuralId(bindings)));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public final MethodInfo getMethodInfo(
-        Bindings bindings,
-        ELContext context,
-        Class<?> returnType,
-        Class<?>[] paramTypes
-    ) {
-        return null;
+    public final MethodInfo getMethodInfo(Bindings bindings, ELContext context, Class<?> returnType, Class<?>[] paramTypes) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public final Object invoke(
-        Bindings bindings,
-        ELContext context,
-        Class<?> returnType,
-        Class<?>[] paramTypes,
-        Object[] paramValues
-    ) {
-        throw new ELException(LocalMessages.get("error.method.invalid", getStructuralId(bindings)));
+    public final Object invoke(Bindings bindings, ELContext context, Class<?> returnType, Class<?>[] paramTypes, Object[] paramValues) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public final boolean isLeftValue() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isMethodInvocation() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public final ValueReference getValueReference(Bindings bindings, ELContext context) {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

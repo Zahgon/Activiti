@@ -49,27 +49,11 @@ import org.activiti.engine.impl.scripting.ResolverFactory;
  * &lt;/beans&gt; <br>
  * <br>
  * or by any other means of creating configuration.
- *
-
- *
  */
 public class MockResolverFactory implements ResolverFactory {
 
     @Override
-    public Resolver createResolver(
-        ProcessEngineConfigurationImpl processEngineConfiguration,
-        VariableScope variableScope
-    ) {
-        return new Resolver() {
-            @Override
-            public Object get(Object key) {
-                return Mocks.get(key);
-            }
-
-            @Override
-            public boolean containsKey(Object key) {
-                return Mocks.get(key) != null;
-            }
-        };
+    public Resolver createResolver(ProcessEngineConfigurationImpl processEngineConfiguration, VariableScope variableScope) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

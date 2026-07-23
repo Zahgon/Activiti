@@ -16,14 +16,12 @@
 package org.activiti.engine.impl.bpmn.data;
 
 import static java.util.Collections.unmodifiableList;
-
 import java.util.ArrayList;
 import java.util.List;
 import org.activiti.engine.delegate.DelegateExecution;
 
 /**
  * Implementation of the BPMN 2.0 'ioSpecification'
- *
  */
 public class IOSpecification {
 
@@ -43,48 +41,38 @@ public class IOSpecification {
     }
 
     public void initialize(DelegateExecution execution) {
-        for (Data data : this.dataInputs) {
-            execution.setVariable(data.getName(), data.getDefinition().createInstance());
-        }
-
-        for (Data data : this.dataOutputs) {
-            execution.setVariable(data.getName(), data.getDefinition().createInstance());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<Data> getDataInputs() {
-        return unmodifiableList(this.dataInputs);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<Data> getDataOutputs() {
-        return unmodifiableList(this.dataOutputs);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addInput(Data data) {
-        this.dataInputs.add(data);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addOutput(Data data) {
-        this.dataOutputs.add(data);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addInputRef(DataRef dataRef) {
-        this.dataInputRefs.add(dataRef);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addOutputRef(DataRef dataRef) {
-        this.dataOutputRefs.add(dataRef);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getFirstDataInputName() {
-        return this.dataInputs.getFirst().getName();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getFirstDataOutputName() {
-        if (this.dataOutputs != null && !this.dataOutputs.isEmpty()) {
-            return this.dataOutputs.getFirst().getName();
-        } else {
-            return null;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

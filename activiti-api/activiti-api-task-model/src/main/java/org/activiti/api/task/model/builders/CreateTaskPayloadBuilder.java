@@ -23,87 +23,68 @@ import org.activiti.api.task.model.payloads.CreateTaskPayload;
 public class CreateTaskPayloadBuilder {
 
     private String name;
+
     private String description;
+
     private Date dueDate;
+
     private int priority;
+
     private String assignee;
+
     private List<String> candidateGroups = new ArrayList<>();
+
     private List<String> candidateUsers = new ArrayList<>();
+
     private String parentTaskId;
+
     private String formKey;
 
     public CreateTaskPayloadBuilder withName(String name) {
-        this.name = name;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CreateTaskPayloadBuilder withDescription(String description) {
-        this.description = description;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CreateTaskPayloadBuilder withDueDate(Date dueDate) {
-        this.dueDate = dueDate;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CreateTaskPayloadBuilder withPriority(int priority) {
-        this.priority = priority;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CreateTaskPayloadBuilder withAssignee(String assignee) {
-        this.assignee = assignee;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CreateTaskPayloadBuilder withParentTaskId(String parentTaskId) {
-        this.parentTaskId = parentTaskId;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CreateTaskPayloadBuilder withFormKey(String formKey) {
-        this.formKey = formKey;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CreateTaskPayloadBuilder withCandidateGroups(List<String> candidateGroups) {
-        if (candidateGroups == null) {
-            candidateGroups = new ArrayList<>();
-        }
-        this.candidateGroups = candidateGroups;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CreateTaskPayloadBuilder withCandidateGroup(String candidateGroups) {
-        this.candidateGroups.add(candidateGroups);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CreateTaskPayloadBuilder withCandidateUsers(List<String> candidateUsers) {
-        if (candidateUsers == null) {
-            candidateUsers = new ArrayList<>();
-        }
-        this.candidateUsers = candidateUsers;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CreateTaskPayloadBuilder withCandidateUsers(String candidateUsers) {
-        this.candidateUsers.add(candidateUsers);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CreateTaskPayload build() {
-        return new CreateTaskPayload(
-            name,
-            description,
-            dueDate,
-            priority,
-            assignee,
-            candidateGroups,
-            candidateUsers,
-            parentTaskId,
-            formKey
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

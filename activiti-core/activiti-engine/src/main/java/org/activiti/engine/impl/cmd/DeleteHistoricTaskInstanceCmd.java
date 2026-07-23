@@ -21,11 +21,11 @@ import org.activiti.engine.impl.interceptor.Command;
 import org.activiti.engine.impl.interceptor.CommandContext;
 
 /**
-
  */
 public class DeleteHistoricTaskInstanceCmd implements Command<Object>, Serializable {
 
     private static final long serialVersionUID = 1L;
+
     protected String taskId;
 
     public DeleteHistoricTaskInstanceCmd(String taskId) {
@@ -33,10 +33,6 @@ public class DeleteHistoricTaskInstanceCmd implements Command<Object>, Serializa
     }
 
     public Object execute(CommandContext commandContext) {
-        if (taskId == null) {
-            throw new ActivitiIllegalArgumentException("taskId is null");
-        }
-        commandContext.getHistoricTaskInstanceEntityManager().delete(taskId);
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

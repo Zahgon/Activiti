@@ -16,44 +16,28 @@
 package org.activiti.engine.impl.variable;
 
 /**
-
  */
 public class BooleanType implements VariableType {
 
     private static final long serialVersionUID = 1L;
 
     public String getTypeName() {
-        return "boolean";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isCachable() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Object getValue(ValueFields valueFields) {
-        if (valueFields.getLongValue() != null) {
-            return valueFields.getLongValue() == 1;
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setValue(Object value, ValueFields valueFields) {
-        if (value == null) {
-            valueFields.setLongValue(null);
-        } else {
-            Boolean booleanValue = (Boolean) value;
-            if (booleanValue) {
-                valueFields.setLongValue(1L);
-            } else {
-                valueFields.setLongValue(0L);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isAbleToStore(Object value) {
-        if (value == null) {
-            return true;
-        }
-        return Boolean.class.isAssignableFrom(value.getClass()) || boolean.class.isAssignableFrom(value.getClass());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

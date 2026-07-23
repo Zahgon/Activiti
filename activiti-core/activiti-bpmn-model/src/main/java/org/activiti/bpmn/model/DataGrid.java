@@ -23,25 +23,18 @@ public class DataGrid implements ComplexDataType {
     protected List<DataGridRow> rows = new ArrayList<DataGridRow>();
 
     public List<DataGridRow> getRows() {
-        return rows;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setRows(List<DataGridRow> rows) {
-        this.rows = rows;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public DataGrid clone() {
-        DataGrid clone = new DataGrid();
-        clone.setValues(this);
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setValues(DataGrid otherGrid) {
-        rows = new ArrayList<DataGridRow>();
-        if (otherGrid.getRows() != null && !otherGrid.getRows().isEmpty()) {
-            for (DataGridRow row : otherGrid.getRows()) {
-                rows.add(row.clone());
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

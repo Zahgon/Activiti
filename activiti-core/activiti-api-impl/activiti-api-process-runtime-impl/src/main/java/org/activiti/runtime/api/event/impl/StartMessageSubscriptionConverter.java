@@ -21,20 +21,7 @@ import org.activiti.engine.impl.persistence.entity.MessageEventSubscriptionEntit
 
 public class StartMessageSubscriptionConverter {
 
-    public StartMessageSubscriptionImpl convertToStartMessageSubscription(
-        MessageEventSubscriptionEntity messageEventSubscriptionEntity
-    ) {
-        return Optional.of(messageEventSubscriptionEntity)
-            .map(entity ->
-                StartMessageSubscriptionImpl.builder()
-                    .withId(entity.getId())
-                    .withEventName(entity.getEventName())
-                    .withProcessDefinitionId(entity.getProcessDefinitionId())
-                    .withConfiguration(entity.getConfiguration())
-                    .withActivityId(entity.getActivityId())
-                    .withCreated(entity.getCreated())
-                    .build()
-            )
-            .orElseThrow(() -> new IllegalArgumentException("messageEventSubscriptionEntity must not be null"));
+    public StartMessageSubscriptionImpl convertToStartMessageSubscription(MessageEventSubscriptionEntity messageEventSubscriptionEntity) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

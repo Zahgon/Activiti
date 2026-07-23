@@ -18,12 +18,10 @@ package org.activiti.bpmn.model;
 public class EventGateway extends Gateway {
 
     public EventGateway clone() {
-        EventGateway clone = new EventGateway();
-        clone.setValues(this);
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setValues(EventGateway otherElement) {
-        super.setValues(otherElement);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

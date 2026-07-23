@@ -18,53 +18,50 @@ package org.activiti.bpmn.model;
 public class IOParameter extends BaseElement {
 
     protected String source;
+
     protected String sourceExpression;
+
     protected String target;
+
     protected String targetExpression;
 
     public String getSource() {
-        return source;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setSource(String source) {
-        this.source = source;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getTarget() {
-        return target;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setTarget(String target) {
-        this.target = target;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getSourceExpression() {
-        return sourceExpression;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setSourceExpression(String sourceExpression) {
-        this.sourceExpression = sourceExpression;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getTargetExpression() {
-        return targetExpression;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setTargetExpression(String targetExpression) {
-        this.targetExpression = targetExpression;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public IOParameter clone() {
-        IOParameter clone = new IOParameter();
-        clone.setValues(this);
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setValues(IOParameter otherElement) {
-        super.setValues(otherElement);
-        setSource(otherElement.getSource());
-        setSourceExpression(otherElement.getSourceExpression());
-        setTarget(otherElement.getTarget());
-        setTargetExpression(otherElement.getTargetExpression());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

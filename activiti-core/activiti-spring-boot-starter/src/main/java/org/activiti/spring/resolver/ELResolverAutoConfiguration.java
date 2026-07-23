@@ -25,24 +25,14 @@ import org.springframework.context.annotation.Bean;
 @AutoConfiguration
 public class ELResolverAutoConfiguration {
 
-    @ConditionalOnProperty(
-        name = "spring.activiti.env-var-el-resolver.enabled",
-        havingValue = "true",
-        matchIfMissing = true
-    )
+    @ConditionalOnProperty(name = "spring.activiti.env-var-el-resolver.enabled", havingValue = "true", matchIfMissing = true)
     @Bean
     public EnvironmentVariableELResolver environmentVariableELResolver() {
-        return new EnvironmentVariableELResolver();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Bean
-    public ProcessEngineConfigurationConfigurer environmentVariablesELResolverConfigurer(
-        List<ELResolver> customELResolvers
-    ) {
-        return processEngineConfiguration -> {
-            if (customELResolvers != null) {
-                processEngineConfiguration.setCustomELResolvers(customELResolvers);
-            }
-        };
+    public ProcessEngineConfigurationConfigurer environmentVariablesELResolverConfigurer(List<ELResolver> customELResolvers) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

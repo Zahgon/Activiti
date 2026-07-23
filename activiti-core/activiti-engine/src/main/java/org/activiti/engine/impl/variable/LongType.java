@@ -16,37 +16,28 @@
 package org.activiti.engine.impl.variable;
 
 /**
-
  */
 public class LongType implements VariableType {
 
     private static final long serialVersionUID = 1L;
 
     public String getTypeName() {
-        return "long";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isCachable() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Object getValue(ValueFields valueFields) {
-        return valueFields.getLongValue();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setValue(Object value, ValueFields valueFields) {
-        valueFields.setLongValue((Long) value);
-        if (value != null) {
-            valueFields.setTextValue(value.toString());
-        } else {
-            valueFields.setTextValue(null);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isAbleToStore(Object value) {
-        if (value == null) {
-            return true;
-        }
-        return Long.class.isAssignableFrom(value.getClass()) || long.class.isAssignableFrom(value.getClass());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

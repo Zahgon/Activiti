@@ -18,12 +18,10 @@ package org.activiti.bpmn.model;
 public class CancelEventDefinition extends EventDefinition {
 
     public CancelEventDefinition clone() {
-        CancelEventDefinition clone = new CancelEventDefinition();
-        clone.setValues(this);
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setValues(CancelEventDefinition otherDefinition) {
-        super.setValues(otherDefinition);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

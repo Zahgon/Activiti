@@ -23,12 +23,13 @@ import org.activiti.engine.task.Comment;
 import org.apache.commons.lang3.StringUtils;
 
 /**
-
  */
 public class GetProcessInstanceCommentsCmd implements Command<List<Comment>>, Serializable {
 
     private static final long serialVersionUID = 1L;
+
     protected String processInstanceId;
+
     protected String type;
 
     public GetProcessInstanceCommentsCmd(String processInstanceId) {
@@ -42,13 +43,6 @@ public class GetProcessInstanceCommentsCmd implements Command<List<Comment>>, Se
 
     @SuppressWarnings("unchecked")
     public List<Comment> execute(CommandContext commandContext) {
-        if (StringUtils.isNotBlank(type)) {
-            List<Comment> commentsByProcessInstanceId = commandContext
-                .getCommentEntityManager()
-                .findCommentsByProcessInstanceId(processInstanceId, type);
-            return commentsByProcessInstanceId;
-        } else {
-            return commandContext.getCommentEntityManager().findCommentsByProcessInstanceId(processInstanceId);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -18,35 +18,36 @@ package org.activiti.engine.impl.persistence.deploy;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 
 /**
-
  */
 public class ProcessDefinitionInfoCacheObject {
 
     protected String id;
+
     protected int revision;
+
     protected ObjectNode infoNode;
 
     public String getId() {
-        return id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setId(String id) {
-        this.id = id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getRevision() {
-        return revision;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setRevision(int revision) {
-        this.revision = revision;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ObjectNode getInfoNode() {
-        return infoNode;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setInfoNode(ObjectNode infoNode) {
-        this.infoNode = infoNode;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

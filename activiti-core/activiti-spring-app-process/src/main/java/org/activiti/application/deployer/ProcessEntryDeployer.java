@@ -32,14 +32,6 @@ public class ProcessEntryDeployer implements ApplicationEntryDeployer {
 
     @Override
     public void deployEntries(ApplicationContent application) {
-        List<FileContent> processContents = application.getFileContents(ProcessEntryDiscovery.PROCESSES);
-        DeploymentBuilder deploymentBuilder = repositoryService
-            .createDeployment()
-            .enableDuplicateFiltering()
-            .name("ApplicationAutoDeployment");
-        for (FileContent processContent : processContents) {
-            deploymentBuilder.addBytes(processContent.getName(), processContent.getContent());
-        }
-        deploymentBuilder.deploy();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -25,20 +25,10 @@ import org.activiti.bpmn.model.Event;
 public class ErrorEventDefinitionParser extends BaseChildElementParser {
 
     public String getElementName() {
-        return ELEMENT_EVENT_ERRORDEFINITION;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void parseChildElement(XMLStreamReader xtr, BaseElement parentElement, BpmnModel model) throws Exception {
-        if (!(parentElement instanceof Event)) {
-            return;
-        }
-
-        ErrorEventDefinition eventDefinition = new ErrorEventDefinition();
-        BpmnXMLUtil.addXMLLocation(eventDefinition, xtr);
-        eventDefinition.setErrorRef(xtr.getAttributeValue(null, ATTRIBUTE_ERROR_REF));
-
-        BpmnXMLUtil.parseChildElements(ELEMENT_EVENT_ERRORDEFINITION, eventDefinition, xtr, model);
-
-        ((Event) parentElement).getEventDefinitions().add(eventDefinition);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

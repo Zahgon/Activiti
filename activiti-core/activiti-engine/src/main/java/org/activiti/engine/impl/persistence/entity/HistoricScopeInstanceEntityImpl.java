@@ -20,76 +20,73 @@ import java.util.Date;
 import org.activiti.engine.impl.context.Context;
 
 /**
-
  */
-public abstract class HistoricScopeInstanceEntityImpl
-    extends AbstractEntityNoRevision
-    implements HistoricScopeInstanceEntity, Serializable {
+public abstract class HistoricScopeInstanceEntityImpl extends AbstractEntityNoRevision implements HistoricScopeInstanceEntity, Serializable {
 
     private static final long serialVersionUID = 1L;
 
     protected String processInstanceId;
+
     protected String processDefinitionId;
+
     protected Date startTime;
+
     protected Date endTime;
+
     protected Long durationInMillis;
+
     protected String deleteReason;
 
     public void markEnded(String deleteReason) {
-        if (this.endTime == null) {
-            this.deleteReason = deleteReason;
-            this.endTime = Context.getProcessEngineConfiguration().getClock().getCurrentTime();
-            this.durationInMillis = endTime.getTime() - startTime.getTime();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // getters and setters ////////////////////////////////////////////////////////
-
     public String getProcessInstanceId() {
-        return processInstanceId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getProcessDefinitionId() {
-        return processDefinitionId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Date getStartTime() {
-        return startTime;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Date getEndTime() {
-        return endTime;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Long getDurationInMillis() {
-        return durationInMillis;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setProcessInstanceId(String processInstanceId) {
-        this.processInstanceId = processInstanceId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setProcessDefinitionId(String processDefinitionId) {
-        this.processDefinitionId = processDefinitionId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setStartTime(Date startTime) {
-        this.startTime = startTime;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setEndTime(Date endTime) {
-        this.endTime = endTime;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDurationInMillis(Long durationInMillis) {
-        this.durationInMillis = durationInMillis;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getDeleteReason() {
-        return deleteReason;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDeleteReason(String deleteReason) {
-        this.deleteReason = deleteReason;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

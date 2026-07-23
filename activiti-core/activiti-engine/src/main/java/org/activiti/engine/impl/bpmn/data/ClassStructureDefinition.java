@@ -17,8 +17,6 @@ package org.activiti.engine.impl.bpmn.data;
 
 /**
  * Represents a structure encapsulated in a class
- *
-
  */
 public class ClassStructureDefinition implements FieldBaseStructureDefinition {
 
@@ -36,25 +34,22 @@ public class ClassStructureDefinition implements FieldBaseStructureDefinition {
     }
 
     public String getId() {
-        return this.id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getFieldSize() {
-        // TODO
-        return 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getFieldNameAt(int index) {
-        // TODO
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Class<?> getFieldTypeAt(int index) {
-        // TODO
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public StructureInstance createInstance() {
-        return new FieldBaseStructureInstance(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

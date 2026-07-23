@@ -32,8 +32,6 @@ import org.slf4j.LoggerFactory;
  * goes down before completing a task.
  *
  * This runnable will find such jobs and reset them, so they can be picked up again.
- *
-
  */
 public class ResetExpiredJobsRunnable implements Runnable {
 
@@ -42,7 +40,9 @@ public class ResetExpiredJobsRunnable implements Runnable {
     protected final AsyncExecutor asyncExecutor;
 
     protected volatile boolean isInterrupted;
+
     protected final Object MONITOR = new Object();
+
     protected final AtomicBoolean isWaiting = new AtomicBoolean(false);
 
     public ResetExpiredJobsRunnable(AsyncExecutor asyncExecutor) {
@@ -50,61 +50,10 @@ public class ResetExpiredJobsRunnable implements Runnable {
     }
 
     public synchronized void run() {
-        log.info("{} starting to reset expired jobs");
-        Thread.currentThread().setName("activiti-reset-expired-jobs");
-
-        while (!isInterrupted) {
-            try {
-                List<JobEntity> expiredJobs = asyncExecutor
-                    .getProcessEngineConfiguration()
-                    .getCommandExecutor()
-                    .execute(new FindExpiredJobsCmd(asyncExecutor.getResetExpiredJobsPageSize()));
-
-                List<String> expiredJobIds = new ArrayList<String>(expiredJobs.size());
-                for (JobEntity expiredJob : expiredJobs) {
-                    expiredJobIds.add(expiredJob.getId());
-                }
-
-                if (expiredJobIds.size() > 0) {
-                    asyncExecutor
-                        .getProcessEngineConfiguration()
-                        .getCommandExecutor()
-                        .execute(new ResetExpiredJobsCmd(expiredJobIds));
-                }
-            } catch (Throwable e) {
-                if (e instanceof ActivitiOptimisticLockingException) {
-                    log.debug("Optmistic lock exception while resetting locked jobs", e);
-                } else {
-                    log.error("exception during resetting expired jobs", e.getMessage(), e);
-                }
-            }
-
-            // Sleep
-            try {
-                synchronized (MONITOR) {
-                    if (!isInterrupted) {
-                        isWaiting.set(true);
-                        MONITOR.wait(asyncExecutor.getResetExpiredJobsInterval());
-                    }
-                }
-            } catch (InterruptedException e) {
-                if (log.isDebugEnabled()) {
-                    log.debug("async reset expired jobs wait interrupted");
-                }
-            } finally {
-                isWaiting.set(false);
-            }
-        }
-
-        log.info("{} stopped resetting expired jobs");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void stop() {
-        synchronized (MONITOR) {
-            isInterrupted = true;
-            if (isWaiting.compareAndSet(true, false)) {
-                MONITOR.notifyAll();
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

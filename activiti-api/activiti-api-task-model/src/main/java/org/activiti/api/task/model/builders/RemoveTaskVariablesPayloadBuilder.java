@@ -21,43 +21,42 @@ import org.activiti.api.task.model.payloads.UpdateTaskPayload;
 public class RemoveTaskVariablesPayloadBuilder {
 
     private String taskId;
+
     private String name;
+
     private String description;
+
     private Date dueDate;
+
     private int priority;
+
     private String assignee;
 
     public RemoveTaskVariablesPayloadBuilder withAssignee(String assignee) {
-        this.assignee = assignee;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public RemoveTaskVariablesPayloadBuilder withTaskId(String taskId) {
-        this.taskId = taskId;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public RemoveTaskVariablesPayloadBuilder withName(String name) {
-        this.name = name;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public RemoveTaskVariablesPayloadBuilder withDescription(String description) {
-        this.description = description;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public RemoveTaskVariablesPayloadBuilder withDueDate(Date dueDate) {
-        this.dueDate = dueDate;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public RemoveTaskVariablesPayloadBuilder withPriority(int priority) {
-        this.priority = priority;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public UpdateTaskPayload build() {
-        return new UpdateTaskPayload();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

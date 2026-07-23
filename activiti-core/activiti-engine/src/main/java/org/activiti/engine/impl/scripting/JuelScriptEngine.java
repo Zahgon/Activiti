@@ -52,12 +52,11 @@ import org.activiti.engine.impl.util.ReflectUtil;
  * ScriptEngine that used JUEL for script evaluation and compilation (JSR-223).
  *
  * Uses EL 1.1 if available, to resolve expressions. Otherwise it reverts to EL 1.0, using {@link ExpressionFactory}.
- *
-
  */
 public class JuelScriptEngine extends AbstractScriptEngine implements Compilable {
 
     private ScriptEngineFactory scriptEngineFactory;
+
     private ExpressionFactory expressionFactory;
 
     public JuelScriptEngine(ScriptEngineFactory scriptEngineFactory) {
@@ -71,35 +70,27 @@ public class JuelScriptEngine extends AbstractScriptEngine implements Compilable
     }
 
     public CompiledScript compile(String script) throws ScriptException {
-        ValueExpression expr = parse(script, context);
-        return new JuelCompiledScript(expr);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CompiledScript compile(Reader reader) throws ScriptException {
-        // Create a String based on the reader and compile it
-        return compile(readFully(reader));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Object eval(String script, ScriptContext scriptContext) throws ScriptException {
-        ValueExpression expr = parse(script, scriptContext);
-        return evaluateExpression(expr, scriptContext);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Object eval(Reader reader, ScriptContext scriptContext) throws ScriptException {
-        return eval(readFully(reader), scriptContext);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ScriptEngineFactory getFactory() {
-        synchronized (this) {
-            if (scriptEngineFactory == null) {
-                scriptEngineFactory = new JuelScriptEngineFactory();
-            }
-        }
-        return scriptEngineFactory;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Bindings createBindings() {
-        return new SimpleBindings();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Object evaluateExpression(ValueExpression expr, ScriptContext ctx) throws ScriptException {
@@ -150,35 +141,34 @@ public class JuelScriptEngine extends AbstractScriptEngine implements Compilable
         if (existingELCtx instanceof ELContext) {
             return (ELContext) existingELCtx;
         }
-
         scriptCtx.setAttribute("context", scriptCtx, ScriptContext.ENGINE_SCOPE);
-
         // Built-in function are added to ScriptCtx
         scriptCtx.setAttribute("out:print", getPrintMethod(), ScriptContext.ENGINE_SCOPE);
-
         SecurityManager securityManager = null;
         if (securityManager == null) {
             scriptCtx.setAttribute("lang:import", getImportMethod(), ScriptContext.ENGINE_SCOPE);
         }
-
         ELContext elContext = new ELContext() {
+
             ELResolver resolver = createElResolver();
+
             VariableMapper varMapper = new ScriptContextVariableMapper(scriptCtx);
+
             FunctionMapper funcMapper = new ScriptContextFunctionMapper(scriptCtx);
 
             @Override
             public ELResolver getELResolver() {
-                return resolver;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public VariableMapper getVariableMapper() {
-                return varMapper;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public FunctionMapper getFunctionMapper() {
-                return funcMapper;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         };
         // Store the elcontext in the scriptContext to be able to reuse
@@ -196,15 +186,12 @@ public class JuelScriptEngine extends AbstractScriptEngine implements Compilable
     }
 
     public static void print(Object object) {
-        IO.print(object);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static Method getImportMethod() {
         try {
-            return JuelScriptEngine.class.getMethod(
-                "importFunctions",
-                new Class[] { ScriptContext.class, String.class, Object.class }
-            );
+            return JuelScriptEngine.class.getMethod("importFunctions", new Class[] { ScriptContext.class, String.class, Object.class });
         } catch (Exception exp) {
             // Will never occur
             return null;
@@ -212,33 +199,12 @@ public class JuelScriptEngine extends AbstractScriptEngine implements Compilable
     }
 
     public static void importFunctions(ScriptContext ctx, String namespace, Object obj) {
-        Class<?> clazz = null;
-        if (obj instanceof Class) {
-            clazz = (Class<?>) obj;
-        } else if (obj instanceof String) {
-            try {
-                clazz = ReflectUtil.loadClass((String) obj);
-            } catch (ActivitiException ae) {
-                throw new ELException(ae);
-            }
-        } else {
-            throw new ELException("Class or class name is missing");
-        }
-        Method[] methods = clazz.getMethods();
-        for (Method m : methods) {
-            int mod = m.getModifiers();
-            if (Modifier.isStatic(mod) && Modifier.isPublic(mod)) {
-                String name = namespace + ":" + m.getName();
-                ctx.setAttribute(name, m, ScriptContext.ENGINE_SCOPE);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-   * Class representing a compiled script using JUEL.
-   *
-
-   */
+     * Class representing a compiled script using JUEL.
+     */
     private class JuelCompiledScript extends CompiledScript {
 
         private ValueExpression valueExpression;
@@ -248,20 +214,17 @@ public class JuelScriptEngine extends AbstractScriptEngine implements Compilable
         }
 
         public ScriptEngine getEngine() {
-            // Return outer class instance
-            return JuelScriptEngine.this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Object eval(ScriptContext ctx) throws ScriptException {
-            return evaluateExpression(valueExpression, ctx);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     /**
-   * ValueMapper that uses the ScriptContext to get variable values or value expressions.
-   *
-
-   */
+     * ValueMapper that uses the ScriptContext to get variable values or value expressions.
+     */
     private class ScriptContextVariableMapper extends VariableMapper {
 
         private ScriptContext scriptContext;
@@ -272,33 +235,18 @@ public class JuelScriptEngine extends AbstractScriptEngine implements Compilable
 
         @Override
         public ValueExpression resolveVariable(String variableName) {
-            int scope = scriptContext.getAttributesScope(variableName);
-            if (scope != -1) {
-                Object value = scriptContext.getAttribute(variableName, scope);
-                if (value instanceof ValueExpression) {
-                    // Just return the existing ValueExpression
-                    return (ValueExpression) value;
-                } else {
-                    // Create a new ValueExpression based on the variable value
-                    return expressionFactory.createValueExpression(value, Object.class);
-                }
-            }
-            return null;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public ValueExpression setVariable(String name, ValueExpression value) {
-            ValueExpression previousValue = resolveVariable(name);
-            scriptContext.setAttribute(name, value, ScriptContext.ENGINE_SCOPE);
-            return previousValue;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     /**
-   * FunctionMapper that uses the ScriptContext to resolve functions in EL.
-   *
-
-   */
+     * FunctionMapper that uses the ScriptContext to resolve functions in EL.
+     */
     private class ScriptContextFunctionMapper extends FunctionMapper {
 
         private ScriptContext scriptContext;
@@ -313,15 +261,7 @@ public class JuelScriptEngine extends AbstractScriptEngine implements Compilable
 
         @Override
         public Method resolveFunction(String prefix, String localName) {
-            String functionName = getFullFunctionName(prefix, localName);
-            int scope = scriptContext.getAttributesScope(functionName);
-            if (scope != -1) {
-                // Methods are added as variables in the ScriptScope
-                Object attributeValue = scriptContext.getAttribute(functionName);
-                return attributeValue instanceof Method ? (Method) attributeValue : null;
-            } else {
-                return null;
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

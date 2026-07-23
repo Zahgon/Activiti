@@ -28,12 +28,11 @@ import org.activiti.engine.repository.ProcessDefinition;
 
 /**
  * Class capable of dispatching events.
- *
-
  */
 public class ActivitiEventDispatcherImpl implements ActivitiEventDispatcher {
 
     protected ActivitiEventSupport eventSupport;
+
     protected boolean enabled = true;
 
     public ActivitiEventDispatcherImpl() {
@@ -41,78 +40,34 @@ public class ActivitiEventDispatcherImpl implements ActivitiEventDispatcher {
     }
 
     public void setEnabled(boolean enabled) {
-        this.enabled = enabled;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isEnabled() {
-        return enabled;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void addEventListener(ActivitiEventListener listenerToAdd) {
-        eventSupport.addEventListener(listenerToAdd);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void addEventListener(ActivitiEventListener listenerToAdd, ActivitiEventType... types) {
-        eventSupport.addEventListener(listenerToAdd, types);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void removeEventListener(ActivitiEventListener listenerToRemove) {
-        eventSupport.removeEventListener(listenerToRemove);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void dispatchEvent(ActivitiEvent event) {
-        if (enabled) {
-            eventSupport.dispatchEvent(event);
-        }
-
-        if (event.getType() == ActivitiEventType.ENTITY_DELETED && event instanceof ActivitiEntityEvent) {
-            ActivitiEntityEvent entityEvent = (ActivitiEntityEvent) event;
-            if (entityEvent.getEntity() instanceof ProcessDefinition) {
-                // process definition deleted event doesn't need to be dispatched to event listeners
-                return;
-            }
-        }
-
-        // Try getting hold of the Process definition, based on the process definition key, if a context is active
-        CommandContext commandContext = Context.getCommandContext();
-        if (commandContext != null) {
-            BpmnModel bpmnModel = extractBpmnModelFromEvent(event);
-            if (bpmnModel != null) {
-                ((ActivitiEventSupport) bpmnModel.getEventSupport()).dispatchEvent(event);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * In case no process-context is active, this method attempts to extract a process-definition based on the event. In case it's an event related to an entity, this can be deducted by inspecting the
-     * entity, without additional queries to the database.
-     *
-     * If not an entity-related event, the process-definition will be retrieved based on the processDefinitionId (if filled in). This requires an additional query to the database in case not already
-     * cached. However, queries will only occur when the definition is not yet in the cache, which is very unlikely to happen, unless evicted.
-     *
-     * @param event
-     * @return
-     */
     protected BpmnModel extractBpmnModelFromEvent(ActivitiEvent event) {
-        BpmnModel result = null;
-
-        if (result == null && event.getProcessDefinitionId() != null) {
-            ProcessDefinition processDefinition = ProcessDefinitionUtil.getProcessDefinition(
-                event.getProcessDefinitionId(),
-                true
-            );
-            if (processDefinition != null) {
-                result = Context.getProcessEngineConfiguration()
-                    .getDeploymentManager()
-                    .resolveProcessDefinition(processDefinition)
-                    .getBpmnModel();
-            }
-        }
-
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

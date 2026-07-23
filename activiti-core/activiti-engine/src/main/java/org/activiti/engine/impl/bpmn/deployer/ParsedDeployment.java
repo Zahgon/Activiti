@@ -37,15 +37,12 @@ public class ParsedDeployment {
     protected DeploymentEntity deploymentEntity;
 
     protected List<ProcessDefinitionEntity> processDefinitions;
+
     protected Map<ProcessDefinitionEntity, BpmnParse> mapProcessDefinitionsToParses;
+
     protected Map<ProcessDefinitionEntity, ResourceEntity> mapProcessDefinitionsToResources;
 
-    public ParsedDeployment(
-        DeploymentEntity entity,
-        List<ProcessDefinitionEntity> processDefinitions,
-        Map<ProcessDefinitionEntity, BpmnParse> mapProcessDefinitionsToParses,
-        Map<ProcessDefinitionEntity, ResourceEntity> mapProcessDefinitionsToResources
-    ) {
+    public ParsedDeployment(DeploymentEntity entity, List<ProcessDefinitionEntity> processDefinitions, Map<ProcessDefinitionEntity, BpmnParse> mapProcessDefinitionsToParses, Map<ProcessDefinitionEntity, ResourceEntity> mapProcessDefinitionsToResources) {
         this.deploymentEntity = entity;
         this.processDefinitions = processDefinitions;
         this.mapProcessDefinitionsToParses = mapProcessDefinitionsToParses;
@@ -53,30 +50,26 @@ public class ParsedDeployment {
     }
 
     public DeploymentEntity getDeployment() {
-        return deploymentEntity;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<ProcessDefinitionEntity> getAllProcessDefinitions() {
-        return processDefinitions;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ResourceEntity getResourceForProcessDefinition(ProcessDefinitionEntity processDefinition) {
-        return mapProcessDefinitionsToResources.get(processDefinition);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public BpmnParse getBpmnParseForProcessDefinition(ProcessDefinitionEntity processDefinition) {
-        return mapProcessDefinitionsToParses.get(processDefinition);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public BpmnModel getBpmnModelForProcessDefinition(ProcessDefinitionEntity processDefinition) {
-        BpmnParse parse = getBpmnParseForProcessDefinition(processDefinition);
-
-        return (parse == null ? null : parse.getBpmnModel());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Process getProcessModelForProcessDefinition(ProcessDefinitionEntity processDefinition) {
-        BpmnModel model = getBpmnModelForProcessDefinition(processDefinition);
-
-        return (model == null ? null : model.getProcessById(processDefinition.getKey()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

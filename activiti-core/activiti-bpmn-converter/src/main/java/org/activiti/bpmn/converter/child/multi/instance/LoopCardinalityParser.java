@@ -16,7 +16,6 @@
 package org.activiti.bpmn.converter.child.multi.instance;
 
 import static org.activiti.bpmn.constants.BpmnXMLConstants.ELEMENT_MULTIINSTANCE_CARDINALITY;
-
 import javax.xml.stream.XMLStreamException;
 import javax.xml.stream.XMLStreamReader;
 import org.activiti.bpmn.converter.child.ElementParser;
@@ -26,12 +25,11 @@ public class LoopCardinalityParser implements ElementParser<MultiInstanceLoopCha
 
     @Override
     public boolean canParseCurrentElement(XMLStreamReader reader) {
-        return reader.isStartElement() && ELEMENT_MULTIINSTANCE_CARDINALITY.equalsIgnoreCase(reader.getLocalName());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public void setInformation(XMLStreamReader reader, MultiInstanceLoopCharacteristics loopCharacteristics)
-        throws XMLStreamException {
-        loopCharacteristics.setLoopCardinality(reader.getElementText());
+    public void setInformation(XMLStreamReader reader, MultiInstanceLoopCharacteristics loopCharacteristics) throws XMLStreamException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

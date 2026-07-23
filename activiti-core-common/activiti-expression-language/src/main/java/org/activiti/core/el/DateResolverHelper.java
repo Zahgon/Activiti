@@ -21,17 +21,19 @@ import java.util.TimeZone;
 public class DateResolverHelper {
 
     private static final String NOW_FUNCTION_NAME = "now";
+
     private static final String NOW_INVOKE_METHOD = "now";
 
     private static final TimeZone TIME_ZONE = TimeZone.getTimeZone("UTC");
 
     public static final Date now() {
-        return new Date();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private DateResolverHelper() {}
+    private DateResolverHelper() {
+    }
 
     public static void addDateFunctions(ActivitiElContext elContext) throws NoSuchMethodException {
-        elContext.setFunction("", NOW_FUNCTION_NAME, DateResolverHelper.class.getMethod(NOW_INVOKE_METHOD));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

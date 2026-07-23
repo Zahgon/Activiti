@@ -26,12 +26,13 @@ import org.activiti.engine.impl.persistence.entity.ResourceEntity;
 import org.activiti.engine.repository.Deployment;
 
 /**
-
  */
 public class GetDeploymentResourceCmd implements Command<InputStream>, Serializable {
 
     private static final long serialVersionUID = 1L;
+
     protected String deploymentId;
+
     protected String resourceName;
 
     public GetDeploymentResourceCmd(String deploymentId, String resourceName) {
@@ -40,29 +41,6 @@ public class GetDeploymentResourceCmd implements Command<InputStream>, Serializa
     }
 
     public InputStream execute(CommandContext commandContext) {
-        if (deploymentId == null) {
-            throw new ActivitiIllegalArgumentException("deploymentId is null");
-        }
-        if (resourceName == null) {
-            throw new ActivitiIllegalArgumentException("resourceName is null");
-        }
-
-        ResourceEntity resource = commandContext
-            .getResourceEntityManager()
-            .findResourceByDeploymentIdAndResourceName(deploymentId, resourceName);
-        if (resource == null) {
-            if (commandContext.getDeploymentEntityManager().findById(deploymentId) == null) {
-                throw new ActivitiObjectNotFoundException(
-                    "deployment does not exist: " + deploymentId,
-                    Deployment.class
-                );
-            } else {
-                throw new ActivitiObjectNotFoundException(
-                    "no resource found with name '" + resourceName + "' in deployment '" + deploymentId + "'",
-                    InputStream.class
-                );
-            }
-        }
-        return new ByteArrayInputStream(resource.getBytes());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

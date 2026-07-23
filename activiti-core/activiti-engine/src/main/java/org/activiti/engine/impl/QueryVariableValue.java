@@ -27,17 +27,19 @@ import org.activiti.engine.impl.variable.VariableTypes;
 
 /**
  * Represents a variable value used in queries.
- *
-
  */
 public class QueryVariableValue implements Serializable {
 
     private static final long serialVersionUID = 1L;
+
     private String name;
+
     private Object value;
+
     private QueryOperator operator;
 
     private VariableInstanceEntity variableInstanceEntity;
+
     private boolean local;
 
     public QueryVariableValue(String name, Object value, QueryOperator operator, boolean local) {
@@ -48,74 +50,38 @@ public class QueryVariableValue implements Serializable {
     }
 
     public void initialize(VariableTypes types) {
-        if (variableInstanceEntity == null) {
-            VariableType type = types.findVariableType(value);
-            if (type instanceof ByteArrayType) {
-                throw new ActivitiIllegalArgumentException("Variables of type ByteArray cannot be used to query");
-            } else if (type instanceof JPAEntityVariableType && operator != QueryOperator.EQUALS) {
-                throw new ActivitiIllegalArgumentException(
-                    "JPA entity variables can only be used in 'variableValueEquals'"
-                );
-            } else if (type instanceof JPAEntityListVariableType) {
-                throw new ActivitiIllegalArgumentException(
-                    "Variables containing a list of JPA entities cannot be used to query"
-                );
-            } else {
-                // Type implementation determines which fields are set on the entity
-                variableInstanceEntity = Context.getCommandContext()
-                    .getVariableInstanceEntityManager()
-                    .create(name, type, value);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getOperator() {
-        if (operator != null) {
-            return operator.toString();
-        }
-        return QueryOperator.EQUALS.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getTextValue() {
-        if (variableInstanceEntity != null) {
-            return variableInstanceEntity.getTextValue();
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Long getLongValue() {
-        if (variableInstanceEntity != null) {
-            return variableInstanceEntity.getLongValue();
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Double getDoubleValue() {
-        if (variableInstanceEntity != null) {
-            return variableInstanceEntity.getDoubleValue();
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getTextValue2() {
-        if (variableInstanceEntity != null) {
-            return variableInstanceEntity.getTextValue2();
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getType() {
-        if (variableInstanceEntity != null) {
-            return variableInstanceEntity.getType().getTypeName();
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isLocal() {
-        return local;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

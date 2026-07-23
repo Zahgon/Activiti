@@ -16,11 +16,11 @@
 package org.activiti.engine.impl.db;
 
 /**
-
  */
 public class IdBlock {
 
     long nextId;
+
     long lastId;
 
     public IdBlock(long nextId, long lastId) {
@@ -29,10 +29,10 @@ public class IdBlock {
     }
 
     public long getNextId() {
-        return nextId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public long getLastId() {
-        return lastId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

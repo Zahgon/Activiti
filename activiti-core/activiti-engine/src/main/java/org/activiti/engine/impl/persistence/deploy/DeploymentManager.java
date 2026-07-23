@@ -18,7 +18,6 @@ package org.activiti.engine.impl.persistence.deploy;
 import static org.activiti.engine.impl.cmd.DeploymentSettings.IS_BPMN20_XSD_VALIDATION_ENABLED;
 import static org.activiti.engine.impl.cmd.DeploymentSettings.IS_PROCESS_VALIDATION_ENABLED;
 import static org.activiti.engine.impl.cmd.DeploymentSettings.RESOURCE_NAMES;
-
 import java.util.List;
 import java.util.Map;
 import org.activiti.bpmn.model.BpmnModel;
@@ -39,264 +38,119 @@ import org.activiti.engine.impl.persistence.entity.ProcessDefinitionEntityManage
 import org.activiti.engine.repository.ProcessDefinition;
 
 /**
-
-
-
  */
 public class DeploymentManager {
 
     protected DeploymentCache<ProcessDefinitionCacheEntry> processDefinitionCache;
+
     protected ProcessDefinitionInfoCache processDefinitionInfoCache;
-    protected DeploymentCache<Object> knowledgeBaseCache; // Needs to be object to avoid an import to Drools in this core class
+
+    // Needs to be object to avoid an import to Drools in this core class
+    protected DeploymentCache<Object> knowledgeBaseCache;
+
     protected List<Deployer> deployers;
 
     protected ProcessEngineConfigurationImpl processEngineConfiguration;
+
     protected ProcessDefinitionEntityManager processDefinitionEntityManager;
+
     protected DeploymentEntityManager deploymentEntityManager;
 
     public void deploy(DeploymentEntity deployment) {
-        deploy(deployment, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void deploy(DeploymentEntity deployment, Map<String, Object> deploymentSettings) {
-        for (Deployer deployer : deployers) {
-            deployer.deploy(deployment, deploymentSettings);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessDefinition findDeployedProcessDefinitionById(String processDefinitionId) {
-        if (processDefinitionId == null) {
-            throw new ActivitiIllegalArgumentException("Invalid process definition id : null");
-        }
-
-        // first try the cache
-        ProcessDefinitionCacheEntry cacheEntry = processDefinitionCache.get(processDefinitionId);
-        ProcessDefinition processDefinition = cacheEntry != null ? cacheEntry.getProcessDefinition() : null;
-
-        if (processDefinition == null) {
-            processDefinition = processDefinitionEntityManager.findById(processDefinitionId);
-            if (processDefinition == null) {
-                throw new ActivitiObjectNotFoundException(
-                    "no deployed process definition found with id '" + processDefinitionId + "'",
-                    ProcessDefinition.class
-                );
-            }
-            processDefinition = resolveProcessDefinition(processDefinition).getProcessDefinition();
-        }
-        return processDefinition;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessDefinition findDeployedLatestProcessDefinitionByKey(String processDefinitionKey) {
-        ProcessDefinition processDefinition = processDefinitionEntityManager.findLatestProcessDefinitionByKey(
-            processDefinitionKey
-        );
-
-        if (processDefinition == null) {
-            throw new ActivitiObjectNotFoundException(
-                "no processes deployed with key '" + processDefinitionKey + "'",
-                ProcessDefinition.class
-            );
-        }
-        processDefinition = resolveProcessDefinition(processDefinition).getProcessDefinition();
-        return processDefinition;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public ProcessDefinition findDeployedLatestProcessDefinitionByKeyAndTenantId(
-        String processDefinitionKey,
-        String tenantId
-    ) {
-        ProcessDefinition processDefinition =
-            processDefinitionEntityManager.findLatestProcessDefinitionByKeyAndTenantId(processDefinitionKey, tenantId);
-        if (processDefinition == null) {
-            throw new ActivitiObjectNotFoundException(
-                "no processes deployed with key '" +
-                processDefinitionKey +
-                "' for tenant identifier '" +
-                tenantId +
-                "'",
-                ProcessDefinition.class
-            );
-        }
-        processDefinition = resolveProcessDefinition(processDefinition).getProcessDefinition();
-        return processDefinition;
+    public ProcessDefinition findDeployedLatestProcessDefinitionByKeyAndTenantId(String processDefinitionKey, String tenantId) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public ProcessDefinition findDeployedProcessDefinitionByKeyAndVersionAndTenantId(
-        String processDefinitionKey,
-        Integer processDefinitionVersion,
-        String tenantId
-    ) {
-        ProcessDefinition processDefinition =
-            (ProcessDefinitionEntity) processDefinitionEntityManager.findProcessDefinitionByKeyAndVersionAndTenantId(
-                processDefinitionKey,
-                processDefinitionVersion,
-                tenantId
-            );
-        if (processDefinition == null) {
-            throw new ActivitiObjectNotFoundException(
-                "no processes deployed with key = '" +
-                processDefinitionKey +
-                "' and version = '" +
-                processDefinitionVersion +
-                "'",
-                ProcessDefinition.class
-            );
-        }
-        processDefinition = resolveProcessDefinition(processDefinition).getProcessDefinition();
-        return processDefinition;
+    public ProcessDefinition findDeployedProcessDefinitionByKeyAndVersionAndTenantId(String processDefinitionKey, Integer processDefinitionVersion, String tenantId) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Resolving the process definition will fetch the BPMN 2.0, parse it and store the {@link BpmnModel} in memory.
-     */
     public ProcessDefinitionCacheEntry resolveProcessDefinition(ProcessDefinition processDefinition) {
-        String processDefinitionId = processDefinition.getId();
-        String deploymentId = processDefinition.getDeploymentId();
-
-        ProcessDefinitionCacheEntry cachedProcessDefinition = processDefinitionCache.get(processDefinitionId);
-
-        if (cachedProcessDefinition == null) {
-            CommandContext commandContext = Context.getCommandContext();
-            cachedProcessDefinition = resolveProcessDefinitionInternal(
-                commandContext,
-                processDefinition,
-                deploymentId,
-                processDefinitionId
-            );
-        }
-        return cachedProcessDefinition;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    protected ProcessDefinitionCacheEntry resolveProcessDefinitionInternal(
-        CommandContext commandContext,
-        ProcessDefinition processDefinition,
-        String deploymentId,
-        String processDefinitionId
-    ) {
-        DeploymentEntity deployment = deploymentEntityManager.findById(deploymentId);
-        var deploymentOptions = Map.of(
-            RESOURCE_NAMES,
-            List.of(processDefinition.getResourceName()),
-            IS_PROCESS_VALIDATION_ENABLED,
-            false,
-            IS_BPMN20_XSD_VALIDATION_ENABLED,
-            false
-        );
-        deployment.setNew(false);
-        deploy(deployment, deploymentOptions);
-
-        return deployment
-            .getDeployedArtifacts(ProcessDefinitionCacheEntry.class)
-            .stream()
-            .filter(it -> processDefinitionId.equals(it.getProcessDefinition().getId()))
-            .findFirst()
-            .orElseThrow(() ->
-                new ActivitiException(
-                    "deployment '" +
-                    deploymentId +
-                    "' didn't put process definition '" +
-                    processDefinitionId +
-                    "' in the cache"
-                )
-            );
+    protected ProcessDefinitionCacheEntry resolveProcessDefinitionInternal(CommandContext commandContext, ProcessDefinition processDefinition, String deploymentId, String processDefinitionId) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void removeDeployment(String deploymentId, boolean cascade) {
-        DeploymentEntity deployment = deploymentEntityManager.findById(deploymentId);
-        if (deployment == null) {
-            throw new ActivitiObjectNotFoundException(
-                "Could not find a deployment with id '" + deploymentId + "'.",
-                DeploymentEntity.class
-            );
-        }
-        removeDeploymentInternal(deploymentId, cascade, deployment);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void removeDeploymentInternal(String deploymentId, boolean cascade, DeploymentEntity deployment) {
-        // Remove any process definition from the cache
-        List<ProcessDefinition> processDefinitions = new ProcessDefinitionQueryImpl().deploymentId(deploymentId).list();
-        ActivitiEventDispatcher eventDispatcher = Context.getProcessEngineConfiguration().getEventDispatcher();
-
-        for (ProcessDefinition processDefinition : processDefinitions) {
-            // Since all process definitions are deleted by a single query, we should dispatch the events in this loop
-            if (eventDispatcher.isEnabled()) {
-                eventDispatcher.dispatchEvent(
-                    ActivitiEventBuilder.createEntityEvent(ActivitiEventType.ENTITY_DELETED, processDefinition)
-                );
-            }
-        }
-
-        // Delete data
-        deploymentEntityManager.deleteDeployment(deploymentId, cascade);
-
-        // Since we use a delete by query, delete-events are not automatically dispatched
-        if (eventDispatcher.isEnabled()) {
-            eventDispatcher.dispatchEvent(
-                ActivitiEventBuilder.createEntityEvent(ActivitiEventType.ENTITY_DELETED, deployment)
-            );
-        }
-
-        for (ProcessDefinition processDefinition : processDefinitions) {
-            processDefinitionCache.remove(processDefinition.getId());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // getters and setters
     // //////////////////////////////////////////////////////
-
     public List<Deployer> getDeployers() {
-        return deployers;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDeployers(List<Deployer> deployers) {
-        this.deployers = deployers;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public DeploymentCache<ProcessDefinitionCacheEntry> getProcessDefinitionCache() {
-        return processDefinitionCache;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setProcessDefinitionCache(DeploymentCache<ProcessDefinitionCacheEntry> processDefinitionCache) {
-        this.processDefinitionCache = processDefinitionCache;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessDefinitionInfoCache getProcessDefinitionInfoCache() {
-        return processDefinitionInfoCache;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setProcessDefinitionInfoCache(ProcessDefinitionInfoCache processDefinitionInfoCache) {
-        this.processDefinitionInfoCache = processDefinitionInfoCache;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public DeploymentCache<Object> getKnowledgeBaseCache() {
-        return knowledgeBaseCache;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setKnowledgeBaseCache(DeploymentCache<Object> knowledgeBaseCache) {
-        this.knowledgeBaseCache = knowledgeBaseCache;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessEngineConfigurationImpl getProcessEngineConfiguration() {
-        return processEngineConfiguration;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setProcessEngineConfiguration(ProcessEngineConfigurationImpl processEngineConfiguration) {
-        this.processEngineConfiguration = processEngineConfiguration;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessDefinitionEntityManager getProcessDefinitionEntityManager() {
-        return processDefinitionEntityManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setProcessDefinitionEntityManager(ProcessDefinitionEntityManager processDefinitionEntityManager) {
-        this.processDefinitionEntityManager = processDefinitionEntityManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public DeploymentEntityManager getDeploymentEntityManager() {
-        return deploymentEntityManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDeploymentEntityManager(DeploymentEntityManager deploymentEntityManager) {
-        this.deploymentEntityManager = deploymentEntityManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

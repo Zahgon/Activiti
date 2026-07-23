@@ -35,9 +35,6 @@ import org.activiti.engine.impl.cmd.DeleteHistoricTaskInstanceCmd;
 import org.activiti.engine.impl.cmd.GetHistoricIdentityLinksForTaskCmd;
 
 /**
-
-
-
  */
 public class HistoryServiceImpl extends ServiceImpl implements HistoryService {
 
@@ -46,67 +43,67 @@ public class HistoryServiceImpl extends ServiceImpl implements HistoryService {
     }
 
     public HistoricProcessInstanceQuery createHistoricProcessInstanceQuery() {
-        return new HistoricProcessInstanceQueryImpl(commandExecutor);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public HistoricActivityInstanceQuery createHistoricActivityInstanceQuery() {
-        return new HistoricActivityInstanceQueryImpl(commandExecutor);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public HistoricTaskInstanceQuery createHistoricTaskInstanceQuery() {
-        return new HistoricTaskInstanceQueryImpl(commandExecutor, processEngineConfiguration.getDatabaseType());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public HistoricDetailQuery createHistoricDetailQuery() {
-        return new HistoricDetailQueryImpl(commandExecutor);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public NativeHistoricDetailQuery createNativeHistoricDetailQuery() {
-        return new NativeHistoricDetailQueryImpl(commandExecutor);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public HistoricVariableInstanceQuery createHistoricVariableInstanceQuery() {
-        return new HistoricVariableInstanceQueryImpl(commandExecutor);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public NativeHistoricVariableInstanceQuery createNativeHistoricVariableInstanceQuery() {
-        return new NativeHistoricVariableInstanceQueryImpl(commandExecutor);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void deleteHistoricTaskInstance(String taskId) {
-        commandExecutor.execute(new DeleteHistoricTaskInstanceCmd(taskId));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void deleteHistoricProcessInstance(String processInstanceId) {
-        commandExecutor.execute(new DeleteHistoricProcessInstanceCmd(processInstanceId));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public NativeHistoricProcessInstanceQuery createNativeHistoricProcessInstanceQuery() {
-        return new NativeHistoricProcessInstanceQueryImpl(commandExecutor);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public NativeHistoricTaskInstanceQuery createNativeHistoricTaskInstanceQuery() {
-        return new NativeHistoricTaskInstanceQueryImpl(commandExecutor);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public NativeHistoricActivityInstanceQuery createNativeHistoricActivityInstanceQuery() {
-        return new NativeHistoricActivityInstanceQueryImpl(commandExecutor);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<HistoricIdentityLink> getHistoricIdentityLinksForProcessInstance(String processInstanceId) {
-        return commandExecutor.execute(new GetHistoricIdentityLinksForTaskCmd(null, processInstanceId));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<HistoricIdentityLink> getHistoricIdentityLinksForTask(String taskId) {
-        return commandExecutor.execute(new GetHistoricIdentityLinksForTaskCmd(taskId, null));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ProcessInstanceHistoryLogQuery createProcessInstanceHistoryLogQuery(String processInstanceId) {
-        return new ProcessInstanceHistoryLogQueryImpl(commandExecutor, processInstanceId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

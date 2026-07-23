@@ -23,11 +23,10 @@ public class GetTaskVariablesPayloadBuilder {
     private String taskId;
 
     public GetTaskVariablesPayloadBuilder withTaskId(String taskId) {
-        this.taskId = taskId;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public GetTaskVariablesPayload build() {
-        return new GetTaskVariablesPayload(taskId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

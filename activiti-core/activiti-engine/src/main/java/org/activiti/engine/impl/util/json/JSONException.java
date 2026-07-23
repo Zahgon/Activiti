@@ -18,15 +18,14 @@ package org.activiti.engine.impl.util.json;
 /**
  * The JSONException is thrown by the JSON.org classes when things are amiss.
  *
-
  * @version 2008-09-18
  */
 public class JSONException extends RuntimeException {
 
     /**
-     *
      */
     private static final long serialVersionUID = 0;
+
     private Throwable cause;
 
     /**
@@ -45,6 +44,6 @@ public class JSONException extends RuntimeException {
     }
 
     public Throwable getCause() {
-        return this.cause;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

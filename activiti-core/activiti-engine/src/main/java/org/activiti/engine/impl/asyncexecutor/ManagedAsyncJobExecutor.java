@@ -25,7 +25,6 @@ import org.slf4j.LoggerFactory;
 /**
  * Simple JSR-236 async job executor to allocate threads through {@link ManagedThreadFactory}. Falls back to {@link AsyncExecutor} when a thread factory was not referenced in configuration.
  * In Java EE 7, all application servers should provide access to a {@link ManagedThreadFactory}.
- *
  */
 public class ManagedAsyncJobExecutor extends DefaultAsyncJobExecutor {
 
@@ -34,44 +33,14 @@ public class ManagedAsyncJobExecutor extends DefaultAsyncJobExecutor {
     protected ManagedThreadFactory threadFactory;
 
     public ManagedThreadFactory getThreadFactory() {
-        return threadFactory;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setThreadFactory(ManagedThreadFactory threadFactory) {
-        this.threadFactory = threadFactory;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void initAsyncJobExecutionThreadPool() {
-        if (threadFactory == null) {
-            log.warn("A managed thread factory was not found, falling back to self-managed threads");
-            super.initAsyncJobExecutionThreadPool();
-        } else {
-            if (threadPoolQueue == null) {
-                log.info("Creating thread pool queue of size {}", queueSize);
-                threadPoolQueue = new ArrayBlockingQueue<Runnable>(queueSize);
-            }
-
-            if (executorService == null) {
-                log.info(
-                    "Creating executor service with corePoolSize {}, maxPoolSize {} and keepAliveTime {}",
-                    corePoolSize,
-                    maxPoolSize,
-                    keepAliveTime
-                );
-
-                ThreadPoolExecutor threadPoolExecutor = new ThreadPoolExecutor(
-                    corePoolSize,
-                    maxPoolSize,
-                    keepAliveTime,
-                    TimeUnit.MILLISECONDS,
-                    threadPoolQueue,
-                    threadFactory
-                );
-                threadPoolExecutor.setRejectedExecutionHandler(new ThreadPoolExecutor.CallerRunsPolicy());
-                executorService = threadPoolExecutor;
-            }
-
-            startJobAcquisitionThread();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -32,9 +32,6 @@ import org.apache.commons.lang3.StringUtils;
 
 /**
  * A validator for stuff that is shared across all flow elements
- *
-
-
  */
 public class FlowElementValidator extends ProcessLevelValidator {
 
@@ -48,9 +45,7 @@ public class FlowElementValidator extends ProcessLevelValidator {
 
     @Override
     protected void executeValidation(BpmnModel bpmnModel, Process process, List<ValidationError> errors) {
-        for (FlowElement flowElement : process.getFlowElements()) {
-            handleFlowElement(process, flowElement, errors);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void handleFlowElement(Process process, FlowElement flowElement, List<ValidationError> errors) {
@@ -68,43 +63,14 @@ public class FlowElementValidator extends ProcessLevelValidator {
     }
 
     protected void handleConstraints(Process process, Activity activity, List<ValidationError> errors) {
-        if (activity.getId() != null && activity.getId().length() > ID_MAX_LENGTH) {
-            Map<String, String> params = new HashMap<>();
-            params.put("maxLength", String.valueOf(ID_MAX_LENGTH));
-            addError(errors, Problems.FLOW_ELEMENT_ID_TOO_LONG, process, activity, params);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    protected void handleMultiInstanceLoopCharacteristics(
-        Process process,
-        Activity activity,
-        List<ValidationError> errors
-    ) {
-        MultiInstanceLoopCharacteristics multiInstanceLoopCharacteristics = activity.getLoopCharacteristics();
-        if (multiInstanceLoopCharacteristics != null) {
-            if (
-                StringUtils.isEmpty(multiInstanceLoopCharacteristics.getLoopCardinality()) &&
-                StringUtils.isEmpty(multiInstanceLoopCharacteristics.getInputDataItem())
-            ) {
-                addError(errors, Problems.MULTI_INSTANCE_MISSING_COLLECTION, process, activity);
-            }
-        }
+    protected void handleMultiInstanceLoopCharacteristics(Process process, Activity activity, List<ValidationError> errors) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void handleDataAssociations(Process process, Activity activity, List<ValidationError> errors) {
-        if (activity.getDataInputAssociations() != null) {
-            for (DataAssociation dataAssociation : activity.getDataInputAssociations()) {
-                if (StringUtils.isEmpty(dataAssociation.getTargetRef())) {
-                    addError(errors, Problems.DATA_ASSOCIATION_MISSING_TARGETREF, process, activity);
-                }
-            }
-        }
-        if (activity.getDataOutputAssociations() != null) {
-            for (DataAssociation dataAssociation : activity.getDataOutputAssociations()) {
-                if (StringUtils.isEmpty(dataAssociation.getTargetRef())) {
-                    addError(errors, Problems.DATA_ASSOCIATION_MISSING_TARGETREF, process, activity);
-                }
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

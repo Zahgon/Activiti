@@ -21,120 +21,100 @@ import java.util.List;
 public abstract class Activity extends FlowNode {
 
     protected String defaultFlow;
+
     protected boolean forCompensation;
+
     protected MultiInstanceLoopCharacteristics loopCharacteristics;
+
     protected IOSpecification ioSpecification;
+
     protected List<DataAssociation> dataInputAssociations = new ArrayList<DataAssociation>();
+
     protected List<DataAssociation> dataOutputAssociations = new ArrayList<DataAssociation>();
+
     protected List<BoundaryEvent> boundaryEvents = new ArrayList<BoundaryEvent>();
+
     protected String failedJobRetryTimeCycleValue;
+
     protected List<MapExceptionEntry> mapExceptions = new ArrayList<MapExceptionEntry>();
 
     public String getFailedJobRetryTimeCycleValue() {
-        return failedJobRetryTimeCycleValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setFailedJobRetryTimeCycleValue(String failedJobRetryTimeCycleValue) {
-        this.failedJobRetryTimeCycleValue = failedJobRetryTimeCycleValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isForCompensation() {
-        return forCompensation;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setForCompensation(boolean forCompensation) {
-        this.forCompensation = forCompensation;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<BoundaryEvent> getBoundaryEvents() {
-        return boundaryEvents;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setBoundaryEvents(List<BoundaryEvent> boundaryEvents) {
-        this.boundaryEvents = boundaryEvents;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getDefaultFlow() {
-        return defaultFlow;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDefaultFlow(String defaultFlow) {
-        this.defaultFlow = defaultFlow;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public MultiInstanceLoopCharacteristics getLoopCharacteristics() {
-        return loopCharacteristics;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setLoopCharacteristics(MultiInstanceLoopCharacteristics loopCharacteristics) {
-        this.loopCharacteristics = loopCharacteristics;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean hasMultiInstanceLoopCharacteristics() {
-        return getLoopCharacteristics() != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public IOSpecification getIoSpecification() {
-        return ioSpecification;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setIoSpecification(IOSpecification ioSpecification) {
-        this.ioSpecification = ioSpecification;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<DataAssociation> getDataInputAssociations() {
-        return dataInputAssociations;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDataInputAssociations(List<DataAssociation> dataInputAssociations) {
-        this.dataInputAssociations = dataInputAssociations;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<DataAssociation> getDataOutputAssociations() {
-        return dataOutputAssociations;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDataOutputAssociations(List<DataAssociation> dataOutputAssociations) {
-        this.dataOutputAssociations = dataOutputAssociations;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<MapExceptionEntry> getMapExceptions() {
-        return mapExceptions;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setMapExceptions(List<MapExceptionEntry> mapExceptions) {
-        this.mapExceptions = mapExceptions;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setValues(Activity otherActivity) {
-        super.setValues(otherActivity);
-        setFailedJobRetryTimeCycleValue(otherActivity.getFailedJobRetryTimeCycleValue());
-        setDefaultFlow(otherActivity.getDefaultFlow());
-        setForCompensation(otherActivity.isForCompensation());
-        if (otherActivity.getLoopCharacteristics() != null) {
-            setLoopCharacteristics(otherActivity.getLoopCharacteristics().clone());
-        }
-        if (otherActivity.getIoSpecification() != null) {
-            setIoSpecification(otherActivity.getIoSpecification().clone());
-        }
-
-        dataInputAssociations = new ArrayList<DataAssociation>();
-        if (otherActivity.getDataInputAssociations() != null && !otherActivity.getDataInputAssociations().isEmpty()) {
-            for (DataAssociation association : otherActivity.getDataInputAssociations()) {
-                dataInputAssociations.add(association.clone());
-            }
-        }
-
-        dataOutputAssociations = new ArrayList<DataAssociation>();
-        if (otherActivity.getDataOutputAssociations() != null && !otherActivity.getDataOutputAssociations().isEmpty()) {
-            for (DataAssociation association : otherActivity.getDataOutputAssociations()) {
-                dataOutputAssociations.add(association.clone());
-            }
-        }
-
-        boundaryEvents.clear();
-        for (BoundaryEvent event : otherActivity.getBoundaryEvents()) {
-            boundaryEvents.add(event);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

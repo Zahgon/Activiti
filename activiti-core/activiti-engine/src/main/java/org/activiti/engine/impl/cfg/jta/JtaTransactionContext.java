@@ -29,7 +29,6 @@ import org.activiti.engine.impl.context.Context;
 import org.activiti.engine.impl.interceptor.CommandContext;
 
 /**
-
  */
 public class JtaTransactionContext implements TransactionContext {
 
@@ -40,82 +39,41 @@ public class JtaTransactionContext implements TransactionContext {
     }
 
     public void commit() {
-        // managed transaction, ignore
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void rollback() {
-        // managed transaction, mark rollback-only if not done so already.
-        try {
-            Transaction transaction = getTransaction();
-            int status = transaction.getStatus();
-            if (status != Status.STATUS_NO_TRANSACTION && status != Status.STATUS_ROLLEDBACK) {
-                transaction.setRollbackOnly();
-            }
-        } catch (IllegalStateException e) {
-            throw new ActivitiException("Unexpected IllegalStateException while marking transaction rollback only");
-        } catch (SystemException e) {
-            throw new ActivitiException("SystemException while marking transaction rollback only");
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected Transaction getTransaction() {
-        try {
-            return transactionManager.getTransaction();
-        } catch (SystemException e) {
-            throw new ActivitiException("SystemException while getting transaction ", e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public void addTransactionListener(
-        TransactionState transactionState,
-        final TransactionListener transactionListener
-    ) {
-        Transaction transaction = getTransaction();
-        CommandContext commandContext = Context.getCommandContext();
-        try {
-            transaction.registerSynchronization(
-                new TransactionStateSynchronization(transactionState, transactionListener, commandContext)
-            );
-        } catch (IllegalStateException e) {
-            throw new ActivitiException("IllegalStateException while registering synchronization ", e);
-        } catch (RollbackException e) {
-            throw new ActivitiException("RollbackException while registering synchronization ", e);
-        } catch (SystemException e) {
-            throw new ActivitiException("SystemException while registering synchronization ", e);
-        }
+    public void addTransactionListener(TransactionState transactionState, final TransactionListener transactionListener) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class TransactionStateSynchronization implements Synchronization {
 
         protected final TransactionListener transactionListener;
+
         protected final TransactionState transactionState;
+
         private final CommandContext commandContext;
 
-        public TransactionStateSynchronization(
-            TransactionState transactionState,
-            TransactionListener transactionListener,
-            CommandContext commandContext
-        ) {
+        public TransactionStateSynchronization(TransactionState transactionState, TransactionListener transactionListener, CommandContext commandContext) {
             this.transactionState = transactionState;
             this.transactionListener = transactionListener;
             this.commandContext = commandContext;
         }
 
         public void beforeCompletion() {
-            if (
-                TransactionState.COMMITTING.equals(transactionState) ||
-                TransactionState.ROLLINGBACK.equals(transactionState)
-            ) {
-                transactionListener.execute(commandContext);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void afterCompletion(int status) {
-            if (Status.STATUS_ROLLEDBACK == status && TransactionState.ROLLED_BACK.equals(transactionState)) {
-                transactionListener.execute(commandContext);
-            } else if (Status.STATUS_COMMITTED == status && TransactionState.COMMITTED.equals(transactionState)) {
-                transactionListener.execute(commandContext);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

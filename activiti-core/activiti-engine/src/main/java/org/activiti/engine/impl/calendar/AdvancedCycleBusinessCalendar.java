@@ -84,81 +84,42 @@ public class AdvancedCycleBusinessCalendar extends CycleBusinessCalendar {
     }
 
     public Integer getDefaultScheduleVersion() {
-        return defaultScheduleVersion == null ? DEFAULT_VERSION : defaultScheduleVersion;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDefaultScheduleVersion(Integer defaultScheduleVersion) {
-        this.defaultScheduleVersion = defaultScheduleVersion;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Date resolveDuedate(String duedateDescription, int maxIterations) {
-        logger.info("Resolving Due Date: " + duedateDescription);
-
-        String timeZone = getValueFrom("DSTZONE", duedateDescription);
-        String version = getValueFrom("VER", duedateDescription);
-
-        // START is a legacy value that is no longer used, but may still exist
-        // in
-        // deployed job schedules
-        // Could be used in the future as a start date for a CRON job
-        // String startDate = getValueFrom("START", duedateDescription);
-
-        duedateDescription = removeValueFrom(
-            "VER",
-            removeValueFrom("START", removeValueFrom("DSTZONE", duedateDescription))
-        ).trim();
-
-        try {
-            logger.info("Base Due Date: " + duedateDescription);
-
-            Date date = resolvers
-                .get(version == null ? getDefaultScheduleVersion() : Integer.valueOf(version))
-                .resolve(
-                    duedateDescription,
-                    clockReader,
-                    timeZone == null ? clockReader.getCurrentTimeZone() : TimeZone.getTimeZone(timeZone)
-                );
-
-            logger.info("Calculated Date: " + (date == null ? "Will Not Run Again" : date));
-
-            return date;
-        } catch (Exception e) {
-            throw new ActivitiIllegalArgumentException("Cannot parse duration", e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private String getValueFrom(String field, String duedateDescription) {
         int fieldIndex = duedateDescription.indexOf(field + ":");
-
         if (fieldIndex > -1) {
             int nextWhiteSpace = duedateDescription.indexOf(" ", fieldIndex);
-
             fieldIndex += field.length() + 1;
-
             if (nextWhiteSpace > -1) {
                 return duedateDescription.substring(fieldIndex, nextWhiteSpace);
             } else {
                 return duedateDescription.substring(fieldIndex);
             }
         }
-
         return null;
     }
 
     private String removeValueFrom(String field, String duedateDescription) {
         int fieldIndex = duedateDescription.indexOf(field + ":");
-
         if (fieldIndex > -1) {
             int nextWhiteSpace = duedateDescription.indexOf(" ", fieldIndex);
-
             if (nextWhiteSpace > -1) {
                 return duedateDescription.replace(duedateDescription.substring(fieldIndex, nextWhiteSpace), "");
             } else {
                 return duedateDescription.substring(0, fieldIndex);
             }
         }
-
         return duedateDescription;
     }
 }

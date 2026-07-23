@@ -30,11 +30,6 @@ public class ToMessageWaitingConverter implements EventConverter<BPMNMessageWait
 
     @Override
     public Optional<BPMNMessageWaitingEvent> from(ActivitiMessageEvent internalEvent) {
-        BPMNMessageWaitingEventImpl event = new BPMNMessageWaitingEventImpl(
-            bpmnMessageConverter.convertToBPMNMessage(internalEvent)
-        );
-        event.setProcessInstanceId(internalEvent.getProcessInstanceId());
-        event.setProcessDefinitionId(internalEvent.getProcessDefinitionId());
-        return Optional.of(event);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

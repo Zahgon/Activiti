@@ -18,63 +18,60 @@ package org.activiti.bpmn.model;
 public class TimerEventDefinition extends EventDefinition {
 
     protected String timeDate;
+
     protected String timeDuration;
+
     protected String timeCycle;
+
     protected String endDate;
+
     protected String calendarName;
 
     public String getTimeDate() {
-        return timeDate;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setTimeDate(String timeDate) {
-        this.timeDate = timeDate;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getTimeDuration() {
-        return timeDuration;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setTimeDuration(String timeDuration) {
-        this.timeDuration = timeDuration;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getTimeCycle() {
-        return timeCycle;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setTimeCycle(String timeCycle) {
-        this.timeCycle = timeCycle;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setEndDate(String endDate) {
-        this.endDate = endDate;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getEndDate() {
-        return endDate;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getCalendarName() {
-        return calendarName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setCalendarName(String calendarName) {
-        this.calendarName = calendarName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public TimerEventDefinition clone() {
-        TimerEventDefinition clone = new TimerEventDefinition();
-        clone.setValues(this);
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setValues(TimerEventDefinition otherDefinition) {
-        super.setValues(otherDefinition);
-        setTimeDate(otherDefinition.getTimeDate());
-        setTimeDuration(otherDefinition.getTimeDuration());
-        setTimeCycle(otherDefinition.getTimeCycle());
-        setEndDate(otherDefinition.getEndDate());
-        setCalendarName(otherDefinition.getCalendarName());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

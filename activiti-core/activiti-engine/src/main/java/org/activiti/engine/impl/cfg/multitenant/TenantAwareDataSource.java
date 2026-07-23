@@ -40,6 +40,7 @@ import org.activiti.engine.ActivitiException;
 public class TenantAwareDataSource implements DataSource {
 
     protected TenantInfoHolder tenantInfoHolder;
+
     protected Map<Object, DataSource> dataSources = new HashMap<Object, DataSource>();
 
     public TenantAwareDataSource(TenantInfoHolder tenantInfoHolder) {
@@ -47,69 +48,60 @@ public class TenantAwareDataSource implements DataSource {
     }
 
     public void addDataSource(Object key, DataSource dataSource) {
-        dataSources.put(key, dataSource);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void removeDataSource(Object key) {
-        dataSources.remove(key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Connection getConnection() throws SQLException {
-        return getCurrentDataSource().getConnection();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Connection getConnection(String username, String password) throws SQLException {
-        return getCurrentDataSource().getConnection(username, password);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected DataSource getCurrentDataSource() {
-        String tenantId = tenantInfoHolder.getCurrentTenantId();
-        DataSource dataSource = dataSources.get(tenantId);
-        if (dataSource == null) {
-            throw new ActivitiException("Could not find a dataSource for tenant " + tenantId);
-        }
-        return dataSource;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getLoginTimeout() throws SQLException {
-        return 0; // Default
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Logger getParentLogger() throws SQLFeatureNotSupportedException {
-        return Logger.getLogger(Logger.GLOBAL_LOGGER_NAME);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
     public <T> T unwrap(Class<T> iface) throws SQLException {
-        if (iface.isInstance(this)) {
-            return (T) this;
-        }
-        throw new SQLException("Cannot unwrap " + getClass().getName() + " as an instance of " + iface.getName());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isWrapperFor(Class<?> iface) throws SQLException {
-        return iface.isInstance(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Map<Object, DataSource> getDataSources() {
-        return dataSources;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDataSources(Map<Object, DataSource> dataSources) {
-        this.dataSources = dataSources;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // Unsupported //////////////////////////////////////////////////////////
-
     public PrintWriter getLogWriter() throws SQLException {
-        throw new UnsupportedOperationException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setLogWriter(PrintWriter out) throws SQLException {
-        throw new UnsupportedOperationException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setLoginTimeout(int seconds) throws SQLException {
-        throw new UnsupportedOperationException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

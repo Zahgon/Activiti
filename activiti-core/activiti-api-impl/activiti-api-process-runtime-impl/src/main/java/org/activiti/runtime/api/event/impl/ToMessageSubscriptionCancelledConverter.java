@@ -21,8 +21,7 @@ import org.activiti.api.runtime.event.impl.MessageSubscriptionCancelledEventImpl
 import org.activiti.engine.delegate.event.ActivitiEntityEvent;
 import org.activiti.engine.impl.persistence.entity.MessageEventSubscriptionEntity;
 
-public class ToMessageSubscriptionCancelledConverter
-    implements EventConverter<MessageSubscriptionCancelledEvent, ActivitiEntityEvent> {
+public class ToMessageSubscriptionCancelledConverter implements EventConverter<MessageSubscriptionCancelledEvent, ActivitiEntityEvent> {
 
     private MessageSubscriptionConverter converter;
 
@@ -32,11 +31,6 @@ public class ToMessageSubscriptionCancelledConverter
 
     @Override
     public Optional<MessageSubscriptionCancelledEvent> from(ActivitiEntityEvent internalEvent) {
-        return Optional.of(internalEvent)
-            .map(ActivitiEntityEvent::getEntity)
-            .filter(MessageEventSubscriptionEntity.class::isInstance)
-            .map(MessageEventSubscriptionEntity.class::cast)
-            .map(converter::convertToMessageSubscription)
-            .map(MessageSubscriptionCancelledEventImpl::new);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

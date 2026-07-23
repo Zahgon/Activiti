@@ -27,6 +27,6 @@ public class ProcessDeployedEvents {
     }
 
     public List<ProcessDeployedEvent> getProcessDeployedEvents() {
-        return processDeployedEvents;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

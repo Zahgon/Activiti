@@ -29,14 +29,10 @@ import org.activiti.engine.impl.persistence.entity.data.impl.cachematcher.Suspen
 import org.activiti.engine.runtime.Job;
 
 /**
-
  */
-public class MybatisSuspendedJobDataManager
-    extends AbstractDataManager<SuspendedJobEntity>
-    implements SuspendedJobDataManager {
+public class MybatisSuspendedJobDataManager extends AbstractDataManager<SuspendedJobEntity> implements SuspendedJobDataManager {
 
-    protected CachedEntityMatcher<SuspendedJobEntity> suspendedJobsByExecutionIdMatcher =
-        new SuspendedJobsByExecutionIdMatcher();
+    protected CachedEntityMatcher<SuspendedJobEntity> suspendedJobsByExecutionIdMatcher = new SuspendedJobsByExecutionIdMatcher();
 
     public MybatisSuspendedJobDataManager(ProcessEngineConfigurationImpl processEngineConfiguration) {
         super(processEngineConfiguration);
@@ -44,42 +40,38 @@ public class MybatisSuspendedJobDataManager
 
     @Override
     public Class<? extends SuspendedJobEntity> getManagedEntityClass() {
-        return SuspendedJobEntityImpl.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SuspendedJobEntity create() {
-        return new SuspendedJobEntityImpl();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("unchecked")
     public List<Job> findJobsByQueryCriteria(SuspendedJobQueryImpl jobQuery, Page page) {
-        String query = "selectSuspendedJobByQueryCriteria";
-        return getDbSqlSession().selectList(query, jobQuery, page);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long findJobCountByQueryCriteria(SuspendedJobQueryImpl jobQuery) {
-        return (Long) getDbSqlSession().selectOne("selectSuspendedJobCountByQueryCriteria", jobQuery);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<SuspendedJobEntity> findJobsByExecutionId(final String executionId) {
-        return getList("selectSuspendedJobsByExecutionId", executionId, suspendedJobsByExecutionIdMatcher, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("unchecked")
     public List<SuspendedJobEntity> findJobsByProcessInstanceId(final String processInstanceId) {
-        return getDbSqlSession().selectList("selectSuspendedJobsByProcessInstanceId", processInstanceId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void updateJobTenantIdForDeployment(String deploymentId, String newTenantId) {
-        HashMap<String, Object> params = new HashMap<String, Object>();
-        params.put("deploymentId", deploymentId);
-        params.put("tenantId", newTenantId);
-        getDbSqlSession().update("updateSuspendedJobTenantIdForDeployment", params);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

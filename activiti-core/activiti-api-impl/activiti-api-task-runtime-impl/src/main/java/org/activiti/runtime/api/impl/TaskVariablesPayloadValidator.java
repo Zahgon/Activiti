@@ -27,12 +27,10 @@ import org.activiti.common.util.DateFormatterProvider;
 public class TaskVariablesPayloadValidator {
 
     private final DateFormatterProvider dateFormatterProvider;
+
     private final VariableNameValidator variableNameValidator;
 
-    public TaskVariablesPayloadValidator(
-        DateFormatterProvider dateFormatterProvider,
-        VariableNameValidator variableNameValidator
-    ) {
+    public TaskVariablesPayloadValidator(DateFormatterProvider dateFormatterProvider, VariableNameValidator variableNameValidator) {
         this.dateFormatterProvider = dateFormatterProvider;
         this.variableNameValidator = variableNameValidator;
     }
@@ -52,56 +50,21 @@ public class TaskVariablesPayloadValidator {
         }
     }
 
-    public CreateTaskVariablePayload handleCreateTaskVariablePayload(
-        CreateTaskVariablePayload createTaskVariablePayload
-    ) {
-        checkNotValidCharactersInVariableName(createTaskVariablePayload.getName(), "Variable has not a valid name: ");
-
-        Object value = createTaskVariablePayload.getValue();
-        if (value instanceof String) {
-            handleAsDate((String) value).ifPresent(createTaskVariablePayload::setValue);
-        }
-        return createTaskVariablePayload;
+    public CreateTaskVariablePayload handleCreateTaskVariablePayload(CreateTaskVariablePayload createTaskVariablePayload) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public UpdateTaskVariablePayload handleUpdateTaskVariablePayload(
-        UpdateTaskVariablePayload updateTaskVariablePayload
-    ) {
-        checkNotValidCharactersInVariableName(
-            updateTaskVariablePayload.getName(),
-            "You cannot update a variable with not a valid name: "
-        );
-
-        Object value = updateTaskVariablePayload.getValue();
-
-        if (value instanceof String) {
-            handleAsDate((String) value).ifPresent(updateTaskVariablePayload::setValue);
-        }
-        return updateTaskVariablePayload;
+    public UpdateTaskVariablePayload handleUpdateTaskVariablePayload(UpdateTaskVariablePayload updateTaskVariablePayload) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Map<String, Object> handlePayloadVariables(Map<String, Object> variables) {
-        if (variables != null) {
-            Set<String> mismatchedVars = variableNameValidator.validateVariables(variables);
-
-            if (!mismatchedVars.isEmpty()) {
-                throw new IllegalStateException("Variables have not valid names: " + String.join(", ", mismatchedVars));
-            }
-            handleStringVariablesAsDates(variables);
-        }
-
-        return variables;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void handleStringVariablesAsDates(Map<String, Object> variables) {
         if (variables != null) {
-            variables
-                .entrySet()
-                .stream()
-                .filter(stringObjectEntry -> stringObjectEntry.getValue() instanceof String)
-                .forEach(stringObjectEntry ->
-                    handleAsDate((String) stringObjectEntry.getValue()).ifPresent(stringObjectEntry::setValue)
-                );
+            variables.entrySet().stream().filter(stringObjectEntry -> stringObjectEntry.getValue() instanceof String).forEach(stringObjectEntry -> handleAsDate((String) stringObjectEntry.getValue()).ifPresent(stringObjectEntry::setValue));
         }
     }
 }

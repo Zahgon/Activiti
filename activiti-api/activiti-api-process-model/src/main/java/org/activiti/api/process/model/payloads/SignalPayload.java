@@ -23,7 +23,9 @@ import org.activiti.api.model.shared.Payload;
 public class SignalPayload implements Payload {
 
     private String id;
+
     private String name;
+
     private Map<String, Object> variables = new HashMap<>();
 
     public SignalPayload() {
@@ -38,22 +40,22 @@ public class SignalPayload implements Payload {
 
     @Override
     public String getId() {
-        return id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setName(String name) {
-        this.name = name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Map<String, Object> getVariables() {
-        return variables;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setVariables(Map<String, Object> variables) {
-        this.variables = variables;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -26,6 +26,7 @@ package org.activiti.core.el.juel.tree;
 public class TreeStore {
 
     private final TreeCache cache;
+
     private final TreeBuilder builder;
 
     /**
@@ -40,25 +41,10 @@ public class TreeStore {
     }
 
     public TreeBuilder getBuilder() {
-        return builder;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Get a {@link Tree}.
-     * If a tree for the given expression is present in the cache, it is
-     * taken from there; otherwise, the expression string is parsed and
-     * the resulting tree is added to the cache.
-     * @param expression expression string
-     * @return expression tree
-     */
     public Tree get(String expression) throws TreeBuilderException {
-        if (cache == null) {
-            return builder.build(expression);
-        }
-        Tree tree = cache.get(expression);
-        if (tree == null) {
-            cache.put(expression, tree = builder.build(expression));
-        }
-        return tree;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -19,108 +19,96 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
-
  */
 public class CommandExecutionResult {
 
     protected String commandFqn;
+
     protected long totalTimeInMs;
+
     protected long databaseTimeInMs;
 
     protected Map<String, Long> dbSelects = new HashMap<String, Long>();
+
     protected Map<String, Long> dbInserts = new HashMap<String, Long>();
+
     protected Map<String, Long> dbUpdates = new HashMap<String, Long>();
+
     protected Map<String, Long> dbDeletes = new HashMap<String, Long>();
 
     public String getCommandFqn() {
-        return commandFqn;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setCommandFqn(String commandFqn) {
-        this.commandFqn = commandFqn;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public long getTotalTimeInMs() {
-        return totalTimeInMs;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setTotalTimeInMs(long totalTimeInMs) {
-        this.totalTimeInMs = totalTimeInMs;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public long getDatabaseTimeInMs() {
-        return databaseTimeInMs;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDatabaseTimeInMs(long databaseTimeInMs) {
-        this.databaseTimeInMs = databaseTimeInMs;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addDatabaseTime(long time) {
-        this.databaseTimeInMs += time;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Map<String, Long> getDbSelects() {
-        return dbSelects;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addDbSelect(String select) {
-        if (!dbSelects.containsKey(select)) {
-            dbSelects.put(select, 0L);
-        }
-        Long oldValue = dbSelects.get(select);
-        dbSelects.put(select, oldValue + 1);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDbSelects(Map<String, Long> dbSelects) {
-        this.dbSelects = dbSelects;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Map<String, Long> getDbInserts() {
-        return dbInserts;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addDbInsert(String insert) {
-        if (!dbInserts.containsKey(insert)) {
-            dbInserts.put(insert, 0L);
-        }
-        Long oldValue = dbInserts.get(insert);
-        dbInserts.put(insert, oldValue + 1);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDbInserts(Map<String, Long> dbInserts) {
-        this.dbInserts = dbInserts;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Map<String, Long> getDbUpdates() {
-        return dbUpdates;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addDbUpdate(String update) {
-        if (!dbUpdates.containsKey(update)) {
-            dbUpdates.put(update, 0L);
-        }
-        Long oldValue = dbUpdates.get(update);
-        dbUpdates.put(update, oldValue + 1);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDbUpdates(Map<String, Long> dbUpdates) {
-        this.dbUpdates = dbUpdates;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Map<String, Long> getDbDeletes() {
-        return dbDeletes;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addDbDelete(String delete) {
-        if (!dbDeletes.containsKey(delete)) {
-            dbDeletes.put(delete, 0L);
-        }
-        Long oldValue = dbDeletes.get(delete);
-        dbDeletes.put(delete, oldValue + 1);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDbDeletes(Map<String, Long> dbDeletes) {
-        this.dbDeletes = dbDeletes;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

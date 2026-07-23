@@ -22,7 +22,6 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
-
  */
 public class DatabaseEventFlusher extends AbstractEventFlusher {
 
@@ -30,21 +29,14 @@ public class DatabaseEventFlusher extends AbstractEventFlusher {
 
     @Override
     public void closing(CommandContext commandContext) {
-        if (commandContext.getException() != null) {
-            return; // Not interested in events about exceptions
-        }
-
-        EventLogEntryEntityManager eventLogEntryEntityManager = commandContext.getEventLogEntryEntityManager();
-        for (EventLoggerEventHandler eventHandler : eventHandlers) {
-            try {
-                eventLogEntryEntityManager.insert(eventHandler.generateEventLogEntry(commandContext), false);
-            } catch (Exception e) {
-                logger.warn("Could not create event log", e);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public void afterSessionsFlush(CommandContext commandContext) {}
+    public void afterSessionsFlush(CommandContext commandContext) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-    public void closeFailure(CommandContext commandContext) {}
+    public void closeFailure(CommandContext commandContext) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

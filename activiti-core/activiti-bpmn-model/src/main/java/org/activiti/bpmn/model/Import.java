@@ -18,43 +18,40 @@ package org.activiti.bpmn.model;
 public class Import extends BaseElement {
 
     protected String importType;
+
     protected String location;
+
     protected String namespace;
 
     public String getImportType() {
-        return importType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setImportType(String importType) {
-        this.importType = importType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getLocation() {
-        return location;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setLocation(String location) {
-        this.location = location;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getNamespace() {
-        return namespace;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setNamespace(String namespace) {
-        this.namespace = namespace;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Import clone() {
-        Import clone = new Import();
-        clone.setValues(this);
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setValues(Import otherElement) {
-        super.setValues(otherElement);
-        setImportType(otherElement.getImportType());
-        setLocation(otherElement.getLocation());
-        setNamespace(otherElement.getNamespace());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -24,9 +24,8 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 public class ActivitiSpringCacheManagerProperties {
 
     public enum CacheProvider {
-        noop,
-        simple,
-        caffeine,
+
+        noop, simple, caffeine
     }
 
     private boolean enabled = true;
@@ -40,39 +39,39 @@ public class ActivitiSpringCacheManagerProperties {
     private SimpleCacheProviderProperties simple = new SimpleCacheProviderProperties();
 
     public boolean isEnabled() {
-        return enabled;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setEnabled(boolean enabled) {
-        this.enabled = enabled;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CacheProvider getProvider() {
-        return provider;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setProvider(CacheProvider provider) {
-        this.provider = provider;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Map<String, ActivitiCacheProperties> getCaches() {
-        return caches;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CaffeineCacheProviderProperties getCaffeine() {
-        return caffeine;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public SimpleCacheProviderProperties getSimple() {
-        return simple;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setCaffeine(CaffeineCacheProviderProperties caffeine) {
-        this.caffeine = caffeine;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setSimple(SimpleCacheProviderProperties simple) {
-        this.simple = simple;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class ActivitiCacheProperties {
@@ -82,19 +81,19 @@ public class ActivitiSpringCacheManagerProperties {
         private CacheProperties.Caffeine caffeine = new CacheProperties.Caffeine();
 
         public CacheProperties.Caffeine getCaffeine() {
-            return this.caffeine;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void setCaffeine(CacheProperties.Caffeine caffeine) {
-            this.caffeine = caffeine;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public boolean isEnabled() {
-            return enabled;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void setEnabled(boolean enabled) {
-            this.enabled = enabled;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -107,27 +106,27 @@ public class ActivitiSpringCacheManagerProperties {
         private String defaultSpec = "";
 
         public boolean isAllowNullValues() {
-            return allowNullValues;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public String getDefaultSpec() {
-            return defaultSpec;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void setAllowNullValues(boolean allowNullValues) {
-            this.allowNullValues = allowNullValues;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void setDefaultSpec(String defaultSpec) {
-            this.defaultSpec = defaultSpec;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public boolean isUseSystemScheduler() {
-            return useSystemScheduler;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void setUseSystemScheduler(boolean useSystemScheduler) {
-            this.useSystemScheduler = useSystemScheduler;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -136,11 +135,11 @@ public class ActivitiSpringCacheManagerProperties {
         private boolean allowNullValues = true;
 
         public boolean isAllowNullValues() {
-            return allowNullValues;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void setAllowNullValues(boolean allowNullValues) {
-            this.allowNullValues = allowNullValues;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

@@ -24,8 +24,6 @@ package org.activiti.engine.task;
  * .taskNameLike("%task%") .taskDescriptionLike("%blah%"); .endOr() .list();
  *
  * First line can be switched to TaskInfoQueryWrapper taskInfoQueryWrapper = new TaskInfoQueryWrapper(historyService.createTaskQuery()); and the same methods can be used on the result.
- *
-
  */
 public class TaskInfoQueryWrapper {
 
@@ -36,10 +34,10 @@ public class TaskInfoQueryWrapper {
     }
 
     public TaskInfoQuery<? extends TaskInfoQuery<?, ?>, ? extends TaskInfo> getTaskInfoQuery() {
-        return taskInfoQuery;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setTaskInfoQuery(TaskInfoQuery<? extends TaskInfoQuery<?, ?>, ? extends TaskInfo> taskInfoQuery) {
-        this.taskInfoQuery = taskInfoQuery;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

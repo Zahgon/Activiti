@@ -20,12 +20,11 @@ import org.activiti.engine.delegate.event.ActivitiEventType;
 
 /**
  * Implementation of an {@link ActivitiErrorEvent}.
- *
-
  */
 public class ActivitiErrorEventImpl extends ActivitiActivityEventImpl implements ActivitiErrorEvent {
 
     protected String errorId;
+
     protected String errorCode;
 
     public ActivitiErrorEventImpl(ActivitiEventType type) {
@@ -33,19 +32,19 @@ public class ActivitiErrorEventImpl extends ActivitiActivityEventImpl implements
     }
 
     public String getErrorId() {
-        return errorId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setErrorId(String errorId) {
-        this.errorId = errorId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setErrorCode(String errorCode) {
-        this.errorCode = errorCode;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getErrorCode() {
-        return errorCode;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -38,99 +38,66 @@ package org.activiti.engine.impl.util.json;
  OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  SOFTWARE.
  */
-
 import java.util.Iterator;
 
 /**
  * This provides static methods to convert an XML text into a JSONObject, and to covert a JSONObject into an XML text.
  *
-
  * @version 2009-12-12
  */
 public class XML {
 
-    /** The Character '&'. */
+    /**
+     * The Character '&'.
+     */
     public static final Character AMP = Character.valueOf('&');
 
-    /** The Character '''. */
+    /**
+     * The Character '''.
+     */
     public static final Character APOS = Character.valueOf('\'');
 
-    /** The Character '!'. */
+    /**
+     * The Character '!'.
+     */
     public static final Character BANG = Character.valueOf('!');
 
-    /** The Character '='. */
+    /**
+     * The Character '='.
+     */
     public static final Character EQ = Character.valueOf('=');
 
-    /** The Character '>'. */
+    /**
+     * The Character '>'.
+     */
     public static final Character GT = Character.valueOf('>');
 
-    /** The Character '<'. */
+    /**
+     * The Character '<'.
+     */
     public static final Character LT = Character.valueOf('<');
 
-    /** The Character '?'. */
+    /**
+     * The Character '?'.
+     */
     public static final Character QUEST = Character.valueOf('?');
 
-    /** The Character '"'. */
+    /**
+     * The Character '"'.
+     */
     public static final Character QUOT = Character.valueOf('"');
 
-    /** The Character '/'. */
+    /**
+     * The Character '/'.
+     */
     public static final Character SLASH = Character.valueOf('/');
 
-    /**
-     * Replace special characters with XML escapes:
-     *
-     * <pre>
-     * &amp; <small>(ampersand)</small> is replaced by &amp;amp;
-     * &lt; <small>(less than)</small> is replaced by &amp;lt;
-     * &gt; <small>(greater than)</small> is replaced by &amp;gt;
-     * &quot; <small>(double quote)</small> is replaced by &amp;quot;
-     * </pre>
-     *
-     * @param string
-     *          The string to be escaped.
-     * @return The escaped string.
-     */
     public static String escape(String string) {
-        StringBuilder sb = new StringBuilder();
-        for (int i = 0, len = string.length(); i < len; i++) {
-            char c = string.charAt(i);
-            switch (c) {
-                case '&':
-                    sb.append("&amp;");
-                    break;
-                case '<':
-                    sb.append("&lt;");
-                    break;
-                case '>':
-                    sb.append("&gt;");
-                    break;
-                case '"':
-                    sb.append("&quot;");
-                    break;
-                default:
-                    sb.append(c);
-            }
-        }
-        return sb.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Throw an exception if the string contains whitespace. Whitespace is not allowed in tagNames and attributes.
-     *
-     * @param string
-     * @throws JSONException
-     */
     public static void noSpace(String string) throws JSONException {
-        int i,
-            length = string.length();
-        if (length == 0) {
-            throw new JSONException("Empty string.");
-        }
-        for (i = 0; i < length; i += 1) {
-            if (Character.isWhitespace(string.charAt(i))) {
-                throw new JSONException("'" + string + "' contains a space character.");
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -152,7 +119,6 @@ public class XML {
         JSONObject o = null;
         String s;
         Object t;
-
         // Test for and skip past these forms:
         // <!-- ... -->
         // <! ... >
@@ -162,11 +128,8 @@ public class XML {
         // <>
         // <=
         // <<
-
         t = x.nextToken();
-
         // <!
-
         if (t == BANG) {
             c = x.next();
             if (c == '-') {
@@ -202,12 +165,10 @@ public class XML {
             return false;
         } else if (t == QUEST) {
             // <?
-
             x.skipPast("?>");
             return false;
         } else if (t == SLASH) {
             // Close tag </
-
             t = x.nextToken();
             if (name == null) {
                 throw x.syntaxError("Mismatched close tag" + t);
@@ -221,19 +182,16 @@ public class XML {
             return true;
         } else if (t instanceof Character) {
             throw x.syntaxError("Misshaped tag");
-
             // Open tag <
         } else {
             n = (String) t;
             t = null;
             o = new JSONObject();
-            for (;;) {
+            for (; ; ) {
                 if (t == null) {
                     t = x.nextToken();
                 }
-
                 // attribute = value
-
                 if (t instanceof String) {
                     s = (String) t;
                     t = x.nextToken();
@@ -247,7 +205,6 @@ public class XML {
                     } else {
                         o.accumulate(s, "");
                     }
-
                     // Empty tag <.../>
                 } else if (t == SLASH) {
                     if (x.nextToken() != GT) {
@@ -255,10 +212,9 @@ public class XML {
                     }
                     context.accumulate(n, "");
                     return false;
-
                     // Content, between <...> and </...>
                 } else if (t == GT) {
-                    for (;;) {
+                    for (; ; ) {
                         t = x.nextContent();
                         if (t == null) {
                             if (n != null) {
@@ -270,7 +226,6 @@ public class XML {
                             if (s.length() > 0) {
                                 o.accumulate("content", JSONObject.stringToValue(s));
                             }
-
                             // Nested element
                         } else if (t == LT) {
                             if (parse(x, o, n)) {
@@ -292,152 +247,15 @@ public class XML {
         }
     }
 
-    /**
-     * Convert a well-formed (but not necessarily valid) XML string into a JSONObject. Some information may be lost in this transformation because JSON is a signalData format and XML is a document
-     * format. XML uses elements, attributes, and content text, while JSON uses unordered collections of name/value pairs and arrays of values. JSON does not does not like to distinguish between
-     * elements and attributes. Sequences of similar elements are represented as JSONArrays. Content text may be placed in a "content" member. Comments, prologs, DTDs, and <code>&lt;[ [ ]]></code> are
-     * ignored.
-     *
-     * @param string
-     *          The source string.
-     * @return A JSONObject containing the structured signalData from the XML string.
-     * @throws JSONException
-     */
     public static JSONObject toJSONObject(String string) throws JSONException {
-        JSONObject o = new JSONObject();
-        XMLTokener x = new XMLTokener(string);
-        while (x.more() && x.skipPast("<")) {
-            parse(x, o, null);
-        }
-        return o;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Convert a JSONObject into a well-formed, element-normal XML string.
-     *
-     * @param o
-     *          A JSONObject.
-     * @return A string.
-     * @throws JSONException
-     */
     public static String toString(Object o) throws JSONException {
-        return toString(o, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Convert a JSONObject into a well-formed, element-normal XML string.
-     *
-     * @param o
-     *          A JSONObject.
-     * @param tagName
-     *          The optional name of the enclosing tag.
-     * @return A string.
-     * @throws JSONException
-     */
     public static String toString(Object o, String tagName) throws JSONException {
-        StringBuilder b = new StringBuilder();
-        int i;
-        JSONArray ja;
-        JSONObject jo;
-        String k;
-        Iterator keys;
-        int len;
-        String s;
-        Object v;
-        if (o instanceof JSONObject) {
-            // Emit <tagName>
-
-            if (tagName != null) {
-                b.append('<');
-                b.append(tagName);
-                b.append('>');
-            }
-
-            // Loop thru the keys.
-
-            jo = (JSONObject) o;
-            keys = jo.keys();
-            while (keys.hasNext()) {
-                k = keys.next().toString();
-                v = jo.opt(k);
-                if (v == null) {
-                    v = "";
-                }
-                if (v instanceof String) {
-                    s = (String) v;
-                } else {
-                    s = null;
-                }
-
-                // Emit content in body
-
-                if (k.equals("content")) {
-                    if (v instanceof JSONArray) {
-                        ja = (JSONArray) v;
-                        len = ja.length();
-                        for (i = 0; i < len; i += 1) {
-                            if (i > 0) {
-                                b.append('\n');
-                            }
-                            b.append(escape(ja.get(i).toString()));
-                        }
-                    } else {
-                        b.append(escape(v.toString()));
-                    }
-
-                    // Emit an array of similar keys
-                } else if (v instanceof JSONArray) {
-                    ja = (JSONArray) v;
-                    len = ja.length();
-                    for (i = 0; i < len; i += 1) {
-                        v = ja.get(i);
-                        if (v instanceof JSONArray) {
-                            b.append('<');
-                            b.append(k);
-                            b.append('>');
-                            b.append(toString(v));
-                            b.append("</");
-                            b.append(k);
-                            b.append('>');
-                        } else {
-                            b.append(toString(v, k));
-                        }
-                    }
-                } else if (v.equals("")) {
-                    b.append('<');
-                    b.append(k);
-                    b.append("/>");
-
-                    // Emit a new tag <k>
-                } else {
-                    b.append(toString(v, k));
-                }
-            }
-            if (tagName != null) {
-                // Emit the </tagname> close tag
-
-                b.append("</");
-                b.append(tagName);
-                b.append('>');
-            }
-            return b.toString();
-
-            // XML does not have good support for arrays. If an array appears in
-            // a place
-            // where XML is lacking, synthesize an <array> element.
-        } else if (o instanceof JSONArray) {
-            ja = (JSONArray) o;
-            len = ja.length();
-            for (i = 0; i < len; ++i) {
-                v = ja.opt(i);
-                b.append(toString(v, (tagName == null) ? "array" : tagName));
-            }
-            return b.toString();
-        } else {
-            s = (o == null) ? "null" : escape(o.toString());
-            return (tagName == null)
-                ? "\"" + s + "\""
-                : (s.length() == 0) ? "<" + tagName + "/>" : "<" + tagName + ">" + s + "</" + tagName + ">";
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

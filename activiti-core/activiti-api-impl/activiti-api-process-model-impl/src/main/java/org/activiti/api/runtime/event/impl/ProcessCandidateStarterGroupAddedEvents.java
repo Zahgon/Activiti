@@ -27,6 +27,6 @@ public class ProcessCandidateStarterGroupAddedEvents {
     }
 
     public List<ProcessCandidateStarterGroupAddedEvent> getEvents() {
-        return events;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

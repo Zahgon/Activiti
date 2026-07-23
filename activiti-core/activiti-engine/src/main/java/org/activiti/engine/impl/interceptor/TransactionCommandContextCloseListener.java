@@ -18,7 +18,6 @@ package org.activiti.engine.impl.interceptor;
 import org.activiti.engine.impl.cfg.TransactionContext;
 
 /**
-
  */
 public class TransactionCommandContextCloseListener implements CommandContextCloseListener {
 
@@ -29,18 +28,22 @@ public class TransactionCommandContextCloseListener implements CommandContextClo
     }
 
     @Override
-    public void closing(CommandContext commandContext) {}
-
-    @Override
-    public void afterSessionsFlush(CommandContext commandContext) {
-        transactionContext.commit();
+    public void closing(CommandContext commandContext) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public void closed(CommandContext commandContext) {}
+    public void afterSessionsFlush(CommandContext commandContext) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public void closed(CommandContext commandContext) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     @Override
     public void closeFailure(CommandContext commandContext) {
-        transactionContext.rollback();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

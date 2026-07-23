@@ -16,7 +16,6 @@
 package org.activiti.core.common.model.connector;
 
 import static java.util.Collections.emptyList;
-
 import java.util.List;
 
 public class ActionDefinition {
@@ -32,42 +31,42 @@ public class ActionDefinition {
     private List<VariableDefinition> outputs;
 
     public String getId() {
-        return id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getDescription() {
-        return description;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<VariableDefinition> getInputs() {
-        return inputs != null ? inputs : emptyList();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<VariableDefinition> getOutputs() {
-        return outputs != null ? outputs : emptyList();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setId(String id) {
-        this.id = id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setName(String name) {
-        this.name = name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDescription(String description) {
-        this.description = description;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setInputs(List<VariableDefinition> inputs) {
-        this.inputs = inputs;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setOutputs(List<VariableDefinition> outputs) {
-        this.outputs = outputs;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

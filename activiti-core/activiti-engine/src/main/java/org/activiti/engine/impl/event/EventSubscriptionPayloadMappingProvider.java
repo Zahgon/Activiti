@@ -18,8 +18,9 @@ package org.activiti.engine.impl.event;
 import org.activiti.engine.impl.persistence.entity.EventSubscriptionEntity;
 
 public interface EventSubscriptionPayloadMappingProvider {
+
     @SuppressWarnings("unchecked")
     default <T> T apply(Object payload, EventSubscriptionEntity eventSubscription) {
-        return (T) payload;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

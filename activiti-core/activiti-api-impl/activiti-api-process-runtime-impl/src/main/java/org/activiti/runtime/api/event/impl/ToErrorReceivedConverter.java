@@ -30,11 +30,6 @@ public class ToErrorReceivedConverter implements EventConverter<BPMNErrorReceive
 
     @Override
     public Optional<BPMNErrorReceivedEvent> from(ActivitiErrorEvent internalEvent) {
-        BPMNErrorReceivedEventImpl event = new BPMNErrorReceivedEventImpl(
-            bpmnErrorConverter.convertToBPMNError(internalEvent)
-        );
-        event.setProcessInstanceId(internalEvent.getProcessInstanceId());
-        event.setProcessDefinitionId(internalEvent.getProcessDefinitionId());
-        return Optional.of(event);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

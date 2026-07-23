@@ -19,8 +19,6 @@ import static org.activiti.engine.impl.persistence.entity.ExecutionEntityManager
 
 /**
  * An {@link ActivitiEvent} related to a single entity.
- *
-
  */
 public interface ActivitiEntityEvent extends ActivitiEvent {
 
@@ -30,10 +28,10 @@ public interface ActivitiEntityEvent extends ActivitiEvent {
     Object getEntity();
 
     default String getReason() {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default String getActor() {
-        return SERVICE_USER;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

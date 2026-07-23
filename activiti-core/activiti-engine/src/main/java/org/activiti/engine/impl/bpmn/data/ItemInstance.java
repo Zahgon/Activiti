@@ -17,8 +17,6 @@ package org.activiti.engine.impl.bpmn.data;
 
 /**
  * An instance of {@link ItemDefinition}
- *
-
  */
 public class ItemInstance {
 
@@ -32,11 +30,11 @@ public class ItemInstance {
     }
 
     public ItemDefinition getItem() {
-        return this.item;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public StructureInstance getStructureInstance() {
-        return this.structureInstance;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private FieldBaseStructureInstance getFieldBaseStructureInstance() {
@@ -44,10 +42,10 @@ public class ItemInstance {
     }
 
     public Object getFieldValue(String fieldName) {
-        return this.getFieldBaseStructureInstance().getFieldValue(fieldName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setFieldValue(String fieldName, Object value) {
-        this.getFieldBaseStructureInstance().setFieldValue(fieldName, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

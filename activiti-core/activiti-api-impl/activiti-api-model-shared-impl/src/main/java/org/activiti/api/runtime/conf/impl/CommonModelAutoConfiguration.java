@@ -33,31 +33,13 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.PropertySource;
 
 @AutoConfiguration
-@PropertySource("classpath:conf/rest-jackson-configuration.properties") //load default jackson configuration
+//load default jackson configuration
+@PropertySource("classpath:conf/rest-jackson-configuration.properties")
 public class CommonModelAutoConfiguration {
 
     //this bean will be automatically injected inside boot's ObjectMapper
     @Bean
     public Module customizeCommonModelObjectMapper() {
-        SimpleModule module = new SimpleModule("mapCommonModelInterfaces", Version.unknownVersion());
-        SimpleAbstractTypeResolver resolver = new SimpleAbstractTypeResolver() {
-            //this is a workaround for https://github.com/FasterXML/jackson-databind/issues/2019
-            //once version 2.9.6 is related we can remove this @override method
-            @Override
-            public JavaType resolveAbstractType(DeserializationConfig config, BeanDescription typeDesc) {
-                return findTypeMapping(config, typeDesc.getType());
-            }
-        };
-
-        resolver.addMapping(VariableInstance.class, VariableInstanceImpl.class);
-
-        module.setAbstractTypes(resolver);
-
-        module.setMixInAnnotation(Payload.class, PayloadMixIn.class);
-        module.setMixInAnnotation(Result.class, ResultMixIn.class);
-
-        module.registerSubtypes(new NamedType(EmptyResult.class, EmptyResult.class.getSimpleName()));
-
-        return module;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

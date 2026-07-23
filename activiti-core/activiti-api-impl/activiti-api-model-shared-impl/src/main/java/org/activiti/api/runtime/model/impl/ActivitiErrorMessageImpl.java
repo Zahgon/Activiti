@@ -20,9 +20,11 @@ import org.activiti.api.model.shared.model.ActivitiErrorMessage;
 public class ActivitiErrorMessageImpl implements ActivitiErrorMessage {
 
     private int code;
+
     private String message;
 
-    public ActivitiErrorMessageImpl() {}
+    public ActivitiErrorMessageImpl() {
+    }
 
     public ActivitiErrorMessageImpl(int status, String message) {
         this.code = status;
@@ -31,19 +33,19 @@ public class ActivitiErrorMessageImpl implements ActivitiErrorMessage {
 
     @Override
     public int getCode() {
-        return code;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setCode(int status) {
-        this.code = status;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getMessage() {
-        return message;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setMessage(String message) {
-        this.message = message;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

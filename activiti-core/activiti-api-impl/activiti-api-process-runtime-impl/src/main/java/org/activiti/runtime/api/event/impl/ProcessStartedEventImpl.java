@@ -20,13 +20,14 @@ import org.activiti.api.process.model.events.ProcessRuntimeEvent;
 import org.activiti.api.process.runtime.events.ProcessStartedEvent;
 import org.activiti.api.runtime.event.impl.RuntimeEventImpl;
 
-public class ProcessStartedEventImpl
-    extends RuntimeEventImpl<ProcessInstance, ProcessRuntimeEvent.ProcessEvents>
-    implements ProcessStartedEvent {
+public class ProcessStartedEventImpl extends RuntimeEventImpl<ProcessInstance, ProcessRuntimeEvent.ProcessEvents> implements ProcessStartedEvent {
 
     private String nestedProcessDefinitionId;
+
     private String nestedProcessInstanceId;
+
     private String linkedProcessInstanceId;
+
     private String linkedProcessInstanceType;
 
     public ProcessStartedEventImpl(ProcessInstance entity) {
@@ -34,64 +35,48 @@ public class ProcessStartedEventImpl
     }
 
     public void setNestedProcessDefinitionId(String nestedProcessDefinitionId) {
-        this.nestedProcessDefinitionId = nestedProcessDefinitionId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getNestedProcessDefinitionId() {
-        return nestedProcessDefinitionId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setNestedProcessInstanceId(String nestedProcessInstanceId) {
-        this.nestedProcessInstanceId = nestedProcessInstanceId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getNestedProcessInstanceId() {
-        return nestedProcessInstanceId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setLinkedProcessInstanceId(String linkedProcessInstanceId) {
-        this.linkedProcessInstanceId = linkedProcessInstanceId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getLinkedProcessInstanceId() {
-        return linkedProcessInstanceId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setLinkedProcessInstanceType(String linkedProcessInstanceType) {
-        this.linkedProcessInstanceType = linkedProcessInstanceType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getLinkedProcessInstanceType() {
-        return linkedProcessInstanceType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ProcessEvents getEventType() {
-        return ProcessEvents.PROCESS_STARTED;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return (
-            "ProcessStartedEventImpl{" +
-            super.toString() +
-            "nestedProcessDefinitionId='" +
-            nestedProcessDefinitionId +
-            '\'' +
-            ", nestedProcessInstanceId='" +
-            nestedProcessInstanceId +
-            '\'' +
-            ", linkedProcessInstanceId='" +
-            linkedProcessInstanceId +
-            '\'' +
-            ", linkedProcessInstanceType='" +
-            linkedProcessInstanceType +
-            '\'' +
-            '}'
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -24,13 +24,15 @@ import org.activiti.engine.impl.persistence.entity.ExecutionEntity;
 import org.activiti.engine.runtime.Execution;
 
 /**
-
  */
 public class HasExecutionVariableCmd implements Command<Boolean>, Serializable {
 
     private static final long serialVersionUID = 1L;
+
     protected String executionId;
+
     protected String variableName;
+
     protected boolean isLocal;
 
     public HasExecutionVariableCmd(String executionId, String variableName, boolean isLocal) {
@@ -40,27 +42,6 @@ public class HasExecutionVariableCmd implements Command<Boolean>, Serializable {
     }
 
     public Boolean execute(CommandContext commandContext) {
-        if (executionId == null) {
-            throw new ActivitiIllegalArgumentException("executionId is null");
-        }
-        if (variableName == null) {
-            throw new ActivitiIllegalArgumentException("variableName is null");
-        }
-
-        ExecutionEntity execution = commandContext.getExecutionEntityManager().findById(executionId);
-
-        if (execution == null) {
-            throw new ActivitiObjectNotFoundException("execution " + executionId + " doesn't exist", Execution.class);
-        }
-
-        boolean hasVariable = false;
-
-        if (isLocal) {
-            hasVariable = execution.hasVariableLocal(variableName);
-        } else {
-            hasVariable = execution.hasVariable(variableName);
-        }
-
-        return hasVariable;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

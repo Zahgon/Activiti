@@ -18,12 +18,10 @@ package org.activiti.bpmn.model;
 public class ExclusiveGateway extends Gateway {
 
     public ExclusiveGateway clone() {
-        ExclusiveGateway clone = new ExclusiveGateway();
-        clone.setValues(this);
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setValues(ExclusiveGateway otherElement) {
-        super.setValues(otherElement);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

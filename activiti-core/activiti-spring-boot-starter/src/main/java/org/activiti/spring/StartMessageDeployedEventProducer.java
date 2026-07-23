@@ -41,20 +41,18 @@ public class StartMessageDeployedEventProducer extends AbstractActivitiSmartLife
     private static Logger logger = LoggerFactory.getLogger(StartMessageDeployedEventProducer.class);
 
     private RepositoryService repositoryService;
+
     private ManagementService managementService;
+
     private APIProcessDefinitionConverter converter;
+
     private StartMessageSubscriptionConverter subscriptionConverter;
+
     private List<ProcessRuntimeEventListener<StartMessageDeployedEvent>> listeners;
+
     private ApplicationEventPublisher eventPublisher;
 
-    public StartMessageDeployedEventProducer(
-        RepositoryService repositoryService,
-        ManagementService managementService,
-        StartMessageSubscriptionConverter subscriptionConverter,
-        APIProcessDefinitionConverter converter,
-        List<ProcessRuntimeEventListener<StartMessageDeployedEvent>> listeners,
-        ApplicationEventPublisher eventPublisher
-    ) {
+    public StartMessageDeployedEventProducer(RepositoryService repositoryService, ManagementService managementService, StartMessageSubscriptionConverter subscriptionConverter, APIProcessDefinitionConverter converter, List<ProcessRuntimeEventListener<StartMessageDeployedEvent>> listeners, ApplicationEventPublisher eventPublisher) {
         this.repositoryService = repositoryService;
         this.managementService = managementService;
         this.subscriptionConverter = subscriptionConverter;
@@ -64,37 +62,11 @@ public class StartMessageDeployedEventProducer extends AbstractActivitiSmartLife
     }
 
     public void doStart() {
-        List<ProcessDefinition> processDefinitions = converter.from(
-            repositoryService.createProcessDefinitionQuery().list()
-        );
-        List<StartMessageDeployedEvent> messageDeployedEvents = new ArrayList<>();
-
-        for (ProcessDefinition processDefinition : processDefinitions) {
-            managementService
-                .executeCommand(new FindStartMessageEventSubscriptions(processDefinition.getId()))
-                .stream()
-                .map(subscriptionConverter::convertToStartMessageSubscription)
-                .map(messageSubscription ->
-                    StartMessageDeploymentDefinitionImpl.builder()
-                        .withMessageSubscription(messageSubscription)
-                        .withProcessDefinition(processDefinition)
-                        .build()
-                )
-                .map(startMessageDeploymentDefinition ->
-                    StartMessageDeployedEventImpl.builder().withEntity(startMessageDeploymentDefinition).build()
-                )
-                .forEach(messageDeployedEvents::add);
-        }
-
-        managementService.executeCommand(new DispatchStartMessageDeployedEvents(messageDeployedEvents));
-
-        if (!messageDeployedEvents.isEmpty()) {
-            eventPublisher.publishEvent(new StartMessageDeployedEvents(messageDeployedEvents));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void doStop() {
-        // nothing
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     class DispatchStartMessageDeployedEvents implements Command<Void> {
@@ -106,17 +78,14 @@ public class StartMessageDeployedEventProducer extends AbstractActivitiSmartLife
         }
 
         public Void execute(CommandContext commandContext) {
-            for (ProcessRuntimeEventListener<StartMessageDeployedEvent> listener : listeners) {
-                messageDeployedEvents.stream().forEach(listener::onEvent);
-            }
-
-            return null;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     static class FindStartMessageEventSubscriptions implements Command<List<MessageEventSubscriptionEntity>> {
 
         private static final String MESSAGE = "message";
+
         private final String processDefinitionId;
 
         public FindStartMessageEventSubscriptions(String processDefinitionId) {
@@ -124,14 +93,7 @@ public class StartMessageDeployedEventProducer extends AbstractActivitiSmartLife
         }
 
         public List<MessageEventSubscriptionEntity> execute(CommandContext commandContext) {
-            return new EventSubscriptionQueryImpl(commandContext)
-                .eventType(MESSAGE)
-                .configuration(processDefinitionId)
-                .list()
-                .stream()
-                .map(MessageEventSubscriptionEntity.class::cast)
-                .filter(it -> it.getProcessInstanceId() == null)
-                .collect(Collectors.toList());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

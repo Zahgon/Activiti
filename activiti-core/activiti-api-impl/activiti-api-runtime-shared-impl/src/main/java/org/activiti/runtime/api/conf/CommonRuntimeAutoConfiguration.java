@@ -16,7 +16,6 @@
 package org.activiti.runtime.api.conf;
 
 import static java.util.Collections.emptyList;
-
 import java.util.List;
 import org.activiti.api.model.shared.event.VariableCreatedEvent;
 import org.activiti.api.model.shared.event.VariableUpdatedEvent;
@@ -43,36 +42,23 @@ public class CommonRuntimeAutoConfiguration {
 
     @Bean
     public APIVariableInstanceConverter apiVariableInstanceConverter() {
-        return new APIVariableInstanceConverter();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Bean
     public VariableEventFilter variableEventFilter() {
-        return new VariableEventFilter();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Bean
     @ConditionalOnMissingBean
     public EphemeralVariableResolver ephemeralVariableResolver(ProcessExtensionService processExtensionService) {
-        return new EphemeralVariableResolver(processExtensionService);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Bean
-    public InitializingBean registerVariableCreatedListenerDelegate(
-        RuntimeService runtimeService,
-        @Autowired(required = false) List<VariableEventListener<VariableCreatedEvent>> listeners,
-        VariableEventFilter variableEventFilter,
-        EphemeralVariableResolver ephemeralVariableResolver
-    ) {
-        return () ->
-            runtimeService.addEventListener(
-                new VariableCreatedListenerDelegate(
-                    getInitializedListeners(listeners),
-                    new ToVariableCreatedConverter(ephemeralVariableResolver),
-                    variableEventFilter
-                ),
-                ActivitiEventType.VARIABLE_CREATED
-            );
+    public InitializingBean registerVariableCreatedListenerDelegate(RuntimeService runtimeService, @Autowired(required = false) List<VariableEventListener<VariableCreatedEvent>> listeners, VariableEventFilter variableEventFilter, EphemeralVariableResolver ephemeralVariableResolver) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private <T> List<T> getInitializedListeners(List<T> eventListeners) {
@@ -80,25 +66,12 @@ public class CommonRuntimeAutoConfiguration {
     }
 
     @Bean
-    public InitializingBean registerVariableUpdatedListenerDelegate(
-        RuntimeService runtimeService,
-        @Autowired(required = false) List<VariableEventListener<VariableUpdatedEvent>> listeners,
-        VariableEventFilter variableEventFilter,
-        EphemeralVariableResolver ephemeralVariableResolver
-    ) {
-        return () ->
-            runtimeService.addEventListener(
-                new VariableUpdatedListenerDelegate(
-                    getInitializedListeners(listeners),
-                    new ToVariableUpdatedConverter(ephemeralVariableResolver),
-                    variableEventFilter
-                ),
-                ActivitiEventType.VARIABLE_UPDATED
-            );
+    public InitializingBean registerVariableUpdatedListenerDelegate(RuntimeService runtimeService, @Autowired(required = false) List<VariableEventListener<VariableUpdatedEvent>> listeners, VariableEventFilter variableEventFilter, EphemeralVariableResolver ephemeralVariableResolver) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Bean
     public VariableNameValidator variableNameValidator() {
-        return new VariableNameValidator();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

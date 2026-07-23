@@ -27,7 +27,6 @@ import org.activiti.engine.impl.persistence.entity.ExecutionEntity;
 import org.activiti.engine.impl.persistence.entity.ExecutionEntityManager;
 
 /**
-
  */
 public class CompleteAdhocSubProcessCmd implements Command<Void>, Serializable {
 
@@ -40,35 +39,6 @@ public class CompleteAdhocSubProcessCmd implements Command<Void>, Serializable {
     }
 
     public Void execute(CommandContext commandContext) {
-        ExecutionEntityManager executionEntityManager = commandContext.getExecutionEntityManager();
-        ExecutionEntity execution = executionEntityManager.findById(executionId);
-        if (execution == null) {
-            throw new ActivitiObjectNotFoundException(
-                "No execution found for id '" + executionId + "'",
-                ExecutionEntity.class
-            );
-        }
-
-        if (!(execution.getCurrentFlowElement() instanceof AdhocSubProcess)) {
-            throw new ActivitiException(
-                "The current flow element of the requested execution is not an ad-hoc sub process"
-            );
-        }
-
-        List<? extends ExecutionEntity> childExecutions = execution.getExecutions();
-        if (childExecutions.size() > 0) {
-            throw new ActivitiException(
-                "Ad-hoc sub process has running child executions that need to be completed first"
-            );
-        }
-
-        ExecutionEntity outgoingFlowExecution = executionEntityManager.createChildExecution(execution.getParent());
-        outgoingFlowExecution.setCurrentFlowElement(execution.getCurrentFlowElement());
-
-        executionEntityManager.deleteExecutionAndRelatedData(execution, null);
-
-        Context.getAgenda().planTakeOutgoingSequenceFlowsOperation(outgoingFlowExecution, true);
-
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

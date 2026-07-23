@@ -16,7 +16,6 @@
 package org.activiti.engine.impl.scripting;
 
 import static java.util.Arrays.asList;
-
 import java.util.List;
 import org.activiti.engine.ActivitiException;
 import org.activiti.engine.ActivitiIllegalArgumentException;
@@ -28,34 +27,29 @@ import org.activiti.engine.impl.persistence.entity.TaskEntity;
 public class VariableScopeResolver implements Resolver {
 
     protected ProcessEngineConfigurationImpl processEngineConfiguration;
+
     protected VariableScope variableScope;
 
     protected String variableScopeKey = "execution";
 
     protected static final String processEngineConfigurationKey = "processEngineConfiguration";
+
     protected static final String runtimeServiceKey = "runtimeService";
+
     protected static final String taskServiceKey = "taskService";
+
     protected static final String repositoryServiceKey = "repositoryService";
+
     protected static final String managementServiceKey = "managementService";
+
     protected static final String historyServiceKey = "historyService";
+
     protected static final String formServiceKey = "formService";
 
-    protected static final List<String> KEYS = asList(
-        processEngineConfigurationKey,
-        runtimeServiceKey,
-        taskServiceKey,
-        repositoryServiceKey,
-        managementServiceKey,
-        historyServiceKey,
-        formServiceKey
-    );
+    protected static final List<String> KEYS = asList(processEngineConfigurationKey, runtimeServiceKey, taskServiceKey, repositoryServiceKey, managementServiceKey, historyServiceKey, formServiceKey);
 
-    public VariableScopeResolver(
-        ProcessEngineConfigurationImpl processEngineConfiguration,
-        VariableScope variableScope
-    ) {
+    public VariableScopeResolver(ProcessEngineConfigurationImpl processEngineConfiguration, VariableScope variableScope) {
         this.processEngineConfiguration = processEngineConfiguration;
-
         if (variableScope == null) {
             throw new ActivitiIllegalArgumentException("variableScope cannot be null");
         }
@@ -70,24 +64,10 @@ public class VariableScopeResolver implements Resolver {
     }
 
     public boolean containsKey(Object key) {
-        return variableScopeKey.equals(key) || KEYS.contains(key) || variableScope.hasVariable((String) key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Object get(Object key) {
-        if (variableScopeKey.equals(key)) {
-            return variableScope;
-        } else if (processEngineConfigurationKey.equals(key)) {
-            return processEngineConfiguration;
-        } else if (runtimeServiceKey.equals(key)) {
-            return processEngineConfiguration.getRuntimeService();
-        } else if (taskServiceKey.equals(key)) {
-            return processEngineConfiguration.getTaskService();
-        } else if (repositoryServiceKey.equals(key)) {
-            return processEngineConfiguration.getRepositoryService();
-        } else if (managementServiceKey.equals(key)) {
-            return processEngineConfiguration.getManagementService();
-        }
-
-        return variableScope.getVariable((String) key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

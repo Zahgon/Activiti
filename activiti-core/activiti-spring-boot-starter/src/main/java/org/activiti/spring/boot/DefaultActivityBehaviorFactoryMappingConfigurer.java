@@ -32,12 +32,7 @@ public class DefaultActivityBehaviorFactoryMappingConfigurer implements ProcessE
 
     private final VariablesPropagator variablesPropagator;
 
-    public DefaultActivityBehaviorFactoryMappingConfigurer(
-        ExtensionsVariablesMappingProvider variablesMappingProvider,
-        ProcessVariablesInitiator processVariablesInitiator,
-        EventSubscriptionPayloadMappingProvider eventSubscriptionPayloadMappingProvider,
-        VariablesPropagator variablesPropagator
-    ) {
+    public DefaultActivityBehaviorFactoryMappingConfigurer(ExtensionsVariablesMappingProvider variablesMappingProvider, ProcessVariablesInitiator processVariablesInitiator, EventSubscriptionPayloadMappingProvider eventSubscriptionPayloadMappingProvider, VariablesPropagator variablesPropagator) {
         this.variablesMappingProvider = variablesMappingProvider;
         this.processVariablesInitiator = processVariablesInitiator;
         this.eventSubscriptionPayloadMappingProvider = eventSubscriptionPayloadMappingProvider;
@@ -46,14 +41,6 @@ public class DefaultActivityBehaviorFactoryMappingConfigurer implements ProcessE
 
     @Override
     public void configure(SpringProcessEngineConfiguration processEngineConfiguration) {
-        processEngineConfiguration.setEventSubscriptionPayloadMappingProvider(eventSubscriptionPayloadMappingProvider);
-
-        processEngineConfiguration.setActivityBehaviorFactory(
-            new MappingAwareActivityBehaviorFactory(
-                variablesMappingProvider,
-                processVariablesInitiator,
-                variablesPropagator
-            )
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

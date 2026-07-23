@@ -24,29 +24,10 @@ import org.activiti.engine.impl.persistence.entity.EventSubscriptionEntity;
 import org.activiti.engine.impl.persistence.entity.ExecutionEntity;
 
 /**
-
  */
 public abstract class AbstractEventHandler implements EventHandler {
 
     public void handleEvent(EventSubscriptionEntity eventSubscription, Object payload, CommandContext commandContext) {
-        ExecutionEntity execution = eventSubscription.getExecution();
-        FlowNode currentFlowElement = (FlowNode) execution.getCurrentFlowElement();
-
-        if (currentFlowElement == null) {
-            throw new ActivitiException(
-                "Error while sending signal for event subscription '" +
-                eventSubscription.getId() +
-                "': " +
-                "no activity associated with event subscription"
-            );
-        }
-
-        if (payload instanceof Map) {
-            @SuppressWarnings("unchecked")
-            Map<String, Object> processVariables = (Map<String, Object>) payload;
-            execution.setVariables(processVariables);
-        }
-
-        Context.getAgenda().planTriggerExecutionOperation(execution);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -26,17 +26,13 @@ public class MappingAwareUserTaskBehavior extends UserTaskActivityBehavior {
 
     private VariablesCalculator variablesCalculator;
 
-    public MappingAwareUserTaskBehavior(
-        UserTask userTask,
-        VariablesCalculator variablesCalculator,
-        VariablesPropagator variablesPropagator
-    ) {
+    public MappingAwareUserTaskBehavior(UserTask userTask, VariablesCalculator variablesCalculator, VariablesPropagator variablesPropagator) {
         super(userTask, variablesPropagator);
         this.variablesCalculator = variablesCalculator;
     }
 
     @Override
     protected Map<String, Object> calculateInputVariables(DelegateExecution execution) {
-        return variablesCalculator.calculateInputVariables(execution);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

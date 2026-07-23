@@ -21,7 +21,6 @@ import org.activiti.engine.impl.util.ProcessDefinitionUtil;
 import org.activiti.engine.repository.ProcessDefinition;
 
 /**
-
  */
 public class ExecutionContext {
 
@@ -32,20 +31,18 @@ public class ExecutionContext {
     }
 
     public ExecutionEntity getExecution() {
-        return execution;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ExecutionEntity getProcessInstance() {
-        return execution.getProcessInstance();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessDefinition getProcessDefinition() {
-        return ProcessDefinitionUtil.getProcessDefinition(execution.getProcessDefinitionId());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public DeploymentEntity getDeployment() {
-        String deploymentId = getProcessDefinition().getDeploymentId();
-        DeploymentEntity deployment = Context.getCommandContext().getDeploymentEntityManager().findById(deploymentId);
-        return deployment;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

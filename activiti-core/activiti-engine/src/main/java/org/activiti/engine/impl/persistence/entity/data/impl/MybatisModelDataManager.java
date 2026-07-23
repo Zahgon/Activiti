@@ -27,7 +27,6 @@ import org.activiti.engine.impl.persistence.entity.data.ModelDataManager;
 import org.activiti.engine.repository.Model;
 
 /**
-
  */
 public class MybatisModelDataManager extends AbstractDataManager<ModelEntity> implements ModelDataManager {
 
@@ -37,38 +36,33 @@ public class MybatisModelDataManager extends AbstractDataManager<ModelEntity> im
 
     @Override
     public Class<? extends ModelEntity> getManagedEntityClass() {
-        return ModelEntityImpl.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ModelEntity create() {
-        return new ModelEntityImpl();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("unchecked")
     public List<Model> findModelsByQueryCriteria(ModelQueryImpl query, Page page) {
-        return getDbSqlSession().selectList("selectModelsByQueryCriteria", query, page);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long findModelCountByQueryCriteria(ModelQueryImpl query) {
-        return (Long) getDbSqlSession().selectOne("selectModelCountByQueryCriteria", query);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("unchecked")
     public List<Model> findModelsByNativeQuery(Map<String, Object> parameterMap, int firstResult, int maxResults) {
-        return getDbSqlSession().selectListWithRawParameter(
-            "selectModelByNativeQuery",
-            parameterMap,
-            firstResult,
-            maxResults
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long findModelCountByNativeQuery(Map<String, Object> parameterMap) {
-        return (Long) getDbSqlSession().selectOne("selectModelCountByNativeQuery", parameterMap);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

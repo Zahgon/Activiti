@@ -17,7 +17,6 @@ package org.activiti.engine.impl.scripting;
 
 import static java.util.Collections.singletonList;
 import static java.util.Collections.unmodifiableList;
-
 import java.util.ArrayList;
 import java.util.List;
 import javax.script.ScriptEngine;
@@ -25,12 +24,13 @@ import javax.script.ScriptEngineFactory;
 
 /**
  * Factory to create {@link JuelScriptEngine}s.
- *
  */
 public class JuelScriptEngineFactory implements ScriptEngineFactory {
 
     private static List<String> names;
+
     private static List<String> extensions;
+
     private static List<String> mimeTypes;
 
     static {
@@ -40,93 +40,50 @@ public class JuelScriptEngineFactory implements ScriptEngineFactory {
     }
 
     public String getEngineName() {
-        return "juel";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getEngineVersion() {
-        return "1.0";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<String> getExtensions() {
-        return extensions;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getLanguageName() {
-        return "JSP 2.1 EL";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getLanguageVersion() {
-        return "2.1";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getMethodCallSyntax(String obj, String method, String... arguments) {
-        throw new UnsupportedOperationException("Method getMethodCallSyntax is not supported");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<String> getMimeTypes() {
-        return mimeTypes;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<String> getNames() {
-        return names;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getOutputStatement(String toDisplay) {
-        // We will use out:print function to output statements
-        StringBuilder stringBuffer = new StringBuilder();
-        stringBuffer.append("out:print(\"");
-
-        int length = toDisplay.length();
-        for (int i = 0; i < length; i++) {
-            char c = toDisplay.charAt(i);
-            switch (c) {
-                case '"':
-                    stringBuffer.append("\\\"");
-                    break;
-                case '\\':
-                    stringBuffer.append("\\\\");
-                    break;
-                default:
-                    stringBuffer.append(c);
-                    break;
-            }
-        }
-        stringBuffer.append("\")");
-        return stringBuffer.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getParameter(String key) {
-        if (key.equals(ScriptEngine.NAME)) {
-            return getLanguageName();
-        } else if (key.equals(ScriptEngine.ENGINE)) {
-            return getEngineName();
-        } else if (key.equals(ScriptEngine.ENGINE_VERSION)) {
-            return getEngineVersion();
-        } else if (key.equals(ScriptEngine.LANGUAGE)) {
-            return getLanguageName();
-        } else if (key.equals(ScriptEngine.LANGUAGE_VERSION)) {
-            return getLanguageVersion();
-        } else if (key.equals("THREADING")) {
-            return "MULTITHREADED";
-        } else {
-            return null;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getProgram(String... statements) {
-        // Each statement is wrapped in '${}' to comply with EL
-        StringBuilder buf = new StringBuilder();
-        if (statements.length != 0) {
-            for (int i = 0; i < statements.length; i++) {
-                buf.append("${");
-                buf.append(statements[i]);
-                buf.append("} ");
-            }
-        }
-        return buf.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ScriptEngine getScriptEngine() {
-        return new JuelScriptEngine(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

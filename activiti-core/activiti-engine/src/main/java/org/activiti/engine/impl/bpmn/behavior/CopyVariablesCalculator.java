@@ -16,7 +16,6 @@
 package org.activiti.engine.impl.bpmn.behavior;
 
 import static java.util.Collections.emptyMap;
-
 import java.util.Map;
 import org.activiti.engine.delegate.DelegateExecution;
 import org.activiti.engine.impl.context.Context;
@@ -25,24 +24,12 @@ import org.activiti.engine.impl.interceptor.CommandContext;
 public class CopyVariablesCalculator implements VariablesCalculator {
 
     @Override
-    public Map<String, Object> calculateOutPutVariables(
-        MappingExecutionContext mappingExecutionContext,
-        Map<String, Object> availableVariables
-    ) {
-        CommandContext commandContext = Context.getCommandContext();
-        if (commandContext.getProcessEngineConfiguration().isCopyVariablesToLocalForTasks()) {
-            return availableVariables;
-        }
-        return emptyMap();
+    public Map<String, Object> calculateOutPutVariables(MappingExecutionContext mappingExecutionContext, Map<String, Object> availableVariables) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Map<String, Object> calculateInputVariables(DelegateExecution execution) {
-        CommandContext commandContext = Context.getCommandContext();
-        if (commandContext.getProcessEngineConfiguration().isCopyVariablesToLocalForTasks()) {
-            return execution.getVariables();
-        } else {
-            return emptyMap();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

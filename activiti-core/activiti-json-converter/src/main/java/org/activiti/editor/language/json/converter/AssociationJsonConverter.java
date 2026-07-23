@@ -27,133 +27,38 @@ import org.activiti.bpmn.model.FlowElementsContainer;
 import org.activiti.bpmn.model.GraphicInfo;
 
 /**
-
  */
 public class AssociationJsonConverter extends BaseBpmnJsonConverter {
 
-    public static void fillTypes(
-        Map<String, Class<? extends BaseBpmnJsonConverter>> convertersToBpmnMap,
-        Map<Class<? extends BaseElement>, Class<? extends BaseBpmnJsonConverter>> convertersToJsonMap
-    ) {
-        fillJsonTypes(convertersToBpmnMap);
-        fillBpmnTypes(convertersToJsonMap);
+    public static void fillTypes(Map<String, Class<? extends BaseBpmnJsonConverter>> convertersToBpmnMap, Map<Class<? extends BaseElement>, Class<? extends BaseBpmnJsonConverter>> convertersToJsonMap) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static void fillJsonTypes(Map<String, Class<? extends BaseBpmnJsonConverter>> convertersToBpmnMap) {
-        convertersToBpmnMap.put(STENCIL_ASSOCIATION, AssociationJsonConverter.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public static void fillBpmnTypes(
-        Map<Class<? extends BaseElement>, Class<? extends BaseBpmnJsonConverter>> convertersToJsonMap
-    ) {
-        convertersToJsonMap.put(Association.class, AssociationJsonConverter.class);
+    public static void fillBpmnTypes(Map<Class<? extends BaseElement>, Class<? extends BaseBpmnJsonConverter>> convertersToJsonMap) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected String getStencilId(BaseElement baseElement) {
-        return STENCIL_ASSOCIATION;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public void convertToJson(
-        BaseElement baseElement,
-        ActivityProcessor processor,
-        BpmnModel model,
-        FlowElementsContainer container,
-        ArrayNode shapesArrayNode,
-        double subProcessX,
-        double subProcessY
-    ) {
-        Association association = (Association) baseElement;
-        ObjectNode flowNode = BpmnJsonConverterUtil.createChildShape(
-            association.getId(),
-            STENCIL_ASSOCIATION,
-            172,
-            212,
-            128,
-            212
-        );
-        ArrayNode dockersArrayNode = objectMapper.createArrayNode();
-        ObjectNode dockNode = objectMapper.createObjectNode();
-        dockNode.put(EDITOR_BOUNDS_X, model.getGraphicInfo(association.getSourceRef()).getWidth() / 2.0);
-        dockNode.put(EDITOR_BOUNDS_Y, model.getGraphicInfo(association.getSourceRef()).getHeight() / 2.0);
-        dockersArrayNode.add(dockNode);
-
-        List<GraphicInfo> graphicInfoList = model.getFlowLocationGraphicInfo(association.getId());
-        if (graphicInfoList.size() > 2) {
-            for (int i = 1; i < graphicInfoList.size() - 1; i++) {
-                GraphicInfo graphicInfo = graphicInfoList.get(i);
-                dockNode = objectMapper.createObjectNode();
-                dockNode.put(EDITOR_BOUNDS_X, graphicInfo.getX());
-                dockNode.put(EDITOR_BOUNDS_Y, graphicInfo.getY());
-                dockersArrayNode.add(dockNode);
-            }
-        }
-
-        GraphicInfo targetGraphicInfo = model.getGraphicInfo(association.getTargetRef());
-        GraphicInfo flowGraphicInfo = graphicInfoList.getLast();
-
-        double diffTopY = Math.abs(flowGraphicInfo.getY() - targetGraphicInfo.getY());
-        double diffRightX = Math.abs(
-            flowGraphicInfo.getX() - (targetGraphicInfo.getX() + targetGraphicInfo.getWidth())
-        );
-        double diffBottomY = Math.abs(
-            flowGraphicInfo.getY() - (targetGraphicInfo.getY() + targetGraphicInfo.getHeight())
-        );
-
-        dockNode = objectMapper.createObjectNode();
-        if (diffTopY < 5) {
-            dockNode.put(EDITOR_BOUNDS_X, targetGraphicInfo.getWidth() / 2.0);
-            dockNode.put(EDITOR_BOUNDS_Y, 0.0);
-        } else if (diffRightX < 5) {
-            dockNode.put(EDITOR_BOUNDS_X, targetGraphicInfo.getWidth());
-            dockNode.put(EDITOR_BOUNDS_Y, targetGraphicInfo.getHeight() / 2.0);
-        } else if (diffBottomY < 5) {
-            dockNode.put(EDITOR_BOUNDS_X, targetGraphicInfo.getWidth() / 2.0);
-            dockNode.put(EDITOR_BOUNDS_Y, targetGraphicInfo.getHeight());
-        } else {
-            dockNode.put(EDITOR_BOUNDS_X, 0.0);
-            dockNode.put(EDITOR_BOUNDS_Y, targetGraphicInfo.getHeight() / 2.0);
-        }
-        dockersArrayNode.add(dockNode);
-        flowNode.set("dockers", dockersArrayNode);
-        ArrayNode outgoingArrayNode = objectMapper.createArrayNode();
-        outgoingArrayNode.add(BpmnJsonConverterUtil.createResourceNode(association.getTargetRef()));
-        flowNode.set("outgoing", outgoingArrayNode);
-        flowNode.set("target", BpmnJsonConverterUtil.createResourceNode(association.getTargetRef()));
-
-        ObjectNode propertiesNode = objectMapper.createObjectNode();
-        propertiesNode.put(PROPERTY_OVERRIDE_ID, association.getId());
-
-        flowNode.set(EDITOR_SHAPE_PROPERTIES, propertiesNode);
-
-        shapesArrayNode.add(flowNode);
+    public void convertToJson(BaseElement baseElement, ActivityProcessor processor, BpmnModel model, FlowElementsContainer container, ArrayNode shapesArrayNode, double subProcessX, double subProcessY) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void convertElementToJson(ObjectNode propertiesNode, BaseElement baseElement) {
-        // nothing to do
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    protected BaseElement convertJsonToElement(
-        JsonNode elementNode,
-        JsonNode modelNode,
-        Map<String, JsonNode> shapeMap
-    ) {
-        Association association = new Association();
-
-        String sourceRef = BpmnJsonConverterUtil.lookForSourceRef(
-            elementNode.get(EDITOR_SHAPE_ID).asText(),
-            modelNode.get(EDITOR_CHILD_SHAPES)
-        );
-
-        if (sourceRef != null) {
-            association.setSourceRef(sourceRef);
-            String targetId = elementNode.get("target").get(EDITOR_SHAPE_ID).asText();
-            association.setTargetRef(BpmnJsonConverterUtil.getElementId(shapeMap.get(targetId)));
-        }
-
-        return association;
+    protected BaseElement convertJsonToElement(JsonNode elementNode, JsonNode modelNode, Map<String, JsonNode> shapeMap) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

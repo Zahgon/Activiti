@@ -24,12 +24,11 @@ import org.activiti.engine.runtime.Job;
 /**
  * Factory that produces a {@link Runnable} that executes a {@link JobEntity}.
  * Can be used to create special implementations for specific tenants.
- *
-
  */
 public class TenantAwareExecuteAsyncRunnableFactory implements ExecuteAsyncRunnableFactory {
 
     protected TenantInfoHolder tenantInfoHolder;
+
     protected String tenantId;
 
     public TenantAwareExecuteAsyncRunnableFactory(TenantInfoHolder tenantInfoHolder, String tenantId) {
@@ -38,6 +37,6 @@ public class TenantAwareExecuteAsyncRunnableFactory implements ExecuteAsyncRunna
     }
 
     public Runnable createExecuteAsyncRunnable(Job job, ProcessEngineConfigurationImpl processEngineConfiguration) {
-        return new TenantAwareExecuteAsyncRunnable(job, processEngineConfiguration, tenantInfoHolder, tenantId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

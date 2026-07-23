@@ -36,15 +36,11 @@ public class ShutdownListener implements ApplicationListener<ContextClosedEvent>
 
     @Override
     public void onApplicationEvent(ContextClosedEvent event) {
-        if (event.getApplicationContext().getParent() == null) {
-            LOGGER.info("Setting application status to shutdown");
-            processEngineConfiguration.getAsyncExecutor().shutdown();
-            ApplicationStatusHolder.shutdown();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getOrder() {
-        return HIGHEST_PRECEDENCE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

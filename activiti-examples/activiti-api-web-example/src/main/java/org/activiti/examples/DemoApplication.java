@@ -43,64 +43,36 @@ public class DemoApplication implements CommandLineRunner {
     }
 
     public static void main(String[] args) {
-        SpringApplication.run(DemoApplication.class, args);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @PostMapping("/documents")
     public String processFile(@RequestBody String content) {
-        ProcessInstance processInstance = processRuntime.start(
-            ProcessPayloadBuilder.start()
-                .withProcessDefinitionKey("categorizeProcess")
-                .withVariable("fileContent", content)
-                .build()
-        );
-        String message = ">>> Created Process Instance: " + processInstance;
-        IO.println(message);
-        return message;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @GetMapping("/process-definitions")
     public List<ProcessDefinition> getProcessDefinition() {
-        return processRuntime.processDefinitions(Pageable.of(0, 100)).getContent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public void run(String... args) {}
+    public void run(String... args) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     @Bean
     public Connector processTextConnector() {
-        return integrationContext -> {
-            Map<String, Object> inBoundVariables = integrationContext.getInBoundVariables();
-            String contentToProcess = (String) inBoundVariables.get("fileContent");
-            // Logic Here to decide if content is approved or not
-            if (contentToProcess.contains("activiti")) {
-                integrationContext.addOutBoundVariable("approved", true);
-            } else {
-                integrationContext.addOutBoundVariable("approved", false);
-            }
-            return integrationContext;
-        };
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Bean
     public Connector tagTextConnector() {
-        return integrationContext -> {
-            String contentToTag = (String) integrationContext.getInBoundVariables().get("fileContent");
-            contentToTag += " :) ";
-            integrationContext.addOutBoundVariable("fileContent", contentToTag);
-            IO.println("Final Content: " + contentToTag);
-            return integrationContext;
-        };
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Bean
     public Connector discardTextConnector() {
-        return integrationContext -> {
-            String contentToDiscard = (String) integrationContext.getInBoundVariables().get("fileContent");
-            contentToDiscard += " :( ";
-            integrationContext.addOutBoundVariable("fileContent", contentToDiscard);
-            IO.println("Final Content: " + contentToDiscard);
-            return integrationContext;
-        };
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -30,93 +30,38 @@ import org.activiti.engine.repository.ProcessDefinition;
 /**
  * A utility class that hides the complexity of {@link ProcessDefinitionEntity} and {@link Process} lookup. Use this class rather than accessing the process definition cache or
  * {@link DeploymentManager} directly.
- *
-
  */
 public class ProcessDefinitionUtil {
 
     public static ProcessDefinition getProcessDefinition(String processDefinitionId) {
-        return getProcessDefinition(processDefinitionId, false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static ProcessDefinition getProcessDefinition(String processDefinitionId, boolean checkCacheOnly) {
-        ProcessEngineConfigurationImpl processEngineConfiguration = Context.getProcessEngineConfiguration();
-        if (checkCacheOnly) {
-            ProcessDefinitionCacheEntry cacheEntry = processEngineConfiguration
-                .getProcessDefinitionCache()
-                .get(processDefinitionId);
-            if (cacheEntry != null) {
-                return cacheEntry.getProcessDefinition();
-            }
-            return null;
-        } else {
-            // This will check the cache in the findDeployedProcessDefinitionById method
-            return processEngineConfiguration
-                .getDeploymentManager()
-                .findDeployedProcessDefinitionById(processDefinitionId);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static ProcessDefinitionHelper getProcessDefinitionHelper() {
-        ProcessDefinitionHelper processDefinitionHelper = Context.getProcessDefinitionHelper();
-
-        if (processDefinitionHelper == null) {
-            throw new ActivitiException("ProcessDefinitionHelper is not set for the current context.");
-        }
-        return processDefinitionHelper;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Process getProcess(String processDefinitionId) {
-        if (Context.getProcessEngineConfiguration() == null) {
-            return getProcessDefinitionHelper().getProcessDefinitionProcessObject(processDefinitionId);
-        } else {
-            DeploymentManager deploymentManager = Context.getProcessEngineConfiguration().getDeploymentManager();
-
-            // This will check the cache in the findDeployedProcessDefinitionById and resolveProcessDefinition method
-            ProcessDefinition processDefinitionEntity = deploymentManager.findDeployedProcessDefinitionById(
-                processDefinitionId
-            );
-            return deploymentManager.resolveProcessDefinition(processDefinitionEntity).getProcess();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static BpmnModel getBpmnModel(String processDefinitionId) {
-        if (Context.getProcessEngineConfiguration() == null) {
-            return getProcessDefinitionHelper().getProcessDefinitionBpmnModel(processDefinitionId);
-        } else {
-            DeploymentManager deploymentManager = Context.getProcessEngineConfiguration().getDeploymentManager();
-
-            // This will check the cache in the findDeployedProcessDefinitionById and resolveProcessDefinition method
-            ProcessDefinition processDefinitionEntity = deploymentManager.findDeployedProcessDefinitionById(
-                processDefinitionId
-            );
-            return deploymentManager.resolveProcessDefinition(processDefinitionEntity).getBpmnModel();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static BpmnModel getBpmnModelFromCache(String processDefinitionId) {
-        ProcessDefinitionCacheEntry cacheEntry = Context.getProcessEngineConfiguration()
-            .getProcessDefinitionCache()
-            .get(processDefinitionId);
-        if (cacheEntry != null) {
-            return cacheEntry.getBpmnModel();
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static boolean isProcessDefinitionSuspended(String processDefinitionId) {
-        ProcessDefinitionEntity processDefinition = getProcessDefinitionFromDatabase(processDefinitionId);
-        return processDefinition.isSuspended();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static ProcessDefinitionEntity getProcessDefinitionFromDatabase(String processDefinitionId) {
-        ProcessDefinitionEntityManager processDefinitionEntityManager =
-            Context.getProcessEngineConfiguration().getProcessDefinitionEntityManager();
-        ProcessDefinitionEntity processDefinition = processDefinitionEntityManager.findById(processDefinitionId);
-        if (processDefinition == null) {
-            throw new ActivitiException("No process definition found with id " + processDefinitionId);
-        }
-
-        return processDefinition;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

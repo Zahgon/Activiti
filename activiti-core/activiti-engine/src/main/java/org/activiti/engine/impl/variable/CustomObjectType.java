@@ -17,12 +17,11 @@ package org.activiti.engine.impl.variable;
 
 /**
  * Custom object type
- *
-
  */
 public class CustomObjectType implements VariableType {
 
     protected String typeName;
+
     protected Class<?> theClass;
 
     public CustomObjectType(String typeName, Class<?> theClass) {
@@ -31,25 +30,22 @@ public class CustomObjectType implements VariableType {
     }
 
     public String getTypeName() {
-        return this.typeName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Object getValue(ValueFields valueFields) {
-        return valueFields.getCachedValue();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isAbleToStore(Object value) {
-        if (value == null) {
-            return true;
-        }
-        return this.theClass.isAssignableFrom(value.getClass());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isCachable() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setValue(Object value, ValueFields valueFields) {
-        valueFields.setCachedValue(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

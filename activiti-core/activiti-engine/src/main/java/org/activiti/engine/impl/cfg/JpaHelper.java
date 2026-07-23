@@ -19,11 +19,10 @@ import jakarta.persistence.EntityManagerFactory;
 import jakarta.persistence.Persistence;
 
 /**
-
  */
 public class JpaHelper {
 
     public static EntityManagerFactory createEntityManagerFactory(String jpaPersistenceUnitName) {
-        return Persistence.createEntityManagerFactory(jpaPersistenceUnitName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

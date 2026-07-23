@@ -19,8 +19,6 @@ import org.activiti.engine.delegate.DelegateExecution;
 import org.activiti.engine.impl.bpmn.helper.ErrorPropagation;
 
 /**
-
-
  */
 public class ErrorEndEventActivityBehavior extends FlowNodeActivityBehavior {
 
@@ -34,14 +32,14 @@ public class ErrorEndEventActivityBehavior extends FlowNodeActivityBehavior {
 
     @Override
     public void execute(DelegateExecution execution) {
-        ErrorPropagation.propagateError(errorRef, execution);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getErrorRef() {
-        return errorRef;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setErrorRef(String errorRef) {
-        this.errorRef = errorRef;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

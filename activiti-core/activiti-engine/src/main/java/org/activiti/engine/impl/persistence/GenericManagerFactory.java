@@ -23,6 +23,7 @@ import org.activiti.engine.impl.interceptor.SessionFactory;
 public class GenericManagerFactory implements SessionFactory {
 
     protected Class<? extends Session> typeClass;
+
     protected Class<? extends Session> implementationClass;
 
     public GenericManagerFactory(Class<? extends Session> typeClass, Class<? extends Session> implementationClass) {
@@ -35,17 +36,10 @@ public class GenericManagerFactory implements SessionFactory {
     }
 
     public Class<?> getSessionType() {
-        return typeClass;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Session openSession(CommandContext commandContext) {
-        try {
-            return implementationClass.getDeclaredConstructor().newInstance();
-        } catch (Exception e) {
-            throw new ActivitiException(
-                "couldn't instantiate " + implementationClass.getName() + ": " + e.getMessage(),
-                e
-            );
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

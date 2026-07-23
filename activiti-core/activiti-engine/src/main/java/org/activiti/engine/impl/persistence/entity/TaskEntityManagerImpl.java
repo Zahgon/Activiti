@@ -33,99 +33,54 @@ import org.activiti.engine.task.TaskInfo;
 import org.apache.commons.lang3.StringUtils;
 
 /**
-
-
  */
 public class TaskEntityManagerImpl extends AbstractEntityManager<TaskEntity> implements TaskEntityManager {
 
     protected TaskDataManager taskDataManager;
 
-    public TaskEntityManagerImpl(
-        ProcessEngineConfigurationImpl processEngineConfiguration,
-        TaskDataManager taskDataManager
-    ) {
+    public TaskEntityManagerImpl(ProcessEngineConfigurationImpl processEngineConfiguration, TaskDataManager taskDataManager) {
         super(processEngineConfiguration);
         this.taskDataManager = taskDataManager;
     }
 
     @Override
     protected DataManager<TaskEntity> getDataManager() {
-        return taskDataManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public TaskEntity create() {
-        TaskEntity taskEntity = super.create();
-        taskEntity.setCreateTime(getClock().getCurrentTime());
-        return taskEntity;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void insert(TaskEntity taskEntity, boolean fireCreateEvent) {
-        if (taskEntity.getOwner() != null) {
-            addOwnerIdentityLink(taskEntity, taskEntity.getOwner());
-        }
-        if (taskEntity.getAssignee() != null) {
-            addAssigneeIdentityLinks(taskEntity);
-        }
-
-        super.insert(taskEntity, fireCreateEvent);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void insert(TaskEntity taskEntity, ExecutionEntity execution) {
-        // Inherit tenant id (if applicable)
-        if (execution != null && execution.getTenantId() != null) {
-            taskEntity.setTenantId(execution.getTenantId());
-        }
-
-        if (execution != null) {
-            execution.getTasks().add(taskEntity);
-            taskEntity.setExecutionId(execution.getId());
-            taskEntity.setProcessInstanceId(execution.getProcessInstanceId());
-            taskEntity.setTaskProcessRootProcessInstanceId(execution.getRootProcessInstanceId());
-            taskEntity.setProcessDefinitionId(execution.getProcessDefinitionId());
-            taskEntity.setAppVersion(execution.getAppVersion());
-
-            getHistoryManager().recordTaskExecutionIdChange(taskEntity.getId(), taskEntity.getExecutionId());
-        }
-
-        insert(taskEntity, true);
-
-        if (execution != null && isExecutionRelatedEntityCountEnabled(execution)) {
-            CountingExecutionEntity countingExecutionEntity = (CountingExecutionEntity) execution;
-            countingExecutionEntity.setTaskCount(countingExecutionEntity.getTaskCount() + 1);
-        }
-
-        getHistoryManager().recordTaskCreated(taskEntity, execution);
-        getHistoryManager().recordTaskId(taskEntity);
-        if (taskEntity.getFormKey() != null) {
-            getHistoryManager().recordTaskFormKeyChange(taskEntity.getId(), taskEntity.getFormKey());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void changeTaskAssignee(TaskEntity taskEntity, String assignee) {
-        changeTaskAssignee(taskEntity, assignee, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void changeTaskAssigneeNoEvents(TaskEntity taskEntity, String assignee) {
-        changeTaskAssignee(taskEntity, assignee, false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void changeTaskAssignee(TaskEntity taskEntity, String assignee, boolean fireEvents) {
-        if (
-            (taskEntity.getAssignee() != null && !taskEntity.getAssignee().equals(assignee)) ||
-            (taskEntity.getAssignee() == null && assignee != null)
-        ) {
+        if ((taskEntity.getAssignee() != null && !taskEntity.getAssignee().equals(assignee)) || (taskEntity.getAssignee() == null && assignee != null)) {
             taskEntity.setAssignee(assignee);
             if (fireEvents) {
                 fireAssignmentEvents(taskEntity);
             } else {
                 recordTaskAssignment(taskEntity);
             }
-
             if (taskEntity.getId() != null) {
                 getHistoryManager().recordTaskAssigneeChange(taskEntity.getId(), taskEntity.getAssignee());
                 addAssigneeIdentityLinks(taskEntity);
@@ -136,215 +91,102 @@ public class TaskEntityManagerImpl extends AbstractEntityManager<TaskEntity> imp
 
     @Override
     public void changeTaskOwner(TaskEntity taskEntity, String owner) {
-        if (
-            (taskEntity.getOwner() != null && !taskEntity.getOwner().equals(owner)) ||
-            (taskEntity.getOwner() == null && owner != null)
-        ) {
-            taskEntity.setOwner(owner);
-
-            if (taskEntity.getId() != null) {
-                getHistoryManager().recordTaskOwnerChange(taskEntity.getId(), taskEntity.getOwner());
-                addOwnerIdentityLink(taskEntity, taskEntity.getOwner());
-                update(taskEntity);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void fireAssignmentEvents(TaskEntity taskEntity) {
-        recordTaskAssignment(taskEntity);
-        if (getEventDispatcher().isEnabled()) {
-            getEventDispatcher().dispatchEvent(
-                ActivitiEventBuilder.createEntityEvent(ActivitiEventType.TASK_ASSIGNED, taskEntity)
-            );
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void recordTaskAssignment(TaskEntity taskEntity) {
-        getProcessEngineConfiguration()
-            .getListenerNotificationHelper()
-            .executeTaskListeners(taskEntity, TaskListener.EVENTNAME_ASSIGNMENT);
-        getHistoryManager().recordTaskAssignment(taskEntity);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void addAssigneeIdentityLinks(TaskEntity taskEntity) {
         if (taskEntity.getAssignee() != null && taskEntity.getProcessInstance() != null) {
-            getIdentityLinkEntityManager().involveUser(
-                taskEntity.getProcessInstance(),
-                taskEntity.getAssignee(),
-                IdentityLinkType.PARTICIPANT
-            );
+            getIdentityLinkEntityManager().involveUser(taskEntity.getProcessInstance(), taskEntity.getAssignee(), IdentityLinkType.PARTICIPANT);
         }
     }
 
     protected void addOwnerIdentityLink(TaskEntity taskEntity, String owner) {
-        if (owner == null && taskEntity.getOwner() == null) {
-            return;
-        }
-
-        if (owner != null && taskEntity.getProcessInstanceId() != null) {
-            getIdentityLinkEntityManager().involveUser(
-                taskEntity.getProcessInstance(),
-                owner,
-                IdentityLinkType.PARTICIPANT
-            );
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void deleteTasksByProcessInstanceId(String processInstanceId, String deleteReason, boolean cascade) {
-        List<TaskEntity> tasks = findTasksByProcessInstanceId(processInstanceId);
-
-        for (TaskEntity task : tasks) {
-            if (getEventDispatcher().isEnabled() && !task.isCanceled()) {
-                task.setCanceled(true);
-                getEventDispatcher().dispatchEvent(
-                    ActivitiEventBuilder.createActivityCancelledEvent(
-                        task.getExecution().getActivityId(),
-                        task.getName(),
-                        task.getExecutionId(),
-                        task.getProcessInstanceId(),
-                        task.getProcessDefinitionId(),
-                        "userTask",
-                        deleteReason
-                    )
-                );
-            }
-
-            deleteTask(task, deleteReason, cascade, false);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void deleteTask(TaskEntity task, String deleteReason, boolean cascade, boolean cancel) {
-        if (!task.isDeleted()) {
-            getProcessEngineConfiguration()
-                .getListenerNotificationHelper()
-                .executeTaskListeners(task, TaskListener.EVENTNAME_DELETE);
-            task.setDeleted(true);
-
-            String taskId = task.getId();
-
-            List<Task> subTasks = findTasksByParentTaskId(taskId);
-            for (Task subTask : subTasks) {
-                deleteTask((TaskEntity) subTask, deleteReason, cascade, cancel);
-            }
-
-            getIdentityLinkEntityManager().deleteIdentityLinksByTaskId(taskId);
-            getVariableInstanceEntityManager().deleteVariableInstanceByTask(task);
-
-            if (cascade) {
-                getHistoricTaskInstanceEntityManager().delete(taskId);
-            } else {
-                getHistoryManager().recordTaskEnd(taskId, deleteReason);
-            }
-
-            delete(task, false);
-
-            if (getEventDispatcher().isEnabled()) {
-                if (cancel && !task.isCanceled()) {
-                    task.setCanceled(true);
-                    getEventDispatcher().dispatchEvent(
-                            ActivitiEventBuilder.createActivityCancelledEvent(
-                                task.getExecution() != null ? task.getExecution().getActivityId() : null,
-                                task.getName(),
-                                //temporary fix for standalone tasks
-                                task.getExecutionId() != null ? task.getExecutionId() : task.getId(),
-                                task.getProcessInstanceId(),
-                                task.getProcessDefinitionId(),
-                                "userTask",
-                                deleteReason
-                            )
-                        );
-                }
-                getEventDispatcher().dispatchEvent(
-                    ActivitiEventBuilder.createEntityEvent(ActivitiEventType.ENTITY_DELETED, task)
-                );
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void delete(TaskEntity entity, boolean fireDeleteEvent) {
-        super.delete(entity, fireDeleteEvent);
-
-        if (entity.getExecutionId() != null && isExecutionRelatedEntityCountEnabledGlobally()) {
-            CountingExecutionEntity countingExecutionEntity = (CountingExecutionEntity) entity.getExecution();
-            if (isExecutionRelatedEntityCountEnabled(countingExecutionEntity)) {
-                countingExecutionEntity.setTaskCount(countingExecutionEntity.getTaskCount() - 1);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<TaskEntity> findTasksByExecutionId(String executionId) {
-        return taskDataManager.findTasksByExecutionId(executionId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<TaskEntity> findTasksByProcessInstanceId(String processInstanceId) {
-        return taskDataManager.findTasksByProcessInstanceId(processInstanceId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<Task> findTasksByQueryCriteria(TaskQueryImpl taskQuery) {
-        return taskDataManager.findTasksByQueryCriteria(taskQuery);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<Task> findTasksAndVariablesByQueryCriteria(TaskQueryImpl taskQuery) {
-        return taskDataManager.findTasksAndVariablesByQueryCriteria(taskQuery);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long findTaskCountByQueryCriteria(TaskQueryImpl taskQuery) {
-        return taskDataManager.findTaskCountByQueryCriteria(taskQuery);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<Task> findTasksByNativeQuery(Map<String, Object> parameterMap, int firstResult, int maxResults) {
-        return taskDataManager.findTasksByNativeQuery(parameterMap, firstResult, maxResults);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long findTaskCountByNativeQuery(Map<String, Object> parameterMap) {
-        return taskDataManager.findTaskCountByNativeQuery(parameterMap);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<Task> findTasksByParentTaskId(String parentTaskId) {
-        return taskDataManager.findTasksByParentTaskId(parentTaskId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void deleteTask(String taskId, String deleteReason, boolean cascade, boolean cancel) {
-        TaskEntity task = findById(taskId);
-
-        if (task != null) {
-            if (task.getExecutionId() != null) {
-                throw new ActivitiException("The task cannot be deleted because is part of a running process");
-            }
-
-            deleteTask(task, deleteReason, cascade, cancel);
-        } else if (cascade) {
-            getHistoricTaskInstanceEntityManager().delete(taskId);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void deleteTask(String taskId, String deleteReason, boolean cascade) {
-        this.deleteTask(taskId, deleteReason, cascade, false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void updateTaskTenantIdForDeployment(String deploymentId, String newTenantId) {
-        taskDataManager.updateTaskTenantIdForDeployment(deploymentId, newTenantId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public TaskDataManager getTaskDataManager() {
-        return taskDataManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setTaskDataManager(TaskDataManager taskDataManager) {
-        this.taskDataManager = taskDataManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -23,56 +23,33 @@ public class BPMNSignalImpl extends BPMNElementImpl implements BPMNSignal {
 
     private SignalPayload signalPayload;
 
-    public BPMNSignalImpl() {}
+    public BPMNSignalImpl() {
+    }
 
     public BPMNSignalImpl(String elementId) {
         this.setElementId(elementId);
     }
 
     public SignalPayload getSignalPayload() {
-        return signalPayload;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setSignalPayload(SignalPayload signalPayload) {
-        this.signalPayload = signalPayload;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) {
-            return true;
-        }
-        if (o == null || getClass() != o.getClass()) {
-            return false;
-        }
-        BPMNSignalImpl that = (BPMNSignalImpl) o;
-
-        return (
-            Objects.equals(getElementId(), that.getElementId()) &&
-            Objects.equals(signalPayload, that.getSignalPayload())
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(
-            getElementId(),
-            signalPayload != null ? signalPayload.getId() : null,
-            signalPayload != null ? signalPayload.getName() : null
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return (
-            "BPMNActivityImpl{" +
-            ", elementId='" +
-            getElementId() +
-            '\'' +
-            ", signalPayload='" +
-            (signalPayload != null ? signalPayload.toString() : null) +
-            '\'' +
-            '}'
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

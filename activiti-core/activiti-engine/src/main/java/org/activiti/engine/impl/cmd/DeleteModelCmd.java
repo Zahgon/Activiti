@@ -21,11 +21,11 @@ import org.activiti.engine.impl.interceptor.Command;
 import org.activiti.engine.impl.interceptor.CommandContext;
 
 /**
-
  */
 public class DeleteModelCmd implements Command<Void>, Serializable {
 
     private static final long serialVersionUID = 1L;
+
     String modelId;
 
     public DeleteModelCmd(String modelId) {
@@ -33,11 +33,6 @@ public class DeleteModelCmd implements Command<Void>, Serializable {
     }
 
     public Void execute(CommandContext commandContext) {
-        if (modelId == null) {
-            throw new ActivitiIllegalArgumentException("modelId is null");
-        }
-        commandContext.getModelEntityManager().delete(modelId);
-
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

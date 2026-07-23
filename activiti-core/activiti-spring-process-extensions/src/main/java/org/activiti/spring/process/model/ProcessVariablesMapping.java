@@ -21,49 +21,51 @@ import java.util.Map;
 public class ProcessVariablesMapping {
 
     private MappingType mappingType;
+
     private Map<String, Mapping> inputs = new HashMap<>();
+
     private Map<String, Mapping> outputs = new HashMap<>();
+
     private boolean ephemeral;
 
     public Map<String, Mapping> getInputs() {
-        return inputs;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setInputs(Map<String, Mapping> inputs) {
-        this.inputs = inputs;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Mapping getInputMapping(String inputName) {
-        return inputs.get(inputName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Map<String, Mapping> getOutputs() {
-        return outputs;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setOutputs(Map<String, Mapping> outputs) {
-        this.outputs = outputs;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public MappingType getMappingType() {
-        return mappingType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setMappingType(MappingType mappingType) {
-        this.mappingType = mappingType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public enum MappingType {
-        MAP_ALL,
-        MAP_ALL_INPUTS,
-        MAP_ALL_OUTPUTS,
+
+        MAP_ALL, MAP_ALL_INPUTS, MAP_ALL_OUTPUTS
     }
 
     public boolean isEphemeral() {
-        return this.ephemeral;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setEphemeral(boolean ephemeral) {
-        this.ephemeral = ephemeral;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

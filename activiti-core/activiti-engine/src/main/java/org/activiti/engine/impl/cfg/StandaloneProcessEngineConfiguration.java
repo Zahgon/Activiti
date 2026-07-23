@@ -18,12 +18,11 @@ package org.activiti.engine.impl.cfg;
 import org.activiti.engine.impl.interceptor.CommandInterceptor;
 
 /**
-
  */
 public class StandaloneProcessEngineConfiguration extends ProcessEngineConfigurationImpl {
 
     @Override
     public CommandInterceptor createTransactionInterceptor() {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

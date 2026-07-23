@@ -28,27 +28,24 @@ import java.util.Map;
 import org.activiti.engine.delegate.DelegateExecution;
 
 /**
-
  */
 public class ShellCommandExecutor implements CommandExecutor {
 
     private Boolean waitFlag;
+
     private final Boolean cleanEnvBoolean;
+
     private final Boolean redirectErrorFlag;
+
     private final String directoryStr;
+
     private final String resultVariableStr;
+
     private final String errorCodeVariableStr;
+
     private final List<String> argList;
 
-    public ShellCommandExecutor(
-        Boolean waitFlag,
-        Boolean cleanEnvBoolean,
-        Boolean redirectErrorFlag,
-        String directoryStr,
-        String resultVariableStr,
-        String errorCodeVariableStr,
-        List<String> argList
-    ) {
+    public ShellCommandExecutor(Boolean waitFlag, Boolean cleanEnvBoolean, Boolean redirectErrorFlag, String directoryStr, String resultVariableStr, String errorCodeVariableStr, List<String> argList) {
         this.waitFlag = waitFlag;
         this.cleanEnvBoolean = cleanEnvBoolean;
         this.redirectErrorFlag = redirectErrorFlag;
@@ -59,50 +56,16 @@ public class ShellCommandExecutor implements CommandExecutor {
     }
 
     public ShellCommandExecutor(ShellExecutorContext context) {
-        this(
-            context.getWaitFlag(),
-            context.getCleanEnvBoolan(),
-            context.getRedirectErrorFlag(),
-            context.getDirectoryStr(),
-            context.getResultVariableStr(),
-            context.getErrorCodeVariableStr(),
-            context.getArgList()
-        );
+        this(context.getWaitFlag(), context.getCleanEnvBoolan(), context.getRedirectErrorFlag(), context.getDirectoryStr(), context.getResultVariableStr(), context.getErrorCodeVariableStr(), context.getArgList());
     }
 
     public void executeCommand(DelegateExecution execution) throws Exception {
-        if (argList != null && argList.size() > 0) {
-            ProcessBuilder processBuilder = new ProcessBuilder(argList);
-            processBuilder.redirectErrorStream(getRedirectErrorFlag());
-            if (getCleanEnvBoolean()) {
-                Map<String, String> env = processBuilder.environment();
-                env.clear();
-            }
-            if (getDirectoryStr() != null && getDirectoryStr().length() > 0) processBuilder.directory(
-                new File(getDirectoryStr())
-            );
-
-            Process process = processBuilder.start();
-
-            if (getWaitFlag()) {
-                int errorCode = process.waitFor();
-
-                if (getResultVariableStr() != null) {
-                    String result = convertStreamToStr(process.getInputStream());
-                    execution.setVariable(getResultVariableStr(), result);
-                }
-
-                if (getErrorCodeVariableStr() != null) {
-                    execution.setVariable(getErrorCodeVariableStr(), Integer.toString(errorCode));
-                }
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private String convertStreamToStr(InputStream is) throws IOException {
         if (is != null) {
             Writer writer = new StringWriter();
-
             char[] buffer = new char[1024];
             try {
                 Reader reader = new BufferedReader(new InputStreamReader(is, "UTF-8"));
@@ -120,34 +83,34 @@ public class ShellCommandExecutor implements CommandExecutor {
     }
 
     public Boolean getWaitFlag() {
-        return waitFlag;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setWaitFlag(Boolean waitFlag) {
-        this.waitFlag = waitFlag;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Boolean getCleanEnvBoolean() {
-        return cleanEnvBoolean;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Boolean getRedirectErrorFlag() {
-        return redirectErrorFlag;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getDirectoryStr() {
-        return directoryStr;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getResultVariableStr() {
-        return resultVariableStr;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getErrorCodeVariableStr() {
-        return errorCodeVariableStr;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<String> getArgList() {
-        return argList;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

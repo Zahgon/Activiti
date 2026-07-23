@@ -23,7 +23,9 @@ import org.activiti.api.model.shared.Payload;
 public class SetProcessVariablesPayload implements Payload {
 
     private String id;
+
     private String processInstanceId;
+
     private Map<String, Object> variables = new HashMap<>();
 
     public SetProcessVariablesPayload() {
@@ -38,22 +40,22 @@ public class SetProcessVariablesPayload implements Payload {
 
     @Override
     public String getId() {
-        return id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getProcessInstanceId() {
-        return processInstanceId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setProcessInstanceId(String processInstanceId) {
-        this.processInstanceId = processInstanceId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Map<String, Object> getVariables() {
-        return variables;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setVariables(Map<String, Object> variables) {
-        this.variables = variables;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

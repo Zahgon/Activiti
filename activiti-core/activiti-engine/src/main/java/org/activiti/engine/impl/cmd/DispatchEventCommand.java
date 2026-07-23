@@ -23,8 +23,6 @@ import org.activiti.engine.impl.interceptor.CommandContext;
 
 /**
  * Command that dispatches an event.
- *
-
  */
 public class DispatchEventCommand implements Command<Void> {
 
@@ -36,16 +34,6 @@ public class DispatchEventCommand implements Command<Void> {
 
     @Override
     public Void execute(CommandContext commandContext) {
-        if (event == null) {
-            throw new ActivitiIllegalArgumentException("event is null");
-        }
-
-        if (commandContext.getEventDispatcher().isEnabled()) {
-            commandContext.getEventDispatcher().dispatchEvent(event);
-        } else {
-            throw new ActivitiException("Message dispatcher is disabled, cannot dispatch event");
-        }
-
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

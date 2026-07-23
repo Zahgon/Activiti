@@ -30,17 +30,12 @@ import org.activiti.engine.impl.persistence.entity.data.impl.cachematcher.Histor
 import org.activiti.engine.impl.persistence.entity.data.impl.cachematcher.HistoricVariableInstanceByTaskIdMatcher;
 
 /**
-
  */
-public class MybatisHistoricVariableInstanceDataManager
-    extends AbstractDataManager<HistoricVariableInstanceEntity>
-    implements HistoricVariableInstanceDataManager {
+public class MybatisHistoricVariableInstanceDataManager extends AbstractDataManager<HistoricVariableInstanceEntity> implements HistoricVariableInstanceDataManager {
 
-    protected CachedEntityMatcher<HistoricVariableInstanceEntity> historicVariableInstanceByTaskIdMatcher =
-        new HistoricVariableInstanceByTaskIdMatcher();
+    protected CachedEntityMatcher<HistoricVariableInstanceEntity> historicVariableInstanceByTaskIdMatcher = new HistoricVariableInstanceByTaskIdMatcher();
 
-    protected CachedEntityMatcher<HistoricVariableInstanceEntity> historicVariableInstanceByProcInstMatcher =
-        new HistoricVariableInstanceByProcInstMatcher();
+    protected CachedEntityMatcher<HistoricVariableInstanceEntity> historicVariableInstanceByProcInstMatcher = new HistoricVariableInstanceByProcInstMatcher();
 
     public MybatisHistoricVariableInstanceDataManager(ProcessEngineConfigurationImpl processEngineConfiguration) {
         super(processEngineConfiguration);
@@ -48,84 +43,53 @@ public class MybatisHistoricVariableInstanceDataManager
 
     @Override
     public Class<? extends HistoricVariableInstanceEntity> getManagedEntityClass() {
-        return HistoricVariableInstanceEntityImpl.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public HistoricVariableInstanceEntity create() {
-        return new HistoricVariableInstanceEntityImpl();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void insert(HistoricVariableInstanceEntity entity) {
-        super.insert(entity);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public List<HistoricVariableInstanceEntity> findHistoricVariableInstancesByProcessInstanceId(
-        final String processInstanceId
-    ) {
-        return getList(
-            "selectHistoricVariableInstanceByProcessInstanceId",
-            processInstanceId,
-            historicVariableInstanceByProcInstMatcher,
-            true
-        );
+    public List<HistoricVariableInstanceEntity> findHistoricVariableInstancesByProcessInstanceId(final String processInstanceId) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<HistoricVariableInstanceEntity> findHistoricVariableInstancesByTaskId(final String taskId) {
-        return getList("selectHistoricVariableInstanceByTaskId", taskId, historicVariableInstanceByTaskIdMatcher, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public long findHistoricVariableInstanceCountByQueryCriteria(
-        HistoricVariableInstanceQueryImpl historicProcessVariableQuery
-    ) {
-        return (Long) getDbSqlSession().selectOne(
-            "selectHistoricVariableInstanceCountByQueryCriteria",
-            historicProcessVariableQuery
-        );
+    public long findHistoricVariableInstanceCountByQueryCriteria(HistoricVariableInstanceQueryImpl historicProcessVariableQuery) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("unchecked")
-    public List<HistoricVariableInstance> findHistoricVariableInstancesByQueryCriteria(
-        HistoricVariableInstanceQueryImpl historicProcessVariableQuery,
-        Page page
-    ) {
-        return getDbSqlSession().selectList(
-            "selectHistoricVariableInstanceByQueryCriteria",
-            historicProcessVariableQuery,
-            page
-        );
+    public List<HistoricVariableInstance> findHistoricVariableInstancesByQueryCriteria(HistoricVariableInstanceQueryImpl historicProcessVariableQuery, Page page) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public HistoricVariableInstanceEntity findHistoricVariableInstanceByVariableInstanceId(String variableInstanceId) {
-        return (HistoricVariableInstanceEntity) getDbSqlSession().selectOne(
-            "selectHistoricVariableInstanceByVariableInstanceId",
-            variableInstanceId
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("unchecked")
-    public List<HistoricVariableInstance> findHistoricVariableInstancesByNativeQuery(
-        Map<String, Object> parameterMap,
-        int firstResult,
-        int maxResults
-    ) {
-        return getDbSqlSession().selectListWithRawParameter(
-            "selectHistoricVariableInstanceByNativeQuery",
-            parameterMap,
-            firstResult,
-            maxResults
-        );
+    public List<HistoricVariableInstance> findHistoricVariableInstancesByNativeQuery(Map<String, Object> parameterMap, int firstResult, int maxResults) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long findHistoricVariableInstanceCountByNativeQuery(Map<String, Object> parameterMap) {
-        return (Long) getDbSqlSession().selectOne("selectHistoricVariableInstanceCountByNativeQuery", parameterMap);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

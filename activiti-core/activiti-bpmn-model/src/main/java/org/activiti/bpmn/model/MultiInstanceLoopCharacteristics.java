@@ -18,92 +18,90 @@ package org.activiti.bpmn.model;
 public class MultiInstanceLoopCharacteristics extends BaseElement {
 
     private String inputDataItem;
+
     private String loopCardinality;
+
     private String completionCondition;
+
     private String elementVariable;
+
     private String elementIndexVariable;
+
     private boolean sequential;
+
     private String loopDataOutputRef;
+
     private String outputDataItem;
 
     public String getInputDataItem() {
-        return inputDataItem;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setInputDataItem(String inputDataItem) {
-        this.inputDataItem = inputDataItem;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getLoopCardinality() {
-        return loopCardinality;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setLoopCardinality(String loopCardinality) {
-        this.loopCardinality = loopCardinality;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getCompletionCondition() {
-        return completionCondition;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setCompletionCondition(String completionCondition) {
-        this.completionCondition = completionCondition;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getElementVariable() {
-        return elementVariable;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setElementVariable(String elementVariable) {
-        this.elementVariable = elementVariable;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getElementIndexVariable() {
-        return elementIndexVariable;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setElementIndexVariable(String elementIndexVariable) {
-        this.elementIndexVariable = elementIndexVariable;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isSequential() {
-        return sequential;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setSequential(boolean sequential) {
-        this.sequential = sequential;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getLoopDataOutputRef() {
-        return loopDataOutputRef;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setLoopDataOutputRef(String loopDataOutputRef) {
-        this.loopDataOutputRef = loopDataOutputRef;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getOutputDataItem() {
-        return outputDataItem;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setOutputDataItem(String outputDataItem) {
-        this.outputDataItem = outputDataItem;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public MultiInstanceLoopCharacteristics clone() {
-        MultiInstanceLoopCharacteristics clone = new MultiInstanceLoopCharacteristics();
-        clone.setValues(this);
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setValues(MultiInstanceLoopCharacteristics otherLoopCharacteristics) {
-        setInputDataItem(otherLoopCharacteristics.getInputDataItem());
-        setLoopCardinality(otherLoopCharacteristics.getLoopCardinality());
-        setCompletionCondition(otherLoopCharacteristics.getCompletionCondition());
-        setElementVariable(otherLoopCharacteristics.getElementVariable());
-        setElementIndexVariable(otherLoopCharacteristics.getElementIndexVariable());
-        setSequential(otherLoopCharacteristics.isSequential());
-        setLoopDataOutputRef(otherLoopCharacteristics.getLoopDataOutputRef());
-        setOutputDataItem(otherLoopCharacteristics.getOutputDataItem());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

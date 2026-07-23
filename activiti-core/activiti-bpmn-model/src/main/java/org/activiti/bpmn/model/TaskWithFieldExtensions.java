@@ -23,10 +23,10 @@ public abstract class TaskWithFieldExtensions extends Task {
     protected List<FieldExtension> fieldExtensions = new ArrayList<FieldExtension>();
 
     public List<FieldExtension> getFieldExtensions() {
-        return fieldExtensions;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setFieldExtensions(List<FieldExtension> fieldExtensions) {
-        this.fieldExtensions = fieldExtensions;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

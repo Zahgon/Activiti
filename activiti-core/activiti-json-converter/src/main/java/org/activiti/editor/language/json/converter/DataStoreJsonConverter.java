@@ -22,40 +22,30 @@ import org.activiti.bpmn.model.BaseElement;
 import org.activiti.bpmn.model.DataStoreReference;
 
 /**
-
  */
 public class DataStoreJsonConverter extends BaseBpmnJsonConverter {
 
-    public static void fillTypes(
-        Map<String, Class<? extends BaseBpmnJsonConverter>> convertersToBpmnMap,
-        Map<Class<? extends BaseElement>, Class<? extends BaseBpmnJsonConverter>> convertersToJsonMap
-    ) {
-        fillJsonTypes(convertersToBpmnMap);
-        fillBpmnTypes(convertersToJsonMap);
+    public static void fillTypes(Map<String, Class<? extends BaseBpmnJsonConverter>> convertersToBpmnMap, Map<Class<? extends BaseElement>, Class<? extends BaseBpmnJsonConverter>> convertersToJsonMap) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static void fillJsonTypes(Map<String, Class<? extends BaseBpmnJsonConverter>> convertersToBpmnMap) {
-        convertersToBpmnMap.put(STENCIL_DATA_STORE, DataStoreJsonConverter.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public static void fillBpmnTypes(
-        Map<Class<? extends BaseElement>, Class<? extends BaseBpmnJsonConverter>> convertersToJsonMap
-    ) {
-        convertersToJsonMap.put(DataStoreReference.class, DataStoreJsonConverter.class);
+    public static void fillBpmnTypes(Map<Class<? extends BaseElement>, Class<? extends BaseBpmnJsonConverter>> convertersToJsonMap) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected String getStencilId(BaseElement baseElement) {
-        return STENCIL_DATA_STORE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    protected void convertElementToJson(ObjectNode propertiesNode, BaseElement baseElement) {}
+    protected void convertElementToJson(ObjectNode propertiesNode, BaseElement baseElement) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-    protected BaseElement convertJsonToElement(
-        JsonNode elementNode,
-        JsonNode modelNode,
-        Map<String, JsonNode> shapeMap
-    ) {
-        DataStoreReference dataStore = new DataStoreReference();
-        return dataStore;
+    protected BaseElement convertJsonToElement(JsonNode elementNode, JsonNode modelNode, Map<String, JsonNode> shapeMap) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

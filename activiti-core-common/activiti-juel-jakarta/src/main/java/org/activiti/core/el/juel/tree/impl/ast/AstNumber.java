@@ -28,16 +28,16 @@ public final class AstNumber extends AstLiteral {
 
     @Override
     public Object eval(Bindings bindings, ELContext context) {
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return value.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void appendStructure(StringBuilder b, Bindings bindings) {
-        b.append(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

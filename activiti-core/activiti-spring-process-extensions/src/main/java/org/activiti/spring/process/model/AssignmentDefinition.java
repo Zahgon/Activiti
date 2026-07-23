@@ -20,8 +20,8 @@ import java.util.Objects;
 public class AssignmentDefinition {
 
     public enum AssignmentEnum {
-        ASSIGNEE("assignee"),
-        CANDIDATES("candidates");
+
+        ASSIGNEE("assignee"), CANDIDATES("candidates");
 
         private String assignment;
 
@@ -31,9 +31,8 @@ public class AssignmentDefinition {
     }
 
     public enum AssignmentType {
-        STATIC("static"),
-        IDENTITY("identity"),
-        EXPRESSION("expression");
+
+        STATIC("static"), IDENTITY("identity"), EXPRESSION("expression");
 
         private String type;
 
@@ -43,8 +42,8 @@ public class AssignmentDefinition {
     }
 
     public enum AssignmentMode {
-        SEQUENTIAL("sequential"),
-        MANUAL("manual");
+
+        SEQUENTIAL("sequential"), MANUAL("manual");
 
         private String mode;
 
@@ -56,10 +55,13 @@ public class AssignmentDefinition {
     private String id;
 
     private AssignmentEnum assignment;
+
     private AssignmentType type;
+
     private AssignmentMode mode;
 
-    AssignmentDefinition() {}
+    AssignmentDefinition() {
+    }
 
     public AssignmentDefinition(String id, AssignmentEnum assignment, AssignmentType type, AssignmentMode mode) {
         this.id = id;
@@ -69,64 +71,49 @@ public class AssignmentDefinition {
     }
 
     public String getId() {
-        return id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setId(String id) {
-        this.id = id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public AssignmentEnum getAssignment() {
-        return assignment;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setAssignment(AssignmentEnum assignment) {
-        this.assignment = assignment;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public AssignmentType getType() {
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setType(AssignmentType type) {
-        this.type = type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public AssignmentMode getMode() {
-        return mode;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setMode(AssignmentMode mode) {
-        this.mode = mode;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
-        AssignmentDefinition that = (AssignmentDefinition) o;
-        return Objects.equals(id, that.id) && assignment == that.assignment && type == that.type && mode == that.mode;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, assignment, type, mode);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return (
-            "AssignmentDefinition{" +
-            "id='" +
-            id +
-            '\'' +
-            ", assignment=" +
-            assignment +
-            ", type=" +
-            type +
-            ", mode=" +
-            mode +
-            '}'
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

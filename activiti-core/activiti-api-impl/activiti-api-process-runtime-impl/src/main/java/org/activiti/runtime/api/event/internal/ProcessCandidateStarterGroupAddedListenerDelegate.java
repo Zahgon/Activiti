@@ -29,29 +29,18 @@ public class ProcessCandidateStarterGroupAddedListenerDelegate implements Activi
 
     private ToAPIProcessCandidateStarterGroupAddedEventConverter processCandidateStarterGroupAddedEventConverter;
 
-    public ProcessCandidateStarterGroupAddedListenerDelegate(
-        List<ProcessRuntimeEventListener<ProcessCandidateStarterGroupAddedEvent>> listeners,
-        ToAPIProcessCandidateStarterGroupAddedEventConverter processCandidateStarterGroupAddedEventConverter
-    ) {
+    public ProcessCandidateStarterGroupAddedListenerDelegate(List<ProcessRuntimeEventListener<ProcessCandidateStarterGroupAddedEvent>> listeners, ToAPIProcessCandidateStarterGroupAddedEventConverter processCandidateStarterGroupAddedEventConverter) {
         this.listeners = listeners;
         this.processCandidateStarterGroupAddedEventConverter = processCandidateStarterGroupAddedEventConverter;
     }
 
     @Override
     public void onEvent(ActivitiEvent event) {
-        if (event instanceof ActivitiEntityEvent) {
-            processCandidateStarterGroupAddedEventConverter
-                .from((ActivitiEntityEvent) event)
-                .ifPresent(convertedEvent -> {
-                    for (ProcessRuntimeEventListener<ProcessCandidateStarterGroupAddedEvent> listener : listeners) {
-                        listener.onEvent(convertedEvent);
-                    }
-                });
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isFailOnException() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

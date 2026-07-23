@@ -26,6 +26,6 @@ public class ProcessDiagramDOMGroupManager extends DOMGroupManager {
     }
 
     public void setCurrentGroupId(String id) {
-        this.currentGroup.setAttribute("id", id);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

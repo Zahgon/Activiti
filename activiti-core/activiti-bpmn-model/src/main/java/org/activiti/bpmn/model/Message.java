@@ -16,13 +16,13 @@
 package org.activiti.bpmn.model;
 
 import static java.util.Collections.emptyMap;
-
 import java.util.List;
 import java.util.Map;
 
 public class Message extends BaseElement {
 
     protected String name;
+
     protected String itemRef;
 
     private Message(Builder builder) {
@@ -35,7 +35,8 @@ public class Message extends BaseElement {
         this.itemRef = builder.itemRef;
     }
 
-    public Message() {}
+    public Message() {
+    }
 
     public Message(String id, String name, String itemRef) {
         this.id = id;
@@ -44,48 +45,35 @@ public class Message extends BaseElement {
     }
 
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setName(String name) {
-        this.name = name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getItemRef() {
-        return itemRef;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setItemRef(String itemRef) {
-        this.itemRef = itemRef;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Message clone() {
-        Message clone = new Message();
-        clone.setValues(this);
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setValues(Message otherElement) {
-        super.setValues(otherElement);
-        setName(otherElement.getName());
-        setItemRef(otherElement.getItemRef());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates builder to build {@link Message}.
-     * @return created builder
-     */
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a builder to build {@link Message} and initialize it with the given object.
-     * @param message to initialize the builder with
-     * @return created builder
-     */
     public static Builder builderFrom(Message message) {
-        return new Builder(message);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -94,14 +82,21 @@ public class Message extends BaseElement {
     public static final class Builder {
 
         private String id;
+
         private int xmlRowNumber;
+
         private int xmlColumnNumber;
+
         private Map<String, List<ExtensionElement>> extensionElements = emptyMap();
+
         private Map<String, List<ExtensionAttribute>> attributes = emptyMap();
+
         private String name;
+
         private String itemRef;
 
-        private Builder() {}
+        private Builder() {
+        }
 
         private Builder(Message message) {
             this.id = message.id;
@@ -114,42 +109,35 @@ public class Message extends BaseElement {
         }
 
         public Builder id(String id) {
-            this.id = id;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder xmlRowNumber(int xmlRowNumber) {
-            this.xmlRowNumber = xmlRowNumber;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder xmlColumnNumber(int xmlColumnNumber) {
-            this.xmlColumnNumber = xmlColumnNumber;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder extensionElements(Map<String, List<ExtensionElement>> extensionElements) {
-            this.extensionElements = extensionElements;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder attributes(Map<String, List<ExtensionAttribute>> attributes) {
-            this.attributes = attributes;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder name(String name) {
-            this.name = name;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder itemRef(String itemRef) {
-            this.itemRef = itemRef;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Message build() {
-            return new Message(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

@@ -20,8 +20,8 @@ import java.util.Objects;
 public class TemplateDefinition {
 
     public enum TemplateType {
-        VARIABLE,
-        FILE,
+
+        VARIABLE, FILE
     }
 
     private String from;
@@ -32,7 +32,8 @@ public class TemplateDefinition {
 
     private String value;
 
-    TemplateDefinition() {}
+    TemplateDefinition() {
+    }
 
     public TemplateDefinition(TemplateType type, String value) {
         this.type = type;
@@ -40,71 +41,49 @@ public class TemplateDefinition {
     }
 
     public String getFrom() {
-        return from;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setFrom(String from) {
-        this.from = from;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getSubject() {
-        return subject;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setSubject(String subject) {
-        this.subject = subject;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getValue() {
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setValue(String value) {
-        this.value = value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public TemplateType getType() {
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setType(TemplateType type) {
-        this.type = type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
-        TemplateDefinition that = (TemplateDefinition) o;
-        return (
-            Objects.equals(from, that.from) &&
-            Objects.equals(subject, that.subject) &&
-            type == that.type &&
-            Objects.equals(value, that.value)
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(from, subject, type, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return (
-            "TemplateDefinition{" +
-            "from='" +
-            from +
-            '\'' +
-            ", subject='" +
-            subject +
-            '\'' +
-            ", type=" +
-            type +
-            ", value='" +
-            value +
-            '\'' +
-            '}'
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

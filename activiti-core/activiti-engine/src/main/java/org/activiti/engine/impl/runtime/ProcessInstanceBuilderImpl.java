@@ -22,22 +22,29 @@ import org.activiti.engine.runtime.ProcessInstance;
 import org.activiti.engine.runtime.ProcessInstanceBuilder;
 
 /**
-
-
  */
 public class ProcessInstanceBuilderImpl implements ProcessInstanceBuilder {
 
     protected RuntimeServiceImpl runtimeService;
 
     protected String processDefinitionId;
+
     protected String processDefinitionKey;
+
     protected String messageName;
+
     protected String processInstanceName;
+
     protected String businessKey;
+
     protected String tenantId;
+
     protected Map<String, Object> variables;
+
     protected Map<String, Object> transientVariables;
+
     private String linkedProcessInstanceId;
+
     private String linkedProcessInstanceType;
 
     public ProcessInstanceBuilderImpl(RuntimeServiceImpl runtimeService) {
@@ -45,136 +52,104 @@ public class ProcessInstanceBuilderImpl implements ProcessInstanceBuilder {
     }
 
     public ProcessInstanceBuilder processDefinitionId(String processDefinitionId) {
-        this.processDefinitionId = processDefinitionId;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessInstanceBuilder processDefinitionKey(String processDefinitionKey) {
-        this.processDefinitionKey = processDefinitionKey;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessInstanceBuilder messageName(String messageName) {
-        this.messageName = messageName;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessInstanceBuilder name(String processInstanceName) {
-        this.processInstanceName = processInstanceName;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessInstanceBuilder businessKey(String businessKey) {
-        this.businessKey = businessKey;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessInstanceBuilder tenantId(String tenantId) {
-        this.tenantId = tenantId;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessInstanceBuilder variables(Map<String, Object> variables) {
-        if (this.variables == null) {
-            this.variables = new HashMap<String, Object>();
-        }
-        if (variables != null) {
-            for (String variableName : variables.keySet()) {
-                this.variables.put(variableName, variables.get(variableName));
-            }
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessInstanceBuilder variable(String variableName, Object value) {
-        if (this.variables == null) {
-            this.variables = new HashMap<String, Object>();
-        }
-        this.variables.put(variableName, value);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessInstanceBuilder transientVariables(Map<String, Object> transientVariables) {
-        if (this.transientVariables == null) {
-            this.transientVariables = new HashMap<String, Object>();
-        }
-        if (transientVariables != null) {
-            for (String variableName : transientVariables.keySet()) {
-                this.transientVariables.put(variableName, transientVariables.get(variableName));
-            }
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessInstanceBuilder transientVariable(String variableName, Object value) {
-        if (this.transientVariables == null) {
-            this.transientVariables = new HashMap<String, Object>();
-        }
-        this.transientVariables.put(variableName, value);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ProcessInstanceBuilder linkedProcessInstanceId(String linkedProcessInstanceId) {
-        this.linkedProcessInstanceId = linkedProcessInstanceId;
-        return  this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ProcessInstanceBuilder linkedProcessInstanceType(String linkedProcessInstanceType) {
-        this.linkedProcessInstanceType = linkedProcessInstanceType;
-        return  this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean hasProcessDefinitionIdOrKey() {
-        return this.getProcessDefinitionId() != null || this.getProcessDefinitionKey() != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessInstance start() {
-        return runtimeService.startProcessInstance(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessInstance create() {
-        return runtimeService.createProcessInstance(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getProcessDefinitionId() {
-        return processDefinitionId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getProcessDefinitionKey() {
-        return processDefinitionKey;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getMessageName() {
-        return messageName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getProcessInstanceName() {
-        return processInstanceName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getBusinessKey() {
-        return businessKey;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getLinkedProcessInstanceId() {
-        return linkedProcessInstanceId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getLinkedProcessInstanceType() {
-        return linkedProcessInstanceType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getTenantId() {
-        return tenantId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Map<String, Object> getVariables() {
-        return variables;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Map<String, Object> getTransientVariables() {
-        return transientVariables;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -20,8 +20,6 @@ import java.util.List;
 
 /**
  * Represents a simple in memory structure
- *
-
  */
 public class SimpleStructureDefinition implements FieldBaseStructureDefinition {
 
@@ -38,18 +36,15 @@ public class SimpleStructureDefinition implements FieldBaseStructureDefinition {
     }
 
     public int getFieldSize() {
-        return this.fieldNames.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getId() {
-        return this.id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setFieldName(int index, String fieldName, Class<?> type) {
-        this.growListToContain(index, this.fieldNames);
-        this.growListToContain(index, this.fieldTypes);
-        this.fieldNames.set(index, fieldName);
-        this.fieldTypes.set(index, type);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void growListToContain(int index, List<?> list) {
@@ -61,14 +56,14 @@ public class SimpleStructureDefinition implements FieldBaseStructureDefinition {
     }
 
     public String getFieldNameAt(int index) {
-        return this.fieldNames.get(index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Class<?> getFieldTypeAt(int index) {
-        return this.fieldTypes.get(index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public StructureInstance createInstance() {
-        return new FieldBaseStructureInstance(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

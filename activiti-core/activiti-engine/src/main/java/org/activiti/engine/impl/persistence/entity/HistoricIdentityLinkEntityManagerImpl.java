@@ -21,61 +21,46 @@ import org.activiti.engine.impl.persistence.entity.data.DataManager;
 import org.activiti.engine.impl.persistence.entity.data.HistoricIdentityLinkDataManager;
 
 /**
-
-
  */
-public class HistoricIdentityLinkEntityManagerImpl
-    extends AbstractEntityManager<HistoricIdentityLinkEntity>
-    implements HistoricIdentityLinkEntityManager {
+public class HistoricIdentityLinkEntityManagerImpl extends AbstractEntityManager<HistoricIdentityLinkEntity> implements HistoricIdentityLinkEntityManager {
 
     protected HistoricIdentityLinkDataManager historicIdentityLinkDataManager;
 
-    public HistoricIdentityLinkEntityManagerImpl(
-        ProcessEngineConfigurationImpl processEngineConfiguration,
-        HistoricIdentityLinkDataManager historicIdentityLinkDataManager
-    ) {
+    public HistoricIdentityLinkEntityManagerImpl(ProcessEngineConfigurationImpl processEngineConfiguration, HistoricIdentityLinkDataManager historicIdentityLinkDataManager) {
         super(processEngineConfiguration);
         this.historicIdentityLinkDataManager = historicIdentityLinkDataManager;
     }
 
     @Override
     protected DataManager<HistoricIdentityLinkEntity> getDataManager() {
-        return historicIdentityLinkDataManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<HistoricIdentityLinkEntity> findHistoricIdentityLinksByTaskId(String taskId) {
-        return historicIdentityLinkDataManager.findHistoricIdentityLinksByTaskId(taskId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<HistoricIdentityLinkEntity> findHistoricIdentityLinksByProcessInstanceId(String processInstanceId) {
-        return historicIdentityLinkDataManager.findHistoricIdentityLinksByProcessInstanceId(processInstanceId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void deleteHistoricIdentityLinksByTaskId(String taskId) {
-        List<HistoricIdentityLinkEntity> identityLinks = findHistoricIdentityLinksByTaskId(taskId);
-        for (HistoricIdentityLinkEntity identityLink : identityLinks) {
-            delete(identityLink);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void deleteHistoricIdentityLinksByProcInstance(final String processInstanceId) {
-        List<HistoricIdentityLinkEntity> identityLinks =
-            historicIdentityLinkDataManager.findHistoricIdentityLinksByProcessInstanceId(processInstanceId);
-
-        for (HistoricIdentityLinkEntity identityLink : identityLinks) {
-            delete(identityLink);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public HistoricIdentityLinkDataManager getHistoricIdentityLinkDataManager() {
-        return historicIdentityLinkDataManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setHistoricIdentityLinkDataManager(HistoricIdentityLinkDataManager historicIdentityLinkDataManager) {
-        this.historicIdentityLinkDataManager = historicIdentityLinkDataManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

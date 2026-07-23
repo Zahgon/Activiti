@@ -18,32 +18,32 @@ package org.activiti.engine.impl.bpmn.helper.task;
 import org.activiti.engine.task.TaskInfo;
 
 public interface TaskComparator {
+
     TaskInfo getOriginalTask();
+
     TaskInfo getUpdatedTask();
 
     boolean hasTaskNameChanged();
+
     boolean hasTaskDescriptionChanged();
+
     boolean hasTaskOwnerChanged();
+
     boolean hasTaskPriorityChanged();
+
     boolean hasTaskCategoryChanged();
+
     boolean hasTaskFormKeyChanged();
+
     boolean hasTaskParentIdChanged();
+
     boolean hasTaskDefinitionKeyChanged();
+
     boolean hasTaskAssigneeChanged();
+
     boolean hasTaskDueDateChanged();
 
     default boolean hasTaskChanged() {
-        return (
-            hasTaskNameChanged() ||
-            hasTaskDescriptionChanged() ||
-            hasTaskOwnerChanged() ||
-            hasTaskPriorityChanged() ||
-            hasTaskCategoryChanged() ||
-            hasTaskFormKeyChanged() ||
-            hasTaskParentIdChanged() ||
-            hasTaskDefinitionKeyChanged() ||
-            hasTaskAssigneeChanged() ||
-            hasTaskDueDateChanged()
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

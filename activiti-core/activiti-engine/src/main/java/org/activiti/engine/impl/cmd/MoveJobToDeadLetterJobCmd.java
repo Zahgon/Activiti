@@ -26,7 +26,6 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
-
  */
 public class MoveJobToDeadLetterJobCmd implements Command<DeadLetterJobEntity>, Serializable {
 
@@ -41,29 +40,10 @@ public class MoveJobToDeadLetterJobCmd implements Command<DeadLetterJobEntity>, 
     }
 
     public DeadLetterJobEntity execute(CommandContext commandContext) {
-        if (jobId == null) {
-            throw new ActivitiIllegalArgumentException("jobId and job is null");
-        }
-
-        AbstractJobEntity job = commandContext.getTimerJobEntityManager().findById(jobId);
-        if (job == null) {
-            job = commandContext.getJobEntityManager().findById(jobId);
-        }
-
-        if (job == null) {
-            throw new JobNotFoundException(jobId);
-        }
-
-        if (log.isDebugEnabled()) {
-            log.debug("Moving job to deadletter job table {}", job.getId());
-        }
-
-        DeadLetterJobEntity deadLetterJob = commandContext.getJobManager().moveJobToDeadLetterJob(job);
-
-        return deadLetterJob;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getJobId() {
-        return jobId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

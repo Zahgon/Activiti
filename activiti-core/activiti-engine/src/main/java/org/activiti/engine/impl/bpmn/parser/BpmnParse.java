@@ -57,45 +57,60 @@ import org.slf4j.LoggerFactory;
 
 /**
  * Specific parsing of one BPMN 2.0 XML file, created by the {@link BpmnParser}.
- *
-
-
  */
 public class BpmnParse implements BpmnXMLConstants {
 
     protected static final Logger LOGGER = LoggerFactory.getLogger(BpmnParse.class);
 
     public static final String PROPERTYNAME_INITIAL = "initial";
+
     public static final String PROPERTYNAME_INITIATOR_VARIABLE_NAME = "initiatorVariableName";
+
     public static final String PROPERTYNAME_CONDITION = "condition";
+
     public static final String PROPERTYNAME_CONDITION_TEXT = "conditionText";
+
     public static final String PROPERTYNAME_TIMER_DECLARATION = "timerDeclarations";
+
     public static final String PROPERTYNAME_ISEXPANDED = "isExpanded";
+
     public static final String PROPERTYNAME_START_TIMER = "timerStart";
+
     public static final String PROPERTYNAME_COMPENSATION_HANDLER_ID = "compensationHandler";
+
     public static final String PROPERTYNAME_IS_FOR_COMPENSATION = "isForCompensation";
+
     public static final String PROPERTYNAME_ERROR_EVENT_DEFINITIONS = "errorEventDefinitions";
+
     public static final String PROPERTYNAME_EVENT_SUBSCRIPTION_DECLARATION = "eventDefinitions";
 
     protected String name;
 
     protected boolean validateSchema = true;
+
     protected boolean validateProcess = true;
 
     protected StreamSource streamSource;
+
     protected String sourceSystemId;
 
     protected BpmnModel bpmnModel;
 
     protected String targetNamespace;
 
-    /** The deployment to which the parsed process definitions will be added. */
+    /**
+     * The deployment to which the parsed process definitions will be added.
+     */
     protected DeploymentEntity deployment;
 
-    /** The end result of the parsing: a list of process definition. */
+    /**
+     * The end result of the parsing: a list of process definition.
+     */
     protected List<ProcessDefinitionEntity> processDefinitions = new ArrayList<ProcessDefinitionEntity>();
 
-    /** A map for storing sequence flow based on their id during parsing. */
+    /**
+     * A map for storing sequence flow based on their id during parsing.
+     */
     protected Map<String, SequenceFlow> sequenceFlows;
 
     protected BpmnParseHandlers bpmnParserHandlers;
@@ -117,6 +132,7 @@ public class BpmnParse implements BpmnXMLConstants {
 
     // Factories
     protected ActivityBehaviorFactory activityBehaviorFactory;
+
     protected ListenerFactory listenerFactory;
 
     /**
@@ -129,405 +145,175 @@ public class BpmnParse implements BpmnXMLConstants {
     }
 
     public BpmnParse deployment(DeploymentEntity deployment) {
-        this.deployment = deployment;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public BpmnParse execute() {
-        try {
-            ProcessEngineConfigurationImpl processEngineConfiguration = Context.getProcessEngineConfiguration();
-            BpmnXMLConverter converter = new BpmnXMLConverter();
-
-            boolean enableSafeBpmnXml = false;
-            String encoding = null;
-            if (processEngineConfiguration != null) {
-                enableSafeBpmnXml = processEngineConfiguration.isEnableSafeBpmnXml();
-                encoding = processEngineConfiguration.getXmlEncoding();
-            }
-
-            if (encoding != null) {
-                bpmnModel = converter.convertToBpmnModel(streamSource, validateSchema, enableSafeBpmnXml, encoding);
-            } else {
-                bpmnModel = converter.convertToBpmnModel(streamSource, validateSchema, enableSafeBpmnXml);
-            }
-
-            // XSD validation goes first, then process/semantic validation
-            if (validateProcess) {
-                ProcessValidator processValidator = processEngineConfiguration.getProcessValidator();
-                if (processValidator == null) {
-                    LOGGER.warn(
-                        "Process should be validated, but no process validator is configured on the process engine configuration!"
-                    );
-                } else {
-                    List<ValidationError> validationErrors = processValidator.validate(bpmnModel);
-                    if (validationErrors != null && !validationErrors.isEmpty()) {
-                        StringBuilder warningBuilder = new StringBuilder();
-                        StringBuilder errorBuilder = new StringBuilder();
-
-                        for (ValidationError error : validationErrors) {
-                            if (error.isWarning()) {
-                                warningBuilder.append(error.toString());
-                                warningBuilder.append("\n");
-                            } else {
-                                errorBuilder.append(error.toString());
-                                errorBuilder.append("\n");
-                            }
-                        }
-
-                        // Throw exception if there is any error
-                        if (errorBuilder.length() > 0) {
-                            throw new ActivitiException("Errors while parsing:\n" + errorBuilder.toString());
-                        }
-
-                        // Write out warnings (if any)
-                        if (warningBuilder.length() > 0) {
-                            LOGGER.warn(
-                                "Following warnings encountered during process validation: " + warningBuilder.toString()
-                            );
-                        }
-                    }
-                }
-            }
-
-            bpmnModel.setSourceSystemId(sourceSystemId);
-            bpmnModel.setEventSupport(new ActivitiEventSupport());
-
-            // Validation successful (or no validation)
-
-            // Attach logic to the processes (eg. map ActivityBehaviors to bpmn model elements)
-            applyParseHandlers();
-
-            // Finally, process the diagram interchange info
-            processDI();
-        } catch (Exception e) {
-            if (e instanceof ActivitiException) {
-                throw (ActivitiException) e;
-            } else if (e instanceof XMLException) {
-                throw (XMLException) e;
-            } else {
-                throw new ActivitiException("Error parsing XML", e);
-            }
-        }
-
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public BpmnParse name(String name) {
-        this.name = name;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public BpmnParse sourceInputStream(InputStream inputStream) {
-        if (name == null) {
-            name("inputStream");
-        }
-        setStreamSource(new InputStreamSource(inputStream));
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public BpmnParse sourceResource(String resource) {
-        return sourceResource(resource, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public BpmnParse sourceUrl(URL url) {
-        if (name == null) {
-            name(url.toString());
-        }
-        setStreamSource(new UrlStreamSource(url));
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public BpmnParse sourceUrl(String url) {
-        try {
-            return sourceUrl(new URL(url));
-        } catch (MalformedURLException e) {
-            throw new ActivitiIllegalArgumentException("malformed url: " + url, e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public BpmnParse sourceResource(String resource, ClassLoader classLoader) {
-        if (name == null) {
-            name(resource);
-        }
-        setStreamSource(new ResourceStreamSource(resource, classLoader));
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public BpmnParse sourceString(String string) {
-        if (name == null) {
-            name("string");
-        }
-        setStreamSource(new StringStreamSource(string));
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void setStreamSource(StreamSource streamSource) {
-        if (this.streamSource != null) {
-            throw new ActivitiIllegalArgumentException(
-                "invalid: multiple sources " + this.streamSource + " and " + streamSource
-            );
-        }
-        this.streamSource = streamSource;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public BpmnParse setSourceSystemId(String sourceSystemId) {
-        this.sourceSystemId = sourceSystemId;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Parses the 'definitions' root element
-     */
     protected void applyParseHandlers() {
-        sequenceFlows = new HashMap<String, SequenceFlow>();
-        for (Process process : bpmnModel.getProcesses()) {
-            currentProcess = process;
-            if (process.isExecutable()) {
-                bpmnParserHandlers.parseElement(this, process);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void processFlowElements(Collection<FlowElement> flowElements) {
-        // Parsing the elements is done in a strict order of types,
-        // as otherwise certain information might not be available when parsing
-        // a certain type.
-
-        // Using lists as we want to keep the order in which they are defined
-        List<SequenceFlow> sequenceFlowToParse = new ArrayList<SequenceFlow>();
-        List<BoundaryEvent> boundaryEventsToParse = new ArrayList<BoundaryEvent>();
-
-        // Flow elements that depend on other elements are parse after the first run-through
-        List<FlowElement> defferedFlowElementsToParse = new ArrayList<FlowElement>();
-
-        // Activities are parsed first
-        for (FlowElement flowElement : flowElements) {
-            // Sequence flow are also flow elements, but are only parsed once every activity is found
-            if (flowElement instanceof SequenceFlow) {
-                sequenceFlowToParse.add((SequenceFlow) flowElement);
-            } else if (flowElement instanceof BoundaryEvent) {
-                boundaryEventsToParse.add((BoundaryEvent) flowElement);
-            } else if (flowElement instanceof Event) {
-                defferedFlowElementsToParse.add(flowElement);
-            } else {
-                bpmnParserHandlers.parseElement(this, flowElement);
-            }
-        }
-
-        // Deferred elements
-        for (FlowElement flowElement : defferedFlowElementsToParse) {
-            bpmnParserHandlers.parseElement(this, flowElement);
-        }
-
-        // Boundary events are parsed after all the regular activities are parsed
-        for (BoundaryEvent boundaryEvent : boundaryEventsToParse) {
-            bpmnParserHandlers.parseElement(this, boundaryEvent);
-        }
-
-        // sequence flows
-        for (SequenceFlow sequenceFlow : sequenceFlowToParse) {
-            bpmnParserHandlers.parseElement(this, sequenceFlow);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // Diagram interchange
     // /////////////////////////////////////////////////////////////////
-
     public void processDI() {
-        if (processDefinitions.isEmpty()) {
-            return;
-        }
-
-        if (!bpmnModel.getLocationMap().isEmpty()) {
-            // Verify if all referenced elements exist
-            for (String bpmnReference : bpmnModel.getLocationMap().keySet()) {
-                if (bpmnModel.getFlowElement(bpmnReference) == null) {
-                    // ACT-1625: don't warn when artifacts are referenced from DI
-                    if (bpmnModel.getArtifact(bpmnReference) == null) {
-                        // Check if it's a Pool or Lane, then DI is ok
-                        if (bpmnModel.getPool(bpmnReference) == null && bpmnModel.getLane(bpmnReference) == null) {
-                            LOGGER.warn(
-                                "Invalid reference in diagram interchange definition: could not find " + bpmnReference
-                            );
-                        }
-                    }
-                } else if (!(bpmnModel.getFlowElement(bpmnReference) instanceof FlowNode)) {
-                    LOGGER.warn(
-                        "Invalid reference in diagram interchange definition: " +
-                        bpmnReference +
-                        " does not reference a flow node"
-                    );
-                }
-            }
-
-            for (String bpmnReference : bpmnModel.getFlowLocationMap().keySet()) {
-                if (bpmnModel.getFlowElement(bpmnReference) == null) {
-                    // ACT-1625: don't warn when artifacts are referenced from DI
-                    if (bpmnModel.getArtifact(bpmnReference) == null) {
-                        LOGGER.warn(
-                            "Invalid reference in diagram interchange definition: could not find " + bpmnReference
-                        );
-                    }
-                } else if (!(bpmnModel.getFlowElement(bpmnReference) instanceof SequenceFlow)) {
-                    LOGGER.warn(
-                        "Invalid reference in diagram interchange definition: " +
-                        bpmnReference +
-                        " does not reference a sequence flow"
-                    );
-                }
-            }
-
-            for (Process process : bpmnModel.getProcesses()) {
-                if (!process.isExecutable()) {
-                    continue;
-                }
-
-                // Parse diagram interchange information
-                ProcessDefinitionEntity processDefinition = getProcessDefinition(process.getId());
-                if (processDefinition != null) {
-                    processDefinition.setGraphicalNotationDefined(true);
-
-                    for (String edgeId : bpmnModel.getFlowLocationMap().keySet()) {
-                        if (bpmnModel.getFlowElement(edgeId) != null) {
-                            createBPMNEdge(edgeId, bpmnModel.getFlowLocationGraphicInfo(edgeId));
-                        }
-                    }
-                }
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void createBPMNEdge(String key, List<GraphicInfo> graphicList) {
-        FlowElement flowElement = bpmnModel.getFlowElement(key);
-        if (flowElement instanceof SequenceFlow) {
-            SequenceFlow sequenceFlow = (SequenceFlow) flowElement;
-            List<Integer> waypoints = new ArrayList<Integer>();
-            for (GraphicInfo waypointInfo : graphicList) {
-                waypoints.add((int) waypointInfo.getX());
-                waypoints.add((int) waypointInfo.getY());
-            }
-            sequenceFlow.setWaypoints(waypoints);
-        } else if (bpmnModel.getArtifact(key) != null) {
-            // it's an association, so nothing to do
-        } else {
-            LOGGER.warn("Invalid reference in 'bpmnElement' attribute, sequenceFlow " + key + " not found");
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessDefinitionEntity getProcessDefinition(String processDefinitionKey) {
-        for (ProcessDefinitionEntity processDefinition : processDefinitions) {
-            if (processDefinition.getKey().equals(processDefinitionKey)) {
-                return processDefinition;
-            }
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /*
      * ------------------- GETTERS AND SETTERS -------------------
      */
-
     public boolean isValidateSchema() {
-        return validateSchema;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setValidateSchema(boolean validateSchema) {
-        this.validateSchema = validateSchema;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isValidateProcess() {
-        return validateProcess;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setValidateProcess(boolean validateProcess) {
-        this.validateProcess = validateProcess;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<ProcessDefinitionEntity> getProcessDefinitions() {
-        return processDefinitions;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getTargetNamespace() {
-        return targetNamespace;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public BpmnParseHandlers getBpmnParserHandlers() {
-        return bpmnParserHandlers;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setBpmnParserHandlers(BpmnParseHandlers bpmnParserHandlers) {
-        this.bpmnParserHandlers = bpmnParserHandlers;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public DeploymentEntity getDeployment() {
-        return deployment;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDeployment(DeploymentEntity deployment) {
-        this.deployment = deployment;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public BpmnModel getBpmnModel() {
-        return bpmnModel;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setBpmnModel(BpmnModel bpmnModel) {
-        this.bpmnModel = bpmnModel;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ActivityBehaviorFactory getActivityBehaviorFactory() {
-        return activityBehaviorFactory;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setActivityBehaviorFactory(ActivityBehaviorFactory activityBehaviorFactory) {
-        this.activityBehaviorFactory = activityBehaviorFactory;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ListenerFactory getListenerFactory() {
-        return listenerFactory;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setListenerFactory(ListenerFactory listenerFactory) {
-        this.listenerFactory = listenerFactory;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Map<String, SequenceFlow> getSequenceFlows() {
-        return sequenceFlows;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessDefinitionEntity getCurrentProcessDefinition() {
-        return currentProcessDefinition;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setCurrentProcessDefinition(ProcessDefinitionEntity currentProcessDefinition) {
-        this.currentProcessDefinition = currentProcessDefinition;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public FlowElement getCurrentFlowElement() {
-        return currentFlowElement;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setCurrentFlowElement(FlowElement currentFlowElement) {
-        this.currentFlowElement = currentFlowElement;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Process getCurrentProcess() {
-        return currentProcess;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setCurrentProcess(Process currentProcess) {
-        this.currentProcess = currentProcess;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setCurrentSubProcess(SubProcess subProcess) {
-        currentSubprocessStack.push(subProcess);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public SubProcess getCurrentSubProcess() {
-        return currentSubprocessStack.peek();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void removeCurrentSubProcess() {
-        currentSubprocessStack.pop();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

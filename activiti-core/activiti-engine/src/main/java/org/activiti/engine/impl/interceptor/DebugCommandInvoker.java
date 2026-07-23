@@ -21,7 +21,6 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
-
  */
 public class DebugCommandInvoker extends CommandInvoker {
 
@@ -29,18 +28,6 @@ public class DebugCommandInvoker extends CommandInvoker {
 
     @Override
     public void executeOperation(Runnable runnable) {
-        if (runnable instanceof AbstractOperation) {
-            AbstractOperation operation = (AbstractOperation) runnable;
-
-            if (operation.getExecution() != null) {
-                logger.info("Execution tree while executing operation {} :", operation.getClass());
-                logger.info(
-                    "{}",
-                    System.lineSeparator() + ExecutionTreeUtil.buildExecutionTree(operation.getExecution())
-                );
-            }
-        }
-
-        super.executeOperation(runnable);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

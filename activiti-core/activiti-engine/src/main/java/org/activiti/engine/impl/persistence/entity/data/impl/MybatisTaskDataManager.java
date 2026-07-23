@@ -16,7 +16,6 @@
 package org.activiti.engine.impl.persistence.entity.data.impl;
 
 import static java.util.Collections.emptyList;
-
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -31,7 +30,6 @@ import org.activiti.engine.impl.persistence.entity.data.impl.cachematcher.TasksB
 import org.activiti.engine.task.Task;
 
 /**
-
  */
 public class MybatisTaskDataManager extends AbstractDataManager<TaskEntity> implements TaskDataManager {
 
@@ -43,108 +41,61 @@ public class MybatisTaskDataManager extends AbstractDataManager<TaskEntity> impl
 
     @Override
     public Class<? extends TaskEntity> getManagedEntityClass() {
-        return TaskEntityImpl.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public TaskEntity create() {
-        return new TaskEntityImpl();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<TaskEntity> findTasksByExecutionId(final String executionId) {
-        return getList("selectTasksByExecutionId", executionId, tasksByExecutionIdMatcher, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("unchecked")
     public List<TaskEntity> findTasksByProcessInstanceId(String processInstanceId) {
-        return getDbSqlSession().selectList("selectTasksByProcessInstanceId", processInstanceId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("unchecked")
     public List<Task> findTasksByQueryCriteria(TaskQueryImpl taskQuery) {
-        final String query = "selectTaskByQueryCriteria";
-        return getDbSqlSession().selectList(query, taskQuery);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("unchecked")
     public List<Task> findTasksAndVariablesByQueryCriteria(TaskQueryImpl taskQuery) {
-        final String query = "selectTaskWithVariablesByQueryCriteria";
-        // paging doesn't work for combining task instances and variables due to
-        // an outer join, so doing it in-memory
-        if (taskQuery.getFirstResult() < 0 || taskQuery.getMaxResults() <= 0) {
-            return emptyList();
-        }
-
-        int firstResult = taskQuery.getFirstResult();
-        int maxResults = taskQuery.getMaxResults();
-
-        // setting max results, limit to 20000 results for performance reasons
-        if (taskQuery.getTaskVariablesLimit() != null) {
-            taskQuery.setMaxResults(taskQuery.getTaskVariablesLimit());
-        } else {
-            taskQuery.setMaxResults(getProcessEngineConfiguration().getTaskQueryLimit());
-        }
-        taskQuery.setFirstResult(0);
-
-        List<Task> instanceList = getDbSqlSession().selectListWithRawParameterWithoutFilter(
-            query,
-            taskQuery,
-            taskQuery.getFirstResult(),
-            taskQuery.getMaxResults()
-        );
-
-        if (instanceList != null && !instanceList.isEmpty()) {
-            if (firstResult > 0) {
-                if (firstResult <= instanceList.size()) {
-                    int toIndex = firstResult + Math.min(maxResults, instanceList.size() - firstResult);
-                    return instanceList.subList(firstResult, toIndex);
-                } else {
-                    return emptyList();
-                }
-            } else {
-                int toIndex = Math.min(maxResults, instanceList.size());
-                return instanceList.subList(0, toIndex);
-            }
-        }
-        return emptyList();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long findTaskCountByQueryCriteria(TaskQueryImpl taskQuery) {
-        return (Long) getDbSqlSession().selectOne("selectTaskCountByQueryCriteria", taskQuery);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("unchecked")
     public List<Task> findTasksByNativeQuery(Map<String, Object> parameterMap, int firstResult, int maxResults) {
-        return getDbSqlSession().selectListWithRawParameter(
-            "selectTaskByNativeQuery",
-            parameterMap,
-            firstResult,
-            maxResults
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long findTaskCountByNativeQuery(Map<String, Object> parameterMap) {
-        return (Long) getDbSqlSession().selectOne("selectTaskCountByNativeQuery", parameterMap);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("unchecked")
     public List<Task> findTasksByParentTaskId(String parentTaskId) {
-        return getDbSqlSession().selectList("selectTasksByParentTaskId", parentTaskId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void updateTaskTenantIdForDeployment(String deploymentId, String newTenantId) {
-        HashMap<String, Object> params = new HashMap<String, Object>();
-        params.put("deploymentId", deploymentId);
-        params.put("tenantId", newTenantId);
-        getDbSqlSession().update("updateTaskTenantIdForDeployment", params);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

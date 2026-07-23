@@ -28,6 +28,6 @@ public class IntermediateThrowLinkEventActivityBehavior extends FlowNodeActivity
     }
 
     public ThrowEvent getThrowEvent() {
-        return throwEvent;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

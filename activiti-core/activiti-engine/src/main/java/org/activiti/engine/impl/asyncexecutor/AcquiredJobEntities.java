@@ -21,25 +21,24 @@ import java.util.Map;
 import org.activiti.engine.impl.persistence.entity.JobEntity;
 
 /**
-
  */
 public class AcquiredJobEntities {
 
     protected Map<String, JobEntity> acquiredJobs = new HashMap<String, JobEntity>();
 
     public void addJob(JobEntity job) {
-        acquiredJobs.put(job.getId(), job);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Collection<JobEntity> getJobs() {
-        return acquiredJobs.values();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean contains(String jobId) {
-        return acquiredJobs.containsKey(jobId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int size() {
-        return acquiredJobs.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

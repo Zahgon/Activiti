@@ -22,12 +22,11 @@ import org.activiti.engine.delegate.event.ActivitiEntityEvent;
 import org.activiti.engine.task.IdentityLink;
 import org.activiti.runtime.api.model.impl.APIProcessCandidateStarterGroupConverter;
 
-public class ToAPIProcessCandidateStarterGroupAddedEventConverter
-    implements EventConverter<ProcessCandidateStarterGroupAddedEvent, ActivitiEntityEvent> {
+public class ToAPIProcessCandidateStarterGroupAddedEventConverter implements EventConverter<ProcessCandidateStarterGroupAddedEvent, ActivitiEntityEvent> {
 
     private APIProcessCandidateStarterGroupConverter converter;
-    private ProcessCandidateStarterEventConverterHelper processCandidateStarterEventConverterHelper =
-        new ProcessCandidateStarterEventConverterHelper();
+
+    private ProcessCandidateStarterEventConverterHelper processCandidateStarterEventConverterHelper = new ProcessCandidateStarterEventConverterHelper();
 
     public ToAPIProcessCandidateStarterGroupAddedEventConverter(APIProcessCandidateStarterGroupConverter converter) {
         this.converter = converter;
@@ -35,13 +34,6 @@ public class ToAPIProcessCandidateStarterGroupAddedEventConverter
 
     @Override
     public Optional<ProcessCandidateStarterGroupAddedEvent> from(ActivitiEntityEvent internalEvent) {
-        ProcessCandidateStarterGroupAddedEventImpl event = null;
-        if (internalEvent.getEntity() instanceof IdentityLink) {
-            IdentityLink identityLink = (IdentityLink) internalEvent.getEntity();
-            if (processCandidateStarterEventConverterHelper.isProcessCandidateStarterGroupLink(identityLink)) {
-                event = new ProcessCandidateStarterGroupAddedEventImpl(converter.from(identityLink));
-            }
-        }
-        return Optional.ofNullable(event);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

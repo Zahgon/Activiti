@@ -19,11 +19,10 @@ import org.activiti.engine.impl.bpmn.parser.BpmnParse;
 import org.activiti.engine.impl.bpmn.parser.BpmnParser;
 
 /**
-
  */
 public class DefaultBpmnParseFactory implements BpmnParseFactory {
 
     public BpmnParse createBpmnParse(BpmnParser bpmnParser) {
-        return new BpmnParse(bpmnParser);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

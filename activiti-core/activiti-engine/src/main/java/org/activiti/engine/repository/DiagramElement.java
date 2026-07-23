@@ -19,8 +19,6 @@ import java.io.Serializable;
 
 /**
  * Represents a diagram node.
- *
-
  */
 public abstract class DiagramElement implements Serializable {
 
@@ -28,26 +26,24 @@ public abstract class DiagramElement implements Serializable {
 
     protected String id;
 
-    public DiagramElement() {}
+    public DiagramElement() {
+    }
 
     public DiagramElement(String id) {
         this.id = id;
     }
 
-    /**
-     * Id of the diagram element.
-     */
     public String getId() {
-        return id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setId(String id) {
-        this.id = id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "id=" + getId();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public abstract boolean isNode();

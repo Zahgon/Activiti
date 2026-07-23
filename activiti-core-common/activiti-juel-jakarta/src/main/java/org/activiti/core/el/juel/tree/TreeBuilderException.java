@@ -28,8 +28,11 @@ public class TreeBuilderException extends ELException {
     private static final long serialVersionUID = 1L;
 
     private final String expression;
+
     private final int position;
+
     private final String encountered;
+
     private final String expected;
 
     public TreeBuilderException(String expression, int position, String encountered, String expected, String message) {
@@ -40,31 +43,19 @@ public class TreeBuilderException extends ELException {
         this.expected = expected;
     }
 
-    /**
-     * @return the expression string
-     */
     public String getExpression() {
-        return expression;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return the error position
-     */
     public int getPosition() {
-        return position;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return the substring (or description) that has been encountered
-     */
     public String getEncountered() {
-        return encountered;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return the substring (or description) that was expected
-     */
     public String getExpected() {
-        return expected;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

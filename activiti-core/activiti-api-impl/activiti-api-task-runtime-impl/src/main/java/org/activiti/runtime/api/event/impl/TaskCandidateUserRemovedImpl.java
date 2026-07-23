@@ -20,11 +20,10 @@ import org.activiti.api.task.model.TaskCandidateUser;
 import org.activiti.api.task.model.events.TaskCandidateUserEvent;
 import org.activiti.api.task.runtime.events.TaskCandidateUserRemovedEvent;
 
-public class TaskCandidateUserRemovedImpl
-    extends RuntimeEventImpl<TaskCandidateUser, TaskCandidateUserEvent.TaskCandidateUserEvents>
-    implements TaskCandidateUserRemovedEvent {
+public class TaskCandidateUserRemovedImpl extends RuntimeEventImpl<TaskCandidateUser, TaskCandidateUserEvent.TaskCandidateUserEvents> implements TaskCandidateUserRemovedEvent {
 
-    public TaskCandidateUserRemovedImpl() {}
+    public TaskCandidateUserRemovedImpl() {
+    }
 
     public TaskCandidateUserRemovedImpl(TaskCandidateUser entity) {
         super(entity);
@@ -32,6 +31,6 @@ public class TaskCandidateUserRemovedImpl
 
     @Override
     public TaskCandidateUserEvents getEventType() {
-        return TaskCandidateUserEvents.TASK_CANDIDATE_USER_REMOVED;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

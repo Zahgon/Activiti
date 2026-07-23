@@ -20,8 +20,6 @@ import org.apache.commons.lang3.time.FastDateFormat;
 
 /**
  * Transforms a {@link String} to a {@link Date}
- *
-
  */
 public class StringToDate extends AbstractTransformer {
 
@@ -29,6 +27,6 @@ public class StringToDate extends AbstractTransformer {
 
     @Override
     protected Object primTransform(Object anObject) throws Exception {
-        return format.parse((String) anObject);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

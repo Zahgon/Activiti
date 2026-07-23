@@ -27,331 +27,156 @@ import org.activiti.engine.impl.persistence.entity.data.IdentityLinkDataManager;
 import org.activiti.engine.task.IdentityLinkType;
 
 /**
-
-
-
  */
-public class IdentityLinkEntityManagerImpl
-    extends AbstractEntityManager<IdentityLinkEntity>
-    implements IdentityLinkEntityManager {
+public class IdentityLinkEntityManagerImpl extends AbstractEntityManager<IdentityLinkEntity> implements IdentityLinkEntityManager {
 
     protected IdentityLinkDataManager identityLinkDataManager;
 
-    public IdentityLinkEntityManagerImpl(
-        ProcessEngineConfigurationImpl processEngineConfiguration,
-        IdentityLinkDataManager identityLinkDataManager
-    ) {
+    public IdentityLinkEntityManagerImpl(ProcessEngineConfigurationImpl processEngineConfiguration, IdentityLinkDataManager identityLinkDataManager) {
         super(processEngineConfiguration);
         this.identityLinkDataManager = identityLinkDataManager;
     }
 
     @Override
     protected DataManager<IdentityLinkEntity> getDataManager() {
-        return identityLinkDataManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void insert(IdentityLinkEntity entity, boolean fireCreateEvent) {
-        super.insert(entity, fireCreateEvent);
-        getHistoryManager().recordIdentityLinkCreated(entity);
-
-        if (entity.getProcessInstanceId() != null && isExecutionRelatedEntityCountEnabledGlobally()) {
-            CountingExecutionEntity executionEntity = (CountingExecutionEntity) getExecutionEntityManager().findById(
-                entity.getProcessInstanceId()
-            );
-            if (isExecutionRelatedEntityCountEnabled(executionEntity)) {
-                executionEntity.setIdentityLinkCount(executionEntity.getIdentityLinkCount() + 1);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void deleteIdentityLink(IdentityLinkEntity identityLink, boolean cascadeHistory) {
-        delete(identityLink, false);
-        if (cascadeHistory) {
-            getHistoryManager().deleteHistoricIdentityLink(identityLink.getId());
-        }
-
-        if (identityLink.getProcessInstanceId() != null && isExecutionRelatedEntityCountEnabledGlobally()) {
-            CountingExecutionEntity executionEntity = (CountingExecutionEntity) getExecutionEntityManager().findById(
-                identityLink.getProcessInstanceId()
-            );
-            if (isExecutionRelatedEntityCountEnabled(executionEntity)) {
-                executionEntity.setIdentityLinkCount(executionEntity.getIdentityLinkCount() - 1);
-            }
-        }
-
-        if (getEventDispatcher().isEnabled()) {
-            getEventDispatcher().dispatchEvent(
-                ActivitiEventBuilder.createEntityEvent(ActivitiEventType.ENTITY_DELETED, identityLink)
-            );
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<IdentityLinkEntity> findIdentityLinksByTaskId(String taskId) {
-        return identityLinkDataManager.findIdentityLinksByTaskId(taskId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<IdentityLinkEntity> findIdentityLinksByProcessInstanceId(String processInstanceId) {
-        return identityLinkDataManager.findIdentityLinksByProcessInstanceId(processInstanceId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<IdentityLinkEntity> findIdentityLinksByProcessDefinitionId(String processDefinitionId) {
-        return identityLinkDataManager.findIdentityLinksByProcessDefinitionId(processDefinitionId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public List<IdentityLinkEntity> findIdentityLinkByTaskUserGroupAndType(
-        String taskId,
-        String userId,
-        String groupId,
-        String type
-    ) {
-        return identityLinkDataManager.findIdentityLinkByTaskUserGroupAndType(taskId, userId, groupId, type);
+    public List<IdentityLinkEntity> findIdentityLinkByTaskUserGroupAndType(String taskId, String userId, String groupId, String type) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public List<IdentityLinkEntity> findIdentityLinkByProcessInstanceUserGroupAndType(
-        String processInstanceId,
-        String userId,
-        String groupId,
-        String type
-    ) {
-        return identityLinkDataManager.findIdentityLinkByProcessInstanceUserGroupAndType(
-            processInstanceId,
-            userId,
-            groupId,
-            type
-        );
+    public List<IdentityLinkEntity> findIdentityLinkByProcessInstanceUserGroupAndType(String processInstanceId, String userId, String groupId, String type) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public List<IdentityLinkEntity> findIdentityLinkByProcessDefinitionUserAndGroup(
-        String processDefinitionId,
-        String userId,
-        String groupId
-    ) {
-        return identityLinkDataManager.findIdentityLinkByProcessDefinitionUserAndGroup(
-            processDefinitionId,
-            userId,
-            groupId
-        );
+    public List<IdentityLinkEntity> findIdentityLinkByProcessDefinitionUserAndGroup(String processDefinitionId, String userId, String groupId) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public IdentityLinkEntity addIdentityLink(
-        ExecutionEntity executionEntity,
-        String userId,
-        String groupId,
-        String type
-    ) {
-        return addIdentityLink(executionEntity, userId, groupId, type, null);
+    public IdentityLinkEntity addIdentityLink(ExecutionEntity executionEntity, String userId, String groupId, String type) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public IdentityLinkEntity addIdentityLink(
-        ExecutionEntity executionEntity,
-        String userId,
-        String groupId,
-        String type,
-        byte[] details
-    ) {
-        IdentityLinkEntity identityLinkEntity = identityLinkDataManager.create();
-        executionEntity.getIdentityLinks().add(identityLinkEntity);
-        identityLinkEntity.setProcessInstance(
-            executionEntity.getProcessInstance() != null ? executionEntity.getProcessInstance() : executionEntity
-        );
-        identityLinkEntity.setUserId(userId);
-        identityLinkEntity.setGroupId(groupId);
-        identityLinkEntity.setType(type);
-        identityLinkEntity.setDetails(details);
-        insert(identityLinkEntity);
-        return identityLinkEntity;
+    public IdentityLinkEntity addIdentityLink(ExecutionEntity executionEntity, String userId, String groupId, String type, byte[] details) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public IdentityLinkEntity addIdentityLink(TaskEntity taskEntity, String userId, String groupId, String type) {
-        return addIdentityLink(taskEntity, userId, groupId, type, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public IdentityLinkEntity addIdentityLink(
-        TaskEntity taskEntity,
-        String userId,
-        String groupId,
-        String type,
-        byte[] details
-    ) {
-        IdentityLinkEntity identityLinkEntity = identityLinkDataManager.create();
-        taskEntity.getIdentityLinks().add(identityLinkEntity);
-        identityLinkEntity.setTask(taskEntity);
-        identityLinkEntity.setUserId(userId);
-        identityLinkEntity.setGroupId(groupId);
-        identityLinkEntity.setType(type);
-        identityLinkEntity.setDetails(details);
-        insert(identityLinkEntity);
-        if (userId != null && taskEntity.getProcessInstanceId() != null) {
-            involveUser(taskEntity.getProcessInstance(), userId, IdentityLinkType.PARTICIPANT);
-        }
-        return identityLinkEntity;
+    public IdentityLinkEntity addIdentityLink(TaskEntity taskEntity, String userId, String groupId, String type, byte[] details) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public IdentityLinkEntity addIdentityLink(
-        ProcessDefinitionEntity processDefinitionEntity,
-        String userId,
-        String groupId
-    ) {
-        IdentityLinkEntity identityLinkEntity = identityLinkDataManager.create();
-        processDefinitionEntity.getIdentityLinks().add(identityLinkEntity);
-        identityLinkEntity.setProcessDef(processDefinitionEntity);
-        identityLinkEntity.setUserId(userId);
-        identityLinkEntity.setGroupId(groupId);
-        identityLinkEntity.setType(IdentityLinkType.CANDIDATE);
-        insert(identityLinkEntity);
-        return identityLinkEntity;
+    public IdentityLinkEntity addIdentityLink(ProcessDefinitionEntity processDefinitionEntity, String userId, String groupId) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Adds an IdentityLink for the given user id with the specified type,
-     * but only if the user is not associated with the execution entity yet.
-     **/
     @Override
     public IdentityLinkEntity involveUser(ExecutionEntity executionEntity, String userId, String type) {
-        for (IdentityLinkEntity identityLink : executionEntity.getIdentityLinks()) {
-            if (identityLink.isUser() && identityLink.getUserId().equals(userId)) {
-                return identityLink;
-            }
-        }
-        return addIdentityLink(executionEntity, userId, null, type);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void addCandidateUser(TaskEntity taskEntity, String userId) {
-        addIdentityLink(taskEntity, userId, null, IdentityLinkType.CANDIDATE);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void addCandidateUsers(TaskEntity taskEntity, Collection<String> candidateUsers) {
-        for (String candidateUser : candidateUsers) {
-            addCandidateUser(taskEntity, candidateUser);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void addCandidateGroup(TaskEntity taskEntity, String groupId) {
-        addIdentityLink(taskEntity, null, groupId, IdentityLinkType.CANDIDATE);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void addCandidateGroups(TaskEntity taskEntity, Collection<String> candidateGroups) {
-        for (String candidateGroup : candidateGroups) {
-            addCandidateGroup(taskEntity, candidateGroup);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void addGroupIdentityLink(TaskEntity taskEntity, String groupId, String identityLinkType) {
-        addIdentityLink(taskEntity, null, groupId, identityLinkType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void addUserIdentityLink(TaskEntity taskEntity, String userId, String identityLinkType) {
-        addIdentityLink(taskEntity, userId, null, identityLinkType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void addUserIdentityLink(TaskEntity taskEntity, String userId, String identityLinkType, byte[] details) {
-        addIdentityLink(taskEntity, userId, null, identityLinkType, details);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void deleteIdentityLink(ExecutionEntity executionEntity, String userId, String groupId, String type) {
-        String id = executionEntity.getProcessInstanceId() != null
-            ? executionEntity.getProcessInstanceId()
-            : executionEntity.getId();
-        List<IdentityLinkEntity> identityLinks = findIdentityLinkByProcessInstanceUserGroupAndType(
-            id,
-            userId,
-            groupId,
-            type
-        );
-
-        for (IdentityLinkEntity identityLink : identityLinks) {
-            deleteIdentityLink(identityLink, true);
-        }
-
-        executionEntity.getIdentityLinks().removeAll(identityLinks);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void deleteIdentityLink(TaskEntity taskEntity, String userId, String groupId, String type) {
-        List<IdentityLinkEntity> identityLinks = findIdentityLinkByTaskUserGroupAndType(
-            taskEntity.getId(),
-            userId,
-            groupId,
-            type
-        );
-
-        List<String> identityLinkIds = new ArrayList<String>();
-        for (IdentityLinkEntity identityLink : identityLinks) {
-            deleteIdentityLink(identityLink, true);
-            identityLinkIds.add(identityLink.getId());
-        }
-
-        // fix deleteCandidate() in create TaskListener
-        List<IdentityLinkEntity> removedIdentityLinkEntities = new ArrayList<IdentityLinkEntity>();
-        for (IdentityLinkEntity identityLinkEntity : taskEntity.getIdentityLinks()) {
-            if (
-                IdentityLinkType.CANDIDATE.equals(identityLinkEntity.getType()) &&
-                identityLinkIds.contains(identityLinkEntity.getId()) == false
-            ) {
-                if (
-                    (userId != null && userId.equals(identityLinkEntity.getUserId())) ||
-                    (groupId != null && groupId.equals(identityLinkEntity.getGroupId()))
-                ) {
-                    deleteIdentityLink(identityLinkEntity, true);
-                    removedIdentityLinkEntities.add(identityLinkEntity);
-                }
-            }
-        }
-
-        taskEntity.getIdentityLinks().removeAll(removedIdentityLinkEntities);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void deleteIdentityLink(ProcessDefinitionEntity processDefinitionEntity, String userId, String groupId) {
-        List<IdentityLinkEntity> identityLinks = findIdentityLinkByProcessDefinitionUserAndGroup(
-            processDefinitionEntity.getId(),
-            userId,
-            groupId
-        );
-        for (IdentityLinkEntity identityLink : identityLinks) {
-            deleteIdentityLink(identityLink, false);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void deleteIdentityLinksByTaskId(String taskId) {
-        List<IdentityLinkEntity> identityLinks = findIdentityLinksByTaskId(taskId);
-        for (IdentityLinkEntity identityLink : identityLinks) {
-            deleteIdentityLink(identityLink, false);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void deleteIdentityLinksByProcDef(String processDefId) {
-        identityLinkDataManager.deleteIdentityLinksByProcDef(processDefId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public IdentityLinkDataManager getIdentityLinkDataManager() {
-        return identityLinkDataManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setIdentityLinkDataManager(IdentityLinkDataManager identityLinkDataManager) {
-        this.identityLinkDataManager = identityLinkDataManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

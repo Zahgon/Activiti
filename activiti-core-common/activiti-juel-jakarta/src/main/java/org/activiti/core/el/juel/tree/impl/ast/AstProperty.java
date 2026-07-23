@@ -29,8 +29,12 @@ import org.activiti.core.el.juel.tree.Bindings;
 public abstract class AstProperty extends AstNode {
 
     protected final AstNode prefix;
+
     protected final boolean lvalue;
-    protected final boolean strict; // allow null as property value?
+
+    // allow null as property value?
+    protected final boolean strict;
+
     protected final boolean ignoreReturnType;
 
     public AstProperty(AstNode prefix, boolean lvalue, boolean strict) {
@@ -47,182 +51,55 @@ public abstract class AstProperty extends AstNode {
     protected abstract Object getProperty(Bindings bindings, ELContext context) throws ELException;
 
     protected AstNode getPrefix() {
-        return prefix;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ValueReference getValueReference(Bindings bindings, ELContext context) {
-        Object base = prefix.eval(bindings, context);
-        if (base == null) {
-            throw new PropertyNotFoundException(LocalMessages.get("error.property.base.null", prefix));
-        }
-        Object property = getProperty(bindings, context);
-        if (property == null && strict) {
-            throw new PropertyNotFoundException(LocalMessages.get("error.property.property.notfound", "null", base));
-        }
-        return new ValueReference(base, property);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Object eval(Bindings bindings, ELContext context) {
-        Object base = prefix.eval(bindings, context);
-        if (base == null) {
-            return null;
-        }
-        Object property = getProperty(bindings, context);
-        if (property == null && strict) {
-            return null;
-        }
-        context.setPropertyResolved(false);
-        Object result = context.getELResolver().getValue(context, base, property);
-        if (!context.isPropertyResolved()) {
-            throw new PropertyNotFoundException(LocalMessages.get("error.property.property.notfound", property, base));
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public final boolean isLiteralText() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public final boolean isLeftValue() {
-        return lvalue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isMethodInvocation() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Class<?> getType(Bindings bindings, ELContext context) {
-        if (!lvalue) {
-            return null;
-        }
-        Object base = prefix.eval(bindings, context);
-        if (base == null) {
-            throw new PropertyNotFoundException(LocalMessages.get("error.property.base.null", prefix));
-        }
-        Object property = getProperty(bindings, context);
-        if (property == null && strict) {
-            throw new PropertyNotFoundException(LocalMessages.get("error.property.property.notfound", "null", base));
-        }
-        context.setPropertyResolved(false);
-        Class<?> result = context.getELResolver().getType(context, base, property);
-        if (!context.isPropertyResolved()) {
-            throw new PropertyNotFoundException(LocalMessages.get("error.property.property.notfound", property, base));
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isReadOnly(Bindings bindings, ELContext context) throws ELException {
-        if (!lvalue) {
-            return true;
-        }
-        Object base = prefix.eval(bindings, context);
-        if (base == null) {
-            throw new PropertyNotFoundException(LocalMessages.get("error.property.base.null", prefix));
-        }
-        Object property = getProperty(bindings, context);
-        if (property == null && strict) {
-            throw new PropertyNotFoundException(LocalMessages.get("error.property.property.notfound", "null", base));
-        }
-        context.setPropertyResolved(false);
-        boolean result = context.getELResolver().isReadOnly(context, base, property);
-        if (!context.isPropertyResolved()) {
-            throw new PropertyNotFoundException(LocalMessages.get("error.property.property.notfound", property, base));
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setValue(Bindings bindings, ELContext context, Object value) throws ELException {
-        if (!lvalue) {
-            throw new ELException(LocalMessages.get("error.value.set.rvalue", getStructuralId(bindings)));
-        }
-        Object base = prefix.eval(bindings, context);
-        if (base == null) {
-            throw new PropertyNotFoundException(LocalMessages.get("error.property.base.null", prefix));
-        }
-        Object property = getProperty(bindings, context);
-        if (property == null && strict) {
-            throw new PropertyNotFoundException(LocalMessages.get("error.property.property.notfound", "null", base));
-        }
-        context.setPropertyResolved(false);
-        Class<?> type = context.getELResolver().getType(context, base, property);
-        if (context.isPropertyResolved()) {
-            if (type != null && (value != null || type.isPrimitive())) {
-                value = bindings.convert(value, type);
-            }
-            context.setPropertyResolved(false);
-        }
-        context.getELResolver().setValue(context, base, property, value);
-        if (!context.isPropertyResolved()) {
-            throw new PropertyNotFoundException(LocalMessages.get("error.property.property.notfound", property, base));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected Method findMethod(String name, Class<?> clazz, Class<?> returnType, Class<?>[] paramTypes) {
-        Method method = null;
-        try {
-            method = clazz.getMethod(name, paramTypes);
-        } catch (NoSuchMethodException e) {
-            throw new MethodNotFoundException(LocalMessages.get("error.property.method.notfound", name, clazz));
-        }
-        method = findAccessibleMethod(method);
-        if (method == null) {
-            throw new MethodNotFoundException(LocalMessages.get("error.property.method.notfound", name, clazz));
-        }
-        if (!ignoreReturnType && returnType != null && !returnType.isAssignableFrom(method.getReturnType())) {
-            throw new MethodNotFoundException(
-                LocalMessages.get("error.property.method.returntype", method.getReturnType(), name, clazz, returnType)
-            );
-        }
-        return method;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public MethodInfo getMethodInfo(Bindings bindings, ELContext context, Class<?> returnType, Class<?>[] paramTypes) {
-        Object base = prefix.eval(bindings, context);
-        if (base == null) {
-            throw new PropertyNotFoundException(LocalMessages.get("error.property.base.null", prefix));
-        }
-        Object property = getProperty(bindings, context);
-        if (property == null && strict) {
-            throw new PropertyNotFoundException(LocalMessages.get("error.property.method.notfound", "null", base));
-        }
-        String name = bindings.convert(property, String.class);
-        Method method = findMethod(name, base.getClass(), returnType, paramTypes);
-        return new MethodInfo(method.getName(), method.getReturnType(), paramTypes);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public Object invoke(
-        Bindings bindings,
-        ELContext context,
-        Class<?> returnType,
-        Class<?>[] paramTypes,
-        Object[] paramValues
-    ) {
-        Object base = prefix.eval(bindings, context);
-        if (base == null) {
-            throw new PropertyNotFoundException(LocalMessages.get("error.property.base.null", prefix));
-        }
-        Object property = getProperty(bindings, context);
-        if (property == null && strict) {
-            throw new PropertyNotFoundException(LocalMessages.get("error.property.method.notfound", "null", base));
-        }
-        String name = bindings.convert(property, String.class);
-        Method method = findMethod(name, base.getClass(), returnType, paramTypes);
-        try {
-            return method.invoke(base, paramValues);
-        } catch (IllegalAccessException e) {
-            throw new ELException(LocalMessages.get("error.property.method.access", name, base.getClass()));
-        } catch (IllegalArgumentException e) {
-            throw new ELException(LocalMessages.get("error.property.method.invocation", name, base.getClass()), e);
-        } catch (InvocationTargetException e) {
-            throw new ELException(
-                LocalMessages.get("error.property.method.invocation", name, base.getClass()),
-                e.getCause()
-            );
-        }
+    public Object invoke(Bindings bindings, ELContext context, Class<?> returnType, Class<?>[] paramTypes, Object[] paramValues) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public AstNode getChild(int i) {
-        return i == 0 ? prefix : null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

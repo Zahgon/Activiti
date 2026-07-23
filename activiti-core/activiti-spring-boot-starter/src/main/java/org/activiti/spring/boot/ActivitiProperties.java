@@ -16,7 +16,6 @@
 package org.activiti.spring.boot;
 
 import static java.util.Arrays.asList;
-
 import com.fasterxml.jackson.annotation.JsonTypeInfo;
 import java.util.List;
 import org.activiti.engine.impl.history.HistoryLevel;
@@ -27,237 +26,262 @@ import org.springframework.core.io.support.ResourcePatternResolver;
 public class ActivitiProperties {
 
     private boolean checkProcessDefinitions = true;
+
     private boolean asyncExecutorActivate = true;
+
     private String deploymentName = "SpringAutoDeployment";
+
     private String mailServerHost = "localhost";
+
     private int mailServerPort = 1025;
+
     private String mailServerUserName;
+
     private String mailServerPassword;
+
     private String mailServerDefaultFrom;
+
     private boolean mailServerUseSsl;
+
     private boolean mailServerUseTls;
+
     private String databaseSchemaUpdate = "true";
+
     private String databaseSchema;
+
     private boolean dbHistoryUsed = false;
+
     private HistoryLevel historyLevel = HistoryLevel.NONE;
+
     private String processDefinitionLocationPrefix = ResourcePatternResolver.CLASSPATH_ALL_URL_PREFIX + "**/processes/";
+
     private List<String> processDefinitionLocationSuffixes = asList("**.bpmn20.xml", "**.bpmn");
+
     private List<String> customMybatisMappers;
+
     private List<String> customMybatisXMLMappers;
+
     private boolean useStrongUuids = true;
+
     private boolean copyVariablesToLocalForTasks = true;
+
     private String deploymentMode = "default";
+
     private boolean serializePOJOsInVariablesToJson = true;
+
     private String javaClassFieldForJackson = JsonTypeInfo.Id.CLASS.getDefaultPropertyName();
+
     private Integer processDefinitionCacheLimit;
+
     private String processDefinitionCacheName;
+
     private boolean disableExistingStartEventSubscriptions = false;
 
     public boolean isAsyncExecutorActivate() {
-        return asyncExecutorActivate;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setAsyncExecutorActivate(boolean asyncExecutorActivate) {
-        this.asyncExecutorActivate = asyncExecutorActivate;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isCheckProcessDefinitions() {
-        return checkProcessDefinitions;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setCheckProcessDefinitions(boolean checkProcessDefinitions) {
-        this.checkProcessDefinitions = checkProcessDefinitions;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getDeploymentName() {
-        return deploymentName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDeploymentName(String deploymentName) {
-        this.deploymentName = deploymentName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getDatabaseSchemaUpdate() {
-        return databaseSchemaUpdate;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDatabaseSchemaUpdate(String databaseSchemaUpdate) {
-        this.databaseSchemaUpdate = databaseSchemaUpdate;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getDatabaseSchema() {
-        return databaseSchema;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDatabaseSchema(String databaseSchema) {
-        this.databaseSchema = databaseSchema;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isDbHistoryUsed() {
-        return dbHistoryUsed;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDbHistoryUsed(boolean isDbHistoryUsed) {
-        this.dbHistoryUsed = isDbHistoryUsed;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public HistoryLevel getHistoryLevel() {
-        return historyLevel;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setHistoryLevel(HistoryLevel historyLevel) {
-        this.historyLevel = historyLevel;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getProcessDefinitionLocationPrefix() {
-        return processDefinitionLocationPrefix;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setProcessDefinitionLocationPrefix(String processDefinitionLocationPrefix) {
-        this.processDefinitionLocationPrefix = processDefinitionLocationPrefix;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<String> getProcessDefinitionLocationSuffixes() {
-        return processDefinitionLocationSuffixes;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setProcessDefinitionLocationSuffixes(List<String> processDefinitionLocationSuffixes) {
-        this.processDefinitionLocationSuffixes = processDefinitionLocationSuffixes;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getMailServerHost() {
-        return mailServerHost;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setMailServerHost(String mailServerHost) {
-        this.mailServerHost = mailServerHost;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getMailServerPort() {
-        return mailServerPort;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setMailServerPort(int mailServerPort) {
-        this.mailServerPort = mailServerPort;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getMailServerUserName() {
-        return mailServerUserName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setMailServerUserName(String mailServerUserName) {
-        this.mailServerUserName = mailServerUserName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getMailServerPassword() {
-        return mailServerPassword;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setMailServerPassword(String mailServerPassword) {
-        this.mailServerPassword = mailServerPassword;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getMailServerDefaultFrom() {
-        return mailServerDefaultFrom;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setMailServerDefaultFrom(String mailServerDefaultFrom) {
-        this.mailServerDefaultFrom = mailServerDefaultFrom;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isMailServerUseSsl() {
-        return mailServerUseSsl;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setMailServerUseSsl(boolean mailServerUseSsl) {
-        this.mailServerUseSsl = mailServerUseSsl;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isMailServerUseTls() {
-        return mailServerUseTls;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setMailServerUseTls(boolean mailServerUseTls) {
-        this.mailServerUseTls = mailServerUseTls;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<String> getCustomMybatisMappers() {
-        return customMybatisMappers;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setCustomMybatisMappers(List<String> customMyBatisMappers) {
-        this.customMybatisMappers = customMyBatisMappers;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<String> getCustomMybatisXMLMappers() {
-        return customMybatisXMLMappers;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setCustomMybatisXMLMappers(List<String> customMybatisXMLMappers) {
-        this.customMybatisXMLMappers = customMybatisXMLMappers;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isUseStrongUuids() {
-        return useStrongUuids;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setUseStrongUuids(boolean useStrongUuids) {
-        this.useStrongUuids = useStrongUuids;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isCopyVariablesToLocalForTasks() {
-        return copyVariablesToLocalForTasks;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setCopyVariablesToLocalForTasks(boolean copyVariablesToLocalForTasks) {
-        this.copyVariablesToLocalForTasks = copyVariablesToLocalForTasks;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getDeploymentMode() {
-        return deploymentMode;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDeploymentMode(String deploymentMode) {
-        this.deploymentMode = deploymentMode;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isSerializePOJOsInVariablesToJson() {
-        return serializePOJOsInVariablesToJson;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setSerializePOJOsInVariablesToJson(boolean serializePOJOsInVariablesToJson) {
-        this.serializePOJOsInVariablesToJson = serializePOJOsInVariablesToJson;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getJavaClassFieldForJackson() {
-        return javaClassFieldForJackson;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setJavaClassFieldForJackson(String javaClassFieldForJackson) {
-        this.javaClassFieldForJackson = javaClassFieldForJackson;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Integer getProcessDefinitionCacheLimit() {
-        return processDefinitionCacheLimit;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setProcessDefinitionCacheLimit(Integer processDefinitionCacheLimit) {
-        this.processDefinitionCacheLimit = processDefinitionCacheLimit;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getProcessDefinitionCacheName() {
-        return processDefinitionCacheName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setProcessDefinitionCacheName(String processDefinitionCacheName) {
-        this.processDefinitionCacheName = processDefinitionCacheName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDisableExistingStartEventSubscriptions(boolean disableExistingStartEventSubscriptions) {
-        this.disableExistingStartEventSubscriptions = disableExistingStartEventSubscriptions;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean shouldDisableExistingStartEventSubscriptions() {
-        return disableExistingStartEventSubscriptions;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

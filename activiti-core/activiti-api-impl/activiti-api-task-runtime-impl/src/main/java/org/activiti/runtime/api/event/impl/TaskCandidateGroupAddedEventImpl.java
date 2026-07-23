@@ -20,11 +20,10 @@ import org.activiti.api.task.model.TaskCandidateGroup;
 import org.activiti.api.task.model.events.TaskCandidateGroupEvent;
 import org.activiti.api.task.runtime.events.TaskCandidateGroupAddedEvent;
 
-public class TaskCandidateGroupAddedEventImpl
-    extends RuntimeEventImpl<TaskCandidateGroup, TaskCandidateGroupEvent.TaskCandidateGroupEvents>
-    implements TaskCandidateGroupAddedEvent {
+public class TaskCandidateGroupAddedEventImpl extends RuntimeEventImpl<TaskCandidateGroup, TaskCandidateGroupEvent.TaskCandidateGroupEvents> implements TaskCandidateGroupAddedEvent {
 
-    public TaskCandidateGroupAddedEventImpl() {}
+    public TaskCandidateGroupAddedEventImpl() {
+    }
 
     public TaskCandidateGroupAddedEventImpl(TaskCandidateGroup entity) {
         super(entity);
@@ -32,6 +31,6 @@ public class TaskCandidateGroupAddedEventImpl
 
     @Override
     public TaskCandidateGroupEvent.TaskCandidateGroupEvents getEventType() {
-        return TaskCandidateGroupEvent.TaskCandidateGroupEvents.TASK_CANDIDATE_GROUP_ADDED;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

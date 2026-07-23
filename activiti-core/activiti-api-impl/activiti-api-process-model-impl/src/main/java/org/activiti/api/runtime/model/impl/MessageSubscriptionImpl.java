@@ -22,13 +22,21 @@ import org.activiti.api.process.model.MessageSubscription;
 public class MessageSubscriptionImpl implements MessageSubscription {
 
     private String id;
+
     private String eventName;
+
     private String executionId;
+
     private String processInstanceId;
+
     private String processDefinitionId;
+
     private String businessKey;
+
     private String configuration;
+
     private String activityId;
+
     private Date created;
 
     private MessageSubscriptionImpl(Builder builder) {
@@ -43,121 +51,66 @@ public class MessageSubscriptionImpl implements MessageSubscription {
         this.created = builder.created;
     }
 
-    MessageSubscriptionImpl() {}
+    MessageSubscriptionImpl() {
+    }
 
     public String getId() {
-        return id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getEventName() {
-        return eventName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getExecutionId() {
-        return executionId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getProcessInstanceId() {
-        return processInstanceId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getProcessDefinitionId() {
-        return processDefinitionId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getConfiguration() {
-        return configuration;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getActivityId() {
-        return activityId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Date getCreated() {
-        return created;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(
-            activityId,
-            configuration,
-            created,
-            eventName,
-            executionId,
-            id,
-            processDefinitionId,
-            processInstanceId
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null) {
-            return false;
-        }
-        if (getClass() != obj.getClass()) {
-            return false;
-        }
-        MessageSubscriptionImpl other = (MessageSubscriptionImpl) obj;
-        return (
-            Objects.equals(activityId, other.activityId) &&
-            Objects.equals(configuration, other.configuration) &&
-            Objects.equals(created, other.created) &&
-            Objects.equals(eventName, other.eventName) &&
-            Objects.equals(executionId, other.executionId) &&
-            Objects.equals(id, other.id) &&
-            Objects.equals(processDefinitionId, other.processDefinitionId) &&
-            Objects.equals(processInstanceId, other.processInstanceId)
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        StringBuilder builder2 = new StringBuilder();
-        builder2
-            .append("MessageEventSubscriptionImpl [id=")
-            .append(id)
-            .append(", eventName=")
-            .append(eventName)
-            .append(", executionId=")
-            .append(executionId)
-            .append(", processInstanceId=")
-            .append(processInstanceId)
-            .append(", processDefinitionId=")
-            .append(processDefinitionId)
-            .append(", configuration=")
-            .append(configuration)
-            .append(", activityId=")
-            .append(activityId)
-            .append(", created=")
-            .append(created)
-            .append("]");
-        return builder2.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getBusinessKey() {
-        return businessKey;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a builder to build {@link MessageSubscriptionImpl}.
-     * @return created builder
-     */
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a builder to build {@link MessageSubscriptionImpl} and initialize it with the given object.
-     * @param messageEventSubscriptionImpl to initialize the builder with
-     * @return created builder
-     */
     public static Builder builderFrom(MessageSubscriptionImpl messageEventSubscriptionImpl) {
-        return new Builder(messageEventSubscriptionImpl);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -166,16 +119,25 @@ public class MessageSubscriptionImpl implements MessageSubscription {
     public static final class Builder {
 
         private String id;
+
         private String eventName;
+
         private String executionId;
+
         private String processInstanceId;
+
         private String processDefinitionId;
+
         private String businessKey;
+
         private String configuration;
+
         private String activityId;
+
         private Date created;
 
-        public Builder() {}
+        public Builder() {
+        }
 
         private Builder(MessageSubscriptionImpl messageEventSubscriptionImpl) {
             this.id = messageEventSubscriptionImpl.id;
@@ -189,102 +151,44 @@ public class MessageSubscriptionImpl implements MessageSubscription {
             this.created = messageEventSubscriptionImpl.created;
         }
 
-        /**
-         * Builder method for id parameter.
-         * @param id field to set
-         * @return builder
-         */
         public Builder withId(String id) {
-            this.id = id;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Builder method for eventName parameter.
-         * @param eventName field to set
-         * @return builder
-         */
         public Builder withEventName(String eventName) {
-            this.eventName = eventName;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Builder method for executionId parameter.
-         * @param executionId field to set
-         * @return builder
-         */
         public Builder withExecutionId(String executionId) {
-            this.executionId = executionId;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Builder method for processInstanceId parameter.
-         * @param processInstanceId field to set
-         * @return builder
-         */
         public Builder withProcessInstanceId(String processInstanceId) {
-            this.processInstanceId = processInstanceId;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Builder method for processDefinitionId parameter.
-         * @param processDefinitionId field to set
-         * @return builder
-         */
         public Builder withProcessDefinitionId(String processDefinitionId) {
-            this.processDefinitionId = processDefinitionId;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Builder method for businessKey parameter.
-         * @param businessKey field to set
-         * @return builder
-         */
         public Builder withBusinessKey(String businessKey) {
-            this.businessKey = businessKey;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Builder method for configuration parameter.
-         * @param configuration field to set
-         * @return builder
-         */
         public Builder withConfiguration(String configuration) {
-            this.configuration = configuration;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Builder method for activityId parameter.
-         * @param activityId field to set
-         * @return builder
-         */
         public Builder withActivityId(String activityId) {
-            this.activityId = activityId;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Builder method for created parameter.
-         * @param created field to set
-         * @return builder
-         */
         public Builder withCreated(Date created) {
-            this.created = created;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Builder method of the builder.
-         * @return built class
-         */
         public MessageSubscriptionImpl build() {
-            return new MessageSubscriptionImpl(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

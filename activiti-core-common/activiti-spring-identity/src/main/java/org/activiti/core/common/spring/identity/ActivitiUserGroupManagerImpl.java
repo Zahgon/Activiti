@@ -31,33 +31,21 @@ public class ActivitiUserGroupManagerImpl implements UserGroupManager {
 
     @Override
     public List<String> getUserGroups(String username) {
-        return userDetailsService
-            .loadUserByUsername(username)
-            .getAuthorities()
-            .stream()
-            .filter((GrantedAuthority a) -> a.getAuthority().startsWith("GROUP_"))
-            .map((GrantedAuthority a) -> a.getAuthority().substring(6))
-            .collect(Collectors.toList());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<String> getUserRoles(String username) {
-        return userDetailsService
-            .loadUserByUsername(username)
-            .getAuthorities()
-            .stream()
-            .filter((GrantedAuthority a) -> a.getAuthority().startsWith("ROLE_"))
-            .map((GrantedAuthority a) -> a.getAuthority().substring(5))
-            .collect(Collectors.toList());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<String> getGroups() {
-        return ((ExtendedInMemoryUserDetailsManager) userDetailsService).getGroups();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<String> getUsers() {
-        return ((ExtendedInMemoryUserDetailsManager) userDetailsService).getUsers();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

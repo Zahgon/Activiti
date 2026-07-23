@@ -49,47 +49,24 @@ public class DefaultBusinessCalendar implements BusinessCalendar {
 
     @Override
     public Date resolveDuedate(String duedateDescription, int maxIterations) {
-        return resolveDuedate(duedateDescription);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Date resolveDuedate(String duedate) {
-        Date resolvedDuedate = Context.getProcessEngineConfiguration().getClock().getCurrentTime();
-
-        String[] tokens = duedate.split(" and ");
-        for (String token : tokens) {
-            resolvedDuedate = addSingleUnitQuantity(resolvedDuedate, token);
-        }
-
-        return resolvedDuedate;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Boolean validateDuedate(String duedateDescription, int maxIterations, Date endDate, Date newTimer) {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Date resolveEndDate(String endDate) {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected Date addSingleUnitQuantity(Date startDate, String singleUnitQuantity) {
-        int spaceIndex = singleUnitQuantity.indexOf(" ");
-        if (spaceIndex == -1 || singleUnitQuantity.length() < spaceIndex + 1) {
-            throw new ActivitiIllegalArgumentException("invalid duedate format: " + singleUnitQuantity);
-        }
-
-        String quantityText = singleUnitQuantity.substring(0, spaceIndex);
-        Integer quantity = Integer.valueOf(quantityText);
-
-        String unitText = singleUnitQuantity.substring(spaceIndex + 1).trim().toLowerCase();
-
-        int unit = units.get(unitText);
-
-        GregorianCalendar calendar = new GregorianCalendar();
-        calendar.setTime(startDate);
-        calendar.add(unit, quantity);
-
-        return calendar.getTime();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

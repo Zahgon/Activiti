@@ -19,74 +19,73 @@ import java.io.Serializable;
 import java.util.Date;
 
 /**
-
-
  */
-public abstract class HistoricDetailEntityImpl
-    extends AbstractEntityNoRevision
-    implements HistoricDetailEntity, Serializable {
+public abstract class HistoricDetailEntityImpl extends AbstractEntityNoRevision implements HistoricDetailEntity, Serializable {
 
     private static final long serialVersionUID = 1L;
 
     protected String processInstanceId;
+
     protected String activityInstanceId;
+
     protected String taskId;
+
     protected String executionId;
+
     protected Date time;
+
     protected String detailType;
 
     public Object getPersistentState() {
-        // details are not updatable so we always provide the same object as the state
-        return HistoricDetailEntityImpl.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // getters and setters //////////////////////////////////////////////////////
-
     public String getProcessInstanceId() {
-        return processInstanceId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setProcessInstanceId(String processInstanceId) {
-        this.processInstanceId = processInstanceId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getActivityInstanceId() {
-        return activityInstanceId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setActivityInstanceId(String activityInstanceId) {
-        this.activityInstanceId = activityInstanceId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getTaskId() {
-        return taskId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setTaskId(String taskId) {
-        this.taskId = taskId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getExecutionId() {
-        return executionId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setExecutionId(String executionId) {
-        this.executionId = executionId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Date getTime() {
-        return time;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setTime(Date time) {
-        this.time = time;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getDetailType() {
-        return detailType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDetailType(String detailType) {
-        this.detailType = detailType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

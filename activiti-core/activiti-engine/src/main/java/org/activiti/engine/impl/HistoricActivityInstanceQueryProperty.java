@@ -22,48 +22,34 @@ import org.activiti.engine.query.QueryProperty;
 
 /**
  * Contains the possible properties which can be used in a {@link HistoricActivityInstanceQuery}.
- *
-
  */
 public class HistoricActivityInstanceQueryProperty implements QueryProperty {
 
     private static final long serialVersionUID = 1L;
 
-    private static final Map<String, HistoricActivityInstanceQueryProperty> properties = new HashMap<
-        String,
-        HistoricActivityInstanceQueryProperty
-    >();
+    private static final Map<String, HistoricActivityInstanceQueryProperty> properties = new HashMap<String, HistoricActivityInstanceQueryProperty>();
 
-    public static final HistoricActivityInstanceQueryProperty HISTORIC_ACTIVITY_INSTANCE_ID =
-        new HistoricActivityInstanceQueryProperty("ID_");
-    public static final HistoricActivityInstanceQueryProperty PROCESS_INSTANCE_ID =
-        new HistoricActivityInstanceQueryProperty("PROC_INST_ID_");
-    public static final HistoricActivityInstanceQueryProperty EXECUTION_ID = new HistoricActivityInstanceQueryProperty(
-        "EXECUTION_ID_"
-    );
-    public static final HistoricActivityInstanceQueryProperty ACTIVITY_ID = new HistoricActivityInstanceQueryProperty(
-        "ACT_ID_"
-    );
-    public static final HistoricActivityInstanceQueryProperty ACTIVITY_NAME = new HistoricActivityInstanceQueryProperty(
-        "ACT_NAME_"
-    );
-    public static final HistoricActivityInstanceQueryProperty ACTIVITY_TYPE = new HistoricActivityInstanceQueryProperty(
-        "ACT_TYPE_"
-    );
-    public static final HistoricActivityInstanceQueryProperty PROCESS_DEFINITION_ID =
-        new HistoricActivityInstanceQueryProperty("PROC_DEF_ID_");
-    public static final HistoricActivityInstanceQueryProperty START = new HistoricActivityInstanceQueryProperty(
-        "START_TIME_"
-    );
-    public static final HistoricActivityInstanceQueryProperty END = new HistoricActivityInstanceQueryProperty(
-        "END_TIME_"
-    );
-    public static final HistoricActivityInstanceQueryProperty DURATION = new HistoricActivityInstanceQueryProperty(
-        "DURATION_"
-    );
-    public static final HistoricActivityInstanceQueryProperty TENANT_ID = new HistoricActivityInstanceQueryProperty(
-        "TENANT_ID_"
-    );
+    public static final HistoricActivityInstanceQueryProperty HISTORIC_ACTIVITY_INSTANCE_ID = new HistoricActivityInstanceQueryProperty("ID_");
+
+    public static final HistoricActivityInstanceQueryProperty PROCESS_INSTANCE_ID = new HistoricActivityInstanceQueryProperty("PROC_INST_ID_");
+
+    public static final HistoricActivityInstanceQueryProperty EXECUTION_ID = new HistoricActivityInstanceQueryProperty("EXECUTION_ID_");
+
+    public static final HistoricActivityInstanceQueryProperty ACTIVITY_ID = new HistoricActivityInstanceQueryProperty("ACT_ID_");
+
+    public static final HistoricActivityInstanceQueryProperty ACTIVITY_NAME = new HistoricActivityInstanceQueryProperty("ACT_NAME_");
+
+    public static final HistoricActivityInstanceQueryProperty ACTIVITY_TYPE = new HistoricActivityInstanceQueryProperty("ACT_TYPE_");
+
+    public static final HistoricActivityInstanceQueryProperty PROCESS_DEFINITION_ID = new HistoricActivityInstanceQueryProperty("PROC_DEF_ID_");
+
+    public static final HistoricActivityInstanceQueryProperty START = new HistoricActivityInstanceQueryProperty("START_TIME_");
+
+    public static final HistoricActivityInstanceQueryProperty END = new HistoricActivityInstanceQueryProperty("END_TIME_");
+
+    public static final HistoricActivityInstanceQueryProperty DURATION = new HistoricActivityInstanceQueryProperty("DURATION_");
+
+    public static final HistoricActivityInstanceQueryProperty TENANT_ID = new HistoricActivityInstanceQueryProperty("TENANT_ID_");
 
     private String name;
 
@@ -73,10 +59,10 @@ public class HistoricActivityInstanceQueryProperty implements QueryProperty {
     }
 
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static HistoricActivityInstanceQueryProperty findByName(String propertyName) {
-        return properties.get(propertyName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

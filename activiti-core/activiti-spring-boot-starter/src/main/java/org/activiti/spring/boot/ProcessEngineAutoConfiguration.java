@@ -16,7 +16,6 @@
 package org.activiti.spring.boot;
 
 import static java.util.Collections.emptyList;
-
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -77,16 +76,12 @@ import org.springframework.core.io.Resource;
 import org.springframework.transaction.PlatformTransactionManager;
 
 @AutoConfiguration
-@AutoConfigureAfter(
-    name = {
-        "org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration",
-        "org.springframework.boot.autoconfigure.task.TaskExecutionAutoConfiguration",
-    }
-)
+@AutoConfigureAfter(name = { "org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration", "org.springframework.boot.autoconfigure.task.TaskExecutionAutoConfiguration" })
 @EnableConfigurationProperties({ ActivitiProperties.class, AsyncExecutorProperties.class })
 public class ProcessEngineAutoConfiguration extends AbstractProcessEngineAutoConfiguration {
 
     public static final String BEHAVIOR_FACTORY_MAPPING_CONFIGURER = "behaviorFactoryMappingConfigurer";
+
     private final UserGroupManager userGroupManager;
 
     public ProcessEngineAutoConfiguration(UserGroupManager userGroupManager) {
@@ -95,285 +90,86 @@ public class ProcessEngineAutoConfiguration extends AbstractProcessEngineAutoCon
 
     @Bean
     public ShutdownListener shutdownListener(ProcessEngineConfigurationImpl processEngineConfiguration) {
-        return new ShutdownListener(processEngineConfiguration);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Bean
     @ConditionalOnMissingBean
     @DependsOnDatabaseInitialization
-    public SpringProcessEngineConfiguration springProcessEngineConfiguration(
-        DataSource dataSource,
-        PlatformTransactionManager transactionManager,
-        SpringAsyncExecutor springAsyncExecutor,
-        ActivitiProperties activitiProperties,
-        ResourceFinder resourceFinder,
-        List<ResourceFinderDescriptor> resourceFinderDescriptors,
-        ApplicationUpgradeContextService applicationUpgradeContextService,
-        @Autowired(required = false) List<ProcessEngineConfigurationConfigurer> processEngineConfigurationConfigurers,
-        @Autowired(required = false) List<ProcessEngineConfigurator> processEngineConfigurators,
-        ObjectProvider<DeploymentCache<ProcessDefinitionCacheEntry>> processDefinitionCacheProvider
-    ) throws IOException {
-        SpringProcessEngineConfiguration conf = new SpringProcessEngineConfiguration(applicationUpgradeContextService);
-        conf.setConfigurators(processEngineConfigurators);
-
-        processDefinitionCacheProvider.ifAvailable(conf::setProcessDefinitionCache);
-
-        configureResources(resourceFinder, resourceFinderDescriptors, conf);
-
-        conf.setDataSource(dataSource);
-        conf.setTransactionManager(transactionManager);
-
-        conf.setAsyncExecutor(springAsyncExecutor);
-        conf.setDeploymentName(activitiProperties.getDeploymentName());
-        conf.setDatabaseSchema(activitiProperties.getDatabaseSchema());
-        conf.setDatabaseSchemaUpdate(activitiProperties.getDatabaseSchemaUpdate());
-        conf.setDbHistoryUsed(activitiProperties.isDbHistoryUsed());
-        conf.setAsyncExecutorActivate(activitiProperties.isAsyncExecutorActivate());
-        addAsyncPropertyValidator(activitiProperties, conf);
-        conf.setMailServerHost(activitiProperties.getMailServerHost());
-        conf.setMailServerPort(activitiProperties.getMailServerPort());
-        conf.setMailServerUsername(activitiProperties.getMailServerUserName());
-        conf.setMailServerPassword(activitiProperties.getMailServerPassword());
-        conf.setMailServerDefaultFrom(activitiProperties.getMailServerDefaultFrom());
-        conf.setMailServerUseSSL(activitiProperties.isMailServerUseSsl());
-        conf.setMailServerUseTLS(activitiProperties.isMailServerUseTls());
-        conf.setDisableExistingStartEventSubscriptions(
-            activitiProperties.shouldDisableExistingStartEventSubscriptions()
-        );
-
-        if (userGroupManager != null) {
-            conf.setUserGroupManager(userGroupManager);
-        }
-
-        conf.setHistoryLevel(activitiProperties.getHistoryLevel());
-        conf.setCopyVariablesToLocalForTasks(activitiProperties.isCopyVariablesToLocalForTasks());
-        conf.setSerializePOJOsInVariablesToJson(activitiProperties.isSerializePOJOsInVariablesToJson());
-        conf.setJavaClassFieldForJackson(activitiProperties.getJavaClassFieldForJackson());
-
-        if (activitiProperties.getCustomMybatisMappers() != null) {
-            conf.setCustomMybatisMappers(getCustomMybatisMapperClasses(activitiProperties.getCustomMybatisMappers()));
-        }
-
-        if (activitiProperties.getCustomMybatisXMLMappers() != null) {
-            conf.setCustomMybatisXMLMappers(new HashSet<>(activitiProperties.getCustomMybatisXMLMappers()));
-        }
-
-        if (activitiProperties.getCustomMybatisXMLMappers() != null) {
-            conf.setCustomMybatisXMLMappers(new HashSet<>(activitiProperties.getCustomMybatisXMLMappers()));
-        }
-
-        if (activitiProperties.isUseStrongUuids()) {
-            conf.setIdGenerator(new StrongUuidGenerator());
-        }
-
-        if (activitiProperties.getDeploymentMode() != null) {
-            conf.setDeploymentMode(activitiProperties.getDeploymentMode());
-        }
-
-        if (processEngineConfigurationConfigurers != null) {
-            for (ProcessEngineConfigurationConfigurer processEngineConfigurationConfigurer : processEngineConfigurationConfigurers) {
-                processEngineConfigurationConfigurer.configure(conf);
-            }
-        }
-
-        if (activitiProperties.getProcessDefinitionCacheLimit() != null) {
-            conf.setProcessDefinitionCacheLimit(activitiProperties.getProcessDefinitionCacheLimit());
-        }
-
-        springAsyncExecutor.applyConfig(conf);
-        return conf;
+    public SpringProcessEngineConfiguration springProcessEngineConfiguration(DataSource dataSource, PlatformTransactionManager transactionManager, SpringAsyncExecutor springAsyncExecutor, ActivitiProperties activitiProperties, ResourceFinder resourceFinder, List<ResourceFinderDescriptor> resourceFinderDescriptors, ApplicationUpgradeContextService applicationUpgradeContextService, @Autowired(required = false) List<ProcessEngineConfigurationConfigurer> processEngineConfigurationConfigurers, @Autowired(required = false) List<ProcessEngineConfigurator> processEngineConfigurators, ObjectProvider<DeploymentCache<ProcessDefinitionCacheEntry>> processDefinitionCacheProvider) throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private void configureResources(
-        ResourceFinder resourceFinder,
-        List<ResourceFinderDescriptor> resourceFinderDescriptors,
-        SpringProcessEngineConfiguration conf
-    ) throws IOException {
+    private void configureResources(ResourceFinder resourceFinder, List<ResourceFinderDescriptor> resourceFinderDescriptors, SpringProcessEngineConfiguration conf) throws IOException {
         List<Resource> resources = new ArrayList<>();
         for (ResourceFinderDescriptor resourceFinderDescriptor : resourceFinderDescriptors) {
             resources.addAll(resourceFinder.discoverResources(resourceFinderDescriptor));
         }
-
         conf.setDeploymentResources(resources.toArray(new Resource[0]));
     }
 
-    protected void addAsyncPropertyValidator(
-        ActivitiProperties activitiProperties,
-        SpringProcessEngineConfiguration conf
-    ) {
-        if (!activitiProperties.isAsyncExecutorActivate()) {
-            ValidatorSet springBootStarterValidatorSet = new ValidatorSet("activiti-spring-boot-starter");
-            springBootStarterValidatorSet.addValidator(new AsyncPropertyValidator());
-            if (conf.getProcessValidator() == null) {
-                ProcessValidatorImpl processValidator = new ProcessValidatorImpl();
-                processValidator.addValidatorSet(springBootStarterValidatorSet);
-                conf.setProcessValidator(processValidator);
-            } else {
-                conf.getProcessValidator().getValidatorSets().add(springBootStarterValidatorSet);
-            }
-        }
+    protected void addAsyncPropertyValidator(ActivitiProperties activitiProperties, SpringProcessEngineConfiguration conf) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Bean
     @ConditionalOnMissingBean
-    public ProcessDefinitionResourceFinderDescriptor processDefinitionResourceFinderDescriptor(
-        ActivitiProperties activitiProperties
-    ) {
-        return new ProcessDefinitionResourceFinderDescriptor(activitiProperties);
+    public ProcessDefinitionResourceFinderDescriptor processDefinitionResourceFinderDescriptor(ActivitiProperties activitiProperties) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Bean
     @ConditionalOnMissingBean
-    public ProcessExtensionResourceFinderDescriptor processExtensionResourceFinderDescriptor(
-        ActivitiProperties activitiProperties,
-        @Value("${spring.activiti.process.extensions.dir:NOT_DEFINED}") String locationPrefix,
-        @Value("${spring.activiti.process.extensions.suffix:**-extensions.json}") String locationSuffix
-    ) {
-        if (locationPrefix.equalsIgnoreCase("NOT_DEFINED")) locationPrefix =
-            activitiProperties.getProcessDefinitionLocationPrefix();
-        return new ProcessExtensionResourceFinderDescriptor(
-            activitiProperties.isCheckProcessDefinitions(),
-            locationPrefix,
-            locationSuffix
-        );
+    public ProcessExtensionResourceFinderDescriptor processExtensionResourceFinderDescriptor(ActivitiProperties activitiProperties, @Value("${spring.activiti.process.extensions.dir:NOT_DEFINED}") String locationPrefix, @Value("${spring.activiti.process.extensions.suffix:**-extensions.json}") String locationSuffix) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Bean
     @ConditionalOnMissingBean
-    public ProcessDeployedEventProducer processDeployedEventProducer(
-        RepositoryService repositoryService,
-        APIProcessDefinitionConverter converter,
-        @Autowired(required = false) List<ProcessRuntimeEventListener<ProcessDeployedEvent>> listeners,
-        ApplicationEventPublisher eventPublisher
-    ) {
-        return new ProcessDeployedEventProducer(
-            repositoryService,
-            converter,
-            Optional.ofNullable(listeners).orElse(emptyList()),
-            eventPublisher
-        );
+    public ProcessDeployedEventProducer processDeployedEventProducer(RepositoryService repositoryService, APIProcessDefinitionConverter converter, @Autowired(required = false) List<ProcessRuntimeEventListener<ProcessDeployedEvent>> listeners, ApplicationEventPublisher eventPublisher) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Bean
     @ConditionalOnMissingBean
-    public ProcessCandidateStartersEventProducer processCandidateStartersEventProducer(
-        RepositoryService repositoryService,
-        @Autowired(required = false) List<
-            ProcessRuntimeEventListener<ProcessCandidateStarterUserAddedEvent>
-        > candidateStarterUserListeners,
-        @Autowired(required = false) List<
-            ProcessRuntimeEventListener<ProcessCandidateStarterGroupAddedEvent>
-        > candidateStarterGroupListeners,
-        ApplicationEventPublisher eventPublisher
-    ) {
-        return new ProcessCandidateStartersEventProducer(
-            repositoryService,
-            candidateStarterUserListeners,
-            candidateStarterGroupListeners,
-            eventPublisher
-        );
+    public ProcessCandidateStartersEventProducer processCandidateStartersEventProducer(RepositoryService repositoryService, @Autowired(required = false) List<ProcessRuntimeEventListener<ProcessCandidateStarterUserAddedEvent>> candidateStarterUserListeners, @Autowired(required = false) List<ProcessRuntimeEventListener<ProcessCandidateStarterGroupAddedEvent>> candidateStarterGroupListeners, ApplicationEventPublisher eventPublisher) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Bean
     @ConditionalOnMissingBean
-    public StartMessageDeployedEventProducer startMessageDeployedEventProducer(
-        RepositoryService repositoryService,
-        ManagementService managementService,
-        StartMessageSubscriptionConverter subscriptionConverter,
-        APIProcessDefinitionConverter converter,
-        List<ProcessRuntimeEventListener<StartMessageDeployedEvent>> listeners,
-        ApplicationEventPublisher eventPublisher
-    ) {
-        return new StartMessageDeployedEventProducer(
-            repositoryService,
-            managementService,
-            subscriptionConverter,
-            converter,
-            listeners,
-            eventPublisher
-        );
+    public StartMessageDeployedEventProducer startMessageDeployedEventProducer(RepositoryService repositoryService, ManagementService managementService, StartMessageSubscriptionConverter subscriptionConverter, APIProcessDefinitionConverter converter, List<ProcessRuntimeEventListener<StartMessageDeployedEvent>> listeners, ApplicationEventPublisher eventPublisher) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Bean(name = BEHAVIOR_FACTORY_MAPPING_CONFIGURER)
     @ConditionalOnMissingBean(name = BEHAVIOR_FACTORY_MAPPING_CONFIGURER)
-    public DefaultActivityBehaviorFactoryMappingConfigurer defaultActivityBehaviorFactoryMappingConfigurer(
-        ExtensionsVariablesMappingProvider variablesMappingProvider,
-        ProcessVariablesInitiator processVariablesInitiator,
-        EventSubscriptionPayloadMappingProvider eventSubscriptionPayloadMappingProvider,
-        VariablesPropagator variablesPropagator
-    ) {
-        return new DefaultActivityBehaviorFactoryMappingConfigurer(
-            variablesMappingProvider,
-            processVariablesInitiator,
-            eventSubscriptionPayloadMappingProvider,
-            variablesPropagator
-        );
+    public DefaultActivityBehaviorFactoryMappingConfigurer defaultActivityBehaviorFactoryMappingConfigurer(ExtensionsVariablesMappingProvider variablesMappingProvider, ProcessVariablesInitiator processVariablesInitiator, EventSubscriptionPayloadMappingProvider eventSubscriptionPayloadMappingProvider, VariablesPropagator variablesPropagator) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Bean
     @Order(Ordered.HIGHEST_PRECEDENCE)
     public ProcessEngineConfigurationConfigurer asyncExecutorPropertiesConfigurer(AsyncExecutorProperties properties) {
-        return configuration -> {
-            configuration.setAsyncExecutorMessageQueueMode(properties.isMessageQueueMode());
-            configuration.setAsyncExecutorCorePoolSize(properties.getCorePoolSize());
-            configuration.setAsyncExecutorAsyncJobLockTimeInMillis(properties.getAsyncJobLockTimeInMillis());
-            configuration.setAsyncExecutorNumberOfRetries(properties.getNumberOfRetries());
-
-            configuration.setAsyncExecutorDefaultAsyncJobAcquireWaitTime(
-                properties.getDefaultAsyncJobAcquireWaitTimeInMillis()
-            );
-            configuration.setAsyncExecutorDefaultTimerJobAcquireWaitTime(
-                properties.getDefaultTimerJobAcquireWaitTimeInMillis()
-            );
-            configuration.setAsyncExecutorDefaultQueueSizeFullWaitTime(properties.getDefaultQueueSizeFullWaitTime());
-
-            configuration.setAsyncExecutorMaxAsyncJobsDuePerAcquisition(properties.getMaxAsyncJobsDuePerAcquisition());
-            configuration.setAsyncExecutorMaxTimerJobsPerAcquisition(properties.getMaxTimerJobsPerAcquisition());
-            configuration.setAsyncExecutorMaxPoolSize(properties.getMaxPoolSize());
-
-            configuration.setAsyncExecutorResetExpiredJobsInterval(properties.getResetExpiredJobsInterval());
-            configuration.setAsyncExecutorResetExpiredJobsPageSize(properties.getResetExpiredJobsPageSize());
-
-            configuration.setAsyncExecutorSecondsToWaitOnShutdown(properties.getSecondsToWaitOnShutdown());
-            configuration.setAsyncExecutorThreadKeepAliveTime(properties.getKeepAliveTime());
-            configuration.setAsyncExecutorTimerLockTimeInMillis(properties.getTimerLockTimeInMillis());
-            configuration.setAsyncExecutorThreadPoolQueueSize(properties.getQueueSize());
-
-            configuration.setAsyncFailedJobWaitTime(properties.getRetryWaitTimeInMillis());
-        };
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Bean
     @ConditionalOnMissingBean
-    public ApplicationDeployedEventProducer applicationDeployedEventProducer(
-        RepositoryService repositoryService,
-        APIDeploymentConverter converter,
-        @Autowired(required = false) List<ProcessRuntimeEventListener<ApplicationDeployedEvent>> listeners,
-        ApplicationEventPublisher eventPublisher
-    ) {
-        return new ApplicationDeployedEventProducer(
-            repositoryService,
-            converter,
-            Optional.ofNullable(listeners).orElse(emptyList()),
-            eventPublisher
-        );
+    public ApplicationDeployedEventProducer applicationDeployedEventProducer(RepositoryService repositoryService, APIDeploymentConverter converter, @Autowired(required = false) List<ProcessRuntimeEventListener<ApplicationDeployedEvent>> listeners, ApplicationEventPublisher eventPublisher) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Bean
     @ConditionalOnMissingBean
     public CandidateStartersDeploymentConfigurer candidateStartersDeploymentConfigurer() {
-        return new CandidateStartersDeploymentConfigurer();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Bean
     @ConditionalOnMissingBean
     @ConditionalOnProperty("spring.activiti.process-definition-cache-name")
-    public DeploymentCache<ProcessDefinitionCacheEntry> springProcessDefinitionCache(
-        ActivitiProperties properties,
-        CacheManager cacheManager
-    ) {
-        var delegate = cacheManager.getCache(properties.getProcessDefinitionCacheName());
-
-        return new SpringProcessDefinitionCache(Objects.requireNonNull(delegate));
+    public DeploymentCache<ProcessDefinitionCacheEntry> springProcessDefinitionCache(ActivitiProperties properties, CacheManager cacheManager) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

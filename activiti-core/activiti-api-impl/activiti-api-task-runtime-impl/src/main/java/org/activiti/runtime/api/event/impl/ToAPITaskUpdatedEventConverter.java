@@ -31,11 +31,7 @@ public class ToAPITaskUpdatedEventConverter implements EventConverter<TaskUpdate
 
     @Override
     public Optional<TaskUpdatedEvent> from(ActivitiEntityEvent internalEvent) {
-        TaskUpdatedEventImpl event = null;
-        if (isTaskEvent(internalEvent)) {
-            event = new TaskUpdatedEventImpl(taskConverter.from((Task) internalEvent.getEntity()));
-        }
-        return Optional.ofNullable(event);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private boolean isTaskEvent(ActivitiEntityEvent internal) {

@@ -27,96 +27,47 @@ import org.activiti.engine.task.Attachment;
 import org.activiti.engine.task.Task;
 
 /**
-
-
  */
 @Internal
 @Deprecated
-public class AttachmentEntityManagerImpl
-    extends AbstractEntityManager<AttachmentEntity>
-    implements AttachmentEntityManager {
+public class AttachmentEntityManagerImpl extends AbstractEntityManager<AttachmentEntity> implements AttachmentEntityManager {
 
     protected AttachmentDataManager attachmentDataManager;
 
-    public AttachmentEntityManagerImpl(
-        ProcessEngineConfigurationImpl processEngineConfiguration,
-        AttachmentDataManager attachmentDataManager
-    ) {
+    public AttachmentEntityManagerImpl(ProcessEngineConfigurationImpl processEngineConfiguration, AttachmentDataManager attachmentDataManager) {
         super(processEngineConfiguration);
         this.attachmentDataManager = attachmentDataManager;
     }
 
     @Override
     protected DataManager<AttachmentEntity> getDataManager() {
-        return attachmentDataManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<AttachmentEntity> findAttachmentsByProcessInstanceId(String processInstanceId) {
-        checkHistoryEnabled();
-        return attachmentDataManager.findAttachmentsByProcessInstanceId(processInstanceId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<AttachmentEntity> findAttachmentsByTaskId(String taskId) {
-        checkHistoryEnabled();
-        return attachmentDataManager.findAttachmentsByTaskId(taskId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void deleteAttachmentsByTaskId(String taskId) {
-        checkHistoryEnabled();
-        List<AttachmentEntity> attachments = findAttachmentsByTaskId(taskId);
-        boolean dispatchEvents = getEventDispatcher().isEnabled();
-
-        String processInstanceId = null;
-        String processDefinitionId = null;
-        String executionId = null;
-
-        if (dispatchEvents && attachments != null && !attachments.isEmpty()) {
-            // Forced to fetch the task to get hold of the process definition
-            // for event-dispatching, if available
-            Task task = getTaskEntityManager().findById(taskId);
-            if (task != null) {
-                processDefinitionId = task.getProcessDefinitionId();
-                processInstanceId = task.getProcessInstanceId();
-                executionId = task.getExecutionId();
-            }
-        }
-
-        for (Attachment attachment : attachments) {
-            String contentId = attachment.getContentId();
-            if (contentId != null) {
-                getByteArrayEntityManager().deleteByteArrayById(contentId);
-            }
-
-            attachmentDataManager.delete((AttachmentEntity) attachment);
-
-            if (dispatchEvents) {
-                getEventDispatcher().dispatchEvent(
-                    ActivitiEventBuilder.createEntityEvent(
-                        ActivitiEventType.ENTITY_DELETED,
-                        attachment,
-                        executionId,
-                        processInstanceId,
-                        processDefinitionId
-                    )
-                );
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void checkHistoryEnabled() {
-        if (!getHistoryManager().isHistoryEnabled()) {
-            throw new ActivitiException("In order to use attachments, history should be enabled");
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public AttachmentDataManager getAttachmentDataManager() {
-        return attachmentDataManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setAttachmentDataManager(AttachmentDataManager attachmentDataManager) {
-        this.attachmentDataManager = attachmentDataManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

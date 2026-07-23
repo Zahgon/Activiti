@@ -31,6 +31,6 @@ public class ToActivityStartedConverter implements EventConverter<BPMNActivitySt
 
     @Override
     public Optional<BPMNActivityStartedEvent> from(ActivitiActivityEvent internalEvent) {
-        return Optional.of(new BPMNActivityStartedEventImpl(toActivityConverter.from(internalEvent)));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

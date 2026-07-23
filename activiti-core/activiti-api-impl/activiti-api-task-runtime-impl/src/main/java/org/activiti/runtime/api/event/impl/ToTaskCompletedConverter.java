@@ -35,15 +35,6 @@ public class ToTaskCompletedConverter implements EventConverter<TaskCompletedEve
 
     @Override
     public Optional<TaskCompletedEvent> from(ActivitiEntityEvent internalEvent) {
-        String completedBy = securityManager.getAuthenticatedUserId();
-        return Optional.of(
-            new TaskCompletedImpl(
-                converter.fromWithCompletedBy(
-                    (Task) internalEvent.getEntity(),
-                    org.activiti.api.task.model.Task.TaskStatus.COMPLETED,
-                    completedBy
-                )
-            )
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

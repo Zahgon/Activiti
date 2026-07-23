@@ -21,24 +21,28 @@ import java.util.HashMap;
 import org.activiti.engine.impl.context.Context;
 
 /**
-
-
  */
-public abstract class EventSubscriptionEntityImpl
-    extends AbstractEntity
-    implements EventSubscriptionEntity, Serializable {
+public abstract class EventSubscriptionEntityImpl extends AbstractEntity implements EventSubscriptionEntity, Serializable {
 
     private static final long serialVersionUID = 1L;
 
     // persistent state ///////////////////////////
     protected String eventType;
+
     protected String eventName;
+
     protected String executionId;
+
     protected String processInstanceId;
+
     protected String activityId;
+
     protected String configuration;
+
     protected Date created;
+
     protected String processDefinitionId;
+
     protected String tenantId;
 
     // runtime state /////////////////////////////
@@ -49,118 +53,97 @@ public abstract class EventSubscriptionEntityImpl
     }
 
     public Object getPersistentState() {
-        HashMap<String, Object> persistentState = new HashMap<String, Object>();
-        persistentState.put("executionId", executionId);
-        persistentState.put("configuration", configuration);
-        return persistentState;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // getters & setters ////////////////////////////
-
     public String getEventType() {
-        return eventType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setEventType(String eventType) {
-        this.eventType = eventType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getEventName() {
-        return eventName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setEventName(String eventName) {
-        this.eventName = eventName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getExecutionId() {
-        return executionId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setExecutionId(String executionId) {
-        this.executionId = executionId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ExecutionEntity getExecution() {
-        if (execution == null && executionId != null) {
-            execution = Context.getCommandContext().getExecutionEntityManager().findById(executionId);
-        }
-        return execution;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setExecution(ExecutionEntity execution) {
-        this.execution = execution;
-        if (execution != null) {
-            this.executionId = execution.getId();
-            this.processInstanceId = execution.getProcessInstanceId();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getProcessInstanceId() {
-        return processInstanceId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setProcessInstanceId(String processInstanceId) {
-        this.processInstanceId = processInstanceId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getConfiguration() {
-        return configuration;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setConfiguration(String configuration) {
-        this.configuration = configuration;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getActivityId() {
-        return activityId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setActivityId(String activityId) {
-        this.activityId = activityId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Date getCreated() {
-        return created;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setCreated(Date created) {
-        this.created = created;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getProcessDefinitionId() {
-        return processDefinitionId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setProcessDefinitionId(String processDefinitionId) {
-        this.processDefinitionId = processDefinitionId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getTenantId() {
-        return tenantId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setTenantId(String tenantId) {
-        this.tenantId = tenantId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        final int prime = 31;
-        int result = 1;
-        result = prime * result + ((id == null) ? 0 : id.hashCode());
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object obj) {
-        if (this == obj) return true;
-        if (obj == null) return false;
-        if (getClass() != obj.getClass()) return false;
-        EventSubscriptionEntityImpl other = (EventSubscriptionEntityImpl) obj;
-        if (id == null) {
-            if (other.id != null) return false;
-        } else if (!id.equals(other.id)) return false;
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

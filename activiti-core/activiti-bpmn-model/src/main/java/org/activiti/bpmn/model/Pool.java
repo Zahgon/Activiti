@@ -18,43 +18,40 @@ package org.activiti.bpmn.model;
 public class Pool extends BaseElement {
 
     protected String name;
+
     protected String processRef;
+
     protected boolean executable = true;
 
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setName(String name) {
-        this.name = name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getProcessRef() {
-        return processRef;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setProcessRef(String processRef) {
-        this.processRef = processRef;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isExecutable() {
-        return this.executable;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setExecutable(boolean executable) {
-        this.executable = executable;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Pool clone() {
-        Pool clone = new Pool();
-        clone.setValues(this);
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setValues(Pool otherElement) {
-        super.setValues(otherElement);
-        setName(otherElement.getName());
-        setProcessRef(otherElement.getProcessRef());
-        setExecutable(otherElement.isExecutable());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

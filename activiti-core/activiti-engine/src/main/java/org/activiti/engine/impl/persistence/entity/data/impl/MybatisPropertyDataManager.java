@@ -23,7 +23,6 @@ import org.activiti.engine.impl.persistence.entity.data.AbstractDataManager;
 import org.activiti.engine.impl.persistence.entity.data.PropertyDataManager;
 
 /**
-
  */
 public class MybatisPropertyDataManager extends AbstractDataManager<PropertyEntity> implements PropertyDataManager {
 
@@ -33,17 +32,17 @@ public class MybatisPropertyDataManager extends AbstractDataManager<PropertyEnti
 
     @Override
     public Class<? extends PropertyEntity> getManagedEntityClass() {
-        return PropertyEntityImpl.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public PropertyEntity create() {
-        return new PropertyEntityImpl();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("unchecked")
     public List<PropertyEntity> findAll() {
-        return getDbSqlSession().selectList("selectProperties");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

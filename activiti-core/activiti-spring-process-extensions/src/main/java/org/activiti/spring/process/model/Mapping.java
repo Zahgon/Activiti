@@ -22,26 +22,23 @@ public class Mapping {
     private Object value;
 
     public SourceMappingType getType() {
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setType(SourceMappingType type) {
-        this.type = type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Object getValue() {
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setValue(Object value) {
-        this.value = value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public enum SourceMappingType {
-        VARIABLE,
 
-        VALUE,
-
-        JSONPATCH,
+        VARIABLE, VALUE, JSONPATCH
     }
 }

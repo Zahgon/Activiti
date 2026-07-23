@@ -54,34 +54,31 @@ import org.apache.commons.lang3.StringUtils;
  * Helper class for bpmn constructs that allow class delegation.
  *
  * This class will lazily instantiate the referenced classes when needed at runtime.
- *
-
-
-
-
  */
-public class ClassDelegate
-    extends AbstractBpmnActivityBehavior
-    implements
-        TaskListener,
-        ExecutionListener,
-        TransactionDependentExecutionListener,
-        TransactionDependentTaskListener,
-        SubProcessActivityBehavior,
-        CustomPropertiesResolver {
+public class ClassDelegate extends AbstractBpmnActivityBehavior implements TaskListener, ExecutionListener, TransactionDependentExecutionListener, TransactionDependentTaskListener, SubProcessActivityBehavior, CustomPropertiesResolver {
 
     private static final long serialVersionUID = 1L;
 
     protected String serviceTaskId;
+
     protected String className;
+
     protected List<FieldDeclaration> fieldDeclarations;
+
     protected ExecutionListener executionListenerInstance;
+
     protected TransactionDependentExecutionListener transactionDependentExecutionListenerInstance;
+
     protected TaskListener taskListenerInstance;
+
     protected TransactionDependentTaskListener transactionDependentTaskListenerInstance;
+
     protected ActivityBehavior activityBehaviorInstance;
+
     protected Expression skipExpression;
+
     protected List<MapExceptionEntry> mapExceptions;
+
     protected CustomPropertiesResolver customPropertiesResolverInstance;
 
     public ClassDelegate(String className, List<FieldDeclaration> fieldDeclarations, Expression skipExpression) {
@@ -90,13 +87,7 @@ public class ClassDelegate
         this.skipExpression = skipExpression;
     }
 
-    public ClassDelegate(
-        String id,
-        String className,
-        List<FieldDeclaration> fieldDeclarations,
-        Expression skipExpression,
-        List<MapExceptionEntry> mapExceptions
-    ) {
+    public ClassDelegate(String id, String className, List<FieldDeclaration> fieldDeclarations, Expression skipExpression, List<MapExceptionEntry> mapExceptions) {
         this(className, fieldDeclarations, skipExpression);
         this.serviceTaskId = id;
         this.mapExceptions = mapExceptions;
@@ -117,373 +108,117 @@ public class ClassDelegate
     // Execution listener
     @Override
     public void notify(DelegateExecution execution) {
-        if (executionListenerInstance == null) {
-            executionListenerInstance = getExecutionListenerInstance();
-        }
-        Context.getProcessEngineConfiguration()
-            .getDelegateInterceptor()
-            .handleInvocation(new ExecutionListenerInvocation(executionListenerInstance, execution));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // Transaction Dependent execution listener
     @Override
-    public void notify(
-        String processInstanceId,
-        String executionId,
-        FlowElement flowElement,
-        Map<String, Object> executionVariables,
-        Map<String, Object> customPropertiesMap
-    ) {
-        if (transactionDependentExecutionListenerInstance == null) {
-            transactionDependentExecutionListenerInstance = getTransactionDependentExecutionListenerInstance();
-        }
-
-        // Note that we can't wrap it in the delegate interceptor like usual here due to being executed when the context is already removed.
-        transactionDependentExecutionListenerInstance.notify(
-            processInstanceId,
-            executionId,
-            flowElement,
-            executionVariables,
-            customPropertiesMap
-        );
+    public void notify(String processInstanceId, String executionId, FlowElement flowElement, Map<String, Object> executionVariables, Map<String, Object> customPropertiesMap) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Map<String, Object> getCustomPropertiesMap(DelegateExecution execution) {
-        if (customPropertiesResolverInstance == null) {
-            customPropertiesResolverInstance = getCustomPropertiesResolverInstance();
-        }
-        return customPropertiesResolverInstance.getCustomPropertiesMap(execution);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // Task listener
     @Override
     public void notify(DelegateTask delegateTask) {
-        if (taskListenerInstance == null) {
-            taskListenerInstance = getTaskListenerInstance();
-        }
-        try {
-            Context.getProcessEngineConfiguration()
-                .getDelegateInterceptor()
-                .handleInvocation(new TaskListenerInvocation(taskListenerInstance, delegateTask));
-        } catch (Exception e) {
-            throw new ActivitiException("Exception while invoking TaskListener: " + e.getMessage(), e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public void notify(
-        String processInstanceId,
-        String executionId,
-        Task task,
-        Map<String, Object> executionVariables,
-        Map<String, Object> customPropertiesMap
-    ) {
-        if (transactionDependentTaskListenerInstance == null) {
-            transactionDependentTaskListenerInstance = getTransactionDependentTaskListenerInstance();
-        }
-        transactionDependentTaskListenerInstance.notify(
-            processInstanceId,
-            executionId,
-            task,
-            executionVariables,
-            customPropertiesMap
-        );
+    public void notify(String processInstanceId, String executionId, Task task, Map<String, Object> executionVariables, Map<String, Object> customPropertiesMap) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected ExecutionListener getExecutionListenerInstance() {
-        Object delegateInstance = instantiateDelegate(className, fieldDeclarations);
-        if (delegateInstance instanceof ExecutionListener) {
-            return (ExecutionListener) delegateInstance;
-        } else if (delegateInstance instanceof JavaDelegate) {
-            return new ServiceTaskJavaDelegateActivityBehavior((JavaDelegate) delegateInstance);
-        } else {
-            throw new ActivitiIllegalArgumentException(
-                delegateInstance.getClass().getName() +
-                " doesn't implement " +
-                ExecutionListener.class +
-                " nor " +
-                JavaDelegate.class
-            );
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected TransactionDependentExecutionListener getTransactionDependentExecutionListenerInstance() {
-        Object delegateInstance = instantiateDelegate(className, fieldDeclarations);
-        if (delegateInstance instanceof TransactionDependentExecutionListener) {
-            return (TransactionDependentExecutionListener) delegateInstance;
-        } else {
-            throw new ActivitiIllegalArgumentException(
-                delegateInstance.getClass().getName() +
-                " doesn't implement " +
-                TransactionDependentExecutionListener.class
-            );
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected CustomPropertiesResolver getCustomPropertiesResolverInstance() {
-        Object delegateInstance = instantiateDelegate(className, fieldDeclarations);
-        if (delegateInstance instanceof CustomPropertiesResolver) {
-            return (CustomPropertiesResolver) delegateInstance;
-        } else {
-            throw new ActivitiIllegalArgumentException(
-                delegateInstance.getClass().getName() + " doesn't implement " + CustomPropertiesResolver.class
-            );
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected TaskListener getTaskListenerInstance() {
-        Object delegateInstance = instantiateDelegate(className, fieldDeclarations);
-        if (delegateInstance instanceof TaskListener) {
-            return (TaskListener) delegateInstance;
-        } else {
-            throw new ActivitiIllegalArgumentException(
-                delegateInstance.getClass().getName() + " doesn't implement " + TaskListener.class
-            );
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected TransactionDependentTaskListener getTransactionDependentTaskListenerInstance() {
-        Object delegateInstance = instantiateDelegate(className, fieldDeclarations);
-        if (delegateInstance instanceof TransactionDependentTaskListener) {
-            return (TransactionDependentTaskListener) delegateInstance;
-        } else {
-            throw new ActivitiIllegalArgumentException(
-                delegateInstance.getClass().getName() + " doesn't implement " + TransactionDependentTaskListener.class
-            );
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // Activity Behavior
     public void execute(DelegateExecution execution) {
-        boolean isSkipExpressionEnabled = SkipExpressionUtil.isSkipExpressionEnabled(execution, skipExpression);
-        if (
-            !isSkipExpressionEnabled ||
-            (isSkipExpressionEnabled && !SkipExpressionUtil.shouldSkipFlowElement(execution, skipExpression))
-        ) {
-            if (Context.getProcessEngineConfiguration().isEnableProcessDefinitionInfoCache()) {
-                ObjectNode taskElementProperties = Context.getBpmnOverrideElementProperties(
-                    serviceTaskId,
-                    execution.getProcessDefinitionId()
-                );
-                if (
-                    taskElementProperties != null &&
-                    taskElementProperties.has(DynamicBpmnConstants.SERVICE_TASK_CLASS_NAME)
-                ) {
-                    String overrideClassName = taskElementProperties
-                        .get(DynamicBpmnConstants.SERVICE_TASK_CLASS_NAME)
-                        .asText();
-                    if (StringUtils.isNotEmpty(overrideClassName) && !overrideClassName.equals(className)) {
-                        className = overrideClassName;
-                        activityBehaviorInstance = null;
-                    }
-                }
-            }
-
-            if (activityBehaviorInstance == null) {
-                activityBehaviorInstance = getActivityBehaviorInstance();
-            }
-
-            try {
-                activityBehaviorInstance.execute(execution);
-            } catch (BpmnError error) {
-                ErrorPropagation.propagateError(error, execution);
-            } catch (RuntimeException e) {
-                if (!ErrorPropagation.mapException(e, (ExecutionEntity) execution, mapExceptions)) throw e;
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // Signallable activity behavior
     public void trigger(DelegateExecution execution, String signalName, Object signalData) {
-        if (activityBehaviorInstance == null) {
-            activityBehaviorInstance = getActivityBehaviorInstance();
-        }
-
-        if (activityBehaviorInstance instanceof TriggerableActivityBehavior) {
-            ((TriggerableActivityBehavior) activityBehaviorInstance).trigger(execution, signalName, signalData);
-        } else {
-            throw new ActivitiException(
-                "signal() can only be called on a " + TriggerableActivityBehavior.class.getName() + " instance"
-            );
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // Subprocess activityBehaviour
-
     @Override
     public void completing(DelegateExecution execution, DelegateExecution subProcessInstance) throws Exception {
-        if (activityBehaviorInstance == null) {
-            activityBehaviorInstance = getActivityBehaviorInstance();
-        }
-
-        if (activityBehaviorInstance instanceof SubProcessActivityBehavior) {
-            ((SubProcessActivityBehavior) activityBehaviorInstance).completing(execution, subProcessInstance);
-        } else {
-            throw new ActivitiException(
-                "completing() can only be called on a " + SubProcessActivityBehavior.class.getName() + " instance"
-            );
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void completed(DelegateExecution execution) throws Exception {
-        if (activityBehaviorInstance == null) {
-            activityBehaviorInstance = getActivityBehaviorInstance();
-        }
-
-        if (activityBehaviorInstance instanceof SubProcessActivityBehavior) {
-            ((SubProcessActivityBehavior) activityBehaviorInstance).completed(execution);
-        } else {
-            throw new ActivitiException(
-                "completed() can only be called on a " + SubProcessActivityBehavior.class.getName() + " instance"
-            );
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected ActivityBehavior getActivityBehaviorInstance() {
-        Object delegateInstance = instantiateDelegate(className, fieldDeclarations);
-
-        if (delegateInstance instanceof ActivityBehavior) {
-            return determineBehaviour((ActivityBehavior) delegateInstance);
-        } else if (delegateInstance instanceof JavaDelegate) {
-            return determineBehaviour(new ServiceTaskJavaDelegateActivityBehavior((JavaDelegate) delegateInstance));
-        } else {
-            throw new ActivitiIllegalArgumentException(
-                delegateInstance.getClass().getName() +
-                " doesn't implement " +
-                JavaDelegate.class.getName() +
-                " nor " +
-                ActivityBehavior.class.getName()
-            );
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // Adds properties to the given delegation instance (eg multi instance) if
     // needed
     protected ActivityBehavior determineBehaviour(ActivityBehavior delegateInstance) {
-        if (hasMultiInstanceCharacteristics()) {
-            multiInstanceActivityBehavior.setInnerActivityBehavior((AbstractBpmnActivityBehavior) delegateInstance);
-            return multiInstanceActivityBehavior;
-        }
-        return delegateInstance;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected Object instantiateDelegate(String className, List<FieldDeclaration> fieldDeclarations) {
-        return ClassDelegate.defaultInstantiateDelegate(className, fieldDeclarations);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // --HELPER METHODS (also usable by external classes)
     // ----------------------------------------
-
     public static Object defaultInstantiateDelegate(Class<?> clazz, List<FieldDeclaration> fieldDeclarations) {
-        return defaultInstantiateDelegate(clazz.getName(), fieldDeclarations);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Object defaultInstantiateDelegate(String className, List<FieldDeclaration> fieldDeclarations) {
-        Object object = ReflectUtil.instantiate(className);
-        applyFieldDeclaration(fieldDeclarations, object);
-        return object;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static void applyFieldDeclaration(List<FieldDeclaration> fieldDeclarations, Object target) {
-        applyFieldDeclaration(fieldDeclarations, target, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public static void applyFieldDeclaration(
-        List<FieldDeclaration> fieldDeclarations,
-        Object target,
-        boolean throwExceptionOnMissingField
-    ) {
-        if (fieldDeclarations != null) {
-            for (FieldDeclaration declaration : fieldDeclarations) {
-                applyFieldDeclaration(declaration, target, throwExceptionOnMissingField);
-            }
-        }
+    public static void applyFieldDeclaration(List<FieldDeclaration> fieldDeclarations, Object target, boolean throwExceptionOnMissingField) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static void applyFieldDeclaration(FieldDeclaration declaration, Object target) {
-        applyFieldDeclaration(declaration, target, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public static void applyFieldDeclaration(
-        FieldDeclaration declaration,
-        Object target,
-        boolean throwExceptionOnMissingField
-    ) {
-        Method setterMethod = ReflectUtil.getSetter(
-            declaration.getName(),
-            target.getClass(),
-            declaration.getValue().getClass()
-        );
-
-        if (setterMethod != null) {
-            try {
-                setterMethod.invoke(target, declaration.getValue());
-            } catch (IllegalArgumentException e) {
-                throw new ActivitiException(
-                    "Error while invoking '" + declaration.getName() + "' on class " + target.getClass().getName(),
-                    e
-                );
-            } catch (IllegalAccessException e) {
-                throw new ActivitiException(
-                    "Illegal acces when calling '" +
-                    declaration.getName() +
-                    "' on class " +
-                    target.getClass().getName(),
-                    e
-                );
-            } catch (InvocationTargetException e) {
-                throw new ActivitiException(
-                    "Exception while invoking '" + declaration.getName() + "' on class " + target.getClass().getName(),
-                    e
-                );
-            }
-        } else {
-            Field field = ReflectUtil.getField(declaration.getName(), target);
-            if (field == null) {
-                if (throwExceptionOnMissingField) {
-                    throw new ActivitiIllegalArgumentException(
-                        "Field definition uses unexisting field '" +
-                        declaration.getName() +
-                        "' on class " +
-                        target.getClass().getName()
-                    );
-                } else {
-                    return;
-                }
-            }
-
-            // Check if the delegate field's type is correct
-            if (!fieldTypeCompatible(declaration, field)) {
-                throw new ActivitiIllegalArgumentException(
-                    "Incompatible type set on field declaration '" +
-                    declaration.getName() +
-                    "' for class " +
-                    target.getClass().getName() +
-                    ". Declared value has type " +
-                    declaration.getValue().getClass().getName() +
-                    ", while expecting " +
-                    field.getType().getName()
-                );
-            }
-            ReflectUtil.setField(field, target, declaration.getValue());
-        }
+    public static void applyFieldDeclaration(FieldDeclaration declaration, Object target, boolean throwExceptionOnMissingField) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static boolean fieldTypeCompatible(FieldDeclaration declaration, Field field) {
-        if (declaration.getValue() != null) {
-            return field.getType().isAssignableFrom(declaration.getValue().getClass());
-        } else {
-            // Null can be set any field type
-            return true;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * returns the class name this {@link ClassDelegate} is configured to. Comes in handy if you want to check which delegates you already have e.g. in a list of listeners
-     */
     public String getClassName() {
-        return className;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

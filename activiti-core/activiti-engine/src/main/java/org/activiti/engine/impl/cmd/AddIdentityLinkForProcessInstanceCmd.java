@@ -25,8 +25,6 @@ import org.activiti.engine.impl.persistence.entity.ExecutionEntityManager;
 import org.activiti.engine.impl.persistence.entity.IdentityLinkEntityManager;
 
 /**
-
-
  */
 public class AddIdentityLinkForProcessInstanceCmd implements Command<Void>, Serializable {
 
@@ -46,13 +44,7 @@ public class AddIdentityLinkForProcessInstanceCmd implements Command<Void>, Seri
         this(processInstanceId, userId, groupId, type, null);
     }
 
-    public AddIdentityLinkForProcessInstanceCmd(
-        String processInstanceId,
-        String userId,
-        String groupId,
-        String type,
-        byte[] details
-    ) {
+    public AddIdentityLinkForProcessInstanceCmd(String processInstanceId, String userId, String groupId, String type, byte[] details) {
         validateParams(processInstanceId, userId, groupId, type);
         this.processInstanceId = processInstanceId;
         this.userId = userId;
@@ -62,40 +54,14 @@ public class AddIdentityLinkForProcessInstanceCmd implements Command<Void>, Seri
     }
 
     protected void validateParams(String processInstanceId, String userId, String groupId, String type) {
-        if (processInstanceId == null) {
-            throw new ActivitiIllegalArgumentException("processInstanceId is null");
-        }
-
-        if (type == null) {
-            throw new ActivitiIllegalArgumentException(
-                "type is required when adding a new process instance identity link"
-            );
-        }
-
-        if (userId == null && groupId == null) {
-            throw new ActivitiIllegalArgumentException("userId and groupId cannot both be null");
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Void execute(CommandContext commandContext) {
-        ExecutionEntityManager executionEntityManager = commandContext.getExecutionEntityManager();
-        ExecutionEntity processInstance = executionEntityManager.findById(processInstanceId);
-
-        if (processInstance == null) {
-            throw new ActivitiObjectNotFoundException(
-                "Cannot find process instance with id " + processInstanceId,
-                ExecutionEntity.class
-            );
-        }
-        executeInternal(commandContext, processInstance);
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void executeInternal(CommandContext commandContext, ExecutionEntity processInstance) {
-        IdentityLinkEntityManager identityLinkEntityManager = commandContext.getIdentityLinkEntityManager();
-        identityLinkEntityManager.addIdentityLink(processInstance, userId, groupId, type, details);
-        commandContext
-            .getHistoryManager()
-            .createProcessInstanceIdentityLinkComment(processInstanceId, userId, groupId, type, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

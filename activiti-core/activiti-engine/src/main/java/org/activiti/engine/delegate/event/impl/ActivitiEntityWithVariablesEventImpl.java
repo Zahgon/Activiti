@@ -22,23 +22,15 @@ import org.activiti.engine.delegate.event.ActivitiEventType;
 
 /**
  * Base class for all {@link ActivitiEntityEvent} implementations, related to entities with variables.
- *
-
  */
 @SuppressWarnings("rawtypes")
-public class ActivitiEntityWithVariablesEventImpl
-    extends ActivitiEntityEventImpl
-    implements ActivitiEntityWithVariablesEvent {
+public class ActivitiEntityWithVariablesEventImpl extends ActivitiEntityEventImpl implements ActivitiEntityWithVariablesEvent {
 
     protected Map variables;
+
     protected boolean localScope;
 
-    public ActivitiEntityWithVariablesEventImpl(
-        Object entity,
-        Map variables,
-        boolean localScope,
-        ActivitiEventType type
-    ) {
+    public ActivitiEntityWithVariablesEventImpl(Object entity, Map variables, boolean localScope, ActivitiEventType type) {
         super(entity, type);
         this.variables = variables;
         this.localScope = localScope;
@@ -46,11 +38,11 @@ public class ActivitiEntityWithVariablesEventImpl
 
     @Override
     public Map getVariables() {
-        return variables;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isLocalScope() {
-        return localScope;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

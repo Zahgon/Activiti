@@ -16,7 +16,6 @@
 package org.activiti.engine.impl.persistence.deploy;
 
 import static java.util.Collections.synchronizedMap;
-
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import java.util.HashMap;
@@ -34,119 +33,63 @@ import org.slf4j.LoggerFactory;
 
 /**
  * Default cache: keep everything in memory, unless a limit is set.
- *
-
  */
 public class ProcessDefinitionInfoCache {
 
     private static final Logger logger = LoggerFactory.getLogger(ProcessDefinitionInfoCache.class);
 
     protected Map<String, ProcessDefinitionInfoCacheObject> cache;
+
     protected CommandExecutor commandExecutor;
 
-    /** Cache with no limit */
+    /**
+     * Cache with no limit
+     */
     public ProcessDefinitionInfoCache(CommandExecutor commandExecutor) {
         this.commandExecutor = commandExecutor;
         this.cache = synchronizedMap(new HashMap<String, ProcessDefinitionInfoCacheObject>());
     }
 
-    /** Cache which has a hard limit: no more elements will be cached than the limit. */
+    /**
+     * Cache which has a hard limit: no more elements will be cached than the limit.
+     */
     public ProcessDefinitionInfoCache(CommandExecutor commandExecutor, final int limit) {
         this.commandExecutor = commandExecutor;
-        this.cache = synchronizedMap(
-            new LinkedHashMap<String, ProcessDefinitionInfoCacheObject>(limit + 1, 0.75f, true) {
-                // +1 is needed, because the entry is inserted first, before it is removed
-                // 0.75 is the default (see javadocs)
-                // true will keep the 'access-order', which is needed to have a real LRU cache
-                private static final long serialVersionUID = 1L;
+        this.cache = synchronizedMap(new LinkedHashMap<String, ProcessDefinitionInfoCacheObject>(limit + 1, 0.75f, true) {
 
-                protected boolean removeEldestEntry(Map.Entry<String, ProcessDefinitionInfoCacheObject> eldest) {
-                    boolean removeEldest = size() > limit;
-                    if (removeEldest) {
-                        logger.trace("Cache limit is reached, {} will be evicted", eldest.getKey());
-                    }
-                    return removeEldest;
-                }
+            // +1 is needed, because the entry is inserted first, before it is removed
+            // 0.75 is the default (see javadocs)
+            // true will keep the 'access-order', which is needed to have a real LRU cache
+            private static final long serialVersionUID = 1L;
+
+            protected boolean removeEldestEntry(Map.Entry<String, ProcessDefinitionInfoCacheObject> eldest) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-        );
+        });
     }
 
     public ProcessDefinitionInfoCacheObject get(final String processDefinitionId) {
-        ProcessDefinitionInfoCacheObject infoCacheObject = null;
-        Command<ProcessDefinitionInfoCacheObject> cacheCommand = new Command<ProcessDefinitionInfoCacheObject>() {
-            @Override
-            public ProcessDefinitionInfoCacheObject execute(CommandContext commandContext) {
-                return retrieveProcessDefinitionInfoCacheObject(processDefinitionId, commandContext);
-            }
-        };
-
-        if (Context.getCommandContext() != null) {
-            infoCacheObject = retrieveProcessDefinitionInfoCacheObject(
-                processDefinitionId,
-                Context.getCommandContext()
-            );
-        } else {
-            infoCacheObject = commandExecutor.execute(cacheCommand);
-        }
-
-        return infoCacheObject;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void add(String id, ProcessDefinitionInfoCacheObject obj) {
-        cache.put(id, obj);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void remove(String id) {
-        cache.remove(id);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void clear() {
-        cache.clear();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // For testing purposes only
     public int size() {
-        return cache.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    protected ProcessDefinitionInfoCacheObject retrieveProcessDefinitionInfoCacheObject(
-        String processDefinitionId,
-        CommandContext commandContext
-    ) {
-        ProcessDefinitionInfoEntityManager infoEntityManager = commandContext.getProcessDefinitionInfoEntityManager();
-        ObjectMapper objectMapper = commandContext.getProcessEngineConfiguration().getObjectMapper();
-
-        ProcessDefinitionInfoCacheObject cacheObject = null;
-        if (cache.containsKey(processDefinitionId)) {
-            cacheObject = cache.get(processDefinitionId);
-        } else {
-            cacheObject = new ProcessDefinitionInfoCacheObject();
-            cacheObject.setRevision(0);
-            cacheObject.setInfoNode(objectMapper.createObjectNode());
-        }
-
-        ProcessDefinitionInfoEntity infoEntity = infoEntityManager.findProcessDefinitionInfoByProcessDefinitionId(
-            processDefinitionId
-        );
-        if (infoEntity != null && infoEntity.getRevision() != cacheObject.getRevision()) {
-            cacheObject.setRevision(infoEntity.getRevision());
-            if (infoEntity.getInfoJsonId() != null) {
-                byte[] infoBytes = infoEntityManager.findInfoJsonById(infoEntity.getInfoJsonId());
-                try {
-                    ObjectNode infoNode = (ObjectNode) objectMapper.readTree(infoBytes);
-                    cacheObject.setInfoNode(infoNode);
-                } catch (Exception e) {
-                    throw new ActivitiException(
-                        "Error reading json info node for process definition " + processDefinitionId,
-                        e
-                    );
-                }
-            }
-        } else if (infoEntity == null) {
-            cacheObject.setRevision(0);
-            cacheObject.setInfoNode(objectMapper.createObjectNode());
-        }
-
-        return cacheObject;
+    protected ProcessDefinitionInfoCacheObject retrieveProcessDefinitionInfoCacheObject(String processDefinitionId, CommandContext commandContext) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

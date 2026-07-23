@@ -30,28 +30,37 @@ import org.activiti.engine.impl.variable.JPAEntityVariableType;
 import org.activiti.engine.impl.variable.VariableTypes;
 
 /**
-
-
  */
-public class HistoricVariableInstanceQueryImpl
-    extends AbstractQuery<HistoricVariableInstanceQuery, HistoricVariableInstance>
-    implements HistoricVariableInstanceQuery {
+public class HistoricVariableInstanceQueryImpl extends AbstractQuery<HistoricVariableInstanceQuery, HistoricVariableInstance> implements HistoricVariableInstanceQuery {
 
     private static final long serialVersionUID = 1L;
+
     protected String id;
+
     protected String taskId;
+
     protected Set<String> taskIds;
+
     protected String executionId;
+
     protected Set<String> executionIds;
+
     protected String processInstanceId;
+
     protected String activityInstanceId;
+
     protected String variableName;
+
     protected String variableNameLike;
+
     protected boolean excludeTaskRelated;
+
     protected boolean excludeVariableInitialization;
+
     protected QueryVariableValue queryVariableValue;
 
-    public HistoricVariableInstanceQueryImpl() {}
+    public HistoricVariableInstanceQueryImpl() {
+    }
 
     public HistoricVariableInstanceQueryImpl(CommandContext commandContext) {
         super(commandContext);
@@ -62,239 +71,115 @@ public class HistoricVariableInstanceQueryImpl
     }
 
     public HistoricVariableInstanceQuery id(String id) {
-        this.id = id;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public HistoricVariableInstanceQueryImpl processInstanceId(String processInstanceId) {
-        if (processInstanceId == null) {
-            throw new ActivitiIllegalArgumentException("processInstanceId is null");
-        }
-        this.processInstanceId = processInstanceId;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public HistoricVariableInstanceQueryImpl executionId(String executionId) {
-        if (executionId == null) {
-            throw new ActivitiIllegalArgumentException("Execution id is null");
-        }
-        this.executionId = executionId;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public HistoricVariableInstanceQueryImpl executionIds(Set<String> executionIds) {
-        if (executionIds == null) {
-            throw new ActivitiIllegalArgumentException("executionIds is null");
-        }
-        if (executionIds.isEmpty()) {
-            throw new ActivitiIllegalArgumentException("Set of executionIds is empty");
-        }
-        this.executionIds = executionIds;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public HistoricVariableInstanceQuery activityInstanceId(String activityInstanceId) {
-        this.activityInstanceId = activityInstanceId;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public HistoricVariableInstanceQuery taskId(String taskId) {
-        if (taskId == null) {
-            throw new ActivitiIllegalArgumentException("taskId is null");
-        }
-        if (excludeTaskRelated) {
-            throw new ActivitiIllegalArgumentException("Cannot use taskId together with excludeTaskVariables");
-        }
-        this.taskId = taskId;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public HistoricVariableInstanceQueryImpl taskIds(Set<String> taskIds) {
-        if (taskIds == null) {
-            throw new ActivitiIllegalArgumentException("taskIds is null");
-        }
-        if (taskIds.isEmpty()) {
-            throw new ActivitiIllegalArgumentException("Set of taskIds is empty");
-        }
-        if (excludeTaskRelated) {
-            throw new ActivitiIllegalArgumentException("Cannot use taskIds together with excludeTaskVariables");
-        }
-        this.taskIds = taskIds;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public HistoricVariableInstanceQuery excludeTaskVariables() {
-        if (taskId != null) {
-            throw new ActivitiIllegalArgumentException("Cannot use taskId together with excludeTaskVariables");
-        }
-        if (taskIds != null) {
-            throw new ActivitiIllegalArgumentException("Cannot use taskIds together with excludeTaskVariables");
-        }
-        excludeTaskRelated = true;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public HistoricVariableInstanceQuery excludeVariableInitialization() {
-        excludeVariableInitialization = true;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public HistoricVariableInstanceQuery variableName(String variableName) {
-        if (variableName == null) {
-            throw new ActivitiIllegalArgumentException("variableName is null");
-        }
-        this.variableName = variableName;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public HistoricVariableInstanceQuery variableValueEquals(String variableName, Object variableValue) {
-        if (variableName == null) {
-            throw new ActivitiIllegalArgumentException("variableName is null");
-        }
-        if (variableValue == null) {
-            throw new ActivitiIllegalArgumentException("variableValue is null");
-        }
-        this.variableName = variableName;
-        queryVariableValue = new QueryVariableValue(variableName, variableValue, QueryOperator.EQUALS, true);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public HistoricVariableInstanceQuery variableValueNotEquals(String variableName, Object variableValue) {
-        if (variableName == null) {
-            throw new ActivitiIllegalArgumentException("variableName is null");
-        }
-        if (variableValue == null) {
-            throw new ActivitiIllegalArgumentException("variableValue is null");
-        }
-        this.variableName = variableName;
-        queryVariableValue = new QueryVariableValue(variableName, variableValue, QueryOperator.NOT_EQUALS, true);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public HistoricVariableInstanceQuery variableValueLike(String variableName, String variableValue) {
-        if (variableName == null) {
-            throw new ActivitiIllegalArgumentException("variableName is null");
-        }
-        if (variableValue == null) {
-            throw new ActivitiIllegalArgumentException("variableValue is null");
-        }
-        this.variableName = variableName;
-        queryVariableValue = new QueryVariableValue(variableName, variableValue, QueryOperator.LIKE, true);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public HistoricVariableInstanceQuery variableValueLikeIgnoreCase(String variableName, String variableValue) {
-        if (variableName == null) {
-            throw new ActivitiIllegalArgumentException("variableName is null");
-        }
-        if (variableValue == null) {
-            throw new ActivitiIllegalArgumentException("variableValue is null");
-        }
-        this.variableName = variableName;
-        queryVariableValue = new QueryVariableValue(
-            variableName,
-            variableValue.toLowerCase(),
-            QueryOperator.LIKE_IGNORE_CASE,
-            true
-        );
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public HistoricVariableInstanceQuery variableNameLike(String variableNameLike) {
-        if (variableNameLike == null) {
-            throw new ActivitiIllegalArgumentException("variableNameLike is null");
-        }
-        this.variableNameLike = variableNameLike;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void ensureVariablesInitialized() {
-        if (this.queryVariableValue != null) {
-            VariableTypes variableTypes = Context.getProcessEngineConfiguration().getVariableTypes();
-            queryVariableValue.initialize(variableTypes);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public long executeCount(CommandContext commandContext) {
-        checkQueryOk();
-        ensureVariablesInitialized();
-        return commandContext
-            .getHistoricVariableInstanceEntityManager()
-            .findHistoricVariableInstanceCountByQueryCriteria(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<HistoricVariableInstance> executeList(CommandContext commandContext, Page page) {
-        checkQueryOk();
-        ensureVariablesInitialized();
-
-        List<HistoricVariableInstance> historicVariableInstances = commandContext
-            .getHistoricVariableInstanceEntityManager()
-            .findHistoricVariableInstancesByQueryCriteria(this, page);
-
-        if (!excludeVariableInitialization) {
-            for (HistoricVariableInstance historicVariableInstance : historicVariableInstances) {
-                if (historicVariableInstance instanceof HistoricVariableInstanceEntity) {
-                    HistoricVariableInstanceEntity variableEntity =
-                        (HistoricVariableInstanceEntity) historicVariableInstance;
-                    if (variableEntity != null && variableEntity.getVariableType() != null) {
-                        variableEntity.getValue();
-
-                        // make sure JPA entities are cached for later retrieval
-                        if (
-                            JPAEntityVariableType.TYPE_NAME.equals(variableEntity.getVariableType().getTypeName()) ||
-                            JPAEntityListVariableType.TYPE_NAME.equals(variableEntity.getVariableType().getTypeName())
-                        ) {
-                            ((CacheableVariable) variableEntity.getVariableType()).setForceCacheable(true);
-                        }
-                    }
-                }
-            }
-        }
-        return historicVariableInstances;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // order by
     // /////////////////////////////////////////////////////////////////
-
     public HistoricVariableInstanceQuery orderByProcessInstanceId() {
-        orderBy(HistoricVariableInstanceQueryProperty.PROCESS_INSTANCE_ID);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public HistoricVariableInstanceQuery orderByVariableName() {
-        orderBy(HistoricVariableInstanceQueryProperty.VARIABLE_NAME);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // getters and setters
     // //////////////////////////////////////////////////////
-
     public String getProcessInstanceId() {
-        return processInstanceId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getTaskId() {
-        return taskId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getActivityInstanceId() {
-        return activityInstanceId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean getExcludeTaskRelated() {
-        return excludeTaskRelated;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getVariableName() {
-        return variableName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getVariableNameLike() {
-        return variableNameLike;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public QueryVariableValue getQueryVariableValue() {
-        return queryVariableValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

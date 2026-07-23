@@ -17,8 +17,6 @@ package org.activiti.engine.impl.persistence.entity;
 
 /**
  * DeadLetterJob entity, necessary for persistence.
- *
-
  */
 public class DeadLetterJobEntityImpl extends AbstractJobEntityImpl implements DeadLetterJobEntity {
 
@@ -26,6 +24,6 @@ public class DeadLetterJobEntityImpl extends AbstractJobEntityImpl implements De
 
     @Override
     public String toString() {
-        return "DeadLetterJobEntity [id=" + id + "]";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

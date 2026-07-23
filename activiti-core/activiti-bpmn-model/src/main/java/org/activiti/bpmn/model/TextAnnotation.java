@@ -18,33 +18,30 @@ package org.activiti.bpmn.model;
 public class TextAnnotation extends Artifact {
 
     protected String text;
+
     protected String textFormat;
 
     public String getText() {
-        return text;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setText(String text) {
-        this.text = text;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getTextFormat() {
-        return textFormat;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setTextFormat(String textFormat) {
-        this.textFormat = textFormat;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public TextAnnotation clone() {
-        TextAnnotation clone = new TextAnnotation();
-        clone.setValues(this);
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setValues(TextAnnotation otherElement) {
-        super.setValues(otherElement);
-        setText(otherElement.getText());
-        setTextFormat(otherElement.getTextFormat());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

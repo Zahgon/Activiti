@@ -23,31 +23,30 @@ import org.activiti.api.model.shared.Payload;
 public class CreateTaskPayload implements Payload {
 
     private String id;
+
     private String name;
+
     private String description;
+
     private Date dueDate;
+
     private int priority;
+
     private String assignee;
+
     private List<String> candidateGroups;
+
     private List<String> candidateUsers;
+
     private String parentTaskId;
+
     private String formKey;
 
     public CreateTaskPayload() {
         this.id = UUID.randomUUID().toString();
     }
 
-    public CreateTaskPayload(
-        String name,
-        String description,
-        Date dueDate,
-        int priority,
-        String assignee,
-        List<String> candidateGroups,
-        List<String> candidateUsers,
-        String parentTaskId,
-        String formKey
-    ) {
+    public CreateTaskPayload(String name, String description, Date dueDate, int priority, String assignee, List<String> candidateGroups, List<String> candidateUsers, String parentTaskId, String formKey) {
         this();
         this.name = name;
         this.description = description;
@@ -62,78 +61,78 @@ public class CreateTaskPayload implements Payload {
 
     @Override
     public String getId() {
-        return id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setName(String name) {
-        this.name = name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getDescription() {
-        return description;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDescription(String description) {
-        this.description = description;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Date getDueDate() {
-        return dueDate;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDueDate(Date dueDate) {
-        this.dueDate = dueDate;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getPriority() {
-        return priority;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setPriority(int priority) {
-        this.priority = priority;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getAssignee() {
-        return assignee;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setAssignee(String assignee) {
-        this.assignee = assignee;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getParentTaskId() {
-        return parentTaskId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setParentTaskId(String parentTaskId) {
-        this.parentTaskId = parentTaskId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getFormKey() {
-        return formKey;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setFormKey(String formKey) {
-        this.formKey = formKey;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<String> getCandidateGroups() {
-        return candidateGroups;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setCandidateGroups(List<String> candidateGroups) {
-        this.candidateGroups = candidateGroups;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<String> getCandidateUsers() {
-        return candidateUsers;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setCandidateUsers(List<String> candidateUsers) {
-        this.candidateUsers = candidateUsers;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

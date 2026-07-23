@@ -21,11 +21,11 @@ import org.activiti.engine.impl.interceptor.CommandContext;
 import org.activiti.engine.task.Attachment;
 
 /**
-
  */
 public class GetAttachmentCmd implements Command<Attachment>, Serializable {
 
     private static final long serialVersionUID = 1L;
+
     protected String attachmentId;
 
     public GetAttachmentCmd(String attachmentId) {
@@ -33,6 +33,6 @@ public class GetAttachmentCmd implements Command<Attachment>, Serializable {
     }
 
     public Attachment execute(CommandContext commandContext) {
-        return commandContext.getAttachmentEntityManager().findById(attachmentId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

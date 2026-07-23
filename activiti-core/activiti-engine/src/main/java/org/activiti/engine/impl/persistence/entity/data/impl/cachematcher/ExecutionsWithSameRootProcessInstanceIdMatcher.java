@@ -21,49 +21,15 @@ import org.activiti.engine.impl.persistence.cache.CachedEntity;
 import org.activiti.engine.impl.persistence.entity.ExecutionEntity;
 
 /**
-
  */
 public class ExecutionsWithSameRootProcessInstanceIdMatcher implements CachedEntityMatcher<ExecutionEntity> {
 
     @Override
-    public boolean isRetained(
-        Collection<ExecutionEntity> databaseEntities,
-        Collection<CachedEntity> cachedEntities,
-        ExecutionEntity entity,
-        Object param
-    ) {
-        ExecutionEntity executionEntity = getMatchingExecution(databaseEntities, cachedEntities, (String) param);
-        return (
-            executionEntity.getRootProcessInstanceId() != null &&
-            executionEntity.getRootProcessInstanceId().equals(entity.getRootProcessInstanceId())
-        );
+    public boolean isRetained(Collection<ExecutionEntity> databaseEntities, Collection<CachedEntity> cachedEntities, ExecutionEntity entity, Object param) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public ExecutionEntity getMatchingExecution(
-        Collection<ExecutionEntity> databaseEntities,
-        Collection<CachedEntity> cachedEntities,
-        String executionId
-    ) {
-        // Doing some preprocessing here: we need to find the execution that matches the provided execution id,
-        // as we need to match the root process instance id later on.
-
-        if (cachedEntities != null) {
-            for (CachedEntity cachedEntity : cachedEntities) {
-                ExecutionEntity executionEntity = (ExecutionEntity) cachedEntity.getEntity();
-                if (executionId.equals(executionEntity.getId())) {
-                    return executionEntity;
-                }
-            }
-        }
-
-        if (databaseEntities != null) {
-            for (ExecutionEntity databaseExecutionEntity : databaseEntities) {
-                if (executionId.equals(databaseExecutionEntity.getId())) {
-                    return databaseExecutionEntity;
-                }
-            }
-        }
-
-        return null;
+    public ExecutionEntity getMatchingExecution(Collection<ExecutionEntity> databaseEntities, Collection<CachedEntity> cachedEntities, String executionId) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

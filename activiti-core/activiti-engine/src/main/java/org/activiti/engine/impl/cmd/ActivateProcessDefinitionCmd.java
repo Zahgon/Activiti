@@ -22,39 +22,26 @@ import org.activiti.engine.impl.persistence.entity.SuspensionState;
 import org.activiti.engine.runtime.ProcessInstance;
 
 /**
-
-
  */
 public class ActivateProcessDefinitionCmd extends AbstractSetProcessDefinitionStateCmd {
 
-    public ActivateProcessDefinitionCmd(
-        ProcessDefinitionEntity processDefinitionEntity,
-        boolean includeProcessInstances,
-        Date executionDate,
-        String tenantId
-    ) {
+    public ActivateProcessDefinitionCmd(ProcessDefinitionEntity processDefinitionEntity, boolean includeProcessInstances, Date executionDate, String tenantId) {
         super(processDefinitionEntity, includeProcessInstances, executionDate, tenantId);
     }
 
-    public ActivateProcessDefinitionCmd(
-        String processDefinitionId,
-        String processDefinitionKey,
-        boolean includeProcessInstances,
-        Date executionDate,
-        String tenantId
-    ) {
+    public ActivateProcessDefinitionCmd(String processDefinitionId, String processDefinitionKey, boolean includeProcessInstances, Date executionDate, String tenantId) {
         super(processDefinitionId, processDefinitionKey, includeProcessInstances, executionDate, tenantId);
     }
 
     protected SuspensionState getProcessDefinitionSuspensionState() {
-        return SuspensionState.ACTIVE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected String getDelayedExecutionJobHandlerType() {
-        return TimerActivateProcessDefinitionHandler.TYPE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected AbstractSetProcessInstanceStateCmd getProcessInstanceChangeStateCmd(ProcessInstance processInstance) {
-        return new ActivateProcessInstanceCmd(processInstance.getId());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

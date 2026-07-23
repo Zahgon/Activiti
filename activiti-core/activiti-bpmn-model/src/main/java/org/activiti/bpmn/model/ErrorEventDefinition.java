@@ -20,21 +20,18 @@ public class ErrorEventDefinition extends EventDefinition {
     protected String errorRef;
 
     public String getErrorRef() {
-        return errorRef;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setErrorRef(String errorRef) {
-        this.errorRef = errorRef;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ErrorEventDefinition clone() {
-        ErrorEventDefinition clone = new ErrorEventDefinition();
-        clone.setValues(this);
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setValues(ErrorEventDefinition otherDefinition) {
-        super.setValues(otherDefinition);
-        setErrorRef(otherDefinition.getErrorRef());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

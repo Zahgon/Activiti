@@ -21,21 +21,20 @@ import org.activiti.api.model.shared.Payload;
 public class CreateProcessInstancePayload implements Payload {
 
     private String id;
+
     private String processDefinitionId;
+
     private String processDefinitionKey;
+
     private String name;
+
     private String businessKey;
 
     public CreateProcessInstancePayload() {
         this.id = UUID.randomUUID().toString();
     }
 
-    public CreateProcessInstancePayload(
-        String processDefinitionId,
-        String processDefinitionKey,
-        String name,
-        String businessKey
-    ) {
+    public CreateProcessInstancePayload(String processDefinitionId, String processDefinitionKey, String name, String businessKey) {
         this();
         this.processDefinitionId = processDefinitionId;
         this.processDefinitionKey = processDefinitionKey;
@@ -45,26 +44,26 @@ public class CreateProcessInstancePayload implements Payload {
 
     @Override
     public String getId() {
-        return id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getProcessDefinitionId() {
-        return processDefinitionId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getProcessDefinitionKey() {
-        return processDefinitionKey;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setName(String name) {
-        this.name = name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getBusinessKey() {
-        return businessKey;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -21,67 +21,60 @@ import java.util.List;
 public class Operation extends BaseElement {
 
     protected String name;
+
     protected String implementationRef;
+
     protected String inMessageRef;
+
     protected String outMessageRef;
+
     protected List<String> errorMessageRef = new ArrayList<String>();
 
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setName(String name) {
-        this.name = name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getImplementationRef() {
-        return implementationRef;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setImplementationRef(String implementationRef) {
-        this.implementationRef = implementationRef;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getInMessageRef() {
-        return inMessageRef;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setInMessageRef(String inMessageRef) {
-        this.inMessageRef = inMessageRef;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getOutMessageRef() {
-        return outMessageRef;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setOutMessageRef(String outMessageRef) {
-        this.outMessageRef = outMessageRef;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<String> getErrorMessageRef() {
-        return errorMessageRef;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setErrorMessageRef(List<String> errorMessageRef) {
-        this.errorMessageRef = errorMessageRef;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Operation clone() {
-        Operation clone = new Operation();
-        clone.setValues(this);
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setValues(Operation otherElement) {
-        super.setValues(otherElement);
-        setName(otherElement.getName());
-        setImplementationRef(otherElement.getImplementationRef());
-        setInMessageRef(otherElement.getInMessageRef());
-        setOutMessageRef(otherElement.getOutMessageRef());
-
-        errorMessageRef = new ArrayList<String>();
-        if (otherElement.getErrorMessageRef() != null && !otherElement.getErrorMessageRef().isEmpty()) {
-            errorMessageRef.addAll(otherElement.getErrorMessageRef());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -26,27 +26,24 @@ import org.activiti.engine.ActivitiException;
 public abstract class VariableType {
 
     private static final Pattern EXPRESSION_PATTERN = Pattern.compile("^\\$\\{(.|\\n)*[\\}]$");
+
     private String name;
 
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setName(String name) {
-        this.name = name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public abstract void validate(Object var, List<ActivitiException> errors);
 
     public Object parseFromValue(Object value) throws ActivitiException {
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected boolean isExpression(Object var) {
-        return (
-            Objects.nonNull(var) &&
-            var.getClass().isAssignableFrom(String.class) &&
-            EXPRESSION_PATTERN.matcher((CharSequence) var).matches()
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

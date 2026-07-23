@@ -22,45 +22,32 @@ import org.activiti.api.process.model.payloads.GetProcessDefinitionsPayload;
 public class GetProcessDefinitionsPayloadBuilder {
 
     private Set<String> processDefinitionIds;
+
     private Set<String> processDefinitionKeys = new HashSet<>();
+
     private boolean latestVersionOnly;
 
     public GetProcessDefinitionsPayloadBuilder withProcessDefinitionKeys(Set<String> processDefinitionKeys) {
-        this.processDefinitionKeys = processDefinitionKeys;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public GetProcessDefinitionsPayloadBuilder withProcessDefinitionIds(Set<String> processDefinitionIds) {
-        this.processDefinitionIds = processDefinitionIds;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public GetProcessDefinitionsPayloadBuilder withProcessDefinitionId(String processDefinitionId) {
-        if (processDefinitionIds == null) {
-            processDefinitionIds = new HashSet<>();
-        }
-        processDefinitionIds.add(processDefinitionId);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public GetProcessDefinitionsPayloadBuilder withProcessDefinitionKey(String processDefinitionKey) {
-        if (processDefinitionKeys == null) {
-            processDefinitionKeys = new HashSet<>();
-        }
-        processDefinitionKeys.add(processDefinitionKey);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public GetProcessDefinitionsPayloadBuilder withLatestVersionOnly(boolean latestVersionOnly) {
-        this.latestVersionOnly = latestVersionOnly;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public GetProcessDefinitionsPayload build() {
-        return new GetProcessDefinitionsPayload(
-            processDefinitionIds,
-            processDefinitionKeys,
-            latestVersionOnly
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

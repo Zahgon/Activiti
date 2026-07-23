@@ -16,7 +16,6 @@
 package org.activiti.engine.impl.variable;
 
 /**
-
  */
 public class LongStringType extends SerializableType {
 
@@ -27,17 +26,10 @@ public class LongStringType extends SerializableType {
     }
 
     public String getTypeName() {
-        return "longString";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isAbleToStore(Object value) {
-        if (value == null) {
-            return false;
-        }
-        if (String.class.isAssignableFrom(value.getClass())) {
-            String stringValue = (String) value;
-            return stringValue.length() >= minLength;
-        }
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

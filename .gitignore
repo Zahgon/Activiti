@@ -228,3 +228,8 @@ buildNumber.properties
 .mvn/timing.properties
 # https://github.com/takari/maven-wrapper#usage-without-binary-jar
 .mvn/wrapper/maven-wrapper.jar
+
+.aider*
+logs/
+.commit0_scripts/
+.github/workflows/

@@ -23,63 +23,44 @@ import java.util.Map;
 import org.activiti.engine.ActivitiException;
 
 /**
-
  */
 public class DefaultVariableTypes implements VariableTypes, Serializable {
 
     private static final long serialVersionUID = 1L;
 
     private final List<VariableType> typesList = new ArrayList<VariableType>();
+
     private final Map<String, VariableType> typesMap = new HashMap<String, VariableType>();
 
     public DefaultVariableTypes addType(VariableType type) {
-        return addType(type, typesList.size());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public DefaultVariableTypes addType(VariableType type, int index) {
-        typesList.add(index, type);
-        typesMap.put(type.getTypeName(), type);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setTypesList(List<VariableType> typesList) {
-        this.typesList.clear();
-        this.typesList.addAll(typesList);
-        this.typesMap.clear();
-        for (VariableType type : typesList) {
-            typesMap.put(type.getTypeName(), type);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public VariableType getVariableType(String typeName) {
-        return typesMap.get(typeName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public VariableType findVariableType(Object value) {
-        for (VariableType type : typesList) {
-            if (type.isAbleToStore(value)) {
-                return type;
-            }
-        }
-        throw new ActivitiException("couldn't find a variable type that is able to serialize " + value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getTypeIndex(VariableType type) {
-        return typesList.indexOf(type);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getTypeIndex(String typeName) {
-        VariableType type = typesMap.get(typeName);
-        if (type != null) {
-            return getTypeIndex(type);
-        } else {
-            return -1;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public VariableTypes removeType(VariableType type) {
-        typesList.remove(type);
-        typesMap.remove(type.getTypeName());
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

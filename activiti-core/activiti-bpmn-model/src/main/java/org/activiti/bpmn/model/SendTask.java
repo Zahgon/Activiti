@@ -20,50 +20,40 @@ import java.util.ArrayList;
 public class SendTask extends TaskWithFieldExtensions {
 
     protected String type;
+
     protected String implementationType;
+
     protected String operationRef;
 
     public String getType() {
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setType(String type) {
-        this.type = type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getImplementationType() {
-        return implementationType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setImplementationType(String implementationType) {
-        this.implementationType = implementationType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getOperationRef() {
-        return operationRef;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setOperationRef(String operationRef) {
-        this.operationRef = operationRef;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public SendTask clone() {
-        SendTask clone = new SendTask();
-        clone.setValues(this);
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setValues(SendTask otherElement) {
-        super.setValues(otherElement);
-        setType(otherElement.getType());
-        setImplementationType(otherElement.getImplementationType());
-        setOperationRef(otherElement.getOperationRef());
-
-        fieldExtensions = new ArrayList<FieldExtension>();
-        if (otherElement.getFieldExtensions() != null && !otherElement.getFieldExtensions().isEmpty()) {
-            for (FieldExtension extension : otherElement.getFieldExtensions()) {
-                fieldExtensions.add(extension.clone());
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

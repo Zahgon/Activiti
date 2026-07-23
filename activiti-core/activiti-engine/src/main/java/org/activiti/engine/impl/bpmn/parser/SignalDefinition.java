@@ -19,29 +19,28 @@ import java.io.Serializable;
 
 /**
  * Represents a bpmn signal definition
- *
-
  */
 public class SignalDefinition implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
     private String id;
+
     private String name;
 
     public String getId() {
-        return id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setId(String id) {
-        this.id = id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setName(String name) {
-        this.name = name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -23,21 +23,25 @@ import org.activiti.engine.impl.interceptor.CommandExecutor;
 import org.activiti.engine.impl.persistence.entity.EventSubscriptionEntity;
 
 /**
-
  */
-public class EventSubscriptionQueryImpl
-    extends AbstractQuery<EventSubscriptionQueryImpl, EventSubscriptionEntity>
-    implements Serializable {
+public class EventSubscriptionQueryImpl extends AbstractQuery<EventSubscriptionQueryImpl, EventSubscriptionEntity> implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
     protected String eventSubscriptionId;
+
     protected String eventName;
+
     protected String eventType;
+
     protected String executionId;
+
     protected String processInstanceId;
+
     protected String activityId;
+
     protected String tenantId;
+
     protected String configuration;
 
     public EventSubscriptionQueryImpl(CommandContext commandContext) {
@@ -49,112 +53,82 @@ public class EventSubscriptionQueryImpl
     }
 
     public EventSubscriptionQueryImpl eventSubscriptionId(String eventSubscriptionId) {
-        if (eventSubscriptionId == null) {
-            throw new ActivitiIllegalArgumentException("Provided event subscription id is null");
-        }
-        this.eventSubscriptionId = eventSubscriptionId;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public EventSubscriptionQueryImpl eventName(String eventName) {
-        if (eventName == null) {
-            throw new ActivitiIllegalArgumentException("Provided event name is null");
-        }
-        this.eventName = eventName;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public EventSubscriptionQueryImpl executionId(String executionId) {
-        if (executionId == null) {
-            throw new ActivitiIllegalArgumentException("Provided execution id is null");
-        }
-        this.executionId = executionId;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public EventSubscriptionQueryImpl processInstanceId(String processInstanceId) {
-        if (processInstanceId == null) {
-            throw new ActivitiIllegalArgumentException("Provided process instance id is null");
-        }
-        this.processInstanceId = processInstanceId;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public EventSubscriptionQueryImpl activityId(String activityId) {
-        if (activityId == null) {
-            throw new ActivitiIllegalArgumentException("Provided activity id is null");
-        }
-        this.activityId = activityId;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public EventSubscriptionQueryImpl eventType(String eventType) {
-        if (eventType == null) {
-            throw new ActivitiIllegalArgumentException("Provided event type is null");
-        }
-        this.eventType = eventType;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getTenantId() {
-        return tenantId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public EventSubscriptionQueryImpl tenantId(String tenantId) {
-        this.tenantId = tenantId;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public EventSubscriptionQueryImpl configuration(String configuration) {
-        this.configuration = configuration;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public EventSubscriptionQueryImpl orderByCreated() {
-        return orderBy(EventSubscriptionQueryProperty.CREATED);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // results //////////////////////////////////////////
-
     @Override
     public long executeCount(CommandContext commandContext) {
-        checkQueryOk();
-        return commandContext.getEventSubscriptionEntityManager().findEventSubscriptionCountByQueryCriteria(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<EventSubscriptionEntity> executeList(CommandContext commandContext, Page page) {
-        checkQueryOk();
-        return commandContext.getEventSubscriptionEntityManager().findEventSubscriptionsByQueryCriteria(this, page);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // getters //////////////////////////////////////////
-
     public String getEventSubscriptionId() {
-        return eventSubscriptionId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getEventName() {
-        return eventName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getEventType() {
-        return eventType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getExecutionId() {
-        return executionId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getProcessInstanceId() {
-        return processInstanceId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getActivityId() {
-        return activityId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getConfiguration() {
-        return configuration;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

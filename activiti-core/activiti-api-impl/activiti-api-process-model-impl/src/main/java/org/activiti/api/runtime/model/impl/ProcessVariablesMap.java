@@ -23,10 +23,6 @@ public class ProcessVariablesMap<K, V> extends HashMap<K, V> implements Cloneabl
 
     @Override
     public ProcessVariablesMap<K, V> clone() {
-        ProcessVariablesMap<K, V> copy = new ProcessVariablesMap<>();
-
-        copy.putAll(this);
-
-        return copy;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

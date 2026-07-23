@@ -16,41 +16,28 @@
 package org.activiti.engine.impl.variable;
 
 /**
-
  */
 public class ShortType implements VariableType {
 
     private static final long serialVersionUID = 1L;
 
     public String getTypeName() {
-        return "short";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isCachable() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Object getValue(ValueFields valueFields) {
-        if (valueFields.getLongValue() != null) {
-            return Short.valueOf(valueFields.getLongValue().shortValue());
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setValue(Object value, ValueFields valueFields) {
-        if (value != null) {
-            valueFields.setLongValue(((Short) value).longValue());
-            valueFields.setTextValue(value.toString());
-        } else {
-            valueFields.setLongValue(null);
-            valueFields.setTextValue(null);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isAbleToStore(Object value) {
-        if (value == null) {
-            return true;
-        }
-        return Short.class.isAssignableFrom(value.getClass()) || short.class.isAssignableFrom(value.getClass());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -29,47 +29,74 @@ import org.activiti.engine.repository.ProcessDefinitionQuery;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-public class ProcessDefinitionQueryImpl
-    extends AbstractQuery<ProcessDefinitionQuery, ProcessDefinition>
-    implements ProcessDefinitionQuery {
+public class ProcessDefinitionQueryImpl extends AbstractQuery<ProcessDefinitionQuery, ProcessDefinition> implements ProcessDefinitionQuery {
 
     private static final long serialVersionUID = 1L;
 
     private static final Logger log = LoggerFactory.getLogger(ProcessDefinitionQueryImpl.class);
 
     private String id;
+
     private Set<String> ids;
+
     private String category;
+
     private String categoryLike;
+
     private String categoryNotEquals;
+
     private String name;
+
     private String nameLike;
+
     private String deploymentId;
+
     private Set<String> deploymentIds;
+
     private String key;
+
     private String idOrKey;
+
     private String keyLike;
+
     private Set<String> keys;
+
     private String resourceName;
+
     private String resourceNameLike;
+
     private Integer version;
+
     private Integer versionGt;
+
     private Integer versionGte;
+
     private Integer versionLt;
+
     private Integer versionLte;
+
     private boolean latest;
+
     private SuspensionState suspensionState;
+
     private String authorizationUserId;
+
     private List<String> authorizationGroups;
+
     private String procDefId;
+
     private String tenantId;
+
     private String tenantIdLike;
+
     private boolean withoutTenantId;
 
     private String eventSubscriptionName;
+
     private String eventSubscriptionType;
 
-    public ProcessDefinitionQueryImpl() {}
+    public ProcessDefinitionQueryImpl() {
+    }
 
     public ProcessDefinitionQueryImpl(CommandContext commandContext) {
         super(commandContext);
@@ -80,424 +107,307 @@ public class ProcessDefinitionQueryImpl
     }
 
     public ProcessDefinitionQueryImpl processDefinitionId(String processDefinitionId) {
-        this.id = processDefinitionId;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ProcessDefinitionQuery processDefinitionIds(Set<String> processDefinitionIds) {
-        this.ids = processDefinitionIds;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessDefinitionQueryImpl processDefinitionCategory(String category) {
-        if (category == null) {
-            throw new ActivitiIllegalArgumentException("category is null");
-        }
-        this.category = category;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessDefinitionQueryImpl processDefinitionCategoryLike(String categoryLike) {
-        if (categoryLike == null) {
-            throw new ActivitiIllegalArgumentException("categoryLike is null");
-        }
-        this.categoryLike = categoryLike;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessDefinitionQueryImpl processDefinitionCategoryNotEquals(String categoryNotEquals) {
-        if (categoryNotEquals == null) {
-            throw new ActivitiIllegalArgumentException("categoryNotEquals is null");
-        }
-        this.categoryNotEquals = categoryNotEquals;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessDefinitionQueryImpl processDefinitionName(String name) {
-        if (name == null) {
-            throw new ActivitiIllegalArgumentException("name is null");
-        }
-        this.name = name;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessDefinitionQueryImpl processDefinitionNameLike(String nameLike) {
-        if (nameLike == null) {
-            throw new ActivitiIllegalArgumentException("nameLike is null");
-        }
-        this.nameLike = nameLike;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessDefinitionQueryImpl deploymentId(String deploymentId) {
-        if (deploymentId == null) {
-            throw new ActivitiIllegalArgumentException("id is null");
-        }
-        this.deploymentId = deploymentId;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessDefinitionQueryImpl deploymentIds(Set<String> deploymentIds) {
-        if (deploymentIds == null) {
-            throw new ActivitiIllegalArgumentException("ids are null");
-        }
-        this.deploymentIds = deploymentIds;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessDefinitionQueryImpl processDefinitionKey(String key) {
-        if (key == null) {
-            throw new ActivitiIllegalArgumentException("key is null");
-        }
-        this.key = key;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ProcessDefinitionQuery processDefinitionIdOrKey(String idOrKey) {
-        if (idOrKey == null) {
-            throw new ActivitiIllegalArgumentException("processDefinitionIdOrKey is null");
-        }
-        this.idOrKey = idOrKey;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessDefinitionQueryImpl processDefinitionKeys(Set<String> keys) {
-        if (keys == null) {
-            throw new ActivitiIllegalArgumentException("keys is null");
-        }
-        this.keys = keys;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessDefinitionQueryImpl processDefinitionKeyLike(String keyLike) {
-        if (keyLike == null) {
-            throw new ActivitiIllegalArgumentException("keyLike is null");
-        }
-        this.keyLike = keyLike;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessDefinitionQueryImpl processDefinitionResourceName(String resourceName) {
-        if (resourceName == null) {
-            throw new ActivitiIllegalArgumentException("resourceName is null");
-        }
-        this.resourceName = resourceName;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessDefinitionQueryImpl processDefinitionResourceNameLike(String resourceNameLike) {
-        if (resourceNameLike == null) {
-            throw new ActivitiIllegalArgumentException("resourceNameLike is null");
-        }
-        this.resourceNameLike = resourceNameLike;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessDefinitionQueryImpl processDefinitionVersion(Integer version) {
-        checkVersion(version);
-        this.version = version;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessDefinitionQuery processDefinitionVersionGreaterThan(Integer processDefinitionVersion) {
-        checkVersion(processDefinitionVersion);
-        this.versionGt = processDefinitionVersion;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessDefinitionQuery processDefinitionVersionGreaterThanOrEquals(Integer processDefinitionVersion) {
-        checkVersion(processDefinitionVersion);
-        this.versionGte = processDefinitionVersion;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessDefinitionQuery processDefinitionVersionLowerThan(Integer processDefinitionVersion) {
-        checkVersion(processDefinitionVersion);
-        this.versionLt = processDefinitionVersion;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessDefinitionQuery processDefinitionVersionLowerThanOrEquals(Integer processDefinitionVersion) {
-        checkVersion(processDefinitionVersion);
-        this.versionLte = processDefinitionVersion;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void checkVersion(Integer version) {
-        if (version == null) {
-            throw new ActivitiIllegalArgumentException("version is null");
-        } else if (version <= 0) {
-            throw new ActivitiIllegalArgumentException("version must be positive");
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessDefinitionQueryImpl latestVersion() {
-        this.latest = true;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessDefinitionQuery active() {
-        this.suspensionState = SuspensionState.ACTIVE;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessDefinitionQuery suspended() {
-        this.suspensionState = SuspensionState.SUSPENDED;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessDefinitionQuery processDefinitionTenantId(String tenantId) {
-        if (tenantId == null) {
-            throw new ActivitiIllegalArgumentException("processDefinition tenantId is null");
-        }
-        this.tenantId = tenantId;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessDefinitionQuery processDefinitionTenantIdLike(String tenantIdLike) {
-        if (tenantIdLike == null) {
-            throw new ActivitiIllegalArgumentException("process definition tenantId is null");
-        }
-        this.tenantIdLike = tenantIdLike;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessDefinitionQuery processDefinitionWithoutTenantId() {
-        this.withoutTenantId = true;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessDefinitionQuery messageEventSubscription(String messageName) {
-        return eventSubscription("message", messageName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessDefinitionQuery messageEventSubscriptionName(String messageName) {
-        return eventSubscription("message", messageName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessDefinitionQuery processDefinitionStarter(String procDefId) {
-        this.procDefId = procDefId;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessDefinitionQuery eventSubscription(String eventType, String eventName) {
-        if (eventName == null) {
-            throw new ActivitiIllegalArgumentException("event name is null");
-        }
-        if (eventType == null) {
-            throw new ActivitiException("event type is null");
-        }
-        this.eventSubscriptionType = eventType;
-        this.eventSubscriptionName = eventName;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<String> getAuthorizationGroups() {
-        if (authorizationGroups != null) {
-            return authorizationGroups;
-        }
-        // Similar behaviour as the TaskQuery.taskCandidateUser() which
-        // includes the groups the candidate
-        // user is part of
-        if (authorizationUserId != null) {
-            UserGroupManager userGroupManager = Context.getProcessEngineConfiguration().getUserGroupManager();
-            if (userGroupManager != null) {
-                authorizationGroups = userGroupManager.getUserGroups(authorizationUserId);
-                return authorizationGroups;
-            } else {
-                log.warn(
-                    "No UserGroupManager set on ProcessEngineConfiguration. Tasks queried only where user is directly related, not through groups."
-                );
-            }
-        }
-
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // sorting ////////////////////////////////////////////
-
     public ProcessDefinitionQuery orderByDeploymentId() {
-        return orderBy(ProcessDefinitionQueryProperty.DEPLOYMENT_ID);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessDefinitionQuery orderByProcessDefinitionKey() {
-        return orderBy(ProcessDefinitionQueryProperty.PROCESS_DEFINITION_KEY);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessDefinitionQuery orderByProcessDefinitionCategory() {
-        return orderBy(ProcessDefinitionQueryProperty.PROCESS_DEFINITION_CATEGORY);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessDefinitionQuery orderByProcessDefinitionId() {
-        return orderBy(ProcessDefinitionQueryProperty.PROCESS_DEFINITION_ID);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessDefinitionQuery orderByProcessDefinitionVersion() {
-        return orderBy(ProcessDefinitionQueryProperty.PROCESS_DEFINITION_VERSION);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessDefinitionQuery orderByProcessDefinitionAppVersion() {
-        return orderBy(ProcessDefinitionQueryProperty.PROCESS_DEFINITION_APP_VERSION);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessDefinitionQuery orderByProcessDefinitionName() {
-        return orderBy(ProcessDefinitionQueryProperty.PROCESS_DEFINITION_NAME);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessDefinitionQuery orderByTenantId() {
-        return orderBy(ProcessDefinitionQueryProperty.PROCESS_DEFINITION_TENANT_ID);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // results ////////////////////////////////////////////
-
     public long executeCount(CommandContext commandContext) {
-        checkQueryOk();
-        return commandContext.getProcessDefinitionEntityManager().findProcessDefinitionCountByQueryCriteria(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<ProcessDefinition> executeList(CommandContext commandContext, Page page) {
-        checkQueryOk();
-        return commandContext.getProcessDefinitionEntityManager().findProcessDefinitionsByQueryCriteria(this, page);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void checkQueryOk() {
-        super.checkQueryOk();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // getters ////////////////////////////////////////////
-
     public String getDeploymentId() {
-        return deploymentId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Set<String> getDeploymentIds() {
-        return deploymentIds;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getId() {
-        return id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Set<String> getIds() {
-        return ids;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getNameLike() {
-        return nameLike;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getKey() {
-        return key;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getIdOrKey() {
-        return idOrKey;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getKeyLike() {
-        return keyLike;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Set<String> getKeys() {
-        return keys;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Integer getVersion() {
-        return version;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Integer getVersionGt() {
-        return versionGt;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Integer getVersionGte() {
-        return versionGte;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Integer getVersionLt() {
-        return versionLt;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Integer getVersionLte() {
-        return versionLte;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isLatest() {
-        return latest;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getCategory() {
-        return category;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getCategoryLike() {
-        return categoryLike;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getResourceName() {
-        return resourceName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getResourceNameLike() {
-        return resourceNameLike;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public SuspensionState getSuspensionState() {
-        return suspensionState;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setSuspensionState(SuspensionState suspensionState) {
-        this.suspensionState = suspensionState;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getCategoryNotEquals() {
-        return categoryNotEquals;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getTenantId() {
-        return tenantId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getTenantIdLike() {
-        return tenantIdLike;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isWithoutTenantId() {
-        return withoutTenantId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getAuthorizationUserId() {
-        return authorizationUserId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getProcDefId() {
-        return procDefId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getEventSubscriptionName() {
-        return eventSubscriptionName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getEventSubscriptionType() {
-        return eventSubscriptionType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessDefinitionQueryImpl startableByUser(String userId) {
-        if (userId == null) {
-            throw new ActivitiIllegalArgumentException("userId is null");
-        }
-        this.authorizationUserId = userId;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ProcessDefinitionQuery startableByGroups(List<String> groupIds) {
-        authorizationGroups = groupIds;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

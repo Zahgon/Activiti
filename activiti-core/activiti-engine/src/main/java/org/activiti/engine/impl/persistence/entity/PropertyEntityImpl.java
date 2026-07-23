@@ -19,50 +19,49 @@ import java.io.Serializable;
 import org.activiti.engine.ActivitiException;
 
 /**
-
-
  */
 public class PropertyEntityImpl extends AbstractEntity implements PropertyEntity, Serializable {
 
     private static final long serialVersionUID = 1L;
 
     protected String name;
+
     protected String value;
 
-    public PropertyEntityImpl() {}
+    public PropertyEntityImpl() {
+    }
 
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setName(String name) {
-        this.name = name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getValue() {
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setValue(String value) {
-        this.value = value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getId() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Object getPersistentState() {
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setId(String id) {
-        throw new ActivitiException("only provided id generation allowed for properties");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // common methods //////////////////////////////////////////////////////////
-
     @Override
     public String toString() {
-        return "PropertyEntity[name=" + name + ", value=" + value + "]";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -31,14 +31,6 @@ public class ToTimerCancelledConverter implements EventConverter<BPMNTimerCancel
 
     @Override
     public Optional<BPMNTimerCancelledEvent> from(ActivitiEvent internalEvent) {
-        BPMNTimerCancelledEventImpl event = null;
-        if (bpmnTimerConverter.isTimerRelatedEvent(internalEvent)) {
-            event = new BPMNTimerCancelledEventImpl(
-                bpmnTimerConverter.convertToBPMNTimer((ActivitiEntityEvent) internalEvent)
-            );
-            event.setProcessInstanceId(internalEvent.getProcessInstanceId());
-            event.setProcessDefinitionId(internalEvent.getProcessDefinitionId());
-        }
-        return Optional.ofNullable(event);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

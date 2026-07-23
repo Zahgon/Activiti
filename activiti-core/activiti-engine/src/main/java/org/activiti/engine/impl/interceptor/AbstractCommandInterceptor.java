@@ -16,7 +16,6 @@
 package org.activiti.engine.impl.interceptor;
 
 /**
-
  */
 public abstract class AbstractCommandInterceptor implements CommandInterceptor {
 
@@ -27,11 +26,11 @@ public abstract class AbstractCommandInterceptor implements CommandInterceptor {
 
     @Override
     public CommandInterceptor getNext() {
-        return next;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setNext(CommandInterceptor next) {
-        this.next = next;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

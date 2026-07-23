@@ -27,15 +27,13 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
-
-
-
  */
 public class FailedJobListener implements CommandContextCloseListener {
 
     private static final Logger log = LoggerFactory.getLogger(FailedJobListener.class);
 
     protected CommandExecutor commandExecutor;
+
     protected Job job;
 
     public FailedJobListener(CommandExecutor commandExecutor, Job job) {
@@ -44,45 +42,22 @@ public class FailedJobListener implements CommandContextCloseListener {
     }
 
     @Override
-    public void closing(CommandContext commandContext) {}
+    public void closing(CommandContext commandContext) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     @Override
-    public void afterSessionsFlush(CommandContext commandContext) {}
+    public void afterSessionsFlush(CommandContext commandContext) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     @Override
     public void closed(CommandContext context) {
-        if (context.getEventDispatcher().isEnabled()) {
-            context
-                .getEventDispatcher()
-                .dispatchEvent(ActivitiEventBuilder.createEntityEvent(ActivitiEventType.JOB_EXECUTION_SUCCESS, job));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void closeFailure(CommandContext commandContext) {
-        if (commandContext.getEventDispatcher().isEnabled()) {
-            commandContext
-                .getEventDispatcher()
-                .dispatchEvent(
-                    ActivitiEventBuilder.createEntityExceptionEvent(
-                        ActivitiEventType.JOB_EXECUTION_FAILURE,
-                        job,
-                        commandContext.getException()
-                    )
-                );
-        }
-
-        CommandConfig commandConfig = commandExecutor.getDefaultConfig().transactionRequiresNew();
-        FailedJobCommandFactory failedJobCommandFactory = commandContext.getFailedJobCommandFactory();
-        Command<Object> cmd = failedJobCommandFactory.getCommand(job.getId(), commandContext.getException());
-
-        log.trace(
-            "Using FailedJobCommandFactory '" +
-            failedJobCommandFactory.getClass() +
-            "' and command of type '" +
-            cmd.getClass() +
-            "'"
-        );
-        commandExecutor.execute(commandConfig, cmd);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

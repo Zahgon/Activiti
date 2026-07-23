@@ -28,14 +28,15 @@ import javax.xml.xpath.XPath;
  * XML {@link NamespaceContext} containing the namespaces used by BPMN 2.0 XML documents.
  *
  * Can be used in {@link XPath#setNamespaceContext(NamespaceContext)}.
- *
-
  */
 public class Bpmn20NamespaceContext implements NamespaceContext {
 
     public static final String BPMN = "bpmn";
+
     public static final String BPMNDI = "bpmndi";
+
     public static final String OMGDC = "omgdc";
+
     public static final String OMGDI = "omgdi";
 
     /**
@@ -51,15 +52,15 @@ public class Bpmn20NamespaceContext implements NamespaceContext {
     }
 
     public String getNamespaceURI(String prefix) {
-        return namespaceUris.get(prefix);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getPrefix(String namespaceURI) {
-        return getKeyByValue(namespaceUris, namespaceURI);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Iterator<String> getPrefixes(String namespaceURI) {
-        return getKeysByValue(namespaceUris, namespaceURI).iterator();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static <T, E> Set<T> getKeysByValue(Map<T, E> map, E value) {

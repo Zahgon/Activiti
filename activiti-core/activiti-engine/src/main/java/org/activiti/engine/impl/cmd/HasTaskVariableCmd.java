@@ -24,13 +24,15 @@ import org.activiti.engine.impl.persistence.entity.TaskEntity;
 import org.activiti.engine.task.Task;
 
 /**
-
  */
 public class HasTaskVariableCmd implements Command<Boolean>, Serializable {
 
     private static final long serialVersionUID = 1L;
+
     protected String taskId;
+
     protected String variableName;
+
     protected boolean isLocal;
 
     public HasTaskVariableCmd(String taskId, String variableName, boolean isLocal) {
@@ -40,26 +42,6 @@ public class HasTaskVariableCmd implements Command<Boolean>, Serializable {
     }
 
     public Boolean execute(CommandContext commandContext) {
-        if (taskId == null) {
-            throw new ActivitiIllegalArgumentException("taskId is null");
-        }
-        if (variableName == null) {
-            throw new ActivitiIllegalArgumentException("variableName is null");
-        }
-
-        TaskEntity task = commandContext.getTaskEntityManager().findById(taskId);
-
-        if (task == null) {
-            throw new ActivitiObjectNotFoundException("task " + taskId + " doesn't exist", Task.class);
-        }
-        boolean hasVariable = false;
-
-        if (isLocal) {
-            hasVariable = task.hasVariableLocal(variableName);
-        } else {
-            hasVariable = task.hasVariable(variableName);
-        }
-
-        return hasVariable;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

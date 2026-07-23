@@ -20,36 +20,29 @@ import org.activiti.api.process.model.StartMessageDeploymentDefinition;
 import org.activiti.api.process.model.events.MessageDefinitionEvent;
 import org.activiti.api.process.model.events.StartMessageDeployedEvent;
 
-public class StartMessageDeployedEventImpl
-    extends RuntimeEventImpl<StartMessageDeploymentDefinition, MessageDefinitionEvent.MessageDefinitionEvents>
-    implements StartMessageDeployedEvent {
+public class StartMessageDeployedEventImpl extends RuntimeEventImpl<StartMessageDeploymentDefinition, MessageDefinitionEvent.MessageDefinitionEvents> implements StartMessageDeployedEvent {
 
     private StartMessageDeployedEventImpl(Builder builder) {
         this(builder.entity);
     }
 
-    StartMessageDeployedEventImpl() {}
+    StartMessageDeployedEventImpl() {
+    }
 
     public StartMessageDeployedEventImpl(StartMessageDeploymentDefinition startMessageEventSubscription) {
         super(startMessageEventSubscription);
         ProcessDefinition processDefinition = startMessageEventSubscription.getProcessDefinition();
-
         setProcessDefinitionId(processDefinition.getId());
         setProcessDefinitionKey(processDefinition.getKey());
         setProcessDefinitionVersion(processDefinition.getVersion());
     }
 
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a builder to build {@link StartMessageDeployedEventImpl} and initialize it with the given object.
-     * @param startMessageDeployedEventImpl to initialize the builder with
-     * @return created builder
-     */
     public static Builder builderFrom(StartMessageDeployedEventImpl startMessageDeployedEventImpl) {
-        return new Builder(startMessageDeployedEventImpl);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -59,28 +52,19 @@ public class StartMessageDeployedEventImpl
 
         private StartMessageDeploymentDefinition entity;
 
-        public Builder() {}
+        public Builder() {
+        }
 
         private Builder(StartMessageDeployedEventImpl startMessageDeployedEventImpl) {
             this.entity = startMessageDeployedEventImpl.getEntity();
         }
 
-        /**
-         * Builder method for entity parameter.
-         * @param entity field to set
-         * @return builder
-         */
         public Builder withEntity(StartMessageDeploymentDefinition entity) {
-            this.entity = entity;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Builder method of the builder.
-         * @return built class
-         */
         public StartMessageDeployedEventImpl build() {
-            return new StartMessageDeployedEventImpl(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

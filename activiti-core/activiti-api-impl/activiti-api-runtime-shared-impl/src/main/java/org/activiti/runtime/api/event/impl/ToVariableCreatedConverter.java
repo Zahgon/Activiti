@@ -31,12 +31,6 @@ public class ToVariableCreatedConverter implements EventConverter<VariableCreate
 
     @Override
     public Optional<VariableCreatedEvent> from(ActivitiVariableEvent internalEvent) {
-        boolean isEphemeral = ephemeralVariableResolver.isEphemeralVariable(internalEvent);
-
-        VariableInstanceImpl<Object> variableInstance = createVariableInstance(internalEvent, isEphemeral);
-
-        return Optional.of(
-            new VariableCreatedEventImpl(variableInstance, internalEvent.getProcessDefinitionId(), isEphemeral)
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

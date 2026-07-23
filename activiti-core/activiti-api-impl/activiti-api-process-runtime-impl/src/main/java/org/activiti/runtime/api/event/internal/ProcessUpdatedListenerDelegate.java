@@ -29,29 +29,18 @@ public class ProcessUpdatedListenerDelegate implements ActivitiEventListener {
 
     private ToProcessUpdatedConverter processUpdatedConverter;
 
-    public ProcessUpdatedListenerDelegate(
-        List<ProcessRuntimeEventListener<ProcessUpdatedEvent>> listeners,
-        ToProcessUpdatedConverter processUpdatedConverter
-    ) {
+    public ProcessUpdatedListenerDelegate(List<ProcessRuntimeEventListener<ProcessUpdatedEvent>> listeners, ToProcessUpdatedConverter processUpdatedConverter) {
         this.processRuntimeEventListeners = listeners;
         this.processUpdatedConverter = processUpdatedConverter;
     }
 
     @Override
     public void onEvent(ActivitiEvent event) {
-        if (event instanceof ActivitiEntityEvent) {
-            processUpdatedConverter
-                .from((ActivitiEntityEvent) event)
-                .ifPresent(convertedEvent -> {
-                    for (ProcessRuntimeEventListener<ProcessUpdatedEvent> listener : processRuntimeEventListeners) {
-                        listener.onEvent(convertedEvent);
-                    }
-                });
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isFailOnException() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

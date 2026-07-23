@@ -27,14 +27,10 @@ import org.activiti.engine.impl.persistence.entity.data.IdentityLinkDataManager;
 import org.activiti.engine.impl.persistence.entity.data.impl.cachematcher.IdentityLinksByProcInstMatcher;
 
 /**
-
  */
-public class MybatisIdentityLinkDataManager
-    extends AbstractDataManager<IdentityLinkEntity>
-    implements IdentityLinkDataManager {
+public class MybatisIdentityLinkDataManager extends AbstractDataManager<IdentityLinkEntity> implements IdentityLinkDataManager {
 
-    protected CachedEntityMatcher<IdentityLinkEntity> identityLinkByProcessInstanceMatcher =
-        new IdentityLinksByProcInstMatcher();
+    protected CachedEntityMatcher<IdentityLinkEntity> identityLinkByProcessInstanceMatcher = new IdentityLinksByProcInstMatcher();
 
     public MybatisIdentityLinkDataManager(ProcessEngineConfigurationImpl processEngineConfiguration) {
         super(processEngineConfiguration);
@@ -42,85 +38,52 @@ public class MybatisIdentityLinkDataManager
 
     @Override
     public Class<? extends IdentityLinkEntity> getManagedEntityClass() {
-        return IdentityLinkEntityImpl.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public IdentityLinkEntity create() {
-        return new IdentityLinkEntityImpl();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("unchecked")
     public List<IdentityLinkEntity> findIdentityLinksByTaskId(String taskId) {
-        return getDbSqlSession().selectList("selectIdentityLinksByTask", taskId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("unchecked")
     public List<IdentityLinkEntity> findIdentityLinksByProcessInstanceId(String processInstanceId) {
-        return getList(
-            "selectIdentityLinksByProcessInstance",
-            processInstanceId,
-            identityLinkByProcessInstanceMatcher,
-            true
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("unchecked")
     public List<IdentityLinkEntity> findIdentityLinksByProcessDefinitionId(String processDefinitionId) {
-        return getDbSqlSession().selectList("selectIdentityLinksByProcessDefinition", processDefinitionId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("unchecked")
-    public List<IdentityLinkEntity> findIdentityLinkByTaskUserGroupAndType(
-        String taskId,
-        String userId,
-        String groupId,
-        String type
-    ) {
-        Map<String, String> parameters = new HashMap<String, String>();
-        parameters.put("taskId", taskId);
-        parameters.put("userId", userId);
-        parameters.put("groupId", groupId);
-        parameters.put("type", type);
-        return getDbSqlSession().selectList("selectIdentityLinkByTaskUserGroupAndType", parameters);
+    public List<IdentityLinkEntity> findIdentityLinkByTaskUserGroupAndType(String taskId, String userId, String groupId, String type) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("unchecked")
-    public List<IdentityLinkEntity> findIdentityLinkByProcessInstanceUserGroupAndType(
-        String processInstanceId,
-        String userId,
-        String groupId,
-        String type
-    ) {
-        Map<String, String> parameters = new HashMap<String, String>();
-        parameters.put("processInstanceId", processInstanceId);
-        parameters.put("userId", userId);
-        parameters.put("groupId", groupId);
-        parameters.put("type", type);
-        return getDbSqlSession().selectList("selectIdentityLinkByProcessInstanceUserGroupAndType", parameters);
+    public List<IdentityLinkEntity> findIdentityLinkByProcessInstanceUserGroupAndType(String processInstanceId, String userId, String groupId, String type) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("unchecked")
-    public List<IdentityLinkEntity> findIdentityLinkByProcessDefinitionUserAndGroup(
-        String processDefinitionId,
-        String userId,
-        String groupId
-    ) {
-        Map<String, String> parameters = new HashMap<String, String>();
-        parameters.put("processDefinitionId", processDefinitionId);
-        parameters.put("userId", userId);
-        parameters.put("groupId", groupId);
-        return getDbSqlSession().selectList("selectIdentityLinkByProcessDefinitionUserAndGroup", parameters);
+    public List<IdentityLinkEntity> findIdentityLinkByProcessDefinitionUserAndGroup(String processDefinitionId, String userId, String groupId) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void deleteIdentityLinksByProcDef(String processDefId) {
-        getDbSqlSession().delete("deleteIdentityLinkByProcDef", processDefId, IdentityLinkEntityImpl.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

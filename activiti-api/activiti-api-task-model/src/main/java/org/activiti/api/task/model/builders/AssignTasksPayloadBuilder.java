@@ -23,24 +23,22 @@ import org.activiti.api.task.model.payloads.AssignTasksPayload;
 public class AssignTasksPayloadBuilder {
 
     private List<String> taskIds = new ArrayList<>();
+
     private String assignee;
 
     public AssignTasksPayloadBuilder withAssignee(String assignee) {
-        this.assignee = assignee;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public AssignTasksPayloadBuilder withTaskIds(List<String> taskIds) {
-        this.taskIds = Objects.requireNonNullElseGet(taskIds, ArrayList::new);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public AssignTasksPayloadBuilder withTaskId(String taskId) {
-        this.taskIds.add(taskId);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public AssignTasksPayload build() {
-        return new AssignTasksPayload(taskIds, assignee);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -19,13 +19,11 @@ package org.activiti.engine.delegate.event;
  * Base event listener that can be used when implementing an {@link ActivitiEventListener} to get notified when an entity is created, updated, deleted or if another entity-related event occurs.
  *
  * Override the <code>onXX(..)</code> methods to respond to entity changes accordingly.
- *
-
- *
  */
 public class BaseEntityEventListener implements ActivitiEventListener {
 
     protected boolean failOnException;
+
     protected Class<?> entityClass;
 
     /**
@@ -52,75 +50,35 @@ public class BaseEntityEventListener implements ActivitiEventListener {
 
     @Override
     public final void onEvent(ActivitiEvent event) {
-        if (isValidEvent(event)) {
-            // Check if this event
-            if (event.getType() == ActivitiEventType.ENTITY_CREATED) {
-                onCreate(event);
-            } else if (event.getType() == ActivitiEventType.ENTITY_INITIALIZED) {
-                onInitialized(event);
-            } else if (event.getType() == ActivitiEventType.ENTITY_DELETED) {
-                onDelete(event);
-            } else if (event.getType() == ActivitiEventType.ENTITY_UPDATED) {
-                onUpdate(event);
-            } else {
-                // Entity-specific event
-                onEntityEvent(event);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isFailOnException() {
-        return failOnException;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return true, if the event is an {@link ActivitiEntityEvent} and (if needed) the entityClass set in this instance, is assignable from the entity class in the event.
-     */
     protected boolean isValidEvent(ActivitiEvent event) {
-        boolean valid = false;
-        if (event instanceof ActivitiEntityEvent) {
-            if (entityClass == null) {
-                valid = true;
-            } else {
-                valid = entityClass.isAssignableFrom(((ActivitiEntityEvent) event).getEntity().getClass());
-            }
-        }
-        return valid;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Called when an entity create event is received.
-     */
     protected void onCreate(ActivitiEvent event) {
-        // Default implementation is a NO-OP
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Called when an entity initialized event is received.
-     */
     protected void onInitialized(ActivitiEvent event) {
-        // Default implementation is a NO-OP
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Called when an entity delete event is received.
-     */
     protected void onDelete(ActivitiEvent event) {
-        // Default implementation is a NO-OP
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Called when an entity update event is received.
-     */
     protected void onUpdate(ActivitiEvent event) {
-        // Default implementation is a NO-OP
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Called when an event is received, which is not a create, an update or delete.
-     */
     protected void onEntityEvent(ActivitiEvent event) {
-        // Default implementation is a NO-OP
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

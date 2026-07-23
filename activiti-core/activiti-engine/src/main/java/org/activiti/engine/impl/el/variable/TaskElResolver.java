@@ -24,11 +24,11 @@ public class TaskElResolver implements VariableScopeItemELResolver {
 
     @Override
     public boolean canResolve(String property, VariableScope variableScope) {
-        return TASK_KEY.equals(property) && variableScope instanceof TaskEntity;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Object resolve(String property, VariableScope variableScope) {
-        return variableScope;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

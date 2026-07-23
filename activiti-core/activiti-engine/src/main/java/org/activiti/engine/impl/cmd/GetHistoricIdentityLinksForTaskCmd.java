@@ -28,12 +28,13 @@ import org.activiti.engine.impl.persistence.entity.HistoricTaskInstanceEntity;
 import org.activiti.engine.task.IdentityLinkType;
 
 /**
-
  */
 public class GetHistoricIdentityLinksForTaskCmd implements Command<List<HistoricIdentityLink>>, Serializable {
 
     private static final long serialVersionUID = 1L;
+
     protected String taskId;
+
     protected String processInstanceId;
 
     public GetHistoricIdentityLinksForTaskCmd(String taskId, String processInstanceId) {
@@ -45,52 +46,16 @@ public class GetHistoricIdentityLinksForTaskCmd implements Command<List<Historic
     }
 
     public List<HistoricIdentityLink> execute(CommandContext commandContext) {
-        if (taskId != null) {
-            return getLinksForTask(commandContext);
-        } else {
-            return getLinksForProcessInstance(commandContext);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings({ "unchecked", "rawtypes" })
     protected List<HistoricIdentityLink> getLinksForTask(CommandContext commandContext) {
-        HistoricTaskInstanceEntity task = commandContext.getHistoricTaskInstanceEntityManager().findById(taskId);
-
-        if (task == null) {
-            throw new ActivitiObjectNotFoundException(
-                "No historic task exists with the given id: " + taskId,
-                HistoricTaskInstance.class
-            );
-        }
-
-        List<HistoricIdentityLink> identityLinks = (List) commandContext
-            .getHistoricIdentityLinkEntityManager()
-            .findHistoricIdentityLinksByTaskId(taskId);
-
-        // Similar to GetIdentityLinksForTask, return assignee and owner as
-        // identity link
-        if (task.getAssignee() != null) {
-            HistoricIdentityLinkEntity identityLink = commandContext.getHistoricIdentityLinkEntityManager().create();
-            identityLink.setUserId(task.getAssignee());
-            identityLink.setTaskId(task.getId());
-            identityLink.setType(IdentityLinkType.ASSIGNEE);
-            identityLinks.add(identityLink);
-        }
-        if (task.getOwner() != null) {
-            HistoricIdentityLinkEntity identityLink = commandContext.getHistoricIdentityLinkEntityManager().create();
-            identityLink.setTaskId(task.getId());
-            identityLink.setUserId(task.getOwner());
-            identityLink.setType(IdentityLinkType.OWNER);
-            identityLinks.add(identityLink);
-        }
-
-        return identityLinks;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings({ "unchecked", "rawtypes" })
     protected List<HistoricIdentityLink> getLinksForProcessInstance(CommandContext commandContext) {
-        return (List) commandContext
-            .getHistoricIdentityLinkEntityManager()
-            .findHistoricIdentityLinksByProcessInstanceId(processInstanceId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

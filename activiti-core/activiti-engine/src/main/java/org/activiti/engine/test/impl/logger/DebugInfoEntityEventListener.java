@@ -21,7 +21,6 @@ import org.activiti.engine.delegate.event.BaseEntityEventListener;
 import org.activiti.engine.impl.persistence.entity.ExecutionEntity;
 
 /**
-
  */
 public class DebugInfoEntityEventListener extends BaseEntityEventListener {
 
@@ -33,29 +32,15 @@ public class DebugInfoEntityEventListener extends BaseEntityEventListener {
 
     @Override
     protected void onCreate(ActivitiEvent event) {
-        ExecutionEntity executionEntity = getExecutionEntity(event);
-        if (executionEntity != null) {
-            processExecutionLogger.executionCreated(executionEntity);
-            processExecutionLogger.addDebugInfo(new DebugInfoExecutionCreated(executionEntity));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void onDelete(ActivitiEvent event) {
-        ExecutionEntity executionEntity = getExecutionEntity(event);
-        if (executionEntity != null) {
-            processExecutionLogger.executionDeleted(executionEntity);
-            processExecutionLogger.addDebugInfo(new DebugInfoExecutionDeleted(executionEntity));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected ExecutionEntity getExecutionEntity(ActivitiEvent event) {
-        ActivitiEntityEvent entityEvent = (ActivitiEntityEvent) event;
-        Object entity = entityEvent.getEntity();
-        if (entity instanceof ExecutionEntity) {
-            ExecutionEntity executionEntity = (ExecutionEntity) entity;
-            return executionEntity;
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -20,23 +20,20 @@ import org.activiti.engine.runtime.DataObject;
 public class DataObjectImpl implements DataObject {
 
     private String name;
+
     private Object value;
+
     private String description;
+
     private String localizedName;
+
     private String localizedDescription;
+
     private String dataObjectDefinitionKey;
 
     private String type;
 
-    public DataObjectImpl(
-        String name,
-        Object value,
-        String description,
-        String type,
-        String localizedName,
-        String localizedDescription,
-        String dataObjectDefinitionKey
-    ) {
+    public DataObjectImpl(String name, Object value, String description, String type, String localizedName, String localizedDescription, String dataObjectDefinitionKey) {
         this.name = name;
         this.value = value;
         this.type = type;
@@ -47,58 +44,50 @@ public class DataObjectImpl implements DataObject {
     }
 
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setName(String name) {
-        this.name = name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getLocalizedName() {
-        if (localizedName != null && localizedName.length() > 0) {
-            return localizedName;
-        } else {
-            return name;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setLocalizedName(String localizedName) {
-        this.localizedName = localizedName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getDescription() {
-        if (localizedDescription != null && localizedDescription.length() > 0) {
-            return localizedDescription;
-        } else {
-            return description;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDescription(String description) {
-        this.description = description;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Object getValue() {
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setValue(Object value) {
-        this.value = value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getType() {
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setType(String type) {
-        this.type = type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getDataObjectDefinitionKey() {
-        return dataObjectDefinitionKey;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDataObjectDefinitionKey(String dataObjectDefinitionKey) {
-        this.dataObjectDefinitionKey = dataObjectDefinitionKey;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

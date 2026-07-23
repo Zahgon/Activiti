@@ -20,8 +20,6 @@ import org.activiti.engine.delegate.Expression;
 
 /**
  * A transformation based data output association
- *
-
  */
 public class TransformationDataOutputAssociation extends AbstractDataAssociation {
 
@@ -35,7 +33,6 @@ public class TransformationDataOutputAssociation extends AbstractDataAssociation
     }
 
     public void evaluate(DelegateExecution execution) {
-        Object value = this.transformation.getValue(execution);
-        execution.setVariable(this.getTarget(), value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

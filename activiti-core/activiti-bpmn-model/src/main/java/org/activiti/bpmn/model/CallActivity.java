@@ -21,84 +21,70 @@ import java.util.List;
 public class CallActivity extends Activity {
 
     protected String calledElement;
+
     protected boolean inheritVariables;
+
     protected List<IOParameter> inParameters = new ArrayList<IOParameter>();
+
     protected List<IOParameter> outParameters = new ArrayList<IOParameter>();
+
     protected String businessKey;
+
     protected boolean inheritBusinessKey;
 
     public String getCalledElement() {
-        return calledElement;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setCalledElement(String calledElement) {
-        this.calledElement = calledElement;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isInheritVariables() {
-        return inheritVariables;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setInheritVariables(boolean inheritVariables) {
-        this.inheritVariables = inheritVariables;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<IOParameter> getInParameters() {
-        return inParameters;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setInParameters(List<IOParameter> inParameters) {
-        this.inParameters = inParameters;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<IOParameter> getOutParameters() {
-        return outParameters;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setOutParameters(List<IOParameter> outParameters) {
-        this.outParameters = outParameters;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getBusinessKey() {
-        return businessKey;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setBusinessKey(String businessKey) {
-        this.businessKey = businessKey;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isInheritBusinessKey() {
-        return inheritBusinessKey;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setInheritBusinessKey(boolean inheritBusinessKey) {
-        this.inheritBusinessKey = inheritBusinessKey;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CallActivity clone() {
-        CallActivity clone = new CallActivity();
-        clone.setValues(this);
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setValues(CallActivity otherElement) {
-        super.setValues(otherElement);
-        setCalledElement(otherElement.getCalledElement());
-        setBusinessKey(otherElement.getBusinessKey());
-        setInheritBusinessKey(otherElement.isInheritBusinessKey());
-
-        inParameters = new ArrayList<IOParameter>();
-        if (otherElement.getInParameters() != null && !otherElement.getInParameters().isEmpty()) {
-            for (IOParameter parameter : otherElement.getInParameters()) {
-                inParameters.add(parameter.clone());
-            }
-        }
-
-        outParameters = new ArrayList<IOParameter>();
-        if (otherElement.getOutParameters() != null && !otherElement.getOutParameters().isEmpty()) {
-            for (IOParameter parameter : otherElement.getOutParameters()) {
-                outParameters.add(parameter.clone());
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -22,65 +22,54 @@ import java.util.List;
 public abstract class FlowElement extends BaseElement implements HasExecutionListeners, AcceptUpdates {
 
     protected String name;
+
     protected String documentation;
+
     protected List<ActivitiListener> executionListeners = new ArrayList<ActivitiListener>();
+
     protected FlowElementsContainer parentContainer;
 
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setName(String name) {
-        this.name = name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getDocumentation() {
-        return documentation;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDocumentation(String documentation) {
-        this.documentation = documentation;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<ActivitiListener> getExecutionListeners() {
-        return executionListeners;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setExecutionListeners(List<ActivitiListener> executionListeners) {
-        this.executionListeners = executionListeners;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @JsonIgnore
     public FlowElementsContainer getParentContainer() {
-        return parentContainer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @JsonIgnore
     public SubProcess getSubProcess() {
-        SubProcess subProcess = null;
-        if (parentContainer instanceof SubProcess) {
-            subProcess = (SubProcess) parentContainer;
-        }
-
-        return subProcess;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setParentContainer(FlowElementsContainer parentContainer) {
-        this.parentContainer = parentContainer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public abstract FlowElement clone();
 
     public void setValues(FlowElement otherElement) {
-        super.setValues(otherElement);
-        setName(otherElement.getName());
-        setDocumentation(otherElement.getDocumentation());
-
-        executionListeners = new ArrayList<ActivitiListener>();
-        if (otherElement.getExecutionListeners() != null && !otherElement.getExecutionListeners().isEmpty()) {
-            for (ActivitiListener listener : otherElement.getExecutionListeners()) {
-                executionListeners.add(listener.clone());
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

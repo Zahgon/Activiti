@@ -29,10 +29,6 @@ import org.slf4j.LoggerFactory;
 
 /**
  * Implementation of the Inclusive Gateway/OR gateway/inclusive data-based gateway as defined in the BPMN specification.
- *
-
-
-
  */
 public class InclusiveGatewayActivityBehavior extends GatewayActivityBehavior implements InactiveActivityBehavior {
 
@@ -42,76 +38,16 @@ public class InclusiveGatewayActivityBehavior extends GatewayActivityBehavior im
 
     @Override
     public void execute(DelegateExecution execution) {
-        // The join in the inclusive gateway works as follows:
-        // When an execution enters it, it is inactivated.
-        // All the inactivated executions stay in the inclusive gateway
-        // until ALL executions that CAN reach the inclusive gateway have reached it.
-        //
-        // This check is repeated on execution changes until the inactivated
-        // executions leave the gateway.
-
-        execution.inactivate();
-        executeInclusiveGatewayLogic((ExecutionEntity) execution);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void executeInactive(ExecutionEntity executionEntity) {
-        executeInclusiveGatewayLogic(executionEntity);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void executeInclusiveGatewayLogic(ExecutionEntity execution) {
-        CommandContext commandContext = Context.getCommandContext();
-        ExecutionEntityManager executionEntityManager = commandContext.getExecutionEntityManager();
-
-        lockFirstParentScope(execution);
-
-        Collection<ExecutionEntity> allExecutions = executionEntityManager.findChildExecutionsByProcessInstanceId(
-            execution.getProcessInstanceId()
-        );
-        Iterator<ExecutionEntity> executionIterator = allExecutions.iterator();
-        boolean oneExecutionCanReachGatewayInstance = false;
-        while (!oneExecutionCanReachGatewayInstance && executionIterator.hasNext()) {
-            ExecutionEntity executionEntity = executionIterator.next();
-            if (!executionEntity.getActivityId().equals(execution.getCurrentActivityId())) {
-                if (
-                    isSameExecutionPath(execution, executionEntity) &&
-                    ExecutionGraphUtil.isReachable(
-                        execution.getProcessDefinitionId(),
-                        executionEntity.getActivityId(),
-                        execution.getCurrentActivityId()
-                    )
-                ) {
-                    oneExecutionCanReachGatewayInstance = true;
-                }
-            } else if (executionEntity.getId().equals(execution.getId()) && executionEntity.isActive()) {
-                // Special case: the execution has reached the inc gw, but the operation hasn't been executed yet for that execution
-                oneExecutionCanReachGatewayInstance = true;
-            }
-        }
-
-        // If no execution can reach the gateway, the gateway activates and executes fork behavior
-        if (!oneExecutionCanReachGatewayInstance) {
-            logger.debug("Inclusive gateway cannot be reached by any execution and is activated");
-
-            // Kill all executions here (except the incoming)
-            Collection<ExecutionEntity> executionsInGateway =
-                executionEntityManager.findInactiveExecutionsByActivityIdAndProcessInstanceId(
-                    execution.getCurrentActivityId(),
-                    execution.getProcessInstanceId()
-                );
-            for (ExecutionEntity executionEntityInGateway : executionsInGateway) {
-                if (
-                    !executionEntityInGateway.getId().equals(execution.getId()) &&
-                    executionEntityInGateway.getParentId().equals(execution.getParentId())
-                ) {
-                    commandContext.getHistoryManager().recordActivityEnd(executionEntityInGateway, null);
-                    executionEntityManager.deleteExecutionAndRelatedData(executionEntityInGateway, null);
-                }
-            }
-
-            // Leave
-            commandContext.getAgenda().planTakeOutgoingSequenceFlowsOperation(execution, true);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private boolean isSameExecutionPath(ExecutionEntity gatewayExecution, ExecutionEntity activeExecution) {

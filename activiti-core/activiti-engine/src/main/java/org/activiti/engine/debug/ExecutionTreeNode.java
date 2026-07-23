@@ -22,12 +22,13 @@ import org.activiti.bpmn.model.SequenceFlow;
 import org.activiti.engine.impl.persistence.entity.ExecutionEntity;
 
 /**
-
  */
 public class ExecutionTreeNode implements Iterable<ExecutionTreeNode> {
 
     protected ExecutionEntity executionEntity;
+
     protected ExecutionTreeNode parent;
+
     protected List<ExecutionTreeNode> children;
 
     public ExecutionTreeNode(ExecutionEntity executionEntity) {
@@ -35,95 +36,49 @@ public class ExecutionTreeNode implements Iterable<ExecutionTreeNode> {
     }
 
     public ExecutionEntity getExecutionEntity() {
-        return executionEntity;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setExecutionEntity(ExecutionEntity executionEntity) {
-        this.executionEntity = executionEntity;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ExecutionTreeNode getParent() {
-        return parent;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setParent(ExecutionTreeNode parent) {
-        this.parent = parent;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<ExecutionTreeNode> getChildren() {
-        return children;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setChildren(List<ExecutionTreeNode> children) {
-        this.children = children;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Iterator<ExecutionTreeNode> iterator() {
-        return new ExecutionTreeBfsIterator(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ExecutionTreeBfsIterator leafsFirstIterator() {
-        return new ExecutionTreeBfsIterator(this, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /* See http://stackoverflow.com/questions/4965335/how-to-print-binary-tree-diagram */
     @Override
     public String toString() {
-        StringBuilder strb = new StringBuilder();
-        strb.append(getExecutionEntity().getId());
-        if (getExecutionEntity().getActivityId() != null) {
-            strb.append(" : " + getExecutionEntity().getActivityId());
-        }
-        if (getExecutionEntity().getParentId() != null) {
-            strb.append(", parent id " + getExecutionEntity().getParentId());
-        }
-        if (getExecutionEntity().isProcessInstanceType()) {
-            strb.append(" (process instance)");
-        }
-        strb.append(System.lineSeparator());
-        if (children != null) {
-            for (ExecutionTreeNode childNode : children) {
-                childNode.internalToString(strb, "", true);
-            }
-        }
-        return strb.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void internalToString(StringBuilder strb, String prefix, boolean isTail) {
-        strb.append(
-            prefix +
-            (isTail ? "└── " : "├── ") +
-            getExecutionEntity().getId() +
-            " : " +
-            getCurrentFlowElementId() +
-            ", parent id " +
-            getExecutionEntity().getParentId() +
-            (getExecutionEntity().isActive() ? " (active)" : " (not active)") +
-            (getExecutionEntity().isScope() ? " (scope)" : "") +
-            (getExecutionEntity().isMultiInstanceRoot() ? " (multi instance root)" : "") +
-            (getExecutionEntity().isEnded() ? " (ended)" : "") +
-            System.lineSeparator()
-        );
-        if (children != null) {
-            for (int i = 0; i < children.size() - 1; i++) {
-                children.get(i).internalToString(strb, prefix + (isTail ? "    " : "│   "), false);
-            }
-            if (children.size() > 0) {
-                children.getLast().internalToString(strb, prefix + (isTail ? "    " : "│   "), true);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected String getCurrentFlowElementId() {
-        FlowElement flowElement = getExecutionEntity().getCurrentFlowElement();
-        if (flowElement instanceof SequenceFlow) {
-            SequenceFlow sequenceFlow = (SequenceFlow) flowElement;
-            return sequenceFlow.getSourceRef() + " -> " + sequenceFlow.getTargetRef();
-        } else if (flowElement != null) {
-            return flowElement.getId() + " (" + flowElement.getClass().getSimpleName();
-        } else {
-            return "";
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

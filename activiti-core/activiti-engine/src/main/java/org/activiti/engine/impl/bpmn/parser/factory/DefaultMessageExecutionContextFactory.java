@@ -26,15 +26,7 @@ public class DefaultMessageExecutionContextFactory implements MessageExecutionCo
     }
 
     @Override
-    public MessageExecutionContext create(
-        MessageEventDefinition messageEventDefinition,
-        MessagePayloadMappingProvider messagePayloadMappingProvider,
-        ExpressionManager expressionManager
-    ) {
-        return new DefaultMessageExecutionContext(
-            messageEventDefinition,
-            expressionManager,
-            messagePayloadMappingProvider
-        );
+    public MessageExecutionContext create(MessageEventDefinition messageEventDefinition, MessagePayloadMappingProvider messagePayloadMappingProvider, ExpressionManager expressionManager) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

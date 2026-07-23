@@ -26,47 +26,20 @@ import org.activiti.engine.delegate.DelegateExecution;
 
 /**
  * Implementation of the BPMN 2.0 ad-hoc subprocess.
- *
-
  */
 public class AdhocSubProcessActivityBehavior extends AbstractBpmnActivityBehavior {
 
     private static final long serialVersionUID = 1L;
 
     public void execute(DelegateExecution execution) {
-        SubProcess subProcess = getSubProcessFromExecution(execution);
-        execution.setScope(true);
-
-        // initialize the template-defined data objects as variables
-        Map<String, Object> dataObjectVars = processDataObjects(subProcess.getDataObjects());
-        if (dataObjectVars != null) {
-            execution.setVariablesLocal(dataObjectVars);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected SubProcess getSubProcessFromExecution(DelegateExecution execution) {
-        FlowElement flowElement = execution.getCurrentFlowElement();
-        SubProcess subProcess = null;
-        if (flowElement instanceof SubProcess) {
-            subProcess = (SubProcess) flowElement;
-        } else {
-            throw new ActivitiException(
-                "Programmatic error: sub process behaviour can only be applied" +
-                " to a SubProcess instance, but got an instance of " +
-                flowElement
-            );
-        }
-        return subProcess;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected Map<String, Object> processDataObjects(Collection<ValuedDataObject> dataObjects) {
-        Map<String, Object> variablesMap = new HashMap<String, Object>();
-        // convert data objects to process variables
-        if (dataObjects != null) {
-            for (ValuedDataObject dataObject : dataObjects) {
-                variablesMap.put(dataObject.getName(), dataObject.getValue());
-            }
-        }
-        return variablesMap;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }
